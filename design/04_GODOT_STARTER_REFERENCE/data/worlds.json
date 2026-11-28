@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "worlds": [
+    {
+      "id": "boardwalk",
+      "levels": [
+        1,
+        20
+      ],
+      "name": "Sunny Boardwalk",
+      "mechanic": "Basic stacks, cans and crates",
+      "art": "01_boardwalk_gameplay.png"
+    },
+    {
+      "id": "harbor",
+      "levels": [
+        21,
+        40
+      ],
+      "name": "Harbor Festival",
+      "mechanic": "Heavy crates, rolling tins, split platforms",
+      "art": "02_harbor_impact.png"
+    },
+    {
+      "id": "alpine",
+      "levels": [
+        41,
+        60
+      ],
+      "name": "Alpine Station",
+      "mechanic": "Ice blocks, wooden boxes, slippery supports",
+      "art": "03_alpine_station.png"
+    },
+    {
+      "id": "candy_works",
+      "levels": [
+        61,
+        80
+      ],
+      "name": "Candy Works",
+      "mechanic": "Conveyor supports and light packaging",
+      "art": null
+    },
+    {
+      "id": "rooftop",
+      "levels": [
+        81,
+        100
+      ],
+      "name": "Rooftop Fair",
+      "mechanic": "Moving platform, wind purely cosmetic initially",
+      "art": null
+    }
+  ]
+}

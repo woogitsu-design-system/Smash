@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "coins": 250,
+  "highest_unlocked_level": 1,
+  "levels": {},
+  "upgrades": {
+    "power": 0,
+    "ammo": 0
+  },
+  "inventory": {},
+  "equipped_skin": "default",
+  "settings": {
+    "music": true,
+    "sfx": true,
+    "haptics": true,
+    "language": "pl"
+  }
+}

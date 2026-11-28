@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "world": "boardwalk",
+  "levels": [
+    {
+      "id": 1,
+      "title": "First Stack",
+      "planned_products": 12,
+      "goal": {
+        "type": "remove_count",
+        "required": 8
+      },
+      "base_shots": 6,
+      "three_star_max_shots": 2,
+      "two_star_max_shots": 4,
+      "design": "Single tower with a wide beam and cans",
+      "layout_status": "draft in level_01.json"
+    },
+    {
+      "id": 2,
+      "title": "Double Trouble",
+      "planned_products": 14,
+      "goal": {
+        "type": "remove_count",
+        "required": 11
+      },
+      "base_shots": 7,
+      "three_star_max_shots": 3,
+      "two_star_max_shots": 5,
+      "design": "Two legs, vulnerable bridge",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 3,
+      "title": "Rolling Cans",
+      "planned_products": 16,
+      "goal": {
+        "type": "remove_count",
+        "required": 12
+      },
+      "base_shots": 7,
+      "three_star_max_shots": 3,
+      "two_star_max_shots": 5,
+      "design": "Cylinders and lateral roll",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 4,
+      "title": "Heavy Center",
+      "planned_products": 18,
+      "goal": {
+        "type": "remove_count",
+        "required": 14
+      },
+      "base_shots": 8,
+      "three_star_max_shots": 4,
+      "two_star_max_shots": 6,
+      "design": "Heavy center and light outer supports",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 5,
+      "title": "Snack Bridge",
+      "planned_products": 20,
+      "goal": {
+        "type": "remove_count",
+        "required": 16
+      },
+      "base_shots": 8,
+      "three_star_max_shots": 4,
+      "two_star_max_shots": 6,
+      "design": "Long support beams and separate columns",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 6,
+      "title": "Cold Snap",
+      "planned_products": 20,
+      "goal": {
+        "type": "remove_count",
+        "required": 16
+      },
+      "base_shots": 9,
+      "three_star_max_shots": 4,
+      "two_star_max_shots": 6,
+      "design": "Breakable ice supports",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 7,
+      "title": "Lean Machine",
+      "planned_products": 22,
+      "goal": {
+        "type": "remove_count",
+        "required": 18
+      },
+      "base_shots": 9,
+      "three_star_max_shots": 5,
+      "two_star_max_shots": 7,
+      "design": "Offset load; stable until hit",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 8,
+      "title": "Twin Towers",
+      "planned_products": 24,
+      "goal": {
+        "type": "remove_count",
+        "required": 20
+      },
+      "base_shots": 10,
+      "three_star_max_shots": 5,
+      "two_star_max_shots": 8,
+      "design": "Linked towers",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 9,
+      "title": "Berry Target",
+      "planned_products": 25,
+      "goal": {
+        "type": "remove_tagged",
+        "required": 5
+      },
+      "base_shots": 10,
+      "three_star_max_shots": 5,
+      "two_star_max_shots": 8,
+      "design": "Five targeted red jars",
+      "layout_status": "design only; hand-author layout"
+    },
+    {
+      "id": 10,
+      "title": "Big Finale",
+      "planned_products": 28,
+      "goal": {
+        "type": "remove_count",
+        "required": 23
+      },
+      "base_shots": 12,
+      "three_star_max_shots": 6,
+      "two_star_max_shots": 9,
+      "design": "Tall stack with heavy base",
+      "layout_status": "design only; hand-author layout"
+    }
+  ]
+}

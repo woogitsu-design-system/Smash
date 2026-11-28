@@ -1,0 +1,6 @@
+# Manifest i pochodzenie assetów
+
+- Trzy obrazy PNG: concept art wygenerowany dla projektu w ChatGPT. Nie są assetami gry ani dowodem gotowego produktu. Wskazane przez model motywy etykiet i elementy armat w alternatywnych światach nie są finalną identyfikacją; należy je zastąpić oryginalnym projektem z ART_DIRECTION.md. Przed komercyjną publikacją sprawdzić podobieństwo oznaczeń i wyglądu opakowań oraz dostępność nazwy roboczej.
+- GLB: 14 modeli produktów, armata i pocisk, utworzone lokalnie za pomocą `05_TOOLS/generate_assets.py`. Kształty proceduralne, tekstury autorskie, bez zewnętrznych zdjęć, logo lub tekstu. Nie są finalnymi assetami jakości renderów. Można regenerować i modyfikować kod, geometrię, etykiety.
+- Projekt i dane: wygenerowany szkic kodu i konfiguracji. Biblioteki użyte przy generowaniu assetów nie są dołączane jako runtime gry; potrzebne tylko do odtworzenia GLB. Godot pobiera się osobno. W paczce nie ma komercyjnych modeli, czcionek, muzyki, SDK ani plików binarnych silnika.
+- Produkcyjne assety środowiska, audio, animacje, fragmenty i UI trzeba stworzyć lub pozyskać z udokumentowaną licencją. Zachować manifest ścieżki, autora, źródła, licencji i warunków przy każdej integracji. Nie przyjmować, że obraz concept artu stanowi automatyczne upoważnienie do kopiowania cudzej identyfikacji wizualnej.

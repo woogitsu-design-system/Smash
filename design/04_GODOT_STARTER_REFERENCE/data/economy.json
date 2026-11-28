@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "currency": "coins",
+  "initial_coins": 250,
+  "level_reward": {
+    "base": 100,
+    "increment_per_10_levels": 10,
+    "maximum_base": 200,
+    "per_new_star": 25,
+    "milestone_interval": 10,
+    "milestone_reward": 150,
+    "repeat_base": 0
+  },
+  "entry_cost": 0,
+  "lives": null,
+  "upgrades": {
+    "power": [
+      {
+        "level": 1,
+        "cost": 300,
+        "energy_multiplier": 1.06
+      },
+      {
+        "level": 2,
+        "cost": 600,
+        "energy_multiplier": 1.12
+      },
+      {
+        "level": 3,
+        "cost": 1000,
+        "energy_multiplier": 1.18
+      },
+      {
+        "level": 4,
+        "cost": 1600,
+        "energy_multiplier": 1.24
+      }
+    ],
+    "ammo": [
+      {
+        "level": 1,
+        "cost": 450,
+        "bonus_shots": 1
+      },
+      {
+        "level": 2,
+        "cost": 1000,
+        "bonus_shots": 2
+      }
+    ]
+  },
+  "future_optional_boosters": [
+    {
+      "id": "heavy",
+      "cost": 100
+    },
+    {
+      "id": "burst",
+      "cost": 150
+    },
+    {
+      "id": "bounce",
+      "cost": 120
+    }
+  ],
+  "future_cosmetics": [
+    {
+      "id": "sunset",
+      "cost": 400
+    },
+    {
+      "id": "mint",
+      "cost": 650
+    },
+    {
+      "id": "ocean",
+      "cost": 900
+    },
+    {
+      "id": "festival",
+      "cost": 1200
+    },
+    {
+      "id": "midnight",
+      "cost": 1800
+    }
+  ],
+  "premium_currency_enabled": false,
+  "iap_enabled": false,
+  "ads_enabled": false
+}

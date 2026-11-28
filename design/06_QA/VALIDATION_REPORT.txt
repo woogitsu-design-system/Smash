@@ -1,0 +1,9 @@
+PASS: Six source JSON files parse and match their Godot copies.
+PASS: 16 GLB files load in trimesh; product mesh bounds agree with dimensions within 12 mm, finite geometry, no degenerate product triangles.
+PASS: Level 01: 12 unique IDs, valid catalog references, goal and star limits; no meaningful initial AABB intersections (geometric check only).
+PASS: Ten level design plans are internally consistent.
+PASS: Economy formula passes reference cases; 100-row CSV balances verified; first 10 levels total 2,025 coins before purchases.
+PASS: 03_alpine_station.png valid portrait PNG 1086x1448.
+PASS: 02_harbor_impact.png valid portrait PNG 1086x1448.
+PASS: 01_boardwalk_gameplay.png valid portrait PNG 941x1672.
+NOT TESTED: Godot import, GDScript compilation, runtime physics, Android export, FPS, final art, actual player balance.
