@@ -396,9 +396,47 @@ def _inset(poly: np.ndarray, d: float) -> np.ndarray:
     return poly + n * d / cos_half
 
 
+def triangulate(poly: np.ndarray) -> list[tuple[int, int, int]]:
+    """Ear-clipping triangulation of a simple CCW polygon. Returns index triples (CCW)."""
+    idx = list(range(len(poly)))
+    out: list[tuple[int, int, int]] = []
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    guard = 0
+    while len(idx) > 3 and guard < 10000:
+        guard += 1
+        found = False
+        m = len(idx)
+        for k in range(m):
+            i0, i1, i2 = idx[(k - 1) % m], idx[k], idx[(k + 1) % m]
+            a, b, c = poly[i0], poly[i1], poly[i2]
+            if cross(a, b, c) <= 1e-14:
+                continue
+            ok = True
+            for j in idx:
+                if j in (i0, i1, i2):
+                    continue
+                p = poly[j]
+                if cross(a, b, p) >= -1e-14 and cross(b, c, p) >= -1e-14 and cross(c, a, p) >= -1e-14:
+                    ok = False
+                    break
+            if ok:
+                out.append((i0, i1, i2))
+                idx.pop(k)
+                found = True
+                break
+        if not found:
+            idx.pop(0)
+    if len(idx) == 3:
+        out.append((idx[0], idx[1], idx[2]))
+    return out
+
+
 def extrude(poly, depth: float, bevel: float = 0.0, mat: str = "body", cap_mat: str | None = None, center=None) -> Part:
-    """Extrude a (star-shaped) 2D polygon in the XY plane along Z, centred on z=0, with bevelled caps.
-    Caps are triangle fans around `center` (default: centroid)."""
+    """Extrude a simple 2D polygon in the XY plane along Z, centred on z=0, with bevelled caps
+    (caps are ear-clipped)."""
     poly = np.asarray(poly, dtype=np.float64)
     if _poly_area(poly) < 0:
         poly = poly[::-1]
@@ -421,13 +459,11 @@ def extrude(poly, depth: float, bevel: float = 0.0, mat: str = "body", cap_mat: 
             d = (p1[i, 0], p1[i, 1], z1)
             tris += [(a, b, c), (a, c, d)]
             mats += [mat, mat]
-    ctr = np.mean(layers[0][0], axis=0) if center is None else np.asarray(center, dtype=np.float64)
     pb, zb = layers[0]
     pt, zt = layers[-1]
-    for i in range(n):
-        j = (i + 1) % n
-        tris.append(((ctr[0], ctr[1], zb), (pb[j, 0], pb[j, 1], zb), (pb[i, 0], pb[i, 1], zb)))
-        tris.append(((ctr[0], ctr[1], zt), (pt[i, 0], pt[i, 1], zt), (pt[j, 0], pt[j, 1], zt)))
+    for (i, j, k) in triangulate(pt):
+        tris.append(((pb[i, 0], pb[i, 1], zb), (pb[k, 0], pb[k, 1], zb), (pb[j, 0], pb[j, 1], zb)))
+        tris.append(((pt[i, 0], pt[i, 1], zt), (pt[j, 0], pt[j, 1], zt), (pt[k, 0], pt[k, 1], zt)))
         mats += [cap_mat, cap_mat]
     return Part(tris, mats).planar_uv()
 
@@ -476,8 +512,19 @@ class Model:
         ordered = [m for m in preferred if m in used] + [m for m in used if m not in preferred]
         return ordered
 
-    def write_obj(self, path: str, preferred: Sequence[str] = (), colors: dict[str, tuple] | None = None) -> list[str]:
-        """Write OBJ (+MTL). Returns the surface/material order."""
+    def write_obj(self, path: str, preferred: Sequence[str] = (), colors: dict[str, tuple] | None = None,
+                  palette: Sequence[str] | None = None, palette_width: int = 16) -> list[str]:
+        """Write OBJ (+MTL). Returns the surface/material order.
+        With `palette`, the mesh gets ONE surface ("toy") and every triangle's UV points at the texel of its
+        slot in a palette_width x 1 palette texture (skins then only swap that texture)."""
+        if palette is not None:
+            for p in self.parts:
+                unknown = sorted(set(p.mats) - set(palette))
+                if unknown:
+                    raise ValueError(f"{self.name}: slots not in palette: {unknown}")
+                u = np.array([(palette.index(m) + 0.5) / palette_width for m in p.mats])
+                p.uvs = np.stack([np.repeat(u[:, None], 3, axis=1), np.full((len(u), 3), 0.5)], axis=2)
+                p.mats = np.asarray(["toy"] * len(p.mats), dtype=object)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         pos = np.concatenate([p.tris.reshape(-1, 3) for p in self.parts])
         nrm = np.concatenate([p.normals.reshape(-1, 3) for p in self.parts])
