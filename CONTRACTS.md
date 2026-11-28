@@ -243,3 +243,11 @@ Everyone must design for touch phones:
   guard them).
 - **Haptics:** `Settings.vibrate(ms)` on shot, big hits, victory (respect setting).
 - iOS later: no "quit" button anywhere (iOS forbids it), same safe-area rules.
+
+## 7. CI (GitHub Actions) — tests must be CI-friendly
+`.github/workflows/ci.yml` imports the project, runs `tools/ci/run_tests.sh` and builds a debug APK artifact on every
+push/PR. The runner executes `tests/unit/run_all.gd` and every `tests/**/test_*.gd` as `godot --headless -s`.
+A test script must: extend `SceneTree`, print `PASS ...`/`FAIL ...` lines, and **`quit(1)` on any failure, `quit(0)` on
+success**; finish in < 5 min with no rendering. Long-running tests (e.g. 60-level solvability search) must be named
+`slow_*.gd` (only run with `RUN_SLOW=1`). No test may depend on another agent's unfinished scene — guard with
+`ResourceLoader.exists()` and print `SKIP ...`.
