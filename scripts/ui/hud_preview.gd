@@ -1,0 +1,29 @@
+extends Control
+## UI test harness: shows the HUD over a neutral backdrop in a chosen state.
+## Env (debug): UI_STATE = play | aiming | combo | pause | victory | victory_replay | defeat | boosters
+##              UI_LANG = pl | en, UI_LEFT = 1, UI_SAFE = "l,t,r,b" (window px)
+
+func _ready() -> void:
+	var hud: GameHUD = $HUD
+	hud.setup(7, "remove_count", 12, 8)
+	hud.set_goal_progress(3, 12)
+	match OS.get_environment("UI_STATE"):
+		"aiming":
+			hud.set_aiming(true)
+		"combo":
+			hud.show_combo(3, Vector2(540, 800))
+			hud.show_message("MEGA_SMASH")
+		"pause":
+			hud.show_pause(true)
+		"victory":
+			hud.show_victory({"level_id": 10, "stars": 3, "shots_used": 5, "previous_best": 0, "first_clear": true,
+				"coins": {"base": 100, "stars": 75, "milestone": 150, "total": 325}, "balance": 2025,
+				"unlocked_level": 11, "next_level": 11})
+		"victory_replay":
+			hud.show_victory({"level_id": 3, "stars": 2, "shots_used": 5, "previous_best": 3, "first_clear": false,
+				"coins": {"base": 0, "stars": 0, "milestone": 0, "total": 0}, "balance": 725,
+				"unlocked_level": 4, "next_level": 4})
+		"defeat":
+			hud.show_defeat(7, 9, 12)
+		"boosters":
+			hud.set_boosters({"heavy": 2, "burst": 1, "bounce": 0}, "heavy")
