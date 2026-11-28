@@ -61,7 +61,7 @@ static func compute_framing(aspect: float, top_y: float, world: String = "boardw
 	# fills the play area (stays inside the ±0.5 m / ±3° envelope of the contract).
 	var s := clampf((4.0 - top_y) / 1.5, 0.0, 1.0)
 	pos.z -= 0.5 * s
-	pos.y -= 0.32 * s
+	pos.y -= 0.06 * s      # stay high: looking down a little keeps the cannon below the table rim
 	target.y -= 0.42 * s
 	fov -= 3.0 * s
 	# Tall phones: keep the table inside the frame horizontally by widening the lens

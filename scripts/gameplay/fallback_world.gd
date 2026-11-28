@@ -25,53 +25,124 @@ static func make_environment(with_visuals: bool) -> Node3D:
 	root.add_child(deck)
 	if not with_visuals:
 		return root
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(40.0, 0.2, 40.0)
-	mi.mesh = bm
-	mi.position = Vector3(0.0, -0.1, 0.0)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#c98a56")
-	mat.roughness = 0.75
-	mi.material_override = mat
-	deck.add_child(mi)
-	for i in range(-12, 13):
-		var line := MeshInstance3D.new()
-		var lm := BoxMesh.new()
-		lm.size = Vector3(40.0, 0.004, 0.03)
-		line.mesh = lm
-		line.position = Vector3(0.0, 0.002, float(i) * 0.9)
-		var lmat := StandardMaterial3D.new()
-		lmat.albedo_color = Color("#a36a3c")
-		line.material_override = lmat
-		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		root.add_child(line)
+	_add_deck_visuals(root)
+	_add_sea_and_railing(root)
 	var sun := DirectionalLight3D.new()
 	sun.name = "Sun"
-	sun.rotation_degrees = Vector3(-50.0, -38.0, 0.0)
-	sun.light_energy = 1.25
-	sun.light_color = Color("#fff3df")
+	sun.rotation_degrees = Vector3(-48.0, -32.0, 0.0)
+	sun.light_energy = 1.55
+	sun.light_color = Color("#fff1d6")
 	sun.shadow_enabled = true
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.2
+	sun.shadow_blur = 1.4
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	sun.directional_shadow_max_distance = 22.0
+	sun.directional_shadow_max_distance = 16.0
 	root.add_child(sun)
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	var sky := Sky.new()
 	var psm := ProceduralSkyMaterial.new()
-	psm.sky_top_color = Color("#2f8fdc")
-	psm.sky_horizon_color = Color("#bfe6f7")
-	psm.ground_horizon_color = Color("#bfe6f7")
-	psm.ground_bottom_color = Color("#6fb3d6")
+	psm.sky_top_color = Color("#1f8fe6")
+	psm.sky_horizon_color = Color("#bfeaf7")
+	psm.sky_curve = 0.09
+	psm.ground_horizon_color = Color("#bfeaf7")
+	psm.ground_bottom_color = Color("#3aa7d8")
+	psm.sun_angle_max = 0.0
 	sky.sky_material = psm
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = 0.9
+	# Warm, neutral fill instead of sky-blue ambient: keeps the toy colours saturated.
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color("#ffe9cf")
+	env.ambient_light_energy = 0.62
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_white = 1.35
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.12
+	env.adjustment_contrast = 1.04
 	we.environment = env
 	root.add_child(we)
 	return root
+
+
+## Warm wooden boardwalk: planks across the view (one MultiMesh, per-plank shade).
+static func _add_deck_visuals(root: Node3D) -> void:
+	var plank_w := 0.42
+	var count := 44
+	var z_far := -7.0
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	var bm := BoxMesh.new()
+	bm.size = Vector3(26.0, 0.12, plank_w - 0.025)
+	mm.mesh = bm
+	mm.instance_count = count
+	var shades: Array[Color] = [Color("#d99a5b"), Color("#cf8d4e"), Color("#e0a566"), Color("#c98549"), Color("#d6955a")]
+	for i in count:
+		var z := z_far + plank_w * (float(i) + 0.5)
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY, Vector3(0.0, -0.06, z)))
+		mm.set_instance_color(i, shades[(i * 7 + i / 3) % shades.size()])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "Planks"
+	mmi.multimesh = mm
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.72
+	mmi.material_override = mat
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(mmi)
+	# dark gaps between the planks / deck underside
+	var under := MeshInstance3D.new()
+	var um := BoxMesh.new()
+	um.size = Vector3(26.0, 0.3, plank_w * float(count))
+	under.mesh = um
+	under.position = Vector3(0.0, -0.17, z_far + plank_w * float(count) * 0.5)
+	var umat := StandardMaterial3D.new()
+	umat.albedo_color = Color("#8a5630")
+	umat.roughness = 0.9
+	under.material_override = umat
+	under.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(under)
+
+
+## Calm sea to the horizon and a simple white/teal railing at the far deck edge.
+static func _add_sea_and_railing(root: Node3D) -> void:
+	var sea := MeshInstance3D.new()
+	var pmesh := PlaneMesh.new()
+	pmesh.size = Vector2(600.0, 600.0)
+	sea.mesh = pmesh
+	sea.position = Vector3(0.0, -1.6, -200.0)
+	var smat := StandardMaterial3D.new()
+	smat.albedo_color = Color("#21a3cf")
+	smat.roughness = 0.25
+	smat.metallic = 0.1
+	sea.material_override = smat
+	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(sea)
+	var white := StandardMaterial3D.new()
+	white.albedo_color = Color("#f5e8d3")
+	white.roughness = 0.6
+	var teal := StandardMaterial3D.new()
+	teal.albedo_color = Color("#28a8df")
+	teal.roughness = 0.5
+	var z := -6.85
+	for i in range(-6, 7):
+		_box(root, Vector3(0.12, 1.05, 0.12), Vector3(float(i) * 1.6, 0.525, z), white)
+	_box(root, Vector3(21.0, 0.1, 0.16), Vector3(0.0, 1.08, z), teal)
+	_box(root, Vector3(21.0, 0.06, 0.08), Vector3(0.0, 0.55, z), white)
+
+
+static func _box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.position = pos
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
 
 
 ## Toy table: flat cylinder slab (top at y = top_y) + pedestal, layer 1.

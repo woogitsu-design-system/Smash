@@ -40,9 +40,9 @@
   "launch": {
     "pivot": [
       0.0,
-      1.05,
+      0.985,
       3.6
     ],
-    "barrel_length": 0.8
+    "barrel_length": 0.62
   }
 }

@@ -341,12 +341,27 @@ func _configure() -> void:
 	_check_cannon_geometry()
 
 
+## The ball must visibly leave the real muzzle: take the launch geometry (pitch pivot and
+## pivot→muzzle distance) from the cannon that is actually in the scene. `data/projectile.json`
+## → "launch" mirrors these numbers and is only the fallback when the nodes are missing.
+## Runs in lite mode too, so the automated proofs use exactly the geometry the player gets.
 func _check_cannon_geometry() -> void:
-	if lite or _uses_fallback_cannon or cannon == null:
+	if cannon == null:
 		return
 	var pitch := cannon.get_node_or_null("Base/Yaw/Pitch") as Node3D
-	if pitch != null and pitch.global_position.distance_to(aim.pivot) > 0.12:
-		push_warning("Cannon pitch pivot %s differs from launch pivot %s (data/projectile.json)" % [pitch.global_position, aim.pivot])
+	var muzzle := cannon.get_node_or_null("Base/Yaw/Pitch/Barrel/Muzzle") as Node3D
+	if pitch == null or muzzle == null:
+		return
+	var barrel := cannon.get_node_or_null("Base/Yaw/Pitch/Barrel") as Node3D
+	var local := muzzle.position if barrel == null else barrel.position + muzzle.position
+	var real_pivot := pitch.global_position
+	var real_length := absf(local.z)
+	if real_length < 0.2 or real_length > 1.5:
+		return
+	if not _uses_fallback_cannon and (real_pivot.distance_to(aim.pivot) > 0.02 or absf(real_length - aim.barrel_length) > 0.02):
+		push_warning("Cannon launch geometry (pivot %s, muzzle %.3f) differs from data/projectile.json (pivot %s, muzzle %.3f); using the cannon's" % [real_pivot, real_length, aim.pivot, aim.barrel_length])
+	aim.pivot = real_pivot
+	aim.barrel_length = real_length
 
 
 # ---------------------------------------------------------------- main loop ----

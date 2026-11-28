@@ -23,7 +23,7 @@
    "product_id": "cookie_pack",
    "position": [
     -0.66,
-    0.8989,
+    0.9,
     0.0
    ],
    "rotation_degrees": [
@@ -38,7 +38,7 @@
    "product_id": "soda_blue",
    "position": [
     -0.16,
-    0.9489,
+    0.95,
     0.0
    ],
    "rotation_degrees": [
@@ -53,7 +53,7 @@
    "product_id": "soda_lime",
    "position": [
     0.16,
-    0.9489,
+    0.95,
     0.0
    ],
    "rotation_degrees": [
@@ -68,7 +68,7 @@
    "product_id": "cookie_pack",
    "position": [
     0.66,
-    0.8989,
+    0.9,
     0.0
    ],
    "rotation_degrees": [
@@ -83,7 +83,7 @@
    "product_id": "ice_beam",
    "position": [
     0.0,
-    1.1967,
+    1.2,
     0.0
    ],
    "rotation_degrees": [
@@ -98,7 +98,7 @@
    "product_id": "chips_tube",
    "position": [
     -0.5,
-    1.5645,
+    1.57,
     0.0
    ],
    "rotation_degrees": [
@@ -113,7 +113,7 @@
    "product_id": "soda_blue",
    "position": [
     -0.16,
-    1.4445,
+    1.45,
     0.0
    ],
    "rotation_degrees": [
@@ -128,7 +128,7 @@
    "product_id": "soda_lime",
    "position": [
     0.16,
-    1.4445,
+    1.45,
     0.0
    ],
    "rotation_degrees": [
@@ -143,7 +143,7 @@
    "product_id": "chips_tube",
    "position": [
     0.5,
-    1.5645,
+    1.57,
     0.0
    ],
    "rotation_degrees": [
@@ -158,7 +158,7 @@
    "product_id": "ice_beam",
    "position": [
     0.0,
-    1.9323,
+    1.94,
     0.0
    ],
    "rotation_degrees": [
@@ -173,7 +173,7 @@
    "product_id": "soda_lime",
    "position": [
     -0.45,
-    2.2646,
+    2.2745,
     0.0
    ],
    "rotation_degrees": [
@@ -188,7 +188,7 @@
    "product_id": "soda_blue",
    "position": [
     0.0,
-    2.2646,
+    2.2745,
     0.0
    ],
    "rotation_degrees": [
@@ -203,7 +203,7 @@
    "product_id": "soda_lime",
    "position": [
     0.45,
-    2.2646,
+    2.2745,
     0.0
    ],
    "rotation_degrees": [
@@ -218,7 +218,7 @@
    "product_id": "ice_beam",
    "position": [
     0.0,
-    2.5969,
+    2.609,
     0.0
    ],
    "rotation_degrees": [
@@ -233,7 +233,7 @@
    "product_id": "jam_blue",
    "position": [
     -0.3,
-    2.8647,
+    2.879,
     0.0
    ],
    "rotation_degrees": [
@@ -248,7 +248,7 @@
    "product_id": "jam_red",
    "position": [
     0.3,
-    2.8647,
+    2.879,
     0.0
    ],
    "rotation_degrees": [

@@ -23,7 +23,7 @@
    "product_id": "cracker_box",
    "position": [
     -0.48,
-    1.0089,
+    1.01,
     0.0
    ],
    "rotation_degrees": [
@@ -38,7 +38,7 @@
    "product_id": "cracker_box",
    "position": [
     0.48,
-    1.0089,
+    1.01,
     0.0
    ],
    "rotation_degrees": [
@@ -53,7 +53,7 @@
    "product_id": "soda_lime",
    "position": [
     -0.48,
-    1.4512,
+    1.4545,
     0.0
    ],
    "rotation_degrees": [
@@ -68,7 +68,7 @@
    "product_id": "soda_blue",
    "position": [
     0.48,
-    1.4512,
+    1.4545,
     0.0
    ],
    "rotation_degrees": [
@@ -83,7 +83,7 @@
    "product_id": "ice_beam",
    "position": [
     0.0,
-    1.7835,
+    1.789,
     0.0
    ],
    "rotation_degrees": [
@@ -98,7 +98,7 @@
    "product_id": "jam_orange",
    "position": [
     -0.45,
-    2.0513,
+    2.059,
     0.0
    ],
    "rotation_degrees": [
@@ -113,7 +113,7 @@
    "product_id": "jam_red",
    "position": [
     0.0,
-    2.0513,
+    2.059,
     0.0
    ],
    "rotation_degrees": [
@@ -128,7 +128,7 @@
    "product_id": "jam_blue",
    "position": [
     0.45,
-    2.0513,
+    2.059,
     0.0
    ],
    "rotation_degrees": [
@@ -143,7 +143,7 @@
    "product_id": "ice_beam",
    "position": [
     0.0,
-    2.3191,
+    2.329,
     0.0
    ],
    "rotation_degrees": [
@@ -158,7 +158,7 @@
    "product_id": "cola_glass",
    "position": [
     -0.42,
-    2.7269,
+    2.739,
     0.0
    ],
    "rotation_degrees": [
@@ -173,7 +173,7 @@
    "product_id": "orange_bottle",
    "position": [
     0.0,
-    2.7269,
+    2.739,
     0.0
    ],
    "rotation_degrees": [
@@ -188,7 +188,7 @@
    "product_id": "cola_glass",
    "position": [
     0.42,
-    2.7269,
+    2.739,
     0.0
    ],
    "rotation_degrees": [
@@ -203,7 +203,7 @@
    "product_id": "ice_beam",
    "position": [
     0.0,
-    3.1347,
+    3.149,
     0.0
    ],
    "rotation_degrees": [
@@ -218,7 +218,7 @@
    "product_id": "cookie_pack",
    "position": [
     0.0,
-    3.3325,
+    3.349,
     0.0
    ],
    "rotation_degrees": [

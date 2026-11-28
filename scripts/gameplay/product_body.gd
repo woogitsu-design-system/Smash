@@ -114,29 +114,111 @@ static func make_visual(p: Dictionary) -> Node3D:
 			if inst != null:
 				inst.name = "Visual"
 				return inst
+	return make_primitive_visual(p)
+
+
+const _ROUGHNESS := {"glass": 0.16, "metal": 0.28, "plastic": 0.35, "ice": 0.12, "wood": 0.7, "cardboard": 0.68, "rubber": 0.8}
+
+## Stand-in look while the product art is missing: tinted primitive that fits the collider
+## exactly, with a few toy-like accents (cap, label band, lid, tape, planks) and no text.
+static func make_primitive_visual(p: Dictionary) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "Visual"
-	var mi := MeshInstance3D.new()
-	mi.name = "Intact"
+	var intact := Node3D.new()
+	intact.name = "Intact"
+	holder.add_child(intact)
 	var dims: Vector3 = p["dimensions"]
+	var tint: Color = p["tint"]
+	var material := str(p["material"])
+	var rough: float = float(_ROUGHNESS.get(material, 0.55))
+	var light := tint.lerp(Color("#fff6e6"), 0.72)
+	var dark := tint.darkened(0.38)
 	if str(p["collider"]) == "cylinder":
-		var cm := CylinderMesh.new()
-		cm.top_radius = float(p["collider_radius"])
-		cm.bottom_radius = float(p["collider_radius"])
-		cm.height = float(p["collider_height"])
-		cm.radial_segments = 20
-		cm.rings = 1
-		mi.mesh = cm
+		var r := float(p["collider_radius"])
+		var h := float(p["collider_height"])
+		var tall := h > r * 3.2
+		if material == "glass" or material == "plastic":
+			# bottle / jar: body, lighter label band, lid or neck + cap
+			var body_h := h * (0.68 if tall else 0.8)
+			_prim_cyl(intact, r, r, body_h, -h * 0.5 + body_h * 0.5, tint, rough)
+			_prim_cyl(intact, r + 0.004, r + 0.004, body_h * 0.42, -h * 0.5 + body_h * 0.52, light, 0.5)
+			if tall:
+				var neck_h := h - body_h - 0.05
+				_prim_cyl(intact, r * 0.42, r * 0.95, neck_h, -h * 0.5 + body_h + neck_h * 0.5, tint, rough)
+				_prim_cyl(intact, r * 0.5, r * 0.5, 0.05, h * 0.5 - 0.025, Color("#f7c34f"), 0.3, 0.6)
+			else:
+				_prim_cyl(intact, r * 0.96, r * 0.96, h - body_h, h * 0.5 - (h - body_h) * 0.5, Color("#f7c34f"), 0.3, 0.6)
+		elif material == "metal":
+			# can: bright body, silver rims, light band
+			_prim_cyl(intact, r, r, h * 0.9, 0.0, tint, rough, 0.35)
+			_prim_cyl(intact, r * 0.93, r * 0.93, h, 0.0, Color("#d9dee6"), 0.25, 0.8)
+			_prim_cyl(intact, r + 0.004, r + 0.004, h * 0.26, 0.0, light, 0.4)
+		else:
+			# tube: body, light band, coloured lid
+			_prim_cyl(intact, r, r, h * 0.93, -h * 0.035, tint, rough)
+			_prim_cyl(intact, r + 0.004, r + 0.004, h * 0.3, -h * 0.05, light, 0.55)
+			_prim_cyl(intact, r, r, h * 0.07, h * 0.465, dark, 0.4)
+	elif material == "ice":
+		var ice := _prim_box(intact, dims, Vector3.ZERO, tint.lerp(Color("#bfeaff"), 0.35), rough)
+		var imat := ice.material_override as StandardMaterial3D
+		imat.emission_enabled = true
+		imat.emission = Color("#2a8fd0")
+		imat.emission_energy_multiplier = 0.25
+		imat.rim_enabled = true
+		imat.rim = 0.6
+		_prim_box(intact, Vector3(dims.x * 0.86, 0.006, dims.z * 0.7), Vector3(0.0, dims.y * 0.5 - 0.002, 0.0), Color("#e9f8ff"), 0.1)
+	elif material == "wood":
+		_prim_box(intact, dims * Vector3(0.94, 0.94, 0.94), Vector3.ZERO, tint.darkened(0.12), rough)
+		var frame := tint.lightened(0.12)
+		var t := minf(dims.y, dims.x) * 0.16
+		for sy: float in [-1.0, 1.0]:
+			_prim_box(intact, Vector3(dims.x, t, dims.z), Vector3(0.0, sy * (dims.y - t) * 0.5, 0.0), frame, rough)
+		for sx: float in [-1.0, 1.0]:
+			_prim_box(intact, Vector3(t, dims.y, dims.z), Vector3(sx * (dims.x - t) * 0.5, 0.0, 0.0), frame, rough)
 	else:
-		var bm := BoxMesh.new()
-		bm.size = dims
-		mi.mesh = bm
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = p["tint"]
-	mat.roughness = 0.55
-	mi.material_override = mat
-	holder.add_child(mi)
+		# carton / box: body, a lighter front+back panel and a contrasting top strip (no text)
+		_prim_box(intact, dims, Vector3.ZERO, tint, rough)
+		var accent := light if tint.get_luminance() < 0.75 else Color("#28a8df")
+		_prim_box(intact, Vector3(dims.x * 0.7, dims.y * 0.46, dims.z + 0.006), Vector3(0.0, -dims.y * 0.06, 0.0), accent, 0.6)
+		var strip := Color("#b8804a") if tint.s < 0.6 and tint.get_luminance() < 0.75 else dark
+		_prim_box(intact, Vector3(dims.x + 0.006, dims.y * 0.12, dims.z + 0.008), Vector3(0.0, dims.y * 0.36, 0.0), strip, 0.6)
 	return holder
+
+
+static func _prim_mat(color: Color, rough: float, metallic: float = 0.0) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = rough
+	mat.metallic = metallic
+	mat.metallic_specular = 0.55
+	return mat
+
+
+static func _prim_cyl(parent: Node3D, top_r: float, bottom_r: float, h: float, y: float, color: Color,
+		rough: float, metallic: float = 0.0) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = top_r
+	cm.bottom_radius = bottom_r
+	cm.height = h
+	cm.radial_segments = 24
+	cm.rings = 1
+	mi.mesh = cm
+	mi.position = Vector3(0.0, y, 0.0)
+	mi.material_override = _prim_mat(color, rough, metallic)
+	parent.add_child(mi)
+	return mi
+
+
+static func _prim_box(parent: Node3D, size: Vector3, pos: Vector3, color: Color, rough: float) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.position = pos
+	mi.material_override = _prim_mat(color, rough)
+	parent.add_child(mi)
+	return mi
 
 
 func has_tag(tag: String) -> bool:

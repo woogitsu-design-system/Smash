@@ -49,9 +49,12 @@ PLAN_PATH = os.path.join(REPO, "data", "level_plan.json")
 PLATFORM_RADIUS = 1.08
 PLATFORM_TOP_Y = 0.80
 MAX_TOWER_TOP_Y = 4.05
-# Measured Jolt resting penetration per stacked contact (see docs/agents/gameplay.md):
-SINK_ON_TABLE = 0.0011
-SINK_PER_LAYER = 0.0022
+# Spawn pieces in exact contact. With the project's solver settings (project.godot: 24 velocity /
+# 4 position steps) a stack rests < 0.5 mm per contact below its geometric pose; any authored
+# pre-penetration is pushed out by the position solver in the first ticks and shears the stack
+# (measured: docs/agents/integration.md). Keep these at 0 unless the solver settings change.
+SINK_ON_TABLE = 0.0
+SINK_PER_LAYER = 0.0
 EPS = 1e-4
 
 
