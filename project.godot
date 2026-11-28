@@ -42,6 +42,11 @@ locale/fallback="en"
 3d/physics_engine="Jolt Physics"
 common/physics_ticks_per_second=60
 common/physics_interpolation=true
+; Solver convergence for tall stacks of light cartons under heavy loads (mass ratio up to ~17:1).
+; With Jolt's defaults (10 / 2) towers sank 1–2 cm and sheared sideways while settling
+; (tests/gameplay/test_stability.gd, docs/agents/integration.md). Cheap at <= 80 bodies.
+jolt_physics_3d/simulation/velocity_steps=24
+jolt_physics_3d/simulation/position_steps=4
 
 [rendering]
 
@@ -49,6 +54,7 @@ renderer/rendering_method.web="gl_compatibility"
 textures/vram_compression/import_s3tc_bptc=true
 
 renderer/rendering_method="mobile"
+renderer/rendering_method.desktop="mobile"
 renderer/rendering_method.mobile="mobile"
 textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=2

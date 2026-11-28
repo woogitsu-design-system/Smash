@@ -1,0 +1,102 @@
+# cannon agent (props + VFX + audio) — hand-over
+
+Status: **stopped early by the lead** (team limited to 2 concurrent agents). Props are modelled, scripted and
+tested; VFX and audio are API-complete **stubs**. Nothing is committed.
+
+## Done
+| What | Where | Notes |
+|---|---|---|
+| Mesh toolkit | `tools/cannon/meshkit.py` | numpy only: filleted lathes, rounded boxes, bevelled extrusions (ear-clipped caps), gears, auto-smooth normals with crease angle, OBJ writer with palette UVs |
+| Prop builder | `tools/cannon/build_props.py` | single source of truth for geometry, skins and scenes. Regenerates everything listed below |
+| Meshes | `assets/cannon/meshes/*.obj` (+ `.mtl`) | platform, cannon_base, cannon_yaw, cannon_barrel, ball, emblem_studs / emblem_compass / emblem_zigzag |
+| Materials | `assets/cannon/materials/toy_{cannon,platform,ball}.tres` | ONE StandardMaterial3D per prop; default palette embedded (visible in the editor without scripts) |
+| Palette table | `scripts/cannon/toy_palettes.gd` (`ToyPalettes`, **generated**) | 8 cannon skins, 3 platform skins, 4 ball variants |
+| Palette runtime | `scripts/cannon/toy_palette.gd` (`ToyPalette`) | builds + caches the shared material per skin |
+| Platform | `scenes/platform/Platform.tscn`, `scripts/cannon/toy_platform.gd` (`ToyPlatform`) | StaticBody3D layer 1 (mask 2,3,4), friction 1.0 / bounce 0, top collider cylinder r 1.13 with top at y = 0.80, pedestal + base cylinders. `set_skin("boardwalk"|"harbor"|"alpine")` |
+| Cannon | `scenes/cannon/Cannon.tscn`, `scripts/cannon/toy_cannon.gd` (`ToyCannon`) | `Base/Yaw/Pitch/Barrel/Muzzle`; full contract API + `aim_rest`, `get_muzzle_transform`, `is_aim_settled`, `get_skin`. Skins: default, sunset, mint, ocean, festival, midnight, harbor, alpine |
+| Ball | `scenes/projectile/Ball.tscn`, `scripts/cannon/toy_ball.gd` (`ToyBall`) | radius 0.12, `set_variant("normal"|"heavy"|"burst"|"bounce")` |
+| VFX pool (stub) | `scenes/vfx/VFXPool.tscn`, `scripts/vfx/vfx_pool.gd` (`VFXPool`) | all 7 contract methods exist and are no-ops; joins group `vfx_pool` |
+| Showcase | `scenes/cannon/CannonShowcase.tscn` + `cannon_showcase.gd` | screenshot stage, see below |
+| Test | `tests/cannon/test_cannon.gd` | CI-friendly (PASS/FAIL, exit code), 41 checks pass, 2 SKIPs for the stubs |
+
+### How the props work
+- Every prop mesh has **one surface**. Each triangle's UV points at one texel of a 16×1 palette, so a skin is just
+  three tiny textures (albedo, roughness/metallic, emission) built at runtime by `ToyPalette.get_material(kind, id)`
+  and cached/shared between instances. Geometry and colliders never change. Draw calls: platform 1, ball 1,
+  cannon 4 (base, yaw, barrel, one visible emblem).
+- The medallion emblem on the breech is one of three small meshes (`EmblemStuds`, `EmblemCompass`, `EmblemZigzag`);
+  `set_skin` toggles which is visible (harbor = compass rose, alpine = zig-zag spark — both original shapes).
+- `ToyCannon`: the cannon stands on a tall turntable pedestal because the contract camera cuts the frame at
+  y ≈ 0.75 at the cannon's depth; pivot at y = 0.985, muzzle 0.62 m in front of it (y ≈ 1.11 at the 12° rest pitch).
+  Aim is exponentially smoothed in `_process` (`aim_rate`), limits yaw ±60°, pitch −6°…78°. `fire()` snaps to the
+  requested aim, runs an analytic recoil (no tweens/allocations), calls `spawn_muzzle` on the first node in group
+  `vfx_pool`, plays `cannon_fire` through `/root/AudioService` and emits `fired`. `get_muzzle_position/forward` are
+  computed from the aim angles, so they do not move with the recoil. A soft `cannon_aim_tick` plays every 6° of travel.
+
+### Regenerating
+```
+python3 tools/cannon/build_props.py      # meshes, materials, toy_palettes.gd, Platform/Cannon/Ball .tscn
+tools/sandbox.sh cannon import
+tools/sandbox.sh cannon run -s res://tests/cannon/test_cannon.gd
+tools/sandbox.sh cannon shot res://scenes/cannon/CannonShowcase.tscn /home/user/Snack-smash/docs/screenshots/cannon/showcase.png 20 540x960
+```
+`Platform.tscn`, `Cannon.tscn`, `Ball.tscn` and `toy_palettes.gd` are **overwritten** by the builder — change the
+builder, not the outputs. Skin colours live in `CANNON_SKINS` / `PLATFORM_SKINS` / `BALL_VARIANTS` at the top of
+`build_props.py`.
+
+Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | ball | vfx | skins | platforms | balls,
+`SHOWCASE_SKIN`, `SHOWCASE_WORLD`, `SHOWCASE_AIM="yaw,pitch"`, `SHOWCASE_ENV=1` (use the real world scene if present),
+`SHOWCASE_FX`; `SHOT_CALL=shot_fire` / `shot_fx` + `SHOT_EXTRA=<frames>,<png>` of `tools/shot.gd`.
+
+## Not done
+- **Audio: nothing.** `scripts/autoload/audio_service.gd` is still the lead's original stub (old id list, no v2 ids,
+  no buses, no lifecycle handling). `tools/audio/` and `assets/audio/` do not exist. There is no audio regeneration
+  step yet.
+- **VFX: stub only** (no particles, no pooling, no `shaders/vfx`, no `assets/vfx`).
+- **Art iteration:** only ONE render was looked at (`docs/screenshots/cannon/wip_game.png`, contract camera,
+  default skin). Close-ups, the other 7 cannon skins, harbor/alpine platforms, the 3 non-default balls and the
+  recoil animation have never been rendered or reviewed.
+- `docs/ASSET_LICENSES.md` has a cannon section (all original, no external assets so far).
+
+## Known problems in what exists
+1. **Triangle budget exceeded.** Cannon = 13 086 tris (base 3 180, yaw 6 680, barrel 3 032, emblem 194) against the
+   4–10k budget; platform 7 372. The yaw mesh (two wheels + turntable) is the main offender.
+2. **Composition in the game view** (`wip_game.png`): the muzzle overlaps the front of the table rim/pedestal, the
+   wheels read too large and thin, and the turntable is barely visible. Colours look washed out next to the concept
+   (partly the showcase's own tonemap/sky, which is a placeholder).
+3. The sandbox render log printed `Vulkan ... Forward+` although `project.godot` asks for the Mobile renderer —
+   not investigated; screenshots may not be representative of the Mobile renderer.
+4. `clearcoat` is enabled on the palette material; not checked on the Compatibility renderer.
+5. OBJ import prints a harmless `Ambient light for material 'toy' is ignored` warning per mesh (drop the `Ka` line
+   in `Model.write_obj`).
+
+## TODO (in order)
+1. **Tri budget:** in `build_props.py` lower `fillet_n` 3→2, wheel `seg` 28→20, turntable `seg` 48→36, base 32→24,
+   platform slab 60→40 segments (keep `blocks*2`), drop the hidden underside faces. Target cannon ≤ 9k, platform ≤ 4k.
+2. **Art pass on the cannon, side by side with concept 01** (`SHOWCASE_VIEW=game`, `closeup`, `side`, `front`):
+   chunkier/thicker wheels with smaller radius, lower/shorter barrel so the muzzle top stays under the table rim
+   (about 25 % of screen height), make the cream/coral turntable read at the bottom corners, check the medallion
+   and knob from behind. Then render `SHOWCASE_VIEW=skins` and tune the 8 palettes; `platforms` and `balls` likewise
+   against concepts 02/03.
+3. **Check on the Mobile and Compatibility renderers** (see problem 3/4) and fix the showcase lighting so it is a
+   fair comparison, or use `SHOWCASE_ENV=1` once the environment scenes exist.
+4. **VFXPool** (`scripts/vfx/vfx_pool.gd`): planned design — pre-instanced `CPUParticles3D` groups per effect,
+   round-robin reuse, `one_shot` + `restart()`, no `amount` changes at runtime (scale/speed carry `strength`),
+   billboard sprites (soft puff, 4-point glint, ring, droplet) generated procedurally into `assets/vfx/` or a small
+   `shaders/vfx` shader, small 3D chunk meshes for shards/chips/splinters built once. Effects: impact flash +
+   sparkles, break per material (cardboard dust + paper bits, glass shards + glints + tinted drops, ice chips +
+   mist, plastic/metal drops, wood splinters), muzzle puff ring, deck dust ring, ball trail that follows the target
+   from `_process` and releases itself when `is_instance_valid(target)` fails, `spawn_burst` shockwave ring,
+   `spawn_celebration` small sparkle. Then extend the test (spawns reuse nodes, child count stays constant).
+5. **Audio synthesis** in `tools/audio/` (numpy; no scipy in the container, use FFT filtering / modal synthesis;
+   `ffmpeg` is available for OGG): ids `click back buy error star coin pause cannon_fire cannon_aim_tick victory
+   defeat combo whoosh booster_select burst boing chest_open daily_reward slowmo mega_smash`, impact variants and
+   break sounds for `cardboard plastic glass metal ice wood rubber deck platform`, music loops `boardwalk menu
+   harbor alpine` (OGG, seamless — render with wrap-around tails). Short SFX as WAV, longer ones and music as OGG;
+   keep the total small. Looping must be set in code (`.import` files are not synced into the sandboxes).
+6. **AudioService** (`scripts/autoload/audio_service.gd`): keep the stub's API, add buses in code (Music, SFX),
+   player pools, impact voice limit (~6) with per-material cooldown and impulse → volume/pitch, variant
+   randomisation, `Settings.sfx_enabled` / `music_enabled` + `Settings.changed` (access defensively), music
+   pause/duck on `NOTIFICATION_APPLICATION_PAUSED`, fallback to non-positional playback when there is no Camera3D.
+7. Final screenshots at 1080×1920 into `docs/screenshots/cannon/` (game view, close-ups, all skins, VFX frames),
+   update `docs/ASSET_LICENSES.md` and this file.

@@ -19,10 +19,10 @@ filter() { grep -vE "^ALSA lib|audio_driver_alsa|All audio drivers failed|server
 case "$MODE" in
   import) echo "imported into $BOX";;
   run) timeout 900 godot --headless --path "$BOX" "$@" 2>&1 | filter;;
-  render) timeout 900 xvfb-run -a -s "-screen 0 1280x2000x24" godot --path "$BOX" --rendering-driver vulkan "$@" 2>&1 | filter;;
+  render) timeout 900 xvfb-run -a -s "-screen 0 1280x2000x24" godot --path "$BOX" --rendering-driver vulkan --rendering-method "${RENDER_METHOD:-mobile}" "$@" 2>&1 | filter;;
   shot)
     SCENE="$1"; OUT="$(realpath -m "$2")"; FRAMES="${3:-90}"; RES="${4:-540x960}"
-    timeout 600 xvfb-run -a -s "-screen 0 1280x2000x24" godot --path "$BOX" --rendering-driver vulkan --resolution "$RES" -s res://tools/shot.gd -- "$SCENE" "$OUT" "$FRAMES" 2>&1 | filter
+    timeout 600 xvfb-run -a -s "-screen 0 1280x2000x24" godot --path "$BOX" --rendering-driver vulkan --rendering-method "${RENDER_METHOD:-mobile}" --resolution "$RES" -s res://tools/shot.gd -- "$SCENE" "$OUT" "$FRAMES" 2>&1 | filter
     echo "saved $OUT";;
   *) echo "unknown mode $MODE"; exit 2;;
 esac

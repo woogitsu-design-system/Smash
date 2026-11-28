@@ -1,0 +1,102 @@
+keys,en,pl
+GAME_TITLE,Snack Smash,Snack Smash
+WORLD_BOARDWALK,Sunny Boardwalk,Słoneczne Molo
+WORLD_HARBOR,Harbor Festival,Portowy Festyn
+WORLD_ALPINE,Alpine Station,Alpejska Stacja
+HUD_LEVEL,LEVEL %02d,POZIOM %02d
+HUD_GOAL_REMOVE_COUNT,Knock %d items off the table,Strąć %d produktów ze stołu
+HUD_GOAL_REMOVE_TAGGED,Knock off %d marked jars,Strąć %d oznaczonych słoików
+HUD_AIM_HINT,Release to fire,"Puść, aby strzelić"
+HUD_COMBO,Combo ×%d,Kombo ×%d
+MSG_MEGA_SMASH,Mega smash!,Mega rozwałka!
+MSG_LAST_SHOT,Last shot!,Ostatni strzał!
+MSG_COMBO,Combo!,Kombo!
+PAUSE_TITLE,Paused,Pauza
+BTN_RESUME,Resume,Wznów
+BTN_RESTART,Restart,Restart
+BTN_MAP,Map,Mapa
+BTN_NEXT,Next,Dalej
+BTN_REPLAY,Replay,Powtórz
+BTN_RETRY,Try again,Spróbuj ponownie
+BTN_PLAY,Play,Graj
+BTN_WORKSHOP,Workshop,Warsztat
+BTN_BACK,Back,Wróć
+BTN_OK,OK,OK
+BTN_CLAIM,Claim,Odbierz
+BTN_BUY,Buy,Kup
+BTN_EQUIP,Equip,Załóż
+BTN_EQUIPPED,Equipped,Założona
+BTN_YES,Yes,Tak
+BTN_NO,No,Nie
+BTN_CLOSE,Close,Zamknij
+VICTORY_TITLE,Level complete!,Poziom ukończony!
+VICTORY_SHOTS,Shots used: %d,Zużyte strzały: %d
+VICTORY_REWARD_BASE,Level cleared,Ukończenie poziomu
+VICTORY_REWARD_STARS,New stars,Nowe gwiazdki
+VICTORY_REWARD_MILESTONE,Milestone bonus,Premia za kamień milowy
+VICTORY_REWARD_TOTAL,Reward,Nagroda
+VICTORY_NO_REWARD,No new rewards this time,Tym razem bez nowych nagród
+VICTORY_BALANCE,Balance: %s,Saldo: %s
+VICTORY_CHEST_READY,A star chest is waiting on the map!,Na mapie czeka skrzynia gwiazdek!
+VICTORY_WORLD_UNLOCKED,New world unlocked: %s,Nowy świat odblokowany: %s
+DEFEAT_TITLE,Out of shots,Koniec strzałów
+DEFEAT_PROGRESS,Knocked off: %d / %d,Strącono: %d / %d
+DEFEAT_HINT,So close! Give it another go.,Było blisko! Spróbuj jeszcze raz.
+MAP_PLAY_LEVEL,Play · Level %d,Graj · Poziom %d
+MAP_LEVEL_LOCKED,Clear level %d first,Najpierw ukończ poziom %d
+MAP_WORLD_LOCKED,Finish %s to unlock,"Ukończ świat %s, aby odblokować"
+MAP_WORLD_PROGRESS,%d / %d levels,%d / %d poziomów
+MAP_STARS,%d / %d,%d / %d
+MAP_ALL_DONE,All levels cleared!,Wszystkie poziomy ukończone!
+CHEST_TITLE,Star chest,Skrzynia gwiazdek
+CHEST_PROGRESS,%d / %d stars,%d / %d gwiazdek
+CHEST_TAP,Tap to open,"Dotknij, aby otworzyć"
+CHEST_REWARD,You found %d coins!,Znajdujesz %d monet!
+DAILY_TITLE,Daily reward,Nagroda dnia
+DAILY_DAY,Day %d,Dzień %d
+DAILY_SUBTITLE,Come back every day for a bigger prize,Wracaj codziennie po większą nagrodę
+DAILY_CLAIMED,Come back tomorrow!,Wróć jutro!
+DAILY_NEXT_IN,Next reward in %s,Następna nagroda za %s
+DAILY_STREAK_RESET,You missed a day – starting from day 1,Opuszczony dzień – zaczynasz od dnia 1
+WORKSHOP_TITLE,Workshop,Warsztat
+TAB_UPGRADES,Upgrades,Ulepszenia
+TAB_BOOSTERS,Boosters,Wspomagacze
+TAB_SKINS,Skins,Skórki
+UPGRADE_POWER,Power,Moc
+UPGRADE_POWER_DESC,Shot energy,Energia strzału
+UPGRADE_AMMO,Ammo,Amunicja
+UPGRADE_AMMO_DESC,Extra shots per level,Dodatkowe strzały na poziom
+UPGRADE_LEVEL,Tier %s,Stopień %s
+UPGRADE_MAX,MAX,MAKS
+SHOP_INSUFFICIENT,%d coins short,Brakuje %d monet
+SHOP_OWNED,Owned: %d,Posiadasz: %d
+SHOP_STARS_REQUIRED,Collect %d stars,Zbierz %d gwiazdek
+SHOP_PURCHASED,Purchased!,Kupiono!
+BOOSTER_HEAVY,Heavy ball,Ciężka kula
+BOOSTER_HEAVY_DESC,Triple mass – smashes through,Potrójna masa – przebija się przez wieżę
+BOOSTER_BURST,Burst ball,Kula rozpryskowa
+BOOSTER_BURST_DESC,Blast wave on the first hit,Fala uderzeniowa przy pierwszym trafieniu
+BOOSTER_BOUNCE,Bouncy ball,Kula sprężysta
+BOOSTER_BOUNCE_DESC,Keeps bouncing around,Odbija się raz za razem
+BOOSTER_NONE,Normal ball,Zwykła kula
+BOOSTER_HINT,Boosters are optional – every level can be beaten without them,Wspomagacze są opcjonalne – każdy poziom da się przejść bez nich
+SKIN_DEFAULT,Classic,Klasyczna
+SKIN_SUNSET,Sunset,Zachód słońca
+SKIN_MINT,Mint,Miętowa
+SKIN_OCEAN,Ocean,Oceaniczna
+SKIN_FESTIVAL,Festival,Festynowa
+SKIN_MIDNIGHT,Midnight,Nocna
+SETTINGS_TITLE,Settings,Ustawienia
+SETTINGS_MUSIC,Music,Muzyka
+SETTINGS_SFX,Sound effects,Efekty dźwiękowe
+SETTINGS_HAPTICS,Vibration,Wibracje
+SETTINGS_LANGUAGE,Language,Język
+SETTINGS_FPS,Frame rate,Liczba klatek
+SETTINGS_LEFT_HANDED,Left-handed layout,Układ dla leworęcznych
+SETTINGS_ON,On,Wł.
+SETTINGS_OFF,Off,Wył.
+QUIT_TITLE,Quit the game?,Wyjść z gry?
+QUIT_BODY,Your progress is saved.,Twój postęp jest zapisany.
+TOAST_LEVEL_SOON,This level is still being built,Ten poziom jest jeszcze w budowie
+TOAST_SAVE_FAILED,Could not save progress,Nie udało się zapisać postępu
+BOOT_LOADING,Loading…,Wczytywanie…
