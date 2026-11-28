@@ -30,6 +30,7 @@ class LevelItem extends RefCounted:
 	var counts_for_goal: bool = true      ## after goal filtering: this item is a goal target
 	var protected: bool = false           ## must stay on the table (protect levels)
 	var break_impulse_scale: float = 1.0  ## per-instance fragility tweak (e.g. fragile ice supports)
+	var cracked: bool = false             ## starts in the damaged look: the next solid hit breaks it
 
 
 func counting_item_count() -> int:

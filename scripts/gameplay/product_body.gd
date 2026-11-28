@@ -35,6 +35,7 @@ var visual: Node3D
 
 var _pending: bool = false
 var _impact_cd: float = 0.0
+var _break_block: float = 0.0
 var _grp_ids: PackedInt64Array = PackedInt64Array()
 var _grp_imp: PackedVector3Array = PackedVector3Array()
 var _grp_pos: PackedVector3Array = PackedVector3Array()
@@ -145,6 +146,8 @@ func has_tag(tag: String) -> bool:
 func _physics_process(delta: float) -> void:
 	if _impact_cd > 0.0:
 		_impact_cd -= delta
+	if _break_block > 0.0:
+		_break_block -= delta
 
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
@@ -179,7 +182,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if best_i == -1 or best < IMPACT_MIN_IMPULSE:
 		return
 	var pos := _grp_pos[best_i]
-	if break_impulse > 0.0 and best >= break_impulse and damage_mode != "none":
+	if break_impulse > 0.0 and best >= break_impulse and damage_mode != "none" and _break_block <= 0.0:
 		match damage_mode:
 			"shatter":
 				_pending = true
@@ -208,7 +211,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 func apply_dent() -> void:
 	is_damaged = true
 	_pending = false
-	_impact_cd = 0.25   # do not let the same hit immediately trigger the second stage
+	_impact_cd = 0.25
+	_break_block = 0.2   # the same hit must not immediately trigger the second stage
 	if visual != null:
 		var intact := visual.get_node_or_null("Intact") as Node3D
 		var damaged := visual.get_node_or_null("Damaged") as Node3D

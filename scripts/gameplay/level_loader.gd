@@ -126,6 +126,7 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 		it.counts_for_goal = bool(r.get("counts_for_goal", true))
 		it.protected = bool(r.get("protected", false))
 		it.break_impulse_scale = clampf(float(r.get("break_impulse_scale", 1.0)), 0.05, 20.0)
+		it.cracked = bool(r.get("cracked", false))
 		if it.position.y < lv.platform_top_y - 0.01:
 			errors.append("%s: placed below the platform top" % it.id)
 		var profile := catalog.get_profile(it.product_id)
