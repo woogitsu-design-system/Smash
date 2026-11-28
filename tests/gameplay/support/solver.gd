@@ -62,7 +62,7 @@ func _state_of(s: LevelSim.Sim, shots: Array) -> Dictionary:
 func _score(g: Node) -> float:
 	var sc := 0.0
 	for b: ProductBody in g.bodies:
-		if not is_instance_valid(b) or b.is_destroyed or not b.counts_for_goal or g.tracker.is_gone(b.item_id):
+		if b.is_destroyed or not b.counts_for_goal or g.tracker.is_gone(b.item_id):
 			continue
 		var p := b.global_position
 		sc += Vector2(p.x, p.z).length() / g.level.platform_radius

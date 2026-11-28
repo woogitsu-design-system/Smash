@@ -47,20 +47,19 @@ func _initialize() -> void:
 			var worst_id := ""
 			var missing := 0
 			var damaged := 0
-			var idx := 0
-			for it in g.level.items:
-				var b: ProductBody = g.bodies[idx]
-				idx += 1
+			var level: LevelDefinition = g.level
+			for it in level.items:
+				var b: ProductBody = g.bodies_by_id.get(it.id)
 				if not is_instance_valid(b) or b.is_destroyed:
 					missing += 1
 					continue
 				if b.is_damaged and not it.cracked:
 					damaged += 1
-				var d := b.global_position - it.position
+				var d: Vector3 = b.global_position - it.position
 				var h := Vector2(d.x, d.z).length()
 				var v := absf(d.y)
-				var up0 := Basis.from_euler(Vector3(deg_to_rad(it.rotation_degrees.x), deg_to_rad(it.rotation_degrees.y), deg_to_rad(it.rotation_degrees.z))).y
-				var tilt := rad_to_deg(up0.angle_to(b.global_transform.basis.y))
+				var up0: Vector3 = Basis.from_euler(Vector3(deg_to_rad(it.rotation_degrees.x), deg_to_rad(it.rotation_degrees.y), deg_to_rad(it.rotation_degrees.z))).y
+				var tilt: float = rad_to_deg(up0.angle_to(b.global_transform.basis.y))
 				if maxf(h, v) > maxf(worst_h, worst_v):
 					worst_id = "%s(%s)" % [it.id, it.product_id]
 				worst_h = maxf(worst_h, h)
@@ -69,7 +68,7 @@ func _initialize() -> void:
 			var ok: bool = missing == 0 and damaged == 0 and worst_h <= MAX_MOVE and worst_v <= MAX_MOVE and worst_tilt <= MAX_TILT_DEG \
 				and g.tracker.removed_count() == 0 and g.flow.state == GameFlow.State.READY
 			print("%s level %02d stability: %d objects, %.1f s, max move h=%.1f mm v=%.1f mm, max tilt %.2f deg, removed=%d damaged=%d state=%s%s" % [
-				"PASS" if ok else "FAIL", id, g.level.items.size(), SIM_TICKS / 60.0, worst_h * 1000.0, worst_v * 1000.0, worst_tilt,
+				"PASS" if ok else "FAIL", id, level.items.size(), SIM_TICKS / 60.0, worst_h * 1000.0, worst_v * 1000.0, worst_tilt,
 				g.tracker.removed_count() + missing, damaged, GameFlow.state_name(g.flow.state), "" if ok else "  worst=" + worst_id])
 			if not ok:
 				failures += 1

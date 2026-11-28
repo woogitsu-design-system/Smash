@@ -59,7 +59,8 @@ var cannon: Node3D
 var vfx: Node
 var hud: Node
 var products_root: Node3D
-var bodies: Array[ProductBody] = []
+var bodies: Array[ProductBody] = []      ## live products only (destroyed ones are pruned)
+var bodies_by_id: Dictionary = {}        ## item_id -> ProductBody (may hold freed instances)
 var projectile: Projectile
 
 # --- attempt state -------------------------------------------------------------
@@ -306,6 +307,7 @@ func _build_products() -> void:
 	tracker.configure(level)
 	bodies = TowerBuilder.build(level, catalog, products_root, not lite)
 	for b in bodies:
+		bodies_by_id[b.item_id] = b
 		tracker.register(b)
 		destruction.warm_up(b.profile)
 		b.break_requested.connect(_on_break_requested)
@@ -415,10 +417,16 @@ func _relevant_motion() -> bool:
 
 
 func _cull_fallen() -> void:
-	for b in bodies:
-		if is_instance_valid(b) and not b.is_destroyed and b.global_position.y < Arena.KILL_Y - 0.5:
+	var i := bodies.size() - 1
+	while i >= 0:
+		var b := bodies[i]
+		if b.is_destroyed:
+			bodies.remove_at(i)
+		elif b.global_position.y < Arena.KILL_Y - 0.5:
 			b.mark_destroyed()
 			b.queue_free()
+			bodies.remove_at(i)
+		i -= 1
 	if is_instance_valid(projectile) and projectile.global_position.y < Arena.KILL_Y:
 		projectile.queue_free()
 		projectile = null
@@ -679,6 +687,7 @@ func _on_dent_requested(body: ProductBody, impulse: float, position: Vector3) ->
 
 func _on_product_destroyed(body: ProductBody, _position: Vector3) -> void:
 	tracker.notify_destroyed(body)
+	bodies.erase(body)
 
 
 func _on_impact(body: ProductBody, impulse: float, position: Vector3, normal: Vector3) -> void:
@@ -916,10 +925,9 @@ func get_snapshot() -> Dictionary:
 
 func apply_snapshot(snap: Dictionary) -> void:
 	var items: Dictionary = snap["items"]
-	for b in bodies:
-		if not is_instance_valid(b):
-			continue
+	for b: ProductBody in bodies.duplicate():
 		if not items.has(b.item_id):
+			bodies.erase(b)
 			b.mark_destroyed()
 			b.collision_layer = 0
 			b.collision_mask = 0
