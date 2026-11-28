@@ -1,55 +1,41 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "worlds": [
     {
       "id": "boardwalk",
-      "levels": [
-        1,
-        20
-      ],
-      "name": "Sunny Boardwalk",
+      "name_key": "WORLD_BOARDWALK",
+      "levels": [1, 20],
+      "environment_scene": "res://scenes/world/boardwalk/Boardwalk.tscn",
+      "music": "boardwalk",
+      "platform_skin": "boardwalk",
+      "cannon_default_skin": "default",
+      "unlock": { "type": "start" },
       "mechanic": "Basic stacks, cans and crates",
-      "art": "01_boardwalk_gameplay.png"
+      "palette": { "primary": "#14A4AF", "accent": "#E76A51", "path": "#E2A869", "path_dark": "#B9793F", "veil_top": "#2FA8DC", "veil_bottom": "#F3D5A1" }
     },
     {
       "id": "harbor",
-      "levels": [
-        21,
-        40
-      ],
-      "name": "Harbor Festival",
+      "name_key": "WORLD_HARBOR",
+      "levels": [21, 40],
+      "environment_scene": "res://scenes/world/harbor/Harbor.tscn",
+      "music": "harbor",
+      "platform_skin": "harbor",
+      "cannon_default_skin": "default",
+      "unlock": { "type": "world_completed", "world": "boardwalk" },
       "mechanic": "Heavy crates, rolling tins, split platforms",
-      "art": "02_harbor_impact.png"
+      "palette": { "primary": "#2F6FB5", "accent": "#E54E42", "path": "#C98C52", "path_dark": "#8A5A32", "veil_top": "#1F7FC2", "veil_bottom": "#F7C34F" }
     },
     {
       "id": "alpine",
-      "levels": [
-        41,
-        60
-      ],
-      "name": "Alpine Station",
+      "name_key": "WORLD_ALPINE",
+      "levels": [41, 60],
+      "environment_scene": "res://scenes/world/alpine/Alpine.tscn",
+      "music": "alpine",
+      "platform_skin": "alpine",
+      "cannon_default_skin": "default",
+      "unlock": { "type": "world_completed", "world": "harbor" },
       "mechanic": "Ice blocks, wooden boxes, slippery supports",
-      "art": "03_alpine_station.png"
-    },
-    {
-      "id": "candy_works",
-      "levels": [
-        61,
-        80
-      ],
-      "name": "Candy Works",
-      "mechanic": "Conveyor supports and light packaging",
-      "art": null
-    },
-    {
-      "id": "rooftop",
-      "levels": [
-        81,
-        100
-      ],
-      "name": "Rooftop Fair",
-      "mechanic": "Moving platform, wind purely cosmetic initially",
-      "art": null
+      "palette": { "primary": "#3E8F5A", "accent": "#C8372D", "path": "#D9B98A", "path_dark": "#8B6B45", "veil_top": "#58B4E8", "veil_bottom": "#EAF4FA" }
     }
   ]
 }
