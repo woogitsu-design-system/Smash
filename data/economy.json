@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "currency": "coins",
   "initial_coins": 250,
   "level_reward": {
@@ -15,76 +15,38 @@
   "lives": null,
   "upgrades": {
     "power": [
-      {
-        "level": 1,
-        "cost": 300,
-        "energy_multiplier": 1.06
-      },
-      {
-        "level": 2,
-        "cost": 600,
-        "energy_multiplier": 1.12
-      },
-      {
-        "level": 3,
-        "cost": 1000,
-        "energy_multiplier": 1.18
-      },
-      {
-        "level": 4,
-        "cost": 1600,
-        "energy_multiplier": 1.24
-      }
+      { "level": 1, "cost": 300, "energy_multiplier": 1.06 },
+      { "level": 2, "cost": 600, "energy_multiplier": 1.12 },
+      { "level": 3, "cost": 1000, "energy_multiplier": 1.18 },
+      { "level": 4, "cost": 1600, "energy_multiplier": 1.24 }
     ],
     "ammo": [
-      {
-        "level": 1,
-        "cost": 450,
-        "bonus_shots": 1
-      },
-      {
-        "level": 2,
-        "cost": 1000,
-        "bonus_shots": 2
-      }
+      { "level": 1, "cost": 450, "bonus_shots": 1 },
+      { "level": 2, "cost": 1000, "bonus_shots": 2 }
     ]
   },
-  "future_optional_boosters": [
-    {
-      "id": "heavy",
-      "cost": 100
-    },
-    {
-      "id": "burst",
-      "cost": 150
-    },
-    {
-      "id": "bounce",
-      "cost": 120
-    }
+  "boosters": [
+    { "id": "heavy", "cost": 100, "max_owned": 99 },
+    { "id": "burst", "cost": 150, "max_owned": 99 },
+    { "id": "bounce", "cost": 120, "max_owned": 99 }
   ],
-  "future_cosmetics": [
-    {
-      "id": "sunset",
-      "cost": 400
-    },
-    {
-      "id": "mint",
-      "cost": 650
-    },
-    {
-      "id": "ocean",
-      "cost": 900
-    },
-    {
-      "id": "festival",
-      "cost": 1200
-    },
-    {
-      "id": "midnight",
-      "cost": 1800
-    }
+  "skins": [
+    { "id": "default", "cost": 0, "stars_required": 0, "swatch": ["#14A4AF", "#E76A51", "#F3D5A1"] },
+    { "id": "sunset", "cost": 400, "stars_required": 0, "swatch": ["#F39832", "#E54E42", "#F7C34F"] },
+    { "id": "mint", "cost": 0, "stars_required": 25, "swatch": ["#8FD9B6", "#F5E8D3", "#E76A51"] },
+    { "id": "ocean", "cost": 900, "stars_required": 0, "swatch": ["#28A8DF", "#203A51", "#F5E8D3"] },
+    { "id": "festival", "cost": 0, "stars_required": 75, "swatch": ["#E54E42", "#F7C34F", "#28A8DF"] },
+    { "id": "midnight", "cost": 1800, "stars_required": 0, "swatch": ["#24374D", "#F7C34F", "#7A5BD0"] }
   ],
+  "star_chest": {
+    "stars_per_chest": 10,
+    "base_reward": 75,
+    "increment_per_chest": 5,
+    "maximum_reward": 150
+  },
+  "daily_reward": {
+    "cycle": [20, 30, 40, 50, 60, 80, 150]
+  },
   "premium_currency_enabled": false,
   "iap_enabled": false,
   "ads_enabled": false

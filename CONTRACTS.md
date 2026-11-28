@@ -183,3 +183,71 @@ portrait 1080×1920 reference (stretch `canvas_items`, aspect `expand`).
 - The background is rich but calmer/less saturated than the tower. No bloom-everything, no purple gradients.
 - Mobile budget: one shadow-casting light, shared materials, ≤ ~150 draw calls for the environment, no SSR, no
   volumetrics. Animated water via a cheap shader.
+
+## 5. SCOPE v2 (user request: "stunning, colourful, EXACTLY like the concept art, expanded, many levels, engaging")
+The user overrides the GDD's "MVP = 10 levels" limit. New target:
+- **3 worlds × 20 levels = 60 levels**: `boardwalk` 1–20 (concept 01), `harbor` 21–40 (concept 02: harbour market,
+  fish stall with neon fish sign, striped awnings, lanterns, lighthouse, fishing boats, bunting, fruit crates,
+  heavier wooden crates/cardboard boxes, gold/navy toy table look), `alpine` 41–60 (concept 03: alpine wooden
+  railway station, red train, snowy peaks, viaduct, pine forest, street lamps, flower boxes, ice + wood).
+  Each world must match its concept image as closely as possible in composition, palette, lighting and props
+  (still no brand marks/pseudo-text). Every level is still hand-authored, stability-tested and auto-solved (incl. 3★).
+- **Visual priority #1**: the game must look like the concept art — lush, saturated-but-tasteful, warm sunlight, rich
+  backgrounds, chunky glossy toy products. Iterate on real screenshots side-by-side with the concept until it does.
+- **Engaging features** (all optional, never pay-to-win, levels always beatable with base cannon):
+  boosters (heavy / burst / bounce ball; 1 per shot, bought with coins, consumed only on a successful fire),
+  cannon skins (cosmetic, coins + some unlocked by stars), star chests on the map (every 10 total stars → coin chest),
+  daily reward (consecutive-day coins), slow-motion + camera nudge on the final collapsing hit, juicy combo feedback
+  ("Combo ×3", "Mega smash!"), per-level best-star display, world unlock after finishing the previous world.
+
+### v2 API additions
+- `data/worlds.json` (ui owns) — each world: `id, name_key, levels:[first,last], environment_scene, music, platform_skin,
+  cannon_default_skin`. Scenes: `res://scenes/world/boardwalk/Boardwalk.tscn`, `res://scenes/world/harbor/Harbor.tscn`,
+  `res://scenes/world/alpine/Alpine.tscn` (environment agent; same contract as Boardwalk: sun + WorldEnvironment +
+  deck collider at y=0, play lane free, no camera). Gameplay picks the environment from the level's `world`.
+- Platform: `Platform.tscn` gets `func set_skin(world_id: String)` (cannon agent): boardwalk cream/coral, harbor
+  red/gold/navy, alpine yellow/red/blue (per concepts). Cannon skins add world looks too.
+- Ball: `scenes/projectile/Ball.tscn` root gets `func set_variant(id: String)` — "normal" | "heavy" | "burst" | "bounce"
+  (distinct looks). VFXPool adds `func spawn_burst(pos: Vector3, radius: float)` and `func spawn_celebration(pos: Vector3)`
+  (small, tasteful). AudioService adds ids "booster_select", "burst", "boing", "chest_open", "daily_reward",
+  "slowmo", "mega_smash" and music "harbor", "alpine".
+- `Profile` adds: `get_booster_count(id) -> int`, `buy_booster(id) -> Dictionary`, `consume_booster(id) -> bool`
+  (gameplay calls at successful fire), `get_owned_skins() -> Array`, `buy_skin(id) -> Dictionary`,
+  `equip_skin(id) -> bool`, `get_total_stars() -> int`, `get_world_progress(world_id) -> Dictionary`,
+  `is_world_unlocked(world_id) -> bool`, `get_claimable_chests() -> int`, `claim_star_chest() -> Dictionary`,
+  `get_daily_reward_state() -> Dictionary`, `claim_daily_reward() -> Dictionary`. Booster physics live in
+  `data/projectile.json` (gameplay owns): heavy = mass ×3, burst = radial impulse on first contact, bounce = high restitution.
+- `GameHUD` adds: `signal booster_selected(id: String)` (id "" = none), `func set_boosters(counts: Dictionary, selected: String)`
+  (one compact booster button bottom-right that opens a small 3-slot picker; hidden when the player owns none),
+  `func show_message(key: String)` (e.g. "MEGA_SMASH", "LAST_SHOT").
+- Levels: `data/levels/level_01.json … level_60.json`, each with `"world"`. `data/level_plan.json` lists all 60.
+
+## 6. PLATFORM: phones first — Android, then iOS (user requirement)
+The game ships on phones. Android first (APK/AAB), iOS afterwards. The lead owns `export_presets.cfg`
+(Android arm64-v8a + iOS) and `tools/build_android.sh`; a signed debug APK already exports in this container.
+Everyone must design for touch phones:
+- **Touch first.** Gameplay handles `InputEventScreenTouch`/`InputEventScreenDrag` (mouse emulation from touch is on;
+  mouse only for desktop testing). One-handed portrait play, thumb-reachable controls in the lower half, ≥48dp targets.
+- **Screens:** 9:16, 19.5:9/20:9 tall phones (notch/punch-hole/rounded corners → `DisplayServer.get_display_safe_area()`),
+  tablets 3:4. Test screenshots at 540x960, 540x1170 and 768x1024.
+- **Android back button:** `quit_on_go_back=false`; handle `NOTIFICATION_WM_GO_BACK_REQUEST` — gameplay: open pause;
+  pause: resume; map: confirm-quit dialog; workshop/settings: back to map (ui agent owns the global handling in Router,
+  gameplay forwards via HUD).
+- **App lifecycle:** on `NOTIFICATION_APPLICATION_PAUSED` / focus out → gameplay auto-pauses, Profile flushes the save.
+  Audio stops while paused.
+- **Performance (mid-range Android ~2022, Vulkan Mobile renderer):** 60 FPS target, 30 FPS option; one shadow light,
+  shadow distance tight; ≤ ~200 draw calls in gameplay total; textures ≤1024 (atlas 2048), imported with VRAM
+  compression (ETC2/ASTC enabled); no SSR/SSAO/SSIL/volumetric fog/SDFGI (not on Mobile anyway); modest glow at most;
+  particle counts small; ≤ 60–80 active rigid bodies; pooled debris. Keep the APK small (audio as OGG, no huge
+  textures). Everything must also work on the **Compatibility** renderer as a fallback (avoid features it lacks, or
+  guard them).
+- **Haptics:** `Settings.vibrate(ms)` on shot, big hits, victory (respect setting).
+- iOS later: no "quit" button anywhere (iOS forbids it), same safe-area rules.
+
+## 7. CI (GitHub Actions) — tests must be CI-friendly
+`.github/workflows/ci.yml` imports the project, runs `tools/ci/run_tests.sh` and builds a debug APK artifact on every
+push/PR. The runner executes `tests/unit/run_all.gd` and every `tests/**/test_*.gd` as `godot --headless -s`.
+A test script must: extend `SceneTree`, print `PASS ...`/`FAIL ...` lines, and **`quit(1)` on any failure, `quit(0)` on
+success**; finish in < 5 min with no rendering. Long-running tests (e.g. 60-level solvability search) must be named
+`slow_*.gd` (only run with `RUN_SLOW=1`). No test may depend on another agent's unfinished scene — guard with
+`ResourceLoader.exists()` and print `SKIP ...`.
