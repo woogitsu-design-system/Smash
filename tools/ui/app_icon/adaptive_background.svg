@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 1024 1024">
+<defs><radialGradient id="sky" cx="50%" cy="46%" r="75%">
+<stop offset="0" stop-color="#63D2F7"/><stop offset="0.55" stop-color="#2AA0E4"/><stop offset="1" stop-color="#1668C4"/></radialGradient></defs>
+<rect width="1024" height="1024" fill="url(#sky)"/>
+<path d="M512,540 L1612.0,540.0 L1558.2,879.9 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L1401.9,1186.6 L1158.6,1429.9 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L851.9,1586.2 L512.0,1640.0 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L172.1,1586.2 L-134.6,1429.9 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L-377.9,1186.6 L-534.2,879.9 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L-588.0,540.0 L-534.2,200.1 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L-377.9,-106.6 L-134.6,-349.9 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L172.1,-506.2 L512.0,-560.0 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L851.9,-506.2 L1158.6,-349.9 Z" fill="#fff" fill-opacity="0.11"/>
+<path d="M512,540 L1401.9,-106.6 L1558.2,200.1 Z" fill="#fff" fill-opacity="0.11"/>
+</svg>

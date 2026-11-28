@@ -117,6 +117,9 @@ func _ready() -> void:
 			_router.call_deferred("go_to_map")
 		return
 	level = res["level"]
+	if options.has("goal_required"):
+		# level-design tooling only (tools/gameplay/removal_profile.gd): "how many can N shots remove?"
+		level.goal_required = clampi(int(options["goal_required"]), 1, level.counting_item_count())
 	world_info = _load_world_info(level.world)
 
 	_build_modules()
@@ -129,6 +132,8 @@ func _ready() -> void:
 func _resolve_level_id() -> int:
 	if options.has("level_id"):
 		return int(options["level_id"])
+	if OS.is_debug_build() and OS.get_environment("SS_LEVEL") != "":
+		return int(OS.get_environment("SS_LEVEL"))   # dev renders: tools/gameplay/render_level.sh
 	var r := get_node_or_null("/root/Router")
 	if r != null and r.get("current_level_id") != null:
 		return int(r.get("current_level_id"))
@@ -328,6 +333,8 @@ func _configure() -> void:
 	elif _profile != null and _profile.has_method("get_bonus_shots"):
 		bonus = int(_profile.call("get_bonus_shots"))
 	total_shots = level.base_shots + maxi(bonus, 0)
+	if options.has("base_shots_override"):
+		total_shots = maxi(int(options["base_shots_override"]), 1)   # level-design tooling only
 	shots_left = total_shots
 	shots_used = 0
 	aim.speed = factory.launch_speed(energy_multiplier)
@@ -906,6 +913,12 @@ func fire_at(target: Vector3, booster: String = "") -> bool:
 
 ## Scripted shot for screenshots (`SHOT_CALL=debug_fire`): aims at the middle of the tower.
 func debug_fire() -> void:
+	var env := OS.get_environment("SS_TARGET")   # dev renders: "x,y,z"
+	if env != "":
+		var p := env.split_floats(",")
+		if p.size() == 3:
+			fire_at(Vector3(p[0], p[1], p[2]))
+			return
 	var y := level.platform_top_y + (level.tower_top_y - level.platform_top_y) * 0.35 if level != null else 1.6
 	fire_at(Vector3(0.12, y, 0.0))
 

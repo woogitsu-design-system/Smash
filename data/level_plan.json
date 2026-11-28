@@ -3,7 +3,7 @@
  "worlds": [
   "boardwalk"
  ],
- "level_count": 3,
+ "level_count": 20,
  "levels": [
   {
    "id": 1,
@@ -12,12 +12,12 @@
    "objects": 12,
    "goal": {
     "type": "remove_count",
-    "required": 8
+    "required": 9
    },
    "base_shots": 6,
    "three_star_max_shots": 2,
    "two_star_max_shots": 4,
-   "design": "12 objects, easy support: three tiers on two cartons",
+   "design": "12 objects, easy support: a squat three-box base (the wooden crate stays put), cans and bottles on ice above",
    "file": "res://data/levels/level_01.json"
   },
   {
@@ -27,12 +27,12 @@
    "objects": 14,
    "goal": {
     "type": "remove_count",
-    "required": 11
+    "required": 12
    },
    "base_shots": 7,
    "three_star_max_shots": 3,
    "two_star_max_shots": 5,
-   "design": "14 objects, two legs carrying a bridge",
+   "design": "14 objects, two legs (crate + carton) carrying three bridged tiers",
    "file": "res://data/levels/level_02.json"
   },
   {
@@ -47,8 +47,274 @@
    "base_shots": 7,
    "three_star_max_shots": 3,
    "two_star_max_shots": 5,
-   "design": "16 objects, cans lying on their side between chocks",
+   "design": "16 objects, ice beams riding on cans that lie on their side (rollers) above a chequered box base",
    "file": "res://data/levels/level_03.json"
+  },
+  {
+   "id": 4,
+   "world": "boardwalk",
+   "title": "Heavy Heart",
+   "objects": 18,
+   "goal": {
+    "type": "remove_count",
+    "required": 15
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "18 objects, heavy centre: a column of wooden crates runs up the middle, light stacks on both sides",
+   "file": "res://data/levels/level_04.json"
+  },
+  {
+   "id": 5,
+   "world": "boardwalk",
+   "title": "Cardboard Bridge",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 16
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "20 objects, cardboard bridge: cookie packs span two crate pillars and carry jars; everything but the four crates must go",
+   "file": "res://data/levels/level_05.json"
+  },
+  {
+   "id": 6,
+   "world": "boardwalk",
+   "title": "Thin Ice",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 16
+   },
+   "base_shots": 9,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "20 objects, fragile ice support: the upper storeys stand on two cracked ice pillars",
+   "file": "res://data/levels/level_06.json"
+  },
+  {
+   "id": 7,
+   "world": "boardwalk",
+   "title": "Tipping Point",
+   "objects": 23,
+   "goal": {
+    "type": "remove_count",
+    "required": 18
+   },
+   "base_shots": 9,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "23 objects, weight shift: the whole tower balances on a single ice cube on a wooden plinth; loose crates on both sides",
+   "file": "res://data/levels/level_07.json"
+  },
+  {
+   "id": 8,
+   "world": "boardwalk",
+   "title": "Linked Up",
+   "objects": 24,
+   "goal": {
+    "type": "remove_count",
+    "required": 20
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "24 objects, two linked segments: twin crate towers joined by ice beams at two heights",
+   "file": "res://data/levels/level_08.json"
+  },
+  {
+   "id": 9,
+   "world": "boardwalk",
+   "title": "Red Jar Hunt",
+   "objects": 25,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 5,
+    "product_ids": [
+     "jam_red"
+    ]
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "25 objects, tagged goal: 5 of the 6 red jam jars - two ride the tower, four hide in niches between crate columns",
+   "file": "res://data/levels/level_09.json"
+  },
+  {
+   "id": 10,
+   "world": "boardwalk",
+   "title": "The Big One",
+   "objects": 28,
+   "goal": {
+    "type": "remove_count",
+    "required": 24
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "28 objects, milestone: tall tower on a heavy two-storey crate base; the plinth stays, everything else must fall",
+   "file": "res://data/levels/level_10.json"
+  },
+  {
+   "id": 11,
+   "world": "boardwalk",
+   "title": "Ice Works",
+   "objects": 25,
+   "goal": {
+    "type": "break_ice",
+    "required": 9
+   },
+   "base_shots": 9,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "25 objects, new goal: clear all 9 ice blocks - five in the tower, four standing around the plinth",
+   "file": "res://data/levels/level_11.json"
+  },
+  {
+   "id": 12,
+   "world": "boardwalk",
+   "title": "Frozen Bridge",
+   "objects": 32,
+   "goal": {
+    "type": "break_ice",
+    "required": 18
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 7,
+   "design": "32 objects, ice goal: an ice bridge between crate columns, ice pillars as legs, loose ice all around - clear all 18",
+   "file": "res://data/levels/level_12.json"
+  },
+  {
+   "id": 13,
+   "world": "boardwalk",
+   "title": "Triple Stack",
+   "objects": 24,
+   "goal": {
+    "type": "remove_count",
+    "required": 21
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "24 objects, three separate columns tied together only by the top beam: no single shot clears them all",
+   "file": "res://data/levels/level_13.json"
+  },
+  {
+   "id": 14,
+   "world": "boardwalk",
+   "title": "Roller Deck",
+   "objects": 24,
+   "goal": {
+    "type": "remove_count",
+    "required": 20
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "24 objects, two roller decks (lying cans) over a plinth with loose flank crates",
+   "file": "res://data/levels/level_14.json"
+  },
+  {
+   "id": 15,
+   "world": "boardwalk",
+   "title": "Crate Fortress",
+   "objects": 30,
+   "goal": {
+    "type": "remove_count",
+    "required": 24
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "30 objects, fortress: a 3x2 crate plinth, a second row of loose crates and a two-deep can deck",
+   "file": "res://data/levels/level_15.json"
+  },
+  {
+   "id": 16,
+   "world": "boardwalk",
+   "title": "Blue Hunt",
+   "objects": 27,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 10,
+    "product_ids": [
+     "soda_blue",
+     "jam_blue"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "27 objects, tagged goal: every blue can and blueberry jar - five in the tower, four jars standing around the crates",
+   "file": "res://data/levels/level_16.json"
+  },
+  {
+   "id": 17,
+   "world": "boardwalk",
+   "title": "Balancing Act",
+   "objects": 31,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 80,
+    "required": 25
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "31 objects, percent goal (80 %): a wide two-deep tower balanced on one small crate, loose crates around the plinth",
+   "file": "res://data/levels/level_17.json"
+  },
+  {
+   "id": 18,
+   "world": "boardwalk",
+   "title": "Twin Peaks",
+   "objects": 33,
+   "goal": {
+    "type": "remove_count",
+    "required": 29
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "33 objects, two wide towers on crate columns, separate up to the carton storey, joined by the top beam",
+   "file": "res://data/levels/level_18.json"
+  },
+  {
+   "id": 19,
+   "world": "boardwalk",
+   "title": "Glass House",
+   "objects": 35,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 14,
+    "tags": [
+     "glass"
+    ]
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "35 objects, tagged goal: all 14 glass bottles and jars - eight in the tower, six standing in and around the crate columns",
+   "file": "res://data/levels/level_19.json"
+  },
+  {
+   "id": 20,
+   "world": "boardwalk",
+   "title": "Boardwalk Finale",
+   "objects": 36,
+   "goal": {
+    "type": "remove_count",
+    "required": 30
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "36 objects, world finale: three storeys of crates under a two-deep tower of everything the boardwalk sells",
+   "file": "res://data/levels/level_20.json"
   }
  ]
 }

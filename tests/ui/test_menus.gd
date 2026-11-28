@@ -1,0 +1,456 @@
+extends SceneTree
+## Headless smoke + state test of the menu screens (no rendering needed):
+##   map (MainMenu.tscn): 3 world pages x 20 medallions, node states for given saves, locked world,
+##   Play CTA, star chest, daily reward, settings, quit dialog;
+##   workshop (Workshop.tscn): real cannon on the stage, upgrades / boosters / skins transactions.
+## CI style: prints PASS/FAIL lines, quit(1) on any failure, quit(0) otherwise.
+##   tools/sandbox.sh ui run -s res://tests/ui/test_menus.gd
+## NOTE: scripts that use autoload identifiers are loaded at run time (never referenced by class
+## name here) because a `-s` script is compiled before the autoloads are registered.
+
+const MAP_SCENE := "res://scenes/menu/MainMenu.tscn"
+const WORKSHOP_SCENE := "res://scenes/menu/Workshop.tscn"
+const CANNON_SCENE := "res://scenes/cannon/Cannon.tscn"
+const TMP_DIR := "user://ui_test_tmp"
+# LevelNode.State
+const LOCKED := 0
+const SOON := 1
+const OPEN := 2
+const CURRENT := 3
+const DONE := 4
+
+var _failures: int = 0
+var _checks: int = 0
+var profile: Node
+var settings: Node
+var router: Node
+
+
+func _check(ok: bool, what: String) -> void:
+	_checks += 1
+	print(("PASS " if ok else "FAIL ") + what)
+	if not ok:
+		_failures += 1
+
+
+func _eq(actual: Variant, expected: Variant, what: String) -> void:
+	_check(actual == expected, "%s (got %s, expected %s)" % [what, str(actual), str(expected)])
+
+
+func _mouse(pos: Vector2, pressed: bool) -> void:
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = pressed
+	ev.position = pos
+	ev.global_position = pos
+	root.push_input(ev, true)
+
+
+func _motion(pos: Vector2, relative: Vector2) -> void:
+	var ev := InputEventMouseMotion.new()
+	ev.position = pos
+	ev.global_position = pos
+	ev.relative = relative
+	ev.button_mask = MOUSE_BUTTON_MASK_LEFT
+	root.push_input(ev, true)
+
+
+func _frames(n: int = 3) -> void:
+	for i in n:
+		await process_frame
+
+
+static func _levels(stars: Array) -> Dictionary:
+	var out := {}
+	for i in stars.size():
+		out[str(i + 1)] = {"best_stars": int(stars[i]), "completed": true, "best_shots": 2}
+	return out
+
+
+func _reset_save(state: Dictionary) -> void:
+	# start from a clean default save every time (debug_set_state merges into the current one)
+	var base := {"coins": 250, "highest_unlocked_level": 1, "levels": {}, "upgrades": {"power": 0, "ammo": 0},
+		"inventory": {"boosters": {}, "skins": ["default"]}, "equipped_skin": "default", "chests_claimed": 0,
+		"daily": {"last_claim_day": -1, "streak": 0, "max_seen_day": -1}, "attempts": []}
+	for key: String in state:
+		base[key] = state[key]
+	profile.call("debug_set_state", base)
+
+
+func _states(page: Object) -> Array[int]:
+	var out: Array[int] = []
+	for n: Object in page.get("nodes"):
+		out.append(int(n.get("state")))
+	return out
+
+
+func _find_modal(screen: Node, node_name: String) -> Node:
+	for c: Node in screen.get_children():
+		if str(c.name) == node_name and not c.is_queued_for_deletion():
+			return c
+	return null
+
+
+func _close_modals(screen: Node) -> void:
+	for c: Node in screen.get_children():
+		if c.has_method("is_closing") and c.has_signal("closed"):
+			c.queue_free()
+	await _frames(2)
+
+
+func _initialize() -> void:
+	profile = root.get_node_or_null("Profile")
+	settings = root.get_node_or_null("Settings")
+	router = root.get_node_or_null("Router")
+	_check(profile != null and settings != null and router != null, "autoloads Profile / Settings / Router are present")
+	if profile == null or settings == null or router == null:
+		quit(1)
+		return
+	for path: String in [MAP_SCENE, WORKSHOP_SCENE]:
+		if not ResourceLoader.exists(path):
+			print("FAIL %s is missing" % path)
+			quit(1)
+			return
+	# never touch the real save / settings
+	DirAccess.make_dir_recursive_absolute(TMP_DIR)
+	profile.call("setup", TMP_DIR + "/save.json")
+	settings.call("load_settings", TMP_DIR + "/settings.json")
+	settings.call("set_value", "language", "en")
+	await _test_map()
+	await _test_workshop()
+	for f: String in DirAccess.get_files_at(TMP_DIR):
+		DirAccess.remove_absolute(TMP_DIR + "/" + f)
+	DirAccess.remove_absolute(TMP_DIR)
+	print("")
+	print("menu tests: %d checks, %d failed" % [_checks, _failures])
+	print("RESULT: %s" % ("ALL GREEN" if _failures == 0 else "RED"))
+	quit(1 if _failures > 0 else 0)
+
+
+# ---- map -------------------------------------------------------------------------------------
+func _open_map(with_3d: bool) -> Node:
+	var menu_script: GDScript = load("res://scripts/ui/main_menu.gd")
+	menu_script.set("use_3d_backdrop", with_3d)
+	menu_script.set("auto_daily_popup", false)            # the test opens the popup itself
+	var map: Node = (load(MAP_SCENE) as PackedScene).instantiate()
+	root.add_child(map)
+	await _frames(4)
+	return map
+
+
+func _test_map() -> void:
+	var page_script: GDScript = load("res://scripts/ui/map_page.gd")
+
+	# --- A: fresh save, pretend all 60 levels are authored -------------------------------------
+	page_script.set("debug_levels_exist_until", 60)
+	_reset_save({})
+	var map := await _open_map(false)
+	var pages: Array = map.get("pages")
+	_eq(pages.size(), 3, "map has one page per world")
+	var ids: Array[String] = []
+	var per_page: Array[int] = []
+	for p: Object in pages:
+		ids.append(str(p.get("world_id")))
+		per_page.append((p.get("nodes") as Array).size())
+	_eq(ids, ["boardwalk", "harbor", "alpine"] as Array[String], "pages follow data/worlds.json")
+	_eq(per_page, [20, 20, 20] as Array[int], "20 level nodes on every page")
+	var bw: Object = pages[0]
+	var st := _states(bw)
+	_eq(st[0], CURRENT, "fresh save: level 1 is the current node")
+	_eq(st.count(LOCKED), 19, "fresh save: levels 2-20 are locked")
+	_eq(int(map.get("selected_level")), 1, "fresh save: Play targets level 1")
+	_check(bool(map.call("is_selected_playable")), "fresh save: Play CTA is enabled")
+	_eq(int(map.get("page_index")), 0, "map opens on the boardwalk page")
+	_check(bool(pages[1].get("locked")) and bool(pages[2].get("locked")), "harbor and alpine pages are locked")
+	var lock_card: Node = (pages[1] as Node).find_child("LockCard", true, false)
+	_check(lock_card != null and (lock_card as Control).is_visible_in_tree(), "locked world shows the unlock card")
+	_eq(_states(pages[1]).count(LOCKED), 20, "locked world: all 20 nodes locked")
+	_check(not bool(map.call("has_3d_backdrop")), "3D backdrop can be switched off")
+	var pill: Object = map.get("coin_pill")
+	_eq(int(pill.call("get_value_shown")), 250, "coin pill shows the start balance")
+	_check((map.find_child("ChestBadge", true, false) as Control).visible == false, "no chest badge without stars")
+	# locked node tap does not change the selection
+	map.call("_on_level_pressed", 9)
+	_eq(int(map.get("selected_level")), 1, "tapping a locked level keeps the selection")
+	map.call("go_to_page", 1, false)
+	_eq(int(map.get("page_index")), 1, "can page to the next world")
+	map.call("go_to_page", 7, false)
+	_eq(int(map.get("page_index")), 2, "page index is clamped")
+	map.queue_free()
+	await _frames(2)
+
+	# --- B: five levels done (3,2,1,3,3) = 12 stars -> one chest waiting -----------------------
+	_reset_save({"coins": 1000, "highest_unlocked_level": 6, "levels": _levels([3, 2, 1, 3, 3])})
+	map = await _open_map(false)
+	pages = map.get("pages")
+	bw = pages[0]
+	st = _states(bw)
+	_eq(st.slice(0, 5).count(DONE), 5, "levels 1-5 are done")
+	_eq(st[5], CURRENT, "level 6 is current")
+	_eq(st.count(LOCKED), 14, "levels 7-20 are locked")
+	var stars: Array[int] = []
+	for i in 5:
+		stars.append(int((bw.get("nodes") as Array)[i].get("stars")))
+	_eq(stars, [3, 2, 1, 3, 3] as Array[int], "nodes show the best stars")
+	_eq(int(map.get("selected_level")), 6, "Play targets the current level")
+	_eq(int(profile.call("get_claimable_chests")), 1, "12 stars = one chest waiting")
+	_check((map.find_child("ChestBadge", true, false) as Control).visible, "chest badge is visible")
+	_eq((map.find_child("WorldTitle", true, false) as Label).text, "Sunny Boardwalk", "world title is translated (en)")
+	# selecting a finished level
+	map.call("_on_level_pressed", 2)
+	_eq(int(map.get("selected_level")), 2, "tapping a finished level selects it")
+	_check(((bw as Node).find_child("Marker", true, false) as Control).visible, "ball marker is shown on the selection")
+
+	# real pointer input: tap a medallion, then swipe to the next world and back
+	var n3: Control = (bw.get("nodes") as Array)[2]
+	var tap := n3.get_global_rect().get_center() - Vector2(0, 14)
+	_mouse(tap, true)
+	_mouse(tap, false)
+	await _frames(2)
+	_eq(int(map.get("selected_level")), 3, "a tap on medallion 3 selects level 3")
+	var w := (map as Control).size.x
+	var h := (map as Control).size.y
+	_mouse(Vector2(w * 0.8, h * 0.5), true)
+	for k in 8:
+		_motion(Vector2(w * (0.8 - 0.08 * (k + 1)), h * 0.5), Vector2(-w * 0.08, 0))
+	_mouse(Vector2(w * 0.16, h * 0.5), false)
+	await _frames(2)
+	_eq(int(map.get("page_index")), 1, "swiping left opens the next world page")
+	_eq(int(map.get("selected_level")), 3, "a swipe never presses a level")
+	map.call("go_to_page", 0, false)
+
+	# star chest
+	map.call("open_chest")
+	await _frames(3)
+	var chest := _find_modal(map, "ChestPopup")
+	_check(chest != null, "chest popup opens")
+	if chest != null:
+		chest.call("open_chest")
+		_eq(int(profile.call("get_coins")), 1075, "opening chest #1 pays 75 coins at once")
+		_eq(int(profile.call("get_claimable_chests")), 0, "chest is consumed")
+		chest.call("open_chest")
+		_eq(int(profile.call("get_coins")), 1075, "a second tap cannot pay twice")
+	await _close_modals(map)
+
+	# daily reward
+	_check(bool((profile.call("get_daily_reward_state") as Dictionary).get("claimable", false)), "daily reward is claimable")
+	map.call("open_daily")
+	await _frames(3)
+	var daily := _find_modal(map, "DailyPopup")
+	_check(daily != null, "daily popup opens")
+	if daily != null:
+		var tiles := 0
+		for i in range(1, 8):
+			if daily.find_child("Day%d" % i, true, false) != null:
+				tiles += 1
+		_eq(tiles, 7, "daily popup has 7 day tiles")
+		_check(bool((daily.find_child("Day1", true, false) as Node).get_meta("today", false)), "day 1 is today's tile")
+		daily.call("claim")
+		_eq(int(profile.call("get_coins")), 1095, "day 1 pays 20 coins")
+		_check(not bool((profile.call("get_daily_reward_state") as Dictionary).get("claimable", true)), "cannot claim twice a day")
+		daily.call("claim")
+		_eq(int(profile.call("get_coins")), 1095, "second claim pays nothing")
+	await _close_modals(map)
+
+	# settings
+	map.call("open_settings")
+	await _frames(3)
+	var panel := _find_modal(map, "SettingsPanel")
+	_check(panel != null, "settings panel opens from the map")
+	if panel != null:
+		var rows := 0
+		for key: String in ["SETTINGS_MUSIC", "SETTINGS_SFX", "SETTINGS_HAPTICS", "SETTINGS_LANGUAGE", "SETTINGS_FPS", "SETTINGS_LEFT_HANDED"]:
+			if panel.find_child("Row_" + key, true, false) != null:
+				rows += 1
+		_eq(rows, 6, "settings has 6 rows (music, sfx, haptics, language, fps, left-handed)")
+		var music: BaseButton = panel.call("get_toggle", "music_enabled")
+		var before: bool = settings.get("music_enabled")
+		music.pressed.emit()
+		_eq(bool(settings.get("music_enabled")), not before, "music switch writes Settings.music_enabled")
+		var left: BaseButton = panel.call("get_toggle", "left_handed")
+		left.pressed.emit()
+		_eq(bool(settings.get("left_handed")), true, "left-handed switch writes Settings.left_handed")
+		(panel.find_child("Language", true, false) as Object).call("_on_pressed", "pl")
+		_eq(str(settings.get("language")), "pl", "language selector switches to Polish")
+		await _frames(3)
+		_eq((map.find_child("WorldTitle", true, false) as Label).text, "Słoneczne Molo", "map title follows the language")
+		(panel.find_child("Fps", true, false) as Object).call("_on_pressed", 30)
+		_eq(int(settings.get("fps_target")), 30, "frame-rate selector writes 30")
+		settings.call("set_value", "language", "en")
+		settings.call("set_value", "fps_target", 60)
+		settings.call("set_value", "left_handed", false)
+	await _close_modals(map)
+
+	# back button -> quit dialog (where quitting is allowed)
+	if bool(router.call("can_quit")):
+		_check(bool(router.call("handle_back")), "back on the map is handled")
+		await _frames(2)
+		_check(_find_modal(map, "QuitDialog") != null, "back on the map asks before quitting")
+		await _close_modals(map)
+	map.queue_free()
+	await _frames(2)
+
+	# --- C: boardwalk finished -> harbor unlocked ----------------------------------------------
+	var all: Array = []
+	for i in 20:
+		all.append(3)
+	_reset_save({"coins": 9000, "highest_unlocked_level": 21, "levels": _levels(all), "chests_claimed": 6})
+	map = await _open_map(false)
+	pages = map.get("pages")
+	_eq(_states(pages[0]).count(DONE), 20, "finished world: 20 done nodes")
+	_check(not bool(pages[1].get("locked")), "harbor unlocks after the boardwalk")
+	_eq(_states(pages[1])[0], CURRENT, "level 21 is current")
+	_eq(int(map.get("page_index")), 1, "map opens on the world of the current level")
+	_check(bool(pages[2].get("locked")), "alpine is still locked")
+	map.queue_free()
+	await _frames(2)
+
+	# --- D: only authored levels are playable --------------------------------------------------
+	page_script.set("debug_levels_exist_until", 0)
+	var authored := 0
+	for id in range(1, 21):
+		if FileAccess.file_exists("res://data/levels/level_%02d.json" % id):
+			authored += 1
+	_reset_save({})
+	map = await _open_map(false)
+	pages = map.get("pages")
+	_eq(_states(pages[0]).count(SOON), 20 - authored, "levels without a level file are 'coming soon' (%d authored)" % authored)
+	if not FileAccess.file_exists("res://data/levels/level_01.json"):
+		_check(not bool(map.call("is_selected_playable")), "Play CTA is disabled when level 1 is not authored")
+	else:
+		_check(bool(map.call("is_selected_playable")), "Play CTA is enabled for authored level 1")
+	map.queue_free()
+	await _frames(2)
+
+	# --- E: 3D backdrop --------------------------------------------------------------------------
+	var boardwalk := "res://scenes/world/boardwalk/Boardwalk.tscn"
+	if ResourceLoader.exists(boardwalk):
+		map = await _open_map(true)
+		_check(bool(map.call("has_3d_backdrop")), "boardwalk page uses the real 3D Boardwalk.tscn as backdrop")
+		_check(map.find_child("World", true, false) != null, "3D world is instanced under the map")
+		map.queue_free()
+		await _frames(2)
+	else:
+		print("SKIP 3D backdrop: %s missing" % boardwalk)
+	page_script.set("debug_levels_exist_until", 0)
+
+
+# ---- workshop --------------------------------------------------------------------------------
+func _test_workshop() -> void:
+	_reset_save({"coins": 250})
+	var ws: Node = (load(WORKSHOP_SCENE) as PackedScene).instantiate()
+	root.add_child(ws)
+	await _frames(4)
+	var stage: Object = ws.get("stage")
+	_check(stage != null and stage.get("cannon") != null, "workshop stage shows a cannon")
+	if ResourceLoader.exists(CANNON_SCENE):
+		_check((stage.get("cannon") as Node).has_method("set_skin"), "the cannon is the real Cannon.tscn")
+	else:
+		print("SKIP real cannon: %s missing (fallback mesh used)" % CANNON_SCENE)
+	var tabs := 0
+	for id: String in ["upgrades", "boosters", "skins"]:
+		if ws.find_child("Tab_" + id, true, false) != null:
+			tabs += 1
+	_eq(tabs, 3, "workshop has 3 tabs")
+	_eq(str(ws.get("current_tab")), "upgrades", "workshop opens on Upgrades")
+	_check(ws.find_child("Upgrade_power", true, false) != null and ws.find_child("Upgrade_ammo", true, false) != null,
+		"Power and Ammo rows exist")
+
+	# insufficient funds: 250 coins, Power I costs 300
+	ws.call("_buy_upgrade", "power")
+	_eq(int(profile.call("get_power_level")), 0, "cannot buy Power I with 250 coins")
+	_eq(int(profile.call("get_coins")), 250, "balance untouched after a refused purchase")
+	var buy := (ws.find_child("Upgrade_power", true, false) as Node).find_child("Buy", true, false)
+	_check(buy != null and str(buy.get("kind")) == "disabled", "unaffordable price button is greyed out")
+
+	# enough coins: buy every tier
+	_reset_save({"coins": 10000})
+	ws.call("show_tab", "upgrades")
+	await _frames(2)
+	buy = (ws.find_child("Upgrade_power", true, false) as Node).find_child("Buy", true, false)
+	_check(buy != null and str(buy.get("kind")) == "green", "affordable price button is green")
+	ws.call("_buy_upgrade", "power")
+	_eq(int(profile.call("get_power_level")), 1, "Power I bought")
+	_eq(int(profile.call("get_coins")), 9700, "Power I costs 300")
+	for i in 3:
+		ws.call("_buy_upgrade", "power")
+	_eq(int(profile.call("get_power_level")), 4, "Power IV reached")
+	_eq(int(profile.call("get_coins")), 10000 - 300 - 600 - 1000 - 1600, "tiers are paid sequentially")
+	await _frames(2)
+	var row := ws.find_child("Upgrade_power", true, false) as Node
+	_check(row.find_child("MaxBadge", true, false) != null and row.find_child("Buy", true, false) == null,
+		"maxed upgrade shows MAX and no buy button")
+	ws.call("_buy_upgrade", "power")
+	_eq(int(profile.call("get_power_level")), 4, "cannot buy beyond the last tier")
+	ws.call("_buy_upgrade", "ammo")
+	ws.call("_buy_upgrade", "ammo")
+	_eq(int(profile.call("get_ammo_level")), 2, "Ammo II reached")
+	_eq(int(profile.call("get_bonus_shots")), 2, "Ammo II gives +2 shots")
+
+	# boosters
+	ws.call("show_tab", "boosters")
+	await _frames(2)
+	var booster_rows := 0
+	for id: String in ["heavy", "burst", "bounce"]:
+		if ws.find_child("Booster_" + id, true, false) != null:
+			booster_rows += 1
+	_eq(booster_rows, 3, "three booster rows")
+	var coins_before := int(profile.call("get_coins"))
+	ws.call("_buy_booster", "heavy")
+	ws.call("_buy_booster", "heavy")
+	ws.call("_buy_booster", "burst")
+	_eq(int(profile.call("get_booster_count", "heavy")), 2, "two heavy balls owned")
+	_eq(int(profile.call("get_booster_count", "burst")), 1, "one burst ball owned")
+	_eq(int(profile.call("get_coins")), coins_before - 100 - 100 - 150, "booster prices 100 / 150")
+	var owned := ((ws.find_child("Booster_heavy", true, false) as Node).find_child("Owned", true, false) as Node).get_child(0) as Label
+	_check(owned.text.contains("2"), "owned counter shows 2 (\"%s\")" % owned.text)
+
+	# skins
+	ws.call("show_tab", "skins")
+	await _frames(2)
+	var skin_ids: Array = profile.call("get_skin_ids")
+	var tiles := 0
+	for id: String in skin_ids:
+		if ws.find_child("Skin_" + id, true, false) != null:
+			tiles += 1
+	_eq(tiles, skin_ids.size(), "one tile per skin in economy.json")
+	if ResourceLoader.exists("res://scripts/cannon/toy_cannon.gd"):
+		var cannon_script: GDScript = load("res://scripts/cannon/toy_cannon.gd")
+		var cannon_skins: Array = Array(cannon_script.get_script_constant_map().get("SKINS", PackedStringArray()))
+		var a := skin_ids.duplicate()
+		a.sort()
+		cannon_skins.sort()
+		_eq(a, cannon_skins, "economy skins match the cannon's skins")
+	ws.call("select_skin", "ocean", false)
+	_eq(str(ws.get("selected_skin")), "ocean", "tapping a tile previews the skin")
+	if ResourceLoader.exists(CANNON_SCENE):
+		_eq(str(stage.call("get_skin")), "ocean", "preview is applied to the 3D cannon (set_skin)")
+	_eq(str(profile.call("get_equipped_skin")), "default", "preview does not equip")
+	var action := ws.find_child("SkinAction", true, false) as Button
+	_eq(str(action.get_meta("mode", "")), "buy", "unowned coin skin offers Buy")
+	coins_before = int(profile.call("get_coins"))
+	ws.call("_on_skin_action")
+	_check((profile.call("get_owned_skins") as Array).has("ocean"), "ocean bought")
+	_eq(int(profile.call("get_coins")), coins_before - 900, "ocean costs 900")
+	_eq(str(profile.call("get_equipped_skin")), "ocean", "a bought skin is equipped right away")
+	_eq(str(action.get_meta("mode", "")), "equipped", "action shows Equipped")
+	ws.call("select_skin", "default", false)
+	_eq(str(action.get_meta("mode", "")), "equip", "owned skin offers Equip")
+	ws.call("_on_skin_action")
+	_eq(str(profile.call("get_equipped_skin")), "default", "equip switches the skin")
+	ws.call("select_skin", "festival", false)
+	_eq(str(action.get_meta("mode", "")), "stars", "star skin shows the star requirement")
+	ws.call("_on_skin_action")
+	_check(not (profile.call("get_owned_skins") as Array).has("festival"), "star skin cannot be bought")
+	ws.call("show_tab", "upgrades")
+	if ResourceLoader.exists(CANNON_SCENE):
+		_eq(str(stage.call("get_skin")), "default", "leaving the skins tab restores the equipped skin")
+	# orbit limits
+	stage.call("begin_drag")
+	stage.call("drag", Vector2(0, 5000))
+	_check(float(stage.call("get_pitch_deg")) <= 46.01, "orbit pitch is limited at the top")
+	stage.call("drag", Vector2(0, -9000))
+	_check(float(stage.call("get_pitch_deg")) >= 3.99, "orbit pitch is limited at the bottom")
+	stage.call("end_drag")
+	ws.queue_free()
+	await _frames(2)

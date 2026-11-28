@@ -160,4 +160,6 @@ func test_skin_prices_from_config() -> void:
 	eq(p.get_skin_info("ocean").cost, 900, "ocean")
 	eq(p.get_skin_info("midnight").cost, 1800, "midnight")
 	eq(p.get_skin_info("festival").stars_required, 75, "festival stars")
-	eq(p.get_skin_ids().size(), 6, "six skins")
+	eq(p.get_skin_ids().size(), 8, "eight skins (the cannon ships 8 looks)")
+	eq(p.get_skin_info("harbor").cost, 1200, "harbor")
+	eq(p.get_skin_info("alpine").cost, 1500, "alpine")

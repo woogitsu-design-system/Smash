@@ -1,6 +1,7 @@
 extends Control
 ## UI test harness: shows the HUD over a neutral backdrop in a chosen state.
-## Env (debug): UI_STATE = play | aiming | combo | pause | victory | victory_replay | defeat | boosters
+## Env (debug): UI_STATE = play | aiming | combo | pause | settings | victory | victory_replay | victory_chest |
+##              defeat | boosters | booster_tray
 ##              UI_LANG = pl | en, UI_LEFT = 1, UI_SAFE = "l,t,r,b" (window px)
 
 func _ready() -> void:
@@ -27,3 +28,13 @@ func _ready() -> void:
 			hud.show_defeat(7, 9, 12)
 		"boosters":
 			hud.set_boosters({"heavy": 2, "burst": 1, "bounce": 0}, "heavy")
+		"booster_tray":
+			hud.set_boosters({"heavy": 2, "burst": 1, "bounce": 0}, "heavy")
+			hud._open_booster_tray.call_deferred()
+		"settings":
+			hud.show_pause(true)
+			hud.open_settings()
+		"victory_chest":
+			hud.show_victory({"level_id": 20, "stars": 3, "shots_used": 4, "previous_best": 0, "first_clear": true,
+				"coins": {"base": 110, "stars": 75, "milestone": 150, "total": 335}, "balance": 4210,
+				"unlocked_level": 21, "next_level": 21, "chests_claimable": 1, "world_unlocked": "harbor"})

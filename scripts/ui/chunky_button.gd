@@ -6,6 +6,7 @@ extends Button
 @export var sfx: String = "click"
 var corner_radius: int = 40
 var lip: int = 12
+var tight_margins: bool = false           ## small side padding (tabs, narrow cells)
 
 func _init() -> void:
 	focus_mode = Control.FOCUS_NONE
@@ -34,7 +35,7 @@ func setup(label_text: String, style_kind: String = "teal", icon_name: String = 
 func set_kind(style_kind: String) -> void:
 	kind = style_kind
 	var is_icon_only := text.is_empty()
-	var mh := 18.0 if is_icon_only else 40.0
+	var mh := 18.0 if (is_icon_only or tight_margins) else 40.0
 	var mv := 12.0 if is_icon_only else 14.0
 	var normal := UIKit.style(kind, corner_radius, lip).with_margins(mh, mv)
 	add_theme_stylebox_override("normal", normal)

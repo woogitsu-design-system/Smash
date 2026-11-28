@@ -22,6 +22,8 @@ Token grammar (whitespace separated):
               ~  starts cracked (ice: the next solid hit breaks it)
               ^  protected (must stay on the table)
               +  intentionally stacked on a piece of the same layer (silences a warning)
+              =  intentionally rests on only some of the pieces below; the slightly lower ones
+                 stand free under it (silences the "uneven supports" warning)
 Examples:
     "cereal_box@-0.45 milk_carton@0 chips_tube@0.45"
     "ice_beam"                       (centred beam resting on the row below)
@@ -48,7 +50,7 @@ PLAN_PATH = os.path.join(REPO, "data", "level_plan.json")
 
 PLATFORM_RADIUS = 1.08
 PLATFORM_TOP_Y = 0.80
-MAX_TOWER_TOP_Y = 4.05
+MAX_TOWER_TOP_Y = 4.10
 # Spawn pieces in exact contact. With the project's solver settings (project.godot: 24 velocity /
 # 4 position steps) a stack rests < 0.5 mm per contact below its geometric pose; any authored
 # pre-penetration is pushed out by the position solver in the first ticks and shears the stack
@@ -116,7 +118,7 @@ def _rot_aabb(dims, orient: str, yaw: float):
 
 def parse_token(tok: str):
     flags = ""
-    while tok and tok[-1] in "!~^+":
+    while tok and tok[-1] in "!~^+=":
         flags += tok[-1]
         tok = tok[:-1]
     yaw = 0.0
@@ -182,12 +184,12 @@ def build_layout(layers: list, products: dict):
             sink = SINK_ON_TABLE if on_table else SINK_PER_LAYER
             item.y = best_top - sink + half[1]
             item.supports = [o.item_id for (o, _r) in supports]
-            _check_support(item, supports, overlaps, on_table, best_top, "+" in flags)
+            _check_support(item, supports, overlaps, on_table, best_top, "+" in flags, "=" in flags)
             placed.append(item)
     return placed
 
 
-def _check_support(item: Placed, supports, overlaps, on_table: bool, best_top: float, stacked_ok: bool):
+def _check_support(item: Placed, supports, overlaps, on_table: bool, best_top: float, stacked_ok: bool, uneven_ok: bool = False):
     w = item.warnings
     r = math.hypot(abs(item.x) + item.half[0] * 0.7, abs(item.z) + item.half[2] * 0.7)
     if on_table:
@@ -200,7 +202,7 @@ def _check_support(item: Placed, supports, overlaps, on_table: bool, best_top: f
     # lower neighbours that almost support it -> uneven support heights
     for (o, _r) in overlaps:
         gap = best_top - o.top
-        if 0.004 <= gap < 0.03:
+        if 0.004 <= gap < 0.03 and not uneven_ok:
             w.append(f"uneven supports: {o.item_id}({o.product_id}) is {gap * 1000:.0f} mm lower")
     x0 = min(r[0] for (_o, r) in supports)
     x1 = max(r[1] for (_o, r) in supports)
@@ -217,6 +219,7 @@ def _check_support(item: Placed, supports, overlaps, on_table: bool, best_top: f
 
 def to_level_json(spec: dict, placed: list, products: dict) -> dict:
     goal = dict(spec["goal"])
+    goal["required"] = resolve_required(spec, placed, products)
     items = []
     for it in placed:
         d = {
@@ -271,10 +274,18 @@ def counting_items(spec: dict, placed: list, products: dict) -> int:
     return n
 
 
+def resolve_required(spec: dict, placed: list, products: dict) -> int:
+    """`required` of the goal; for remove_percent it is derived exactly like LevelLoader does."""
+    goal = spec["goal"]
+    if goal["type"] == "remove_percent" and "percent" in goal:
+        return int(math.ceil(counting_items(spec, placed, products) * max(0.0, min(100.0, goal["percent"])) / 100.0 - 1e-9))
+    return goal["required"]
+
+
 def validate_spec(spec: dict, placed: list, products: dict) -> list:
     errs = []
     cnt = counting_items(spec, placed, products)
-    req = spec["goal"]["required"]
+    req = resolve_required(spec, placed, products)
     if req > cnt:
         errs.append(f"goal requires {req} but only {cnt} items count")
     three, two = spec["stars"]
@@ -337,8 +348,30 @@ def preview(spec: dict, placed: list, products: dict, out_dir: str) -> str:
 # ------------------------------------------------------------------------ main ----
 
 def main(argv: list) -> int:
+    global LEVEL_DIR
     sys.path.insert(0, os.path.dirname(__file__))
-    import level_recipes  # noqa: E402
+    # scratch / lab use:  --recipes <file.py>  (a module with the same `LEVELS` list)
+    #                     --out <dir>          (write level JSON there; level_plan.json is not touched)
+    argv = list(argv)
+    lab = False
+    recipes_path = None
+    while "--recipes" in argv or "--out" in argv:
+        for flag in ("--recipes", "--out"):
+            if flag in argv:
+                i = argv.index(flag)
+                if flag == "--recipes":
+                    recipes_path = argv[i + 1]
+                else:
+                    LEVEL_DIR = argv[i + 1]
+                lab = True
+                del argv[i:i + 2]
+    if recipes_path:
+        import importlib.util
+        spec_ = importlib.util.spec_from_file_location("lab_recipes", recipes_path)
+        level_recipes = importlib.util.module_from_spec(spec_)
+        spec_.loader.exec_module(level_recipes)
+    else:
+        import level_recipes  # noqa: E402
     products = load_products()
     mode = argv[1] if len(argv) > 1 else "build"
     wanted = {int(a) for a in argv[2:]} if len(argv) > 2 else None
@@ -354,7 +387,7 @@ def main(argv: list) -> int:
         if selected:
             status = "ok" if not errs else "WARN"
             print(f"L{spec['id']:02d} {spec['world']:9s} {spec['title']:22s} objects={len(placed):2d} counting={counting_items(spec, placed, products):2d} "
-                  f"goal={spec['goal']['type']}:{spec['goal']['required']:2d} shots={spec['shots']:2d} stars={spec['stars']} top={top:.2f} {status}")
+                  f"goal={spec['goal']['type']}:{resolve_required(spec, placed, products):2d} shots={spec['shots']:2d} stars={spec['stars']} top={top:.2f} {status}")
             for e in errs:
                 ok = False
                 print("     ! " + e)
@@ -366,11 +399,11 @@ def main(argv: list) -> int:
                 print("     " + preview(spec, placed, products, "/tmp/ss_layout"))
         plan.append({
             "id": spec["id"], "world": spec["world"], "title": spec["title"], "objects": len(placed),
-            "goal": spec["goal"], "base_shots": spec["shots"],
+            "goal": dict(spec["goal"], required=resolve_required(spec, placed, products)), "base_shots": spec["shots"],
             "three_star_max_shots": spec["stars"][0], "two_star_max_shots": spec["stars"][1],
             "design": spec.get("design", ""), "file": f"res://data/levels/level_{spec['id']:02d}.json",
         })
-    if mode == "build" and wanted is None:
+    if mode == "build" and wanted is None and not lab:
         worlds = []
         for s in plan:
             if s["world"] not in worlds:
