@@ -1,0 +1,942 @@
+class_name Gameplay
+extends Node3D
+## Root of `scenes/gameplay/Gameplay.tscn`.
+## Assembles the arena (world environment, toy table, cannon, VFX pool, HUD, camera,
+## the level's products) and wires the gameplay modules together:
+##   GameFlow (state machine) · LevelLoader/TowerBuilder · AimController + TrajectoryGuide
+##   ProjectileFactory · ProductBody + DestructionService · GoalTracker · StarEvaluator
+##   ComboTracker · GameCameraRig.
+## Every dependency owned by another agent is optional: missing scenes fall back to
+## simple primitives and every foreign API call is guarded.
+##
+## `options` (set before the node enters the tree; used by tests, tools and captures):
+##   level_id:int            override Router.current_level_id
+##   lite:bool               physics-only: no scenery, HUD, VFX, audio, slow-motion
+##   energy_multiplier:float override Profile.get_energy_multiplier()
+##   bonus_shots:int         override Profile.get_bonus_shots()
+##   profile:Object          stand-in for the Profile autoload (tests)
+##   hud:bool                false = no HUD at all
+
+signal level_started(level_id: int)
+signal shot_fired(shots_left: int)
+signal goal_progress_changed(current: int, required: int)
+signal level_resolved(victory: bool, result: Dictionary)
+signal pause_changed(paused: bool)
+
+const PLATFORM_SCENE := "res://scenes/platform/Platform.tscn"
+const CANNON_SCENE := "res://scenes/cannon/Cannon.tscn"
+const VFX_SCENE := "res://scenes/vfx/VFXPool.tscn"
+const HUD_SCENE := "res://scenes/ui/HUD.tscn"
+const WORLDS_PATH := "res://data/worlds.json"
+const DEFAULT_ENVIRONMENT := "res://scenes/world/boardwalk/Boardwalk.tscn"
+const BOOSTER_IDS: Array[String] = ["heavy", "burst", "bounce"]
+const LOADING_MIN_TIME := 0.35
+const LOADING_MAX_TIME := 1.5
+const MOTION_LINEAR := 0.12       ## m/s   — above this a body is "still moving"
+const MOTION_ANGULAR := 0.35      ## rad/s
+const SLOWMO_SCALE := 0.35
+const SLOWMO_SECONDS := 0.8
+const MAX_LEVEL_ID := 60
+
+var options: Dictionary = {}
+
+# --- modules -------------------------------------------------------------------
+var catalog: ProductCatalog
+var level: LevelDefinition
+var flow: GameFlow
+var tracker: GoalTracker
+var combo: ComboTracker
+var destruction: DestructionService
+var factory: ProjectileFactory
+var aim: AimController
+var guide: TrajectoryGuide
+var camera_rig: GameCameraRig
+
+# --- scene parts ---------------------------------------------------------------
+var environment: Node3D
+var platform: Node3D
+var cannon: Node3D
+var vfx: Node
+var hud: Node
+var products_root: Node3D
+var bodies: Array[ProductBody] = []
+var projectile: Projectile
+
+# --- attempt state -------------------------------------------------------------
+var lite: bool = false
+var load_failed: bool = false
+var total_shots: int = 0
+var shots_left: int = 0
+var shots_used: int = 0
+var attempt_id: String = ""
+var result: Dictionary = {}
+var stars: int = 0
+var selected_booster: String = ""
+var energy_multiplier: float = 1.0
+var gravity: float = 9.8
+var world_info: Dictionary = {}
+
+var _profile: Object
+var _router: Object
+var _audio: Object
+var _settings: Object
+var _committed: bool = false
+var _last_fire_frame: int = -1
+var _slowmo_until_msec: int = 0
+var _slowmo_active: bool = false
+var _audio_budget: float = 0.0
+var _vfx_budget: float = 0.0
+var _haptic_cd: float = 0.0
+var _dust_cd: float = 0.0
+var _last_shot_warned: bool = false
+var _uses_fallback_cannon: bool = false
+var _physics_was_paused: bool = false
+
+
+func _ready() -> void:
+	lite = bool(options.get("lite", false))
+	_profile = options.get("profile", get_node_or_null("/root/Profile"))
+	_router = get_node_or_null("/root/Router")
+	_audio = null if lite else get_node_or_null("/root/AudioService")
+	_settings = get_node_or_null("/root/Settings")
+	gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
+	attempt_id = "L%d-%d-%d" % [_resolve_level_id(), Time.get_ticks_usec(), randi()]
+
+	catalog = ProductCatalog.load_default()
+	for e in catalog.errors:
+		push_warning("products.json: " + e)
+	var level_id := _resolve_level_id()
+	var res := LevelLoader.load_level(level_id, catalog)
+	if not res["ok"]:
+		for e: String in res["errors"]:
+			push_error("level %d: %s" % [level_id, e])
+		load_failed = true
+		_build_modules()
+		if not lite and _router != null and _router.has_method("go_to_map"):
+			_router.call_deferred("go_to_map")
+		return
+	level = res["level"]
+	world_info = _load_world_info(level.world)
+
+	_build_modules()
+	_build_world()
+	_build_products()
+	_configure()
+	level_started.emit(level.id)
+
+
+func _resolve_level_id() -> int:
+	if options.has("level_id"):
+		return int(options["level_id"])
+	var r := get_node_or_null("/root/Router")
+	if r != null and r.get("current_level_id") != null:
+		return int(r.get("current_level_id"))
+	return 1
+
+
+func _load_world_info(world_id: String) -> Dictionary:
+	if FileAccess.file_exists(WORLDS_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(WORLDS_PATH))
+		if parsed is Dictionary and (parsed as Dictionary).get("worlds", null) is Array:
+			for w: Variant in (parsed as Dictionary)["worlds"]:
+				if w is Dictionary and str((w as Dictionary).get("id", "")) == world_id:
+					return w
+	return {"id": world_id}
+
+
+# ------------------------------------------------------------------ assembly ----
+
+func _build_modules() -> void:
+	flow = GameFlow.new()
+	flow.name = "GameFlow"
+	add_child(flow)
+	tracker = GoalTracker.new()
+	tracker.name = "GoalTracker"
+	add_child(tracker)
+	combo = ComboTracker.new()
+	combo.name = "ComboTracker"
+	add_child(combo)
+	destruction = DestructionService.new()
+	destruction.name = "DestructionService"
+	destruction.cosmetic_enabled = not lite
+	add_child(destruction)
+	factory = ProjectileFactory.new()
+	factory.name = "ProjectileFactory"
+	factory.with_visuals = not lite
+	add_child(factory)
+	camera_rig = GameCameraRig.new()
+	camera_rig.name = "CameraRig"
+	camera_rig.effects_enabled = not lite
+	add_child(camera_rig)
+	guide = TrajectoryGuide.new()
+	guide.name = "TrajectoryGuide"
+	var aim_cfg: Dictionary = factory.config.get("aim", {})
+	guide.dot_count = int(aim_cfg.get("guide_dots", 12))
+	guide.guide_time = float(aim_cfg.get("guide_time", 0.2))
+	add_child(guide)
+	aim = AimController.new()
+	aim.name = "AimController"
+	aim.flow = flow
+	aim.camera = camera_rig.camera
+	aim.gravity = gravity
+	aim.configure(factory.config)
+	add_child(aim)
+
+	flow.state_changed.connect(_on_state_changed)
+	aim.aim_started.connect(_on_aim_started)
+	aim.aim_changed.connect(_on_aim_changed)
+	aim.aim_cancelled.connect(_on_aim_cancelled)
+	aim.fire_requested.connect(_on_fire_requested)
+	tracker.progress_changed.connect(_on_progress_changed)
+	tracker.item_removed.connect(_on_item_removed)
+	tracker.goal_completed.connect(_on_goal_completed)
+	combo.combo.connect(_on_combo)
+	combo.mega.connect(_on_mega)
+	destruction.product_destroyed.connect(_on_product_destroyed)
+
+
+func _instance_scene(path: String) -> Node:
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return null
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return null
+	return packed.instantiate()
+
+
+func _build_world() -> void:
+	# environment (sun, sky, deck collider, scenery) chosen by the level's world
+	if not lite:
+		var candidates: Array[String] = []
+		if world_info.get("environment_scene", null) != null:
+			candidates.append(str(world_info["environment_scene"]))
+		candidates.append("res://scenes/world/%s/%s.tscn" % [level.world, level.world.capitalize().replace(" ", "")])
+		candidates.append(DEFAULT_ENVIRONMENT)
+		for path in candidates:
+			environment = _instance_scene(path) as Node3D
+			if environment != null:
+				break
+	if environment == null:
+		environment = FallbackWorld.make_environment(not lite)
+	elif not _has_static_body(environment):
+		# scenery without its deck collider yet: add ours so nothing falls through
+		environment.add_child(FallbackWorld.make_environment(false))
+	environment.name = "Environment"
+	add_child(environment)
+
+	# toy table
+	platform = _instance_scene(PLATFORM_SCENE) as Node3D
+	if platform == null:
+		platform = FallbackWorld.make_platform(level.platform_radius, level.platform_top_y, not lite)
+	platform.name = "Platform"
+	add_child(platform)
+	platform.global_position = Arena.PLATFORM_CENTER
+	var skin_world := str(world_info.get("platform_skin", level.world))
+	if platform.has_method("set_skin"):
+		platform.call("set_skin", skin_world)
+
+	# cannon
+	cannon = _instance_scene(CANNON_SCENE) as Node3D
+	if cannon == null or not cannon.has_method("aim_at_direction"):
+		if cannon != null:
+			cannon.free()
+		var fc := FallbackCannon.new()
+		fc.visuals = not lite
+		cannon = fc
+		_uses_fallback_cannon = true
+	cannon.name = "Cannon"
+	add_child(cannon)
+	cannon.global_position = Arena.CANNON_BASE
+	if cannon.has_method("set_skin"):
+		var skin := "default"
+		if _profile != null and _profile.has_method("get_equipped_skin"):
+			skin = str(_profile.call("get_equipped_skin"))
+		if skin == "default" and world_info.get("cannon_default_skin", null) != null:
+			skin = str(world_info["cannon_default_skin"])
+		cannon.call("set_skin", skin)
+
+	# VFX pool
+	if not lite:
+		vfx = _instance_scene(VFX_SCENE)
+		if vfx != null:
+			vfx.name = "VFXPool"
+			add_child(vfx)
+	destruction.vfx = vfx
+	destruction.audio = _audio
+
+	# HUD
+	if not lite and bool(options.get("hud", true)):
+		var layer := CanvasLayer.new()
+		layer.name = "HUDLayer"
+		layer.layer = 10
+		add_child(layer)
+		hud = _instance_scene(HUD_SCENE)
+		if hud == null or not hud.has_method("setup"):
+			if hud != null:
+				hud.free()
+			hud = FallbackHUD.new()
+		hud.name = "HUD"
+		layer.add_child(hud)
+		_connect_hud("pause_pressed", _on_hud_pause)
+		_connect_hud("resume_pressed", _on_hud_resume)
+		_connect_hud("retry_pressed", _on_hud_retry)
+		_connect_hud("next_pressed", _on_hud_next)
+		_connect_hud("map_pressed", _on_hud_map)
+		_connect_hud("booster_selected", _on_booster_selected)
+
+
+func _has_static_body(node: Node) -> bool:
+	if node is StaticBody3D:
+		return true
+	for c in node.get_children():
+		if _has_static_body(c):
+			return true
+	return false
+
+
+func _connect_hud(sig: String, target: Callable) -> void:
+	if hud != null and hud.has_signal(sig):
+		hud.connect(sig, target)
+
+
+func _build_products() -> void:
+	products_root = Node3D.new()
+	products_root.name = "Products"
+	add_child(products_root)
+	tracker.configure(level)
+	bodies = TowerBuilder.build(level, catalog, products_root, not lite)
+	for b in bodies:
+		tracker.register(b)
+		destruction.warm_up(b.profile)
+		b.break_requested.connect(_on_break_requested)
+		b.dent_requested.connect(_on_dent_requested)
+		if not lite:
+			b.impact_reported.connect(_on_impact)
+
+
+func _configure() -> void:
+	energy_multiplier = 1.0
+	if options.has("energy_multiplier"):
+		energy_multiplier = float(options["energy_multiplier"])
+	elif _profile != null and _profile.has_method("get_energy_multiplier"):
+		energy_multiplier = float(_profile.call("get_energy_multiplier"))
+	var bonus := 0
+	if options.has("bonus_shots"):
+		bonus = int(options["bonus_shots"])
+	elif _profile != null and _profile.has_method("get_bonus_shots"):
+		bonus = int(_profile.call("get_bonus_shots"))
+	total_shots = level.base_shots + maxi(bonus, 0)
+	shots_left = total_shots
+	shots_used = 0
+	aim.speed = factory.launch_speed(energy_multiplier)
+	camera_rig.configure(level.world, level.tower_top_y)
+	_hud_call("setup", [level.id, level.goal_type, level.goal_required, shots_left])
+	_hud_call("set_goal_progress", [0, level.goal_required])
+	_hud_call("set_shots", [shots_left])
+	_refresh_boosters()
+	if _audio != null and _audio.has_method("play_music"):
+		_audio.call("play_music", str(world_info.get("music", level.world)))
+	_check_cannon_geometry()
+
+
+func _check_cannon_geometry() -> void:
+	if lite or _uses_fallback_cannon or cannon == null:
+		return
+	var pitch := cannon.get_node_or_null("Base/Yaw/Pitch") as Node3D
+	if pitch != null and pitch.global_position.distance_to(aim.pivot) > 0.12:
+		push_warning("Cannon pitch pivot %s differs from launch pivot %s (data/projectile.json)" % [pitch.global_position, aim.pivot])
+
+
+# ---------------------------------------------------------------- main loop ----
+
+func _physics_process(delta: float) -> void:
+	if flow == null or load_failed or flow.paused:
+		return
+	_audio_budget = minf(_audio_budget + delta * 28.0, 5.0)
+	_vfx_budget = minf(_vfx_budget + delta * 14.0, 3.0)
+	_haptic_cd = maxf(_haptic_cd - delta, 0.0)
+	_dust_cd = maxf(_dust_cd - delta, 0.0)
+	match flow.state:
+		GameFlow.State.LOADING:
+			if flow.state_time >= LOADING_MIN_TIME and (flow.state_time >= LOADING_MAX_TIME or not _tower_moving()):
+				flow.transition(GameFlow.State.READY)
+		GameFlow.State.SHOT_IN_FLIGHT:
+			if _flight_over():
+				flow.transition(GameFlow.State.RESOLVING)
+		GameFlow.State.RESOLVING:
+			if flow.tick_resolving(delta, _relevant_motion(), tracker.is_goal_reached()):
+				_verdict()
+	_cull_fallen()
+
+
+func _process(_delta: float) -> void:
+	if _slowmo_active and Time.get_ticks_msec() >= _slowmo_until_msec:
+		_end_slowmo()
+
+
+func _tower_moving() -> bool:
+	for b in bodies:
+		if is_instance_valid(b) and not b.sleeping:
+			if b.linear_velocity.length_squared() > 0.0016 or b.angular_velocity.length_squared() > 0.01:
+				return true
+	return false
+
+
+func _flight_over() -> bool:
+	if not is_instance_valid(projectile):
+		return true
+	if projectile.has_hit:
+		return true
+	if projectile.age >= float(factory.config.get("max_flight_time", 2.5)):
+		return true
+	var p := projectile.global_position
+	return p.y < Arena.KILL_Y or p.z < -14.0 or absf(p.x) > 14.0
+
+
+## True while something that can still change the outcome is moving.
+func _relevant_motion() -> bool:
+	var lin2 := MOTION_LINEAR * MOTION_LINEAR
+	var ang2 := MOTION_ANGULAR * MOTION_ANGULAR
+	for b in bodies:
+		if not is_instance_valid(b) or b.is_destroyed or b.sleeping:
+			continue
+		if tracker.is_gone(b.item_id):
+			continue
+		if tracker.is_off_platform(b.global_position):
+			continue
+		if b.linear_velocity.length_squared() > lin2 or b.angular_velocity.length_squared() > ang2:
+			return true
+	if is_instance_valid(projectile):
+		var p := projectile.global_position
+		var d := Vector2(p.x - Arena.PLATFORM_CENTER.x, p.z - Arena.PLATFORM_CENTER.z).length()
+		if d < level.platform_radius + 0.35 and p.y > level.platform_top_y - 0.05 and projectile.linear_velocity.length_squared() > 0.36:
+			return true
+	return false
+
+
+func _cull_fallen() -> void:
+	for b in bodies:
+		if is_instance_valid(b) and not b.is_destroyed and b.global_position.y < Arena.KILL_Y - 0.5:
+			b.mark_destroyed()
+			b.queue_free()
+	if is_instance_valid(projectile) and projectile.global_position.y < Arena.KILL_Y:
+		projectile.queue_free()
+		projectile = null
+
+
+# --------------------------------------------------------------------- flow ----
+
+func _on_state_changed(_previous: int, current: int) -> void:
+	match current:
+		GameFlow.State.READY:
+			for b in bodies:
+				if is_instance_valid(b):
+					b.damage_enabled = true
+			guide.hide_guide()
+			_hud_call("set_aiming", [false])
+			if shots_left == 1 and not _last_shot_warned and level.goal_required > tracker.removed_count():
+				_last_shot_warned = true
+				_hud_call("show_message", ["LAST_SHOT"])
+		GameFlow.State.AIMING:
+			_hud_call("set_aiming", [true])
+		GameFlow.State.SHOT_IN_FLIGHT:
+			guide.hide_guide()
+			_hud_call("set_aiming", [false])
+
+
+func _on_aim_started() -> void:
+	_play_sfx("cannon_aim_tick")
+
+
+func _on_aim_changed(sol: Dictionary) -> void:
+	if not bool(sol.get("valid", false)):
+		guide.hide_guide()
+		return
+	if cannon != null:
+		cannon.call("aim_at_direction", sol["direction"], false)
+	guide.show_solution(sol["origin"], sol["velocity"], gravity, sol["target"], float(sol["time"]),
+		camera_rig.camera.global_position, bool(sol.get("cancel_armed", false)))
+
+
+func _on_aim_cancelled() -> void:
+	guide.hide_guide()
+	if flow.state == GameFlow.State.AIMING:
+		flow.transition(GameFlow.State.READY)
+
+
+## The only place a shot is created. Ammo (and a booster) is spent only after the
+## projectile really exists; at most one shot per physics frame / per release.
+func _on_fire_requested(sol: Dictionary) -> void:
+	if flow.state != GameFlow.State.AIMING or flow.paused:
+		return
+	var frame := Engine.get_physics_frames()
+	if shots_left <= 0 or frame == _last_fire_frame or not bool(sol.get("valid", false)):
+		flow.transition(GameFlow.State.READY)
+		return
+	var variant := "normal"
+	if selected_booster != "" and factory.has_variant(selected_booster) and _booster_count(selected_booster) > 0:
+		variant = selected_booster
+	_clear_projectile()
+	var p := factory.spawn(sol["origin"], sol["velocity"], variant)
+	if p == null:
+		flow.transition(GameFlow.State.READY)
+		return
+	projectile = p
+	_last_fire_frame = frame
+	shots_left -= 1
+	shots_used += 1
+	if variant != "normal":
+		if _profile != null and _profile.has_method("consume_booster"):
+			_profile.call("consume_booster", variant)
+		selected_booster = ""
+		_refresh_boosters()
+	p.first_contact.connect(_on_projectile_first_contact)
+	combo.reset()
+	flow.transition(GameFlow.State.SHOT_IN_FLIGHT)
+	_hud_call("set_shots", [shots_left])
+	shot_fired.emit(shots_left)
+	if cannon != null:
+		cannon.call("aim_at_direction", sol["direction"], true)
+		if cannon.has_method("fire"):
+			cannon.call("fire")
+	if _uses_fallback_cannon:
+		_play_sfx("cannon_fire")
+	if vfx != null:
+		if _uses_fallback_cannon and vfx.has_method("spawn_muzzle"):
+			vfx.call("spawn_muzzle", Transform3D(Basis.looking_at(sol["direction"], Vector3.UP), sol["origin"]))
+		if vfx.has_method("spawn_trail_attach"):
+			vfx.call("spawn_trail_attach", p)
+	camera_rig.kick_recoil(1.0)
+	_vibrate(25)
+
+
+func _on_projectile_first_contact(p: Projectile, pos: Vector3, _collider: Object) -> void:
+	if not is_instance_valid(p):
+		return
+	match p.variant:
+		"burst":
+			_apply_burst(pos, p.variant_value("burst_radius", 1.1), p.variant_value("burst_impulse", 2.5), p.variant_value("burst_lift", 0.3))
+			if vfx != null and vfx.has_method("spawn_burst"):
+				vfx.call("spawn_burst", pos, p.variant_value("burst_radius", 1.1))
+			_play_sfx("burst")
+			camera_rig.add_trauma(0.5)
+			_vibrate(40)
+		"bounce":
+			_play_sfx("boing")
+		"heavy":
+			camera_rig.add_trauma(0.35)
+	if not lite and _audio != null and _audio.has_method("play_impact"):
+		_audio.call("play_impact", "rubber", p.mass * p.linear_velocity.length(), pos)
+
+
+## Burst ball: one controlled radial impulse to nearby products (no extra damage).
+func _apply_burst(centre: Vector3, radius: float, impulse: float, lift: float) -> void:
+	for b in bodies:
+		if not is_instance_valid(b) or b.is_destroyed:
+			continue
+		var d := b.global_position - centre
+		var dist := d.length()
+		if dist > radius:
+			continue
+		var falloff := 1.0 - dist / radius
+		var dir := d / dist if dist > 0.001 else Vector3.UP
+		b.sleeping = false
+		b.apply_central_impulse((dir + Vector3.UP * lift) * impulse * falloff)
+
+
+func _verdict() -> void:
+	tracker.final_update()
+	_clear_projectile()
+	if tracker.protect_failed:
+		_enter_defeat()
+	elif tracker.is_goal_reached():
+		_enter_victory()
+	elif shots_left <= 0:
+		_enter_defeat()
+	else:
+		flow.transition(GameFlow.State.READY)
+
+
+func _enter_victory() -> void:
+	if not flow.transition(GameFlow.State.VICTORY):
+		return
+	stars = StarEvaluator.evaluate(true, shots_used, level.three_star_max_shots, level.two_star_max_shots)
+	result = _commit_reward()
+	level_resolved.emit(true, result)
+	_play_sfx("victory")
+	_vibrate(60)
+	if vfx != null and vfx.has_method("spawn_celebration"):
+		vfx.call("spawn_celebration", Arena.PLATFORM_CENTER + Vector3(0.0, level.platform_top_y + 1.4, 0.0))
+	if hud != null:
+		# let the slow-motion collapse play out before the panel covers it (real time)
+		var t := get_tree().create_timer(0.75, true, false, true)
+		t.timeout.connect(_show_victory_panel)
+
+
+func _show_victory_panel() -> void:
+	_end_slowmo()
+	_hud_call("show_victory", [result])
+
+
+## Exactly one reward transaction per attempt (idempotent attempt id on the Profile side too).
+func _commit_reward() -> Dictionary:
+	if _committed:
+		return result
+	_committed = true
+	var r: Dictionary = {}
+	if _profile != null and _profile.has_method("commit_level_result"):
+		var v: Variant = _profile.call("commit_level_result", attempt_id, level.id, stars, shots_used)
+		if v is Dictionary:
+			r = v
+	if not r.has("level_id"):
+		r["level_id"] = level.id
+	if not r.has("stars"):
+		r["stars"] = stars
+	if not r.has("shots_used"):
+		r["shots_used"] = shots_used
+	return r
+
+
+func _enter_defeat() -> void:
+	if not flow.transition(GameFlow.State.DEFEAT):
+		return
+	result = {"level_id": level.id, "stars": 0, "shots_used": shots_used}
+	level_resolved.emit(false, result)
+	_play_sfx("defeat")
+	_end_slowmo()
+	_hud_call("show_defeat", [level.id, tracker.removed_count(), level.goal_required])
+
+
+func _clear_projectile() -> void:
+	if is_instance_valid(projectile):
+		projectile.queue_free()
+	projectile = null
+
+
+# ------------------------------------------------------- goals, combo, juice ----
+
+func _on_progress_changed(current: int, required: int) -> void:
+	_hud_call("set_goal_progress", [current, required])
+	goal_progress_changed.emit(current, required)
+
+
+func _on_item_removed(_item_id: String, world_position: Vector3, _destroyed: bool) -> void:
+	if flow.state == GameFlow.State.SHOT_IN_FLIGHT or flow.state == GameFlow.State.RESOLVING:
+		combo.add_removal(world_position)
+
+
+func _on_combo(count: int, world_position: Vector3) -> void:
+	if hud == null:
+		return
+	var cam := camera_rig.camera
+	var p := world_position
+	p.y = maxf(p.y, 0.4)
+	var screen := cam.unproject_position(p) if not cam.is_position_behind(p) else get_viewport().get_visible_rect().size * 0.5
+	_hud_call("show_combo", [count, screen])
+	_play_sfx("combo")
+
+
+func _on_mega(_count: int) -> void:
+	_hud_call("show_message", ["MEGA_SMASH"])
+	_play_sfx("mega_smash")
+	camera_rig.add_trauma(0.45)
+	_vibrate(45)
+
+
+func _on_goal_completed() -> void:
+	if lite:
+		return
+	if flow.state == GameFlow.State.SHOT_IN_FLIGHT or flow.state == GameFlow.State.RESOLVING:
+		_start_slowmo()
+		camera_rig.nudge(1.1)
+
+
+func _start_slowmo() -> void:
+	if _slowmo_active:
+		return
+	_slowmo_active = true
+	_slowmo_until_msec = Time.get_ticks_msec() + int(SLOWMO_SECONDS * 1000.0)
+	Engine.time_scale = SLOWMO_SCALE
+	_play_sfx("slowmo")
+
+
+func _end_slowmo() -> void:
+	if _slowmo_active:
+		_slowmo_active = false
+		Engine.time_scale = 1.0
+
+
+func _on_break_requested(body: ProductBody, _impulse: float, position: Vector3) -> void:
+	if is_instance_valid(body):
+		destruction.shatter(body, position)
+		camera_rig.add_trauma(0.18)
+
+
+func _on_dent_requested(body: ProductBody, impulse: float, position: Vector3) -> void:
+	if is_instance_valid(body):
+		destruction.dent(body, position, impulse)
+
+
+func _on_product_destroyed(body: ProductBody, _position: Vector3) -> void:
+	tracker.notify_destroyed(body)
+
+
+func _on_impact(body: ProductBody, impulse: float, position: Vector3, normal: Vector3) -> void:
+	if _audio != null and _audio_budget >= 1.0 and _audio.has_method("play_impact"):
+		_audio_budget -= 1.0
+		_audio.call("play_impact", body.material_name, impulse, position)
+	if vfx != null:
+		if impulse > 1.2 and _vfx_budget >= 1.0 and vfx.has_method("spawn_impact"):
+			_vfx_budget -= 1.0
+			vfx.call("spawn_impact", position, normal, clampf(impulse / 6.0, 0.15, 1.0))
+		if position.y < 0.12 and impulse > 0.8 and _dust_cd <= 0.0 and vfx.has_method("spawn_dust"):
+			_dust_cd = 0.12
+			vfx.call("spawn_dust", position)
+	if impulse > 3.5:
+		camera_rig.add_trauma(clampf(impulse / 30.0, 0.05, 0.25))
+		if _haptic_cd <= 0.0:
+			_haptic_cd = 0.3
+			_vibrate(18)
+
+
+# ------------------------------------------------------------------ boosters ----
+
+func _booster_count(id: String) -> int:
+	if _profile != null and _profile.has_method("get_booster_count"):
+		return int(_profile.call("get_booster_count", id))
+	return 0
+
+
+func _refresh_boosters() -> void:
+	if hud == null or not hud.has_method("set_boosters"):
+		return
+	var counts := {}
+	for id in BOOSTER_IDS:
+		counts[id] = _booster_count(id)
+	if selected_booster != "" and int(counts.get(selected_booster, 0)) <= 0:
+		selected_booster = ""
+	hud.call("set_boosters", counts, selected_booster)
+
+
+func _on_booster_selected(id: String) -> void:
+	if flow.is_terminal():
+		return
+	if id == "" or (BOOSTER_IDS.has(id) and _booster_count(id) > 0):
+		selected_booster = id
+		if id != "":
+			_play_sfx("booster_select")
+	_refresh_boosters()
+
+
+# ------------------------------------------------------------- pause / HUD ----
+
+func set_paused(p: bool) -> void:
+	if flow == null or flow.is_terminal() or flow.paused == p:
+		return
+	if p:
+		aim.cancel_aim()
+		_end_slowmo()
+	flow.set_paused(p)
+	PhysicsServer3D.set_active(not p)
+	_physics_was_paused = p
+	aim.input_enabled = not p
+	_hud_call("show_pause", [p])
+	if _audio != null and _audio.has_method("set_paused"):
+		_audio.call("set_paused", p)
+	pause_changed.emit(p)
+
+
+func is_paused() -> bool:
+	return flow != null and flow.paused
+
+
+func _on_hud_pause() -> void:
+	_play_ui("pause")
+	set_paused(true)
+
+
+func _on_hud_resume() -> void:
+	set_paused(false)
+
+
+func _leave_cleanup() -> void:
+	_end_slowmo()
+	if _physics_was_paused:
+		PhysicsServer3D.set_active(true)
+		_physics_was_paused = false
+	if get_tree() != null and get_tree().paused:
+		get_tree().paused = false
+
+
+func _on_hud_retry() -> void:
+	_leave_cleanup()
+	if _router != null and _router.has_method("reload_level"):
+		_router.call("reload_level")
+	else:
+		get_tree().reload_current_scene()
+
+
+func _on_hud_next() -> void:
+	_leave_cleanup()
+	var next_id := level.id + 1
+	if _router == null:
+		return
+	if next_id <= MAX_LEVEL_ID and LevelLoader.level_exists(next_id) and _router.has_method("play_level"):
+		_router.call("play_level", next_id)
+	elif _router.has_method("go_to_map"):
+		_router.call("go_to_map")
+
+
+func _on_hud_map() -> void:
+	_leave_cleanup()
+	if _router != null and _router.has_method("go_to_map"):
+		_router.call("go_to_map")
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED:
+			_auto_pause()
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			if OS.has_feature("mobile"):
+				_auto_pause()
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			handle_back()
+		NOTIFICATION_PREDELETE:
+			pass
+
+
+func _auto_pause() -> void:
+	if lite or flow == null or load_failed or flow.is_terminal():
+		return
+	if flow.state == GameFlow.State.LOADING:
+		return
+	set_paused(true)
+
+
+## Android back button: playing -> pause, paused -> resume, result screen -> map.
+func handle_back() -> void:
+	if lite or flow == null:
+		return
+	if flow.is_terminal():
+		_on_hud_map()
+	elif flow.paused:
+		set_paused(false)
+	elif flow.state != GameFlow.State.LOADING:
+		set_paused(true)
+
+
+func _exit_tree() -> void:
+	_end_slowmo()
+	if _physics_was_paused:
+		PhysicsServer3D.set_active(true)
+		_physics_was_paused = false
+
+
+func _hud_call(method: String, args: Array) -> void:
+	if hud != null and hud.has_method(method):
+		hud.callv(method, args)
+
+
+func _play_sfx(id: String) -> void:
+	if _audio != null and _audio.has_method("play_sfx"):
+		_audio.call("play_sfx", id)
+
+
+func _play_ui(id: String) -> void:
+	if _audio != null and _audio.has_method("play_ui"):
+		_audio.call("play_ui", id)
+
+
+func _vibrate(ms: int) -> void:
+	if not lite and _settings != null and _settings.has_method("vibrate"):
+		_settings.call("vibrate", ms)
+
+
+# ------------------------------------------------- test / tool / capture API ----
+
+func is_ready_to_shoot() -> bool:
+	return flow != null and flow.state == GameFlow.State.READY and not flow.paused
+
+
+func is_finished() -> bool:
+	return flow != null and flow.is_terminal()
+
+
+## Fire at a world-space target through the normal pipeline (aim solve -> spawn -> ammo).
+## Returns true when a projectile was created.
+func fire_at(target: Vector3, booster: String = "") -> bool:
+	if not is_ready_to_shoot():
+		return false
+	if booster != "":
+		selected_booster = booster
+	if not flow.transition(GameFlow.State.AIMING):
+		return false
+	var sol := aim.solve_for_target(target)
+	var before := shots_used
+	_on_fire_requested(sol)
+	if shots_used == before and flow.state == GameFlow.State.AIMING:
+		flow.transition(GameFlow.State.READY)
+	return shots_used > before
+
+
+## Scripted shot for screenshots (`SHOT_CALL=debug_fire`): aims at the middle of the tower.
+func debug_fire() -> void:
+	var y := level.platform_top_y + (level.tower_top_y - level.platform_top_y) * 0.35 if level != null else 1.6
+	fire_at(Vector3(0.12, y, 0.0))
+
+
+## Scripted aim pose for screenshots (`SHOT_CALL=debug_aim`): shows the guide without firing.
+func debug_aim() -> void:
+	if not is_ready_to_shoot() or not flow.transition(GameFlow.State.AIMING):
+		return
+	var y := level.platform_top_y + (level.tower_top_y - level.platform_top_y) * 0.55
+	var sol := aim.solve_for_target(Vector3(-0.2, y, 0.2))
+	sol["cancel_armed"] = false
+	_on_aim_changed(sol)
+	if cannon != null:
+		cannon.call("aim_at_direction", sol["direction"], true)
+
+
+## Poses of everything at rest — lets the solver branch from a settled state.
+func get_snapshot() -> Dictionary:
+	var items := {}
+	for b in bodies:
+		if is_instance_valid(b) and not b.is_destroyed:
+			items[b.item_id] = {"t": b.global_transform, "damaged": b.is_damaged}
+	return {
+		"items": items,
+		"removed": tracker.removed_ids().duplicate(),
+		"gone": tracker._gone.keys(),
+		"protect_failed": tracker.protect_failed,
+		"shots_left": shots_left,
+		"shots_used": shots_used,
+	}
+
+
+func apply_snapshot(snap: Dictionary) -> void:
+	var items: Dictionary = snap["items"]
+	for b in bodies:
+		if not is_instance_valid(b):
+			continue
+		if not items.has(b.item_id):
+			b.mark_destroyed()
+			b.collision_layer = 0
+			b.collision_mask = 0
+			b.queue_free()
+			continue
+		var st: Dictionary = items[b.item_id]
+		b.global_transform = st["t"]
+		b.linear_velocity = Vector3.ZERO
+		b.angular_velocity = Vector3.ZERO
+		if bool(st["damaged"]) and not b.is_damaged:
+			b.apply_dent()
+		b.reset_physics_interpolation()
+	for id: String in snap["gone"]:
+		tracker._gone[id] = true
+	for id: String in snap["removed"]:
+		tracker._removed[id] = true
+	tracker.protect_failed = bool(snap.get("protect_failed", false))
+	tracker.completed = tracker.is_goal_reached()
+	shots_left = int(snap["shots_left"])
+	shots_used = int(snap["shots_used"])

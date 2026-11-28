@@ -14,6 +14,7 @@ signal protected_lost(item_id: String)
 
 const BELOW_MARGIN := 0.15
 const OUTSIDE_TIME := 0.25
+const UNDER_SLAB_MARGIN := 0.30
 
 var required: int = 1
 var platform_center: Vector3 = Arena.PLATFORM_CENTER
@@ -66,11 +67,17 @@ func is_goal_reached() -> bool:
 	return _removed.size() >= required
 
 
-## True while `body` is outside the platform outline and below the top surface.
+## True when a centre of mass at `pos` has left the table for good: clearly below the
+## top surface and either outside the platform outline or under the table slab
+## (the table is solid, so a centre that low can only belong to something that fell off).
 func is_off_platform(pos: Vector3) -> bool:
+	if pos.y >= platform_top_y - BELOW_MARGIN:
+		return false
+	if pos.y < platform_top_y - UNDER_SLAB_MARGIN:
+		return true
 	var dx := pos.x - platform_center.x
 	var dz := pos.z - platform_center.z
-	return dx * dx + dz * dz > platform_radius * platform_radius and pos.y < platform_top_y - BELOW_MARGIN
+	return dx * dx + dz * dz > platform_radius * platform_radius
 
 
 ## A body was destroyed (shatter). Counts immediately; idempotent.

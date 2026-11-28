@@ -1,0 +1,39 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Image" id="albedo"]
+data = {
+"data": PackedByteArray(231, 106, 81, 255, 248, 227, 184, 255, 20, 164, 175, 255, 248, 227, 184, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255, 255, 0, 255, 255),
+"format": "RGBA8",
+"height": 1,
+"mipmaps": false,
+"width": 16
+}
+
+[sub_resource type="ImageTexture" id="tex_albedo"]
+image = SubResource("albedo")
+
+[sub_resource type="Image" id="orm"]
+data = {
+"data": PackedByteArray(255, 71, 0, 255, 255, 87, 0, 255, 255, 76, 0, 255, 255, 87, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255, 255, 128, 0, 255),
+"format": "RGBA8",
+"height": 1,
+"mipmaps": false,
+"width": 16
+}
+
+[sub_resource type="ImageTexture" id="tex_orm"]
+image = SubResource("orm")
+
+[resource]
+resource_name = "toy_ball"
+albedo_texture = SubResource("tex_albedo")
+metallic = 1.0
+metallic_specular = 0.55
+metallic_texture = SubResource("tex_orm")
+metallic_texture_channel = 2
+roughness_texture = SubResource("tex_orm")
+roughness_texture_channel = 1
+clearcoat_enabled = true
+clearcoat = 0.35
+clearcoat_roughness = 0.25
+texture_filter = 0
