@@ -1,0 +1,80 @@
+extends SceneTree
+## Stability: every level, no shot, simulated for >= 3 s after initialisation.
+## PASS when no product moved more than 2 cm (horizontally or vertically) from its
+## authored pose, none tipped by more than 2 degrees and nothing was damaged/removed.
+##   godot --headless --fixed-fps 60 -s res://tests/gameplay/test_stability.gd [-- first last]
+
+const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
+const SIM_TICKS := 210          # 3.5 s at 60 Hz
+const MAX_MOVE := 0.02
+const MAX_TILT_DEG := 2.0
+const BATCH := 12
+
+
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	var first := int(args[0]) if args.size() > 0 else 1
+	var last := int(args[1]) if args.size() > 1 else 60
+	var ls := LevelSim.new(self)
+	var ids: Array[int] = []
+	for id in range(first, last + 1):
+		if LevelLoader.level_exists(id):
+			ids.append(id)
+	if ids.is_empty():
+		print("FAIL stability: no level files found")
+		quit(1)
+		return
+	var failures := 0
+	var i := 0
+	while i < ids.size():
+		var sims: Array = []
+		for j in range(i, mini(i + BATCH, ids.size())):
+			var s := ls.create(ids[j])
+			s.tag = ids[j]
+			sims.append(s)
+		await ls.wait_ticks(SIM_TICKS)
+		for s: LevelSim.Sim in sims:
+			var g := s.game
+			var id: int = s.tag
+			if g.load_failed:
+				print("FAIL level %02d: level data invalid" % id)
+				failures += 1
+				s.free_sim()
+				continue
+			var worst_h := 0.0
+			var worst_v := 0.0
+			var worst_tilt := 0.0
+			var worst_id := ""
+			var missing := 0
+			var damaged := 0
+			var idx := 0
+			for it in g.level.items:
+				var b: ProductBody = g.bodies[idx]
+				idx += 1
+				if not is_instance_valid(b) or b.is_destroyed:
+					missing += 1
+					continue
+				if b.is_damaged and not it.cracked:
+					damaged += 1
+				var d := b.global_position - it.position
+				var h := Vector2(d.x, d.z).length()
+				var v := absf(d.y)
+				var up0 := Basis.from_euler(Vector3(deg_to_rad(it.rotation_degrees.x), deg_to_rad(it.rotation_degrees.y), deg_to_rad(it.rotation_degrees.z))).y
+				var tilt := rad_to_deg(up0.angle_to(b.global_transform.basis.y))
+				if maxf(h, v) > maxf(worst_h, worst_v):
+					worst_id = "%s(%s)" % [it.id, it.product_id]
+				worst_h = maxf(worst_h, h)
+				worst_v = maxf(worst_v, v)
+				worst_tilt = maxf(worst_tilt, tilt)
+			var ok: bool = missing == 0 and damaged == 0 and worst_h <= MAX_MOVE and worst_v <= MAX_MOVE and worst_tilt <= MAX_TILT_DEG \
+				and g.tracker.removed_count() == 0 and g.flow.state == GameFlow.State.READY
+			print("%s level %02d stability: %d objects, %.1f s, max move h=%.1f mm v=%.1f mm, max tilt %.2f deg, removed=%d damaged=%d state=%s%s" % [
+				"PASS" if ok else "FAIL", id, g.level.items.size(), SIM_TICKS / 60.0, worst_h * 1000.0, worst_v * 1000.0, worst_tilt,
+				g.tracker.removed_count() + missing, damaged, GameFlow.state_name(g.flow.state), "" if ok else "  worst=" + worst_id])
+			if not ok:
+				failures += 1
+			s.free_sim()
+		i += BATCH
+		await process_frame
+	print("stability: %d level(s), %d failure(s)" % [ids.size(), failures])
+	quit(1 if failures > 0 else 0)
