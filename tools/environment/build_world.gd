@@ -315,10 +315,12 @@ func _build_world(world: String) -> bool:
 		mm.mesh = mesh2
 		var xf: Array = e["transforms"]
 		mm.instance_count = xf.size()
+		var stored: Array[Transform3D] = []
 		for i in xf.size():
 			var t: Array = xf[i]
 			var b := Basis(Vector3(t[0], t[4], t[8]), Vector3(t[1], t[5], t[9]), Vector3(t[2], t[6], t[10]))
 			mm.set_instance_transform(i, Transform3D(b, Vector3(t[3], t[7], t[11])))
+			stored.append(Transform3D(b, Vector3(t[3], t[7], t[11])))
 			if cols != null:
 				mm.set_instance_color(i, _col((cols as Array)[i]))
 		if e.has("custom_aabb"):
@@ -327,6 +329,7 @@ func _build_world(world: String) -> bool:
 		var mmi := MultiMeshInstance3D.new()
 		mmi.name = String(e["name"]).trim_prefix("mm_").to_pascal_case()
 		mmi.multimesh = mm
+		mmi.set_meta("instance_transforms", stored)   # readable in headless tests (dummy RS drops the buffer)
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if bool(e.get("shadow", false)) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		var parent2 := _node_at(root, String(e.get("parent", "Scenery")))

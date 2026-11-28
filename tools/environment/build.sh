@@ -9,7 +9,8 @@ if [[ "${SKIP_GEN:-0}" != 1 ]]; then
   python3 tools/environment/gen_textures.py
   for w in "${WORLDS[@]}"; do python3 "tools/environment/gen_$w.py"; done
 fi
-tools/sandbox.sh environment run -s res://tools/environment/build_world.gd -- "${WORLDS[@]}"
+# "render" (not headless "run"): the headless dummy RenderingServer drops MultiMesh instance buffers
+tools/sandbox.sh environment render -s res://tools/environment/build_world.gd -- "${WORLDS[@]}"
 BOX=/tmp/ssbox/environment
 mkdir -p assets/environment scenes/world
 rsync -a "$BOX/assets/environment/" assets/environment/

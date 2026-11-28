@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_vcol.gdshader" id="1_2tve7"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/textures/grain.res" id="2_l0udi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2tve7")
+shader_parameter/grain_tex = ExtResource("2_l0udi")
+shader_parameter/grain_amount = 1.0
+shader_parameter/specular_amount = 0.5
+shader_parameter/emission_gain = 1.0
