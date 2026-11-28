@@ -221,3 +221,25 @@ The user overrides the GDD's "MVP = 10 levels" limit. New target:
   (one compact booster button bottom-right that opens a small 3-slot picker; hidden when the player owns none),
   `func show_message(key: String)` (e.g. "MEGA_SMASH", "LAST_SHOT").
 - Levels: `data/levels/level_01.json … level_60.json`, each with `"world"`. `data/level_plan.json` lists all 60.
+
+## 6. PLATFORM: phones first — Android, then iOS (user requirement)
+The game ships on phones. Android first (APK/AAB), iOS afterwards. The lead owns `export_presets.cfg`
+(Android arm64-v8a + iOS) and `tools/build_android.sh`; a signed debug APK already exports in this container.
+Everyone must design for touch phones:
+- **Touch first.** Gameplay handles `InputEventScreenTouch`/`InputEventScreenDrag` (mouse emulation from touch is on;
+  mouse only for desktop testing). One-handed portrait play, thumb-reachable controls in the lower half, ≥48dp targets.
+- **Screens:** 9:16, 19.5:9/20:9 tall phones (notch/punch-hole/rounded corners → `DisplayServer.get_display_safe_area()`),
+  tablets 3:4. Test screenshots at 540x960, 540x1170 and 768x1024.
+- **Android back button:** `quit_on_go_back=false`; handle `NOTIFICATION_WM_GO_BACK_REQUEST` — gameplay: open pause;
+  pause: resume; map: confirm-quit dialog; workshop/settings: back to map (ui agent owns the global handling in Router,
+  gameplay forwards via HUD).
+- **App lifecycle:** on `NOTIFICATION_APPLICATION_PAUSED` / focus out → gameplay auto-pauses, Profile flushes the save.
+  Audio stops while paused.
+- **Performance (mid-range Android ~2022, Vulkan Mobile renderer):** 60 FPS target, 30 FPS option; one shadow light,
+  shadow distance tight; ≤ ~200 draw calls in gameplay total; textures ≤1024 (atlas 2048), imported with VRAM
+  compression (ETC2/ASTC enabled); no SSR/SSAO/SSIL/volumetric fog/SDFGI (not on Mobile anyway); modest glow at most;
+  particle counts small; ≤ 60–80 active rigid bodies; pooled debris. Keep the APK small (audio as OGG, no huge
+  textures). Everything must also work on the **Compatibility** renderer as a fallback (avoid features it lacks, or
+  guard them).
+- **Haptics:** `Settings.vibrate(ms)` on shot, big hits, victory (respect setting).
+- iOS later: no "quit" button anywhere (iOS forbids it), same safe-area rules.

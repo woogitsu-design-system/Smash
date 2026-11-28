@@ -8,6 +8,8 @@ config/name="Snack Smash"
 config/description="Toy-diorama physics puzzle: knock snack towers off a boardwalk table."
 run/main_scene="res://scenes/boot/Bootstrap.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
+config/quit_on_go_back=false
+config/auto_accept_quit=true
 
 [autoload]
 
@@ -42,6 +44,9 @@ common/physics_ticks_per_second=60
 common/physics_interpolation=true
 
 [rendering]
+
+renderer/rendering_method.web="gl_compatibility"
+textures/vram_compression/import_s3tc_bptc=true
 
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
