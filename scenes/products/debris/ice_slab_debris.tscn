@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_slab_debris_0.res" id="1_2a6j7"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_slab_debris_1.res" id="2_s4pcp"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_slab_debris_2.res" id="3_6fo5o"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_slab_debris_3.res" id="4_fl5oc"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_slab_debris_4.res" id="5_nhobx"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_slab_debris_5.res" id="6_yqium"]
+
+[node name="IceSlabDebris" type="Node3D" unique_id=525089850]
+
+[node name="Chunk1" type="MeshInstance3D" parent="." unique_id=2116618335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34175995, 0.023102563, -0.07816856)
+mesh = ExtResource("1_2a6j7")
+
+[node name="Chunk2" type="MeshInstance3D" parent="." unique_id=1135679005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19416098, 0.009603795, -0.06782841)
+mesh = ExtResource("2_s4pcp")
+
+[node name="Chunk3" type="MeshInstance3D" parent="." unique_id=1488128722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07157275, 0.021835782, -0.0022677025)
+mesh = ExtResource("3_6fo5o")
+
+[node name="Chunk4" type="MeshInstance3D" parent="." unique_id=1116771476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08513054, 0.017464401, -0.01838753)
+mesh = ExtResource("4_fl5oc")
+
+[node name="Chunk5" type="MeshInstance3D" parent="." unique_id=2123848480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20801352, -0.017052284, 0.046705563)
+mesh = ExtResource("5_nhobx")
+
+[node name="Chunk6" type="MeshInstance3D" parent="." unique_id=668346639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32099333, 0.008459839, -0.07022337)
+mesh = ExtResource("6_yqium")

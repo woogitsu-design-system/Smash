@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ice_cube.res" id="1_4ei83"]
+
+[node name="IceCube" type="Node3D" unique_id=123288224]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1224558389]
+mesh = ExtResource("1_4ei83")

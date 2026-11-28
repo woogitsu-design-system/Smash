@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/products/product.gdshader" id="1_lt3ys"]
+[ext_resource type="Texture2D" path="res://assets/products/products_albedo.res" id="2_l6vhg"]
+[ext_resource type="Texture2D" path="res://assets/products/products_mask.res" id="3_oddge"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lt3ys")
+shader_parameter/albedo_tex = ExtResource("2_l6vhg")
+shader_parameter/mask_tex = ExtResource("3_oddge")
+shader_parameter/rim_strength = null
+shader_parameter/glow_strength = null
+shader_parameter/saturation = null

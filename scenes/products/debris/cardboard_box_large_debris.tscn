@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cardboard_box_large_debris_0.res" id="1_ewb8c"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cardboard_box_large_debris_1.res" id="2_6jik2"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cardboard_box_large_debris_2.res" id="3_3cjk1"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cardboard_box_large_debris_3.res" id="4_j355h"]
+
+[node name="CardboardBoxLargeDebris" type="Node3D" unique_id=2026474458]
+
+[node name="FlapA" type="MeshInstance3D" parent="." unique_id=2131911220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9409039e-05, 0.20529263, 0.10990671)
+mesh = ExtResource("1_ewb8c")
+
+[node name="FlapB" type="MeshInstance3D" parent="." unique_id=583091047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9409039e-05, 0.20696592, -0.10855599)
+mesh = ExtResource("2_6jik2")
+
+[node name="FlapC" type="MeshInstance3D" parent="." unique_id=744388132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25417385, 0.16241491, 6.5465116e-05)
+mesh = ExtResource("3_3cjk1")
+
+[node name="Panel" type="MeshInstance3D" parent="." unique_id=1949563118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07209766, -0.024649823, 0.23088743)
+mesh = ExtResource("4_j355h")

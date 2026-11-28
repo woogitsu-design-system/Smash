@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cardboard_box_large.res" id="1_e4bcq"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cardboard_box_large_damaged.res" id="2_lilid"]
+
+[node name="CardboardBoxLarge" type="Node3D" unique_id=2083207314]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1308157406]
+mesh = ExtResource("1_e4bcq")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=2130052933]
+visible = false
+mesh = ExtResource("2_lilid")

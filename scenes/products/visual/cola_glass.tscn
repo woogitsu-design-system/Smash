@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass.res" id="1_qjcet"]
+
+[node name="ColaGlass" type="Node3D" unique_id=1779862954]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=741668353]
+mesh = ExtResource("1_qjcet")

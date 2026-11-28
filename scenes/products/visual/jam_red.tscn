@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_red.res" id="1_8ntwi"]
+
+[node name="JamRed" type="Node3D" unique_id=1757735128]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=589317907]
+mesh = ExtResource("1_8ntwi")

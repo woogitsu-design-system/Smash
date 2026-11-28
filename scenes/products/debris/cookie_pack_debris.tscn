@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_debris_0.res" id="1_axsgo"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_debris_1.res" id="2_vqrdx"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_debris_2.res" id="3_3kjaw"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_debris_3.res" id="4_0cb5v"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_debris_4.res" id="5_yr3ge"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_debris_5.res" id="6_glp65"]
+
+[node name="CookiePackDebris" type="Node3D" unique_id=80432820]
+
+[node name="Cookie1" type="MeshInstance3D" parent="." unique_id=1648934924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.03, 0.02)
+mesh = ExtResource("1_axsgo")
+
+[node name="Cookie2" type="MeshInstance3D" parent="." unique_id=1557232330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.05, 0.05)
+mesh = ExtResource("2_vqrdx")
+
+[node name="Cookie3" type="MeshInstance3D" parent="." unique_id=1975901490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.06)
+mesh = ExtResource("3_3kjaw")
+
+[node name="Cookie4" type="MeshInstance3D" parent="." unique_id=1375951731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0, -0.04)
+mesh = ExtResource("4_0cb5v")
+
+[node name="Wrapper" type="MeshInstance3D" parent="." unique_id=734301806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.205, 1.3877788e-17, -4.1633363e-16)
+mesh = ExtResource("5_yr3ge")
+
+[node name="Crumbs" type="MeshInstance3D" parent="." unique_id=23152623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05904444, -0.04009989, 0.08683118)
+mesh = ExtResource("6_glp65")

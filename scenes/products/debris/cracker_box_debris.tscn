@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cracker_box_debris_0.res" id="1_87d3s"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cracker_box_debris_1.res" id="2_bohb2"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cracker_box_debris_2.res" id="3_tukjk"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cracker_box_debris_3.res" id="4_jtwri"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cracker_box_debris_4.res" id="5_inlun"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cracker_box_debris_5.res" id="6_bgswt"]
+
+[node name="CrackerBoxDebris" type="Node3D" unique_id=209477436]
+
+[node name="Flap" type="MeshInstance3D" parent="." unique_id=1738083040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.325054e-05, 0.18231644, 0.03473242)
+mesh = ExtResource("1_87d3s")
+
+[node name="Cracker1" type="MeshInstance3D" parent="." unique_id=795779250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.1, 0.06)
+mesh = ExtResource("2_bohb2")
+
+[node name="Cracker2" type="MeshInstance3D" parent="." unique_id=835286329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.05, 0.1)
+mesh = ExtResource("3_tukjk")
+
+[node name="Cracker3" type="MeshInstance3D" parent="." unique_id=514687345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.05, -0.06)
+mesh = ExtResource("4_jtwri")
+
+[node name="Cracker4" type="MeshInstance3D" parent="." unique_id=975977236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.15, -0.04)
+mesh = ExtResource("5_inlun")
+
+[node name="Cracker5" type="MeshInstance3D" parent="." unique_id=1917908280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, -0.1, 0)
+mesh = ExtResource("6_bgswt")

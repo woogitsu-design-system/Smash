@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate.res" id="1_yuctd"]
+
+[node name="WoodCrate" type="Node3D" unique_id=526563648]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=659241651]
+mesh = ExtResource("1_yuctd")

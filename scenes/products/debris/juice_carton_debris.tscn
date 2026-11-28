@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/juice_carton_debris_0.res" id="1_gwyhw"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/juice_carton_debris_1.res" id="2_y5b8b"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/juice_carton_debris_2.res" id="3_42gqi"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/juice_carton_debris_3.res" id="4_j3vou"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/juice_carton_debris_4.res" id="5_odilg"]
+
+[node name="JuiceCartonDebris" type="Node3D" unique_id=2004382693]
+
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=1164670471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20647678, 0.08306211)
+mesh = ExtResource("1_gwyhw")
+
+[node name="Panel" type="MeshInstance3D" parent="." unique_id=795266380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00014526208, -0.079651736, 0.1299128)
+mesh = ExtResource("2_y5b8b")
+
+[node name="Splash1" type="MeshInstance3D" parent="." unique_id=649109470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03792614, -0.18170984, 0.04222445)
+mesh = ExtResource("3_42gqi")
+
+[node name="Splash2" type="MeshInstance3D" parent="." unique_id=224642526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06693073, -0.047983836, 0.0011669872)
+mesh = ExtResource("4_j3vou")
+
+[node name="Splash3" type="MeshInstance3D" parent="." unique_id=515982357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.049874496, 0.07921404, -0.048452783)
+mesh = ExtResource("5_odilg")

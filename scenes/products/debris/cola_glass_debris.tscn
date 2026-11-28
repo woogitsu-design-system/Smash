@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_0.res" id="1_tys8l"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_1.res" id="2_00qtp"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_2.res" id="3_lafrd"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_3.res" id="4_lp0lp"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_4.res" id="5_dsx2n"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_5.res" id="6_durwo"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_6.res" id="7_tatrv"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cola_glass_debris_7.res" id="8_baxkq"]
+
+[node name="ColaGlassDebris" type="Node3D" unique_id=1560868723]
+
+[node name="Neck" type="MeshInstance3D" parent="." unique_id=2073118701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15559459, 0)
+mesh = ExtResource("1_tys8l")
+
+[node name="Shard1" type="MeshInstance3D" parent="." unique_id=671575315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01079569, -0.15440542, -0.03625)
+mesh = ExtResource("2_00qtp")
+
+[node name="Shard2" type="MeshInstance3D" parent="." unique_id=54006942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036625, -0.083987325, 0.011861836)
+mesh = ExtResource("3_lafrd")
+
+[node name="Shard3" type="MeshInstance3D" parent="." unique_id=1682520682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7755576e-17, -0.17765667, 0.0725)
+mesh = ExtResource("4_lp0lp")
+
+[node name="Shard4" type="MeshInstance3D" parent="." unique_id=824831485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040087156, -0.083987325, -0.009713158)
+mesh = ExtResource("5_dsx2n")
+
+[node name="Shard5" type="MeshInstance3D" parent="." unique_id=2027096561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0725, -0.17765667, -0.00064951903)
+mesh = ExtResource("6_durwo")
+
+[node name="Splash1" type="MeshInstance3D" parent="." unique_id=1689688799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0467125, -0.2006437, 0.0319923)
+mesh = ExtResource("7_tatrv")
+
+[node name="Splash2" type="MeshInstance3D" parent="." unique_id=953643922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0556589, -0.047605325, -0.019927356)
+mesh = ExtResource("8_baxkq")

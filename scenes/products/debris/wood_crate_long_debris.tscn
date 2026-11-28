@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_long_debris_0.res" id="1_3gkd1"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_long_debris_1.res" id="2_vj15b"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_long_debris_2.res" id="3_88tn2"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_long_debris_3.res" id="4_jkdrt"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_long_debris_4.res" id="5_p5rmf"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_long_debris_5.res" id="6_vvp4l"]
+
+[node name="WoodCrateLongDebris" type="Node3D" unique_id=735573946]
+
+[node name="Plank1" type="MeshInstance3D" parent="." unique_id=319010765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26971266, -0.10473543, 0.04085621)
+mesh = ExtResource("1_3gkd1")
+
+[node name="Plank2" type="MeshInstance3D" parent="." unique_id=1183516021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16865227, -0.05674547, -0.047679137)
+mesh = ExtResource("2_vj15b")
+
+[node name="Plank3" type="MeshInstance3D" parent="." unique_id=2066947650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1745647, 0.09762445, 0.04944155)
+mesh = ExtResource("3_88tn2")
+
+[node name="Plank4" type="MeshInstance3D" parent="." unique_id=783979514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26016414, -0.12233396, 0.042207308)
+mesh = ExtResource("4_jkdrt")
+
+[node name="Plank5" type="MeshInstance3D" parent="." unique_id=1641334438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24283877, 0.12237831, -0.038958866)
+mesh = ExtResource("5_p5rmf")
+
+[node name="Plank6" type="MeshInstance3D" parent="." unique_id=724701338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30173048, 0.06036179, -0.11661239)
+mesh = ExtResource("6_vvp4l")

@@ -13,7 +13,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-SCALE = 1.0      # global texel-density multiplier for every sheet
+SCALE = 0.9      # global texel-density multiplier for every sheet
 SS = 3           # supersampling used while drawing
 
 # (gloss, roughness, metallic) presets
@@ -23,7 +23,7 @@ GLOSSY = (0.05, 0.30, 0.0)
 PAPER = (0.0, 0.62, 0.0)
 FOIL = (0.10, 0.26, 0.35)
 PAINTED_METAL = (0.10, 0.27, 0.55)
-METAL = (0.0, 0.24, 1.0)
+METAL = (0.0, 0.30, 0.72)
 GOLD = (0.0, 0.28, 1.0)
 GLASS = (1.0, 0.10, 0.0)
 PLASTIC = (0.45, 0.22, 0.0)
@@ -268,6 +268,8 @@ class Sheet:
         X0, Y0, X1, Y1 = [int(round(v * k)) for v in (x0, y0, x1, y1)]
         X0, Y0 = max(0, X0), max(0, Y0)
         X1, Y1 = min(self.W, X1), min(self.H, Y1)
+        if X1 <= X0 or Y1 <= Y0:
+            return
         t = np.linspace(0, 1, X1 - X0)[None, :, None]
         g = (np.array(hx(left))[None, None, :] * (1 - t) + np.array(hx(right))[None, None, :] * t)
         arr = np.asarray(self.alb).copy()
@@ -282,6 +284,10 @@ class Sheet:
         x1 = self.w if x1 is None else x1
         y1 = self.h if y1 is None else y1
         X0, Y0, X1, Y1 = [int(round(v * k)) for v in (x0, y0, x1, y1)]
+        X0, Y0 = max(0, X0), max(0, Y0)
+        X1, Y1 = min(self.W, X1), min(self.H, Y1)
+        if X1 <= X0 or Y1 <= Y0:
+            return
         arr = np.asarray(self.alb).astype(np.float32)
         ys, xs = np.mgrid[Y0:Y1, X0:X1]
         out = fn((xs + 0.5) / k, (ys + 0.5) / k, arr[Y0:Y1, X0:X1])
@@ -294,6 +300,10 @@ class Sheet:
         x1 = self.w if x1 is None else x1
         y1 = self.h if y1 is None else y1
         X0, Y0, X1, Y1 = [int(round(v * k)) for v in (x0, y0, x1, y1)]
+        X0, Y0 = max(0, X0), max(0, Y0)
+        X1, Y1 = min(self.W, X1), min(self.H, Y1)
+        if X1 <= X0 or Y1 <= Y0:
+            return
         arr = np.asarray(self.orm).astype(np.float32) / 255.0
         ys, xs = np.mgrid[Y0:Y1, X0:X1]
         out = fn((xs + 0.5) / k, (ys + 0.5) / k, arr[Y0:Y1, X0:X1])

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/orange_bottle_debris_0.res" id="1_ga065"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/orange_bottle_debris_1.res" id="2_qyqf0"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/orange_bottle_debris_2.res" id="3_wshj5"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/orange_bottle_debris_3.res" id="4_g3brn"]
+
+[node name="OrangeBottleDebris" type="Node3D" unique_id=1663338177]
+
+[node name="Cap" type="MeshInstance3D" parent="." unique_id=690603475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.286, 0.05)
+mesh = ExtResource("1_ga065")
+
+[node name="Splash1" type="MeshInstance3D" parent="." unique_id=303133244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04594024, -0.20067178, 0.059014883)
+mesh = ExtResource("2_qyqf0")
+
+[node name="Splash2" type="MeshInstance3D" parent="." unique_id=1276713660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.068416595, -0.09855949, 0.015046301)
+mesh = ExtResource("3_wshj5")
+
+[node name="Splash3" type="MeshInstance3D" parent="." unique_id=818378928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00011683015, 0.048736494, -0.05845589)
+mesh = ExtResource("4_g3brn")
