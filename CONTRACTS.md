@@ -251,3 +251,11 @@ A test script must: extend `SceneTree`, print `PASS ...`/`FAIL ...` lines, and *
 success**; finish in < 5 min with no rendering. Long-running tests (e.g. 60-level solvability search) must be named
 `slow_*.gd` (only run with `RUN_SLOW=1`). No test may depend on another agent's unfinished scene — guard with
 `ResourceLoader.exists()` and print `SKIP ...`.
+
+## 8. Play lane v2 (supersedes the |x| < 2.3 rule in §2)
+The v1 lane covered the whole visible foreground (9:16 horizontal FOV is only ~27°), which made the concept's
+foreground crates/flower boxes impossible. New rule (`Arena.LANE_*`): keep free **|x| < 1.6 for z ∈ [-2.2, 2.2]**
+(table + fall zone) and **|x| < 0.85 for z ∈ [2.2, 7.5]** (cannon + shot line). Beside the cannon lane (z > 2.2)
+props are welcome — like the concept's crates, flower boxes, planters at the screen edges — but must stay below
+y = 1.3 so they never hide the tower. Decorations still have no colliders (falling products may visually clip
+through them — acceptable, keep props near the table low).

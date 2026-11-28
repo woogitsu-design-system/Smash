@@ -40,9 +40,6 @@ def strawberry(s, cx, cy, r, rot=0.0, pbr=None):
     for sx, sy in seeds:
         px, py = xf([(sx, sy)], cx, cy, r, rot)[0]
         s.ell(px, py, r * 0.055, r * 0.085, "#ffe07a", rot=rot)
-    for a in (-70, -35, 0, 35, 70):
-        leaf(s, *xf([(0, -0.74)], cx, cy, r, rot)[0], r * 0.62, r * 0.2, rot + a - 90 + 180 * 0 + (180 if False else 0)
-             , "#3fa536", vein=False)
     for a in (-60, -20, 20, 60):
         px, py = xf([(0, -0.74)], cx, cy, r, rot)[0]
         leaf(s, px, py, r * 0.55, r * 0.2, rot + 90 + a * 1.2, "#4fbf40", vein=False)

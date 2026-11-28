@@ -41,7 +41,7 @@ static func font(weight: int = 800) -> Font:
 	var fv := FontVariation.new()
 	if ResourceLoader.exists(FONT_PATH):
 		fv.base_font = load(FONT_PATH)
-	fv.variation_opentype = {"wght": weight}
+	fv.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
 	# Baloo 2 carries tall Indic line metrics; tighten so text sits centred in pills.
 	fv.spacing_top = -6
 	fv.spacing_bottom = -10
@@ -198,7 +198,7 @@ static func spacer(min_size: Vector2 = Vector2.ZERO, expand: bool = true) -> Con
 static func full_rect(c: Control) -> void:
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-## Coin pill used on the map / workshop top bar.
+## Shared theme: the saved resource when present, otherwise built in code.
 static func load_theme() -> Theme:
 	if ResourceLoader.exists(THEME_PATH):
 		return load(THEME_PATH)
