@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/decal_shadow.gdshader" id="1_563tj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_563tj")
+shader_parameter/shadow_color = Color(0.23, 0.1, 0.05, 1)

@@ -1,12 +1,55 @@
-# Environment agent — handover (stopped early on the lead's STOP request)
+# Environment agent — status
 
-**Status: pipeline and prop library exist; NO world scene has been generated yet.**
-`scenes/world/boardwalk/Boardwalk.tscn` does **not** exist, so there is no screenshot, no headless test, and no
-draw-call measurement. Nothing below has been rendered in Godot. Gameplay must keep its fallback for a missing
-environment scene until the next agent finishes step 1 of the TODO.
+**Status: Boardwalk world is built, rendered, contract-tested and shows up in the real game.**
+Last update: step 4 "light AO bake, final placement, final screenshots" (see log at the bottom). Nothing is in progress.
 
-## What is done (files, all inside environment-owned paths)
+## What exists
+- `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
+  shader, filmic tonemap, depth fog/haze, saturation 1.2), `Sun` (the only light, 2-split shadows, 17 m), `Deck`
+  (`StaticBody3D`, box 60 x 2 x 60, top y = 0, layer 1 — the only physics body) and `Scenery/*` (15 mesh instances).
+  No camera, no platform, no cannon.
+- `scenes/world/boardwalk/BoardwalkPreview.tscn` — Boardwalk + contract camera (0, 2.25, 6.6) -> (0, 1.85, 0), FOV 46,
+  dummy table/tower/cannon. Screenshots only.
+- `assets/environment/boardwalk/**`, `assets/environment/shared/**` — baked `ArrayMesh` `.res`, materials, textures (generated).
+- `tools/environment/gen_boardwalk.py` — **the layout**. Edit positions here, never in the `.tscn`.
+- `tests/environment/test_boardwalk.gd` — CI-style contract test (PASS/FAIL lines, `quit(1)`/`quit(0)`, headless).
+- `tools/environment/measure.gd` — draw-call / primitive measurement (needs a rendering context).
 
+Scene content: plank deck (planks along X), railing across the back (z = -6.95) and down the right side (x = 2.6) with a
+life ring, rope wrap and rope coil; pink/white striped ice-cream stall on the left with a giant soft-serve cone, candy
+jars, chalkboard (drawn cone, no text) and bunting; hydrangea planter, crates, fruit crate, purple star-flower planter and
+barrel at the sides; two palms + broad-leaf plant top-left; two runs of string lights with warm bulbs + additive halos;
+an invisible shadow-only palm crown that dapples the foreground deck; ocean shader; island + pink ferris wheel
+(10 coloured gondolas, rotating via `scripts/world/ferris_wheel.gd`) and a sailboat on the right; 8 mesh clouds; hill ring.
+
+## How to rebuild / check
+```
+tools/environment/build.sh boardwalk     # gen_textures + gen_boardwalk + Godot builder (render mode) + copy back (~15 s)
+tools/sandbox.sh environment shot res://scenes/world/boardwalk/BoardwalkPreview.tscn \
+    /home/user/Snack-smash/docs/screenshots/environment/preview.png 40 540x960
+tools/sandbox.sh environment run -s res://tests/environment/test_boardwalk.gd
+tools/sandbox.sh environment render --resolution 540x960 --quit-after 400 -s res://tools/environment/measure.gd -- \
+    res://scenes/world/boardwalk/Boardwalk.tscn
+```
+The builder **must run with a rendering context** (`sandbox.sh ... render`, already wired into `build.sh`): the headless
+dummy RenderingServer silently drops MultiMesh buffers (first build had invisible bulbs/flowers and black gondolas).
+For the same reason the builder stores every MultiMesh's instance transforms as node metadata `instance_transforms`,
+which the headless test reads.
+
+## Measurements (540x960, Mobile renderer, lavapipe)
+- Contract camera, `Boardwalk.tscn` alone: **19 draw calls, 19 objects**, 240 k primitives per frame as reported by
+  `RenderingServer.get_rendering_info` (scene total 113 k triangles: props 43 k, foliage 18 k, clouds 12 k, wheel 11 k, deck 7 k).
+- Test output: all 19 checks PASS (`RESULT PASS (0 failed)`), 15 visible mesh instances, 109 202 triangles.
+
+## Layout rules that matter (lane v2, CONTRACTS section 8)
+Visible half-width at depth d is only 0.239*d on 9:16 (0.318*d on 3:4), and a typical tower hides the middle ~60 % of
+the screen, so scenery reads only in the outer ~17-20 % strips and above the tower. The stall is placed so that strip shows
+the cone, chalkboard, jars and awning; the wheel/island/sailboat sit on the right. Foreground props beside the cannon
+lane (pots/crates at z ~ 2.8, |x| >= 0.9) are slivers on phones and fully visible on tablets — that is what the lane
+allows. The test checks triangles (not AABBs) against both lane boxes and the y <= 1.3 foreground rule; the shadow-only
+leaf crown is excluded on purpose (it is invisible and has no collider).
+
+## Toolkit (unchanged from the first agent, now exercised)
 | File | State |
 |---|---|
 | `tools/environment/meshkit.py` | Done, smoke-tested in Python. numpy-only mesh toolkit: `rbox` (smooth-chamfered box), `lathe`, `cyl`, `sphere`, `torus`, `tube`, `surface` (param grid), `poly`, `prism`, `blob`, `catenary`, `helix`, vertex-colour helpers (`paint`, `grad_y`, `shade`, `wood`, `emit`, `sway`), `bake_ao` (voxel AO baked into vertex colours), `World` (buckets → one mesh/draw call each, MultiMesh entries, `export()` → `.bin` + `manifest.json`). |
@@ -19,74 +62,25 @@ environment scene until the next agent finishes step 1 of the TODO.
 | `scripts/world/ferris_wheel.gd`, `bob.gd`, `orbit.gd` | Written, pass `--check-only`. Wheel spins on local Z, gondola MultiMesh instances are re-placed upright each frame. |
 | `tools/environment/_build/` | Intermediate output, git-ignored by its own `.gitignore`. |
 
-Checks actually run: `tools/sandbox.sh environment import` succeeds (the only errors are the missing
-`scenes/boot/Bootstrap.tscn`, owned by ui); the four GDScript files above pass `godot --check-only`.
 
-## Not done
-- `tools/environment/gen_boardwalk.py` (the layout script) — not in the repo. Layout plan is below.
-- `Boardwalk.tscn`, `BoardwalkPreview.tscn`, `assets/environment/**` — not generated.
-- `tests/environment/test_boardwalk.gd` — not written.
-- Harbor and Alpine — not started.
-- `docs/ASSET_LICENSES.md` — no entry needed so far: no external assets, everything is procedural.
+## Screenshots (`docs/screenshots/environment/`)
+- `preview_07.png` — contract camera, 540x960, dummy tower (final).
+- `preview_07_tablet_768x1024.png`, `preview_07_tall_540x1170.png` — same scene on 3:4 and 19.5:9.
+- `game_07.png` — the real `Gameplay.tscn` (level 1) with the Boardwalk instanced by gameplay.
+- `preview_01.png` — first run of the pipeline, for comparison (MultiMesh bug visible: black gondolas, no bulbs).
 
-## How to regenerate (once a `gen_<world>.py` exists)
-```
-tools/environment/build.sh boardwalk            # gen_textures + gen_boardwalk + builder + copy back
-tools/sandbox.sh environment shot res://scenes/world/boardwalk/BoardwalkPreview.tscn \
-    /home/user/Snack-smash/docs/screenshots/environment/preview.png 90 540x960
-```
-A generator builds a `Kit('<world>')`, places props with `K.put(prop, pos, ry)`, merges and AO-bakes the
-`props`/`deck` buckets, calls `K.finish_instances()`, fills `W.extra` (`env`, `sky`, `sun`, `deck`, `ocean`,
-`cloud`, `nodes`) and calls `W.export(tools/environment/_build/<world>)`. Bucket meta understood by the builder:
-`material` (`vcol|wind|glass|decal|halo|ocean|cloud`), `shadow`, `shadow_only`, `parent` (node path), `no_uv`,
-`cull_margin`, `pos`, `rot`.
-
-## Key composition constraint (read before placing anything)
-With the contract camera (0, 2.25, 6.6) → (0, 1.85, 0), FOV 46° vertical, the visible half-width at distance `d`
-is `0.239·d` on 9:16, `0.196·d` on 19.5:9 and `0.318·d` on 3:4. The play lane (|x| < 2.3, z ∈ [−2.5, 5.5]) therefore
-covers **everything visible in the foreground on phones**; side props only appear at z < −3. So the concept's
-foreground crates/flowers cannot exist under the contract, and all scenery has to sit behind z = −2.6:
-left 16–30 % of the screen = stall, right 16–30 % = railing/sea/wheel. The horizon lands at ≈ 43 % from the top,
-the deck at z = −3.5 at ≈ 69 %.
-
-## Planned boardwalk layout (not yet built)
-- Deck: planks along X, main rect x ∈ [−9, 2.7], z ∈ [−6.6, 8.2]; rear-left extension x ∈ [−9, 0.3],
-  z ∈ [−13, −6.6]. Sea level y = −1.1. Deck collider 60 × 2 × 60, top at y = 0, layer 1.
-- Railings: along x = 2.6 (front → z = −6.5), across z = −6.5 (x 2.6 → 0.4), along x = 0.4 back to z = −13.
-  Life ring on the back railing at (1.95, 0.56, −6.4); rope wrap on the corner post, rope coil nearby.
-- Ice-cream stall 2.6 × 1.6 at (−2.25, 0, −4.35), yaw 28°, soft-serve topper 1.55 m, two candy jars and a
-  chalkboard on the counter, second chalkboard on the deck at its right-front corner, bunting under the counter,
-  hydrangea planters, a broad-leaf plant.
-- Snack stall (teal base, yellow/white awning, donut topper) at (−1.6, 0, −10.2), yaw 12°; barrel, lemon crate.
-- Right-back cluster: crate + fruit crates at (2.15, −3.25) and (1.55, −3.0), purple star-flower planter at
-  (2.0, −4.4), pot at (1.35, −5.9).
-- Tablet-only strip beside the lane at x ≈ −2.8, z ∈ [−1.6, 1.2] (hidden on phones).
-- Palms at (−3.2, −5.9) h 6.3 and (−6.2, −3.8) h 5.2; a shadow-only palm crown at (−4.1, 5.6) to dapple the
-  foreground deck (keep its leaves at x < −2.35).
-- String lights from a pole at (−3.35, 5.3, −3.0) down to the snack stall roof and off to the left.
-- Far: island r 7.5 at (11.5, −44) with the ferris wheel (R = 5, 10 gondolas, yaw 32°) at (10.5, 8.4, −44);
-  sailboat at (4.6, −27) yaw −60°; pale hill rings at R 300–330; seven mesh clouds at z −190…−300.
-- Sun travel direction (0.55, −0.70, −0.42), warm (#FFF1D6), energy ≈ 1.7, 2 splits, shadow distance ≈ 17 m.
-  Filmic tonemap, sky ambient, depth fog 30 → 520 m, saturation ≈ 1.12, no glow (halo sprites on bulbs instead).
-
-## Ordered TODO
-**Boardwalk (do first, to full quality)**
-1. Write `tools/environment/gen_boardwalk.py` from the layout above; run `tools/environment/build.sh boardwalk`;
-   fix whatever the first real run of `build_world.gd` and the shaders turns up.
-2. Screenshot the preview at 540x960 and compare side by side with `design/01_CONCEPT_ART/01_boardwalk_gameplay.png`.
-   Expect several rounds on: deck colour/grain strength, AO strength (`bake_ao`), sun/ambient balance, stall
-   proportions, awning scallops, soft-serve swirl, palm fronds, ocean colours, cloud shading, wheel size.
-3. Check triangle winding everywhere (`fix_winding` assumes Godot's clockwise front faces — unverified), the
-   sRGB→linear vertex colour conversion, and that `uv2.y` emission is not confused with sway in the wind material.
-4. Write `tests/environment/test_boardwalk.gd` (extends `SceneTree`, prints `PASS`/`FAIL`, `quit(1)` on failure,
-   no rendering): one `DirectionalLight3D` with shadows, one `WorldEnvironment`, no `Camera3D`, exactly one
-   physics body (deck, top at y = 0, layer 1), and a **vertex-level** check that no geometry lies inside the
-   lane for y > 0.02 (bucket AABBs span the lane, so an AABB test would fail).
-5. Render 1080x1920, 540x1170, 768x1024 and cameras ±0.5 m / ±3° FOV; save finals in
-   `docs/screenshots/environment/`.
-6. Measure draw calls and primitives with `RenderingServer.get_rendering_info` in a render run. The design target
-   is ~20–25 mesh instances per world (each bucket is one draw call; shadow passes add to that).
-7. Try the Compatibility renderer once (`--rendering-method gl_compatibility`) and note any differences.
+## Known gaps / next
+- `bake_ao` runs on the `props` bucket only, at a light setting (strength 0.28, floor 0.74; 0.6/0.5 looked muddy).
+  Deck and foliage are not AO-baked (deck vertices are too sparse); contact shadows there are decal quads.
+  `AO=0 tools/environment/build.sh boardwalk` skips the bake.
+- Looked at 540x960, 540x1170 and 768x1024 with the contract camera, plus gameplay's own (narrower) level-1 camera.
+  Not rendered: 1080x1920 and the systematic camera +-0.5 m / +-3 deg sweep. On a raw 19.5:9 crop of the contract
+  camera the cone is half off-screen (gameplay widens the FOV on tall screens, see `scripts/gameplay/camera_rig.gd`).
+- Compatibility renderer not tried.
+- Concept details still missing: second (yellow/teal) stall, more clouds near the horizon, sea sparkle tuning, hills are
+  barely visible, no seagulls; the stall's left half is off-screen on phones by design.
+- Textures are uncompressed `ImageTexture` `.res` (grain 512 L8, noise 256 RGB) rather than VRAM-compressed imports.
+- Harbor and Alpine worlds: not started.
 
 **Harbor (concept 02)** — new `gen_harbor.py` reusing `plank_deck`, `railing`, `stall`, `awning`, `bunting`,
 `crate`, `fruit_crate`, `barrel`, `life_ring`, `rope_*`, `sailboat`, `island`, `cloud`. New props needed: fish
@@ -100,11 +94,12 @@ meadows. Reuse `pine`, `lamp_post`, `railing` + `flower_planter`, `plank_deck`, 
 
 **Each world also needs** its own Preview scene, test, screenshots and a line in this file.
 
-## Known risks in the unrun code
-- `build_world.gd`: `Environment.fog_mode`/depth-fog properties, `adjustment_*` and tonemap enum values are
-  written from memory for 4.6 and unverified.
-- The grain and noise textures are saved as uncompressed mip-mapped `ImageTexture` `.res` (≈ 350 KB + 260 KB),
-  not VRAM-compressed — small, but it deviates from contract §6; switch to imported PNGs if the lead prefers.
-- `props.py`: `chalkboard` frame side beams and the `stall` awning arms are likely mis-positioned; `lamp_post`
-  returns a `bulbs_halo` list that `Kit.put` does not handle yet.
-- `bake_ao` is uncalibrated; strength and floor values are guesses.
+
+## Log
+1. Wrote `gen_boardwalk.py`; first full pipeline run worked (no shader/builder errors). `preview_01.png`.
+2. Builder switched to render mode (MultiMesh buffers); stall/cone/dapple placement; colours. The real game shows the world
+   (intermediate screenshots removed).
+3. Lane-v2-compliant prop positions, railing height 0.94 (foreground rule), warm ambient, contract test, draw calls.
+4. Light AO bake on props, stronger stall pink, warm bulbs + brighter halos, string lights now end on a pole at the
+   pier corner, cone/wheel/island nudged toward the centre so they survive gameplay's narrower FOV. Test re-run: PASS.
+   `preview_07*.png`, `game_07.png`.

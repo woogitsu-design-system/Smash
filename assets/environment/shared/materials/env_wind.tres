@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_wind.gdshader" id="1_0krfa"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/textures/grain.res" id="2_61v13"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0krfa")
+shader_parameter/grain_tex = ExtResource("2_61v13")
+shader_parameter/grain_amount = 1.0
+shader_parameter/specular_amount = 0.5
+shader_parameter/emission_gain = 1.0
+shader_parameter/wind_speed = 1.3
+shader_parameter/wind_dir = Vector2(0.8, 0.6)
+shader_parameter/translucency = 0.12

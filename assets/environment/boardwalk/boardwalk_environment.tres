@@ -1,0 +1,39 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/sky.gdshader" id="1_dnm6x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5csuy"]
+shader = ExtResource("1_dnm6x")
+shader_parameter/zenith_color = Color(0.08627451, 0.40784314, 0.8784314, 1)
+shader_parameter/mid_color = Color(0.23921569, 0.60784316, 0.9607843, 1)
+shader_parameter/horizon_color = Color(0.7490196, 0.9019608, 0.9843137, 1)
+shader_parameter/ground_color = Color(0.3529412, 0.6509804, 0.84705883, 1)
+shader_parameter/sun_color = Color(1, 0.9490196, 0.8, 1)
+shader_parameter/sun_size = 0.035
+shader_parameter/sun_glow = 0.35
+shader_parameter/energy = 1.0
+
+[sub_resource type="Sky" id="Sky_4jcbu"]
+sky_material = SubResource("ShaderMaterial_5csuy")
+process_mode = 1
+radiance_size = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_4jcbu")
+ambient_light_source = 3
+ambient_light_color = Color(0.9647059, 0.90588236, 0.85490197, 1)
+ambient_light_sky_contribution = 0.4
+reflected_light_source = 2
+tonemap_mode = 2
+tonemap_white = 5.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7490196, 0.8901961, 0.98039216, 1)
+fog_density = 0.75
+fog_sky_affect = 0.0
+fog_depth_begin = 30.0
+fog_depth_end = 520.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.2
