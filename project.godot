@@ -9,6 +9,7 @@ config/description="Toy-diorama physics puzzle: knock snack towers off a boardwa
 run/main_scene="res://scenes/boot/Bootstrap.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 config/quit_on_go_back=false
+config/icon="res://assets/ui/app_icon/icon_512.png"
 config/auto_accept_quit=true
 
 [autoload]
