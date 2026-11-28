@@ -41,10 +41,10 @@ W.add('props', P.rope_coil(), (2.2, 0, -6.2))
 
 # ------------------------------------------------------------------ ice-cream stall (left)
 ST = (-2.45, 0, -4.3); SY = 24.0
-K.put(P.stall(), ST, SY)
+K.put(P.stall(c_base='#F27FA8', c_panel='#F9A9C4'), ST, SY)
 def on_stall(local):
     return tuple(P._xf_pt(local, ST, SY, 1.0))
-W.add('props', P.soft_serve(1.75, c_a='#FF7FB0', c_b='#FFF3E6'), on_stall((0.2, 2.66, 0.05)), SY)
+W.add('props', P.soft_serve(1.75, c_a='#FF7FB0', c_b='#FFF3E6'), on_stall((0.42, 2.66, 0.05)), SY)
 K.put(P.candy_jar(), on_stall((0.42, 1.05, 0.62)), SY)
 K.put(P.candy_jar(candies=('#F45F7A', '#7FD67A', '#FFD34F')), on_stall((0.74, 1.05, 0.6)), SY + 30)
 K.put(P.chalkboard(), on_stall((-0.12, 1.05, 0.58)), SY)
@@ -80,13 +80,14 @@ W.add('shadow_leaves', cr['w'], (-2.1, 0.0, 4.5), 0)
 # pole + lights from top-left towards the stall roof and off to the right
 POLE = (-4.4, 0, -2.2)
 W.add('props', cyl(0.05, 5.4, 8, 0.01, c=col('#F4EFE4', 0.5)), POLE)
-K.put(P.string_lights((POLE[0], 5.3, POLE[2]), (0.6, 4.7, -7.4), sag=0.9, n=9, bulb_scale=0.14, colors=('#FFD27A',)))
-K.put(P.string_lights((POLE[0], 5.3, POLE[2]), (-7.5, 4.9, -5.5), sag=0.6, n=6, bulb_scale=0.14, colors=('#FFD27A',)))
-W.add('props', cyl(0.05, 4.8, 8, 0.01, c=col('#F4EFE4', 0.5)), (0.6, 0, -7.4))
+K.put(P.string_lights((POLE[0], 5.3, POLE[2]), (RX, 4.25, RZ), sag=1.0, n=11, bulb_scale=0.14, colors=('#FFC04A',)))
+K.put(P.string_lights((POLE[0], 5.3, POLE[2]), (-7.5, 4.9, -5.5), sag=0.6, n=6, bulb_scale=0.14, colors=('#FFC04A',)))
+W.add('props', cyl(0.045, 3.2, 8, 0.01, c=col('#F4EFE4', 0.5)), (RX, 1.1, RZ))
+W.add('props', sphere(0.08, 10, 6, c=col(P.GOLD, 0.35)), (RX, 4.33, RZ))
 
 seed(41)
 # ------------------------------------------------------------------ far: island + ferris wheel + sailboat + hills
-ISL = (11.5, SEA_Y, -44.0)
+ISL = (10.6, SEA_Y, -44.0)
 W.add('far', P.island(7.5, 2.8, grass=('#2F7D3A', '#4FA24A')), ISL)
 WR = 5.0
 wheel, support, gond = P.ferris_wheel(WR, 10)
@@ -96,8 +97,8 @@ GC = ['#F2C230', '#E5463E', '#3F8FE0', '#F2C230', '#E5463E', '#3F8FE0', '#F58FB3
 W.add_multimesh('gondolas', gond, [((WR * math.cos(i * math.tau / 10), WR * math.sin(i * math.tau / 10), 0.0), 0.0, 1.0) for i in range(10)],
                 GC, material='vcol', shadow=False, parent='Scenery/FerrisWheel',
                 custom_aabb=[-WR - 1, -WR - 2, -1.2, 2 * WR + 2, 2 * WR + 3, 2.4])
-WHEEL_POS = [10.4, SEA_Y + 2.6 + WR + 1.9, -44.0]
-W.add('far', P.sailboat(3.4), (4.8, SEA_Y, -27.0), -60)
+WHEEL_POS = [9.5, SEA_Y + 2.6 + WR + 1.9, -44.0]
+W.add('far', P.sailboat(3.4), (4.3, SEA_Y, -27.0), -60)
 W.add('far', P.hills_ring(R=310.0, a0=200, a1=340, h=20.0, y0=SEA_Y - 1))
 
 # ------------------------------------------------------------------ ocean
@@ -115,6 +116,12 @@ for (x, y, z, w, h) in [(-70, 34, -240, 60, 15), (60, 58, -260, 70, 17), (130, 2
     W.add('clouds', P.cloud(w, h, h * 1.1, 7), (x, y, z))
 
 K.finish_instances()
+# baked vertex AO on the near props (contact darkening, worn edges); AO=0 skips it for quick layout iterations
+if os.environ.get('AO', '1') != '0':
+    props_m = Mesh.merge(W.buckets['props'])
+    bake_ao([props_m], occluders=[Mesh.merge(W.buckets['deck']), Mesh.merge(W.buckets['foliage'])],
+            cell=0.06, radius=3, strength=0.28, edge=0.06, floor=0.74)
+    W.buckets['props'] = [props_m]
 for b in list(W.buckets.keys()):
     if W.buckets[b]:
         m = Mesh.merge(W.buckets[b]).fix_winding()

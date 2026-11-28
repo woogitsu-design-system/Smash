@@ -5,7 +5,8 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var scene: Node = (load(args[0]) as PackedScene).instantiate()
 	root.add_child(scene)
-	if root.get_viewport().get_camera_3d() == null:   # world scenes have no camera: add the contract camera
+	await process_frame
+	if scene.find_children("*", "Camera3D", true, false).is_empty():   # world scenes have no camera: add the contract one
 		var cam := Camera3D.new()
 		cam.fov = 46.0
 		cam.far = 1200.0

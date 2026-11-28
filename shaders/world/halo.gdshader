@@ -1,7 +1,7 @@
 shader_type spatial;
 // Additive camera-facing glow sprite for bulbs / lanterns (MultiMesh of quads). Works on Mobile + Compatibility.
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
-uniform float intensity = 0.6;
+uniform float intensity = 0.95;
 uniform float pulse = 0.08;
 varying float v_phase;
 
