@@ -395,12 +395,22 @@ def tube(path, r, seg=6, c=None, caps=True, closed=False):
     return m
 
 
-def surface(P, c=None, double=False, back_mul=0.8, flip=False):
-    """P: (nu, nv, 3) grid of points -> smooth surface. Normal = dPu x dPv (flip to invert)."""
+def surface(P, c=None, double=False, back_mul=0.8, flip=False, hint=None, outward_from=None):
+    """P: (nu, nv, 3) grid of points -> smooth surface. Normal = dPu x dPv (flip to invert);
+    hint = direction the surface should face on average, outward_from = point the normals point away from."""
     P = np.asarray(P, dtype=np.float64)
     nu, nv = P.shape[:2]
     du = np.gradient(P, axis=0); dv = np.gradient(P, axis=1)
     n = _norm(np.cross(du, dv))
+    bad = np.linalg.norm(np.cross(du, dv), axis=-1) < 1e-10
+    if bad.any():
+        n[bad] = np.array([0, 1, 0])
+    if hint is not None and (n.reshape(-1, 3) @ np.asarray(hint, dtype=np.float64)).mean() < 0:
+        n = -n
+    if outward_from is not None:
+        o = np.asarray(outward_from, dtype=np.float64)
+        if np.einsum('ijk,ijk->ij', n, P - o).mean() < 0:
+            n = -n
     if flip:
         n = -n
     fs = []
