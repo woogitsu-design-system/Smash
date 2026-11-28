@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/peanut_tin_debris_0.res" id="1_mbss3"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/peanut_tin_debris_1.res" id="2_qhls2"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/peanut_tin_debris_2.res" id="3_arco0"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/peanut_tin_debris_3.res" id="4_tog2h"]
+
+[node name="PeanutTinDebris" type="Node3D" unique_id=555457071]
+
+[node name="Peanuts1" type="MeshInstance3D" parent="." unique_id=1950473120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06889278, 0.12000036, 0.054696728)
+mesh = ExtResource("1_mbss3")
+
+[node name="Peanuts2" type="MeshInstance3D" parent="." unique_id=1261423920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048892774, 0.05852277, 0.026779748)
+mesh = ExtResource("2_qhls2")
+
+[node name="Peanuts3" type="MeshInstance3D" parent="." unique_id=1047232544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010703963, -0.033530924, -0.05024101)
+mesh = ExtResource("3_arco0")
+
+[node name="Peanuts4" type="MeshInstance3D" parent="." unique_id=374661461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08391491, -0.08421097, -0.0014345974)
+mesh = ExtResource("4_tog2h")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/milk_carton.res" id="1_rqni8"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/milk_carton_damaged.res" id="2_kmvl8"]
+
+[node name="MilkCarton" type="Node3D" unique_id=228551117]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1894138390]
+mesh = ExtResource("1_rqni8")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=47338635]
+visible = false
+mesh = ExtResource("2_kmvl8")

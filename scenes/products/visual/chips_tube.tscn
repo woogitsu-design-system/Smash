@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube.res" id="1_d8b5t"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_damaged.res" id="2_ukey3"]
+
+[node name="ChipsTube" type="Node3D" unique_id=51001822]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1097643276]
+mesh = ExtResource("1_d8b5t")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=2002281390]
+visible = false
+mesh = ExtResource("2_ukey3")

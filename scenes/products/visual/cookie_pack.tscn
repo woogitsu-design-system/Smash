@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack.res" id="1_4wsfl"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cookie_pack_damaged.res" id="2_25sio"]
+
+[node name="CookiePack" type="Node3D" unique_id=653594012]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1001209775]
+mesh = ExtResource("1_4wsfl")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1094530700]
+visible = false
+mesh = ExtResource("2_25sio")

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_0.res" id="1_8i3pm"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_1.res" id="2_hfrlc"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_2.res" id="3_bnpta"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_3.res" id="4_xvomc"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_4.res" id="5_7pudj"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_5.res" id="6_i4f8q"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_6.res" id="7_wedx2"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/jam_blue_debris_7.res" id="8_k63qh"]
+
+[node name="JamBlueDebris" type="Node3D" unique_id=280426837]
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=1817044410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018271423, 0.118, -0.0010179295)
+mesh = ExtResource("1_8i3pm")
+
+[node name="Shard1" type="MeshInstance3D" parent="." unique_id=1857680870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053707734, -0.031, -0.08735909)
+mesh = ExtResource("2_hfrlc")
+
+[node name="Shard2" type="MeshInstance3D" parent="." unique_id=637564270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08732984, -0.031, 0.024059022)
+mesh = ExtResource("3_bnpta")
+
+[node name="Shard3" type="MeshInstance3D" parent="." unique_id=767951725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0020084924, -0.056888156, 0.08735909)
+mesh = ExtResource("4_xvomc")
+
+[node name="Shard4" type="MeshInstance3D" parent="." unique_id=911509614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08735909, -0.023974217, 0.03295634)
+mesh = ExtResource("5_7pudj")
+
+[node name="Shard5" type="MeshInstance3D" parent="." unique_id=1878147947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08732984, -0.031, -0.055643722)
+mesh = ExtResource("6_i4f8q")
+
+[node name="Jam1" type="MeshInstance3D" parent="." unique_id=21519078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017616106, -0.08716612, 0.02174106)
+mesh = ExtResource("7_wedx2")
+
+[node name="Jam2" type="MeshInstance3D" parent="." unique_id=1695265429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.061747916, 0.00044999667, -0.03322393)
+mesh = ExtResource("8_k63qh")

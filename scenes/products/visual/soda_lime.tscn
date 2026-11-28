@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_lime.res" id="1_lf6m8"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_lime_damaged.res" id="2_bhoqj"]
+
+[node name="SodaLime" type="Node3D" unique_id=1498894827]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1711616480]
+mesh = ExtResource("1_lf6m8")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=218180850]
+visible = false
+mesh = ExtResource("2_bhoqj")

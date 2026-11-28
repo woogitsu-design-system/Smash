@@ -93,6 +93,16 @@ def blob(r, seed, flat=0.55, uv=(0, 0), seg=10, rows=6):
     return m
 
 
+def fit(fn, limit, segs=(24, 22, 20, 18, 16, 14, 12, 10, 8)):
+    """Call fn(seg) with decreasing radial segment counts until the mesh fits the triangle budget."""
+    m = None
+    for seg in segs:
+        m = fn(seg)
+        if m.tris <= limit:
+            return m
+    return m
+
+
 def piece(name, mesh):
     """Debris piece: recentre the mesh on its AABB centre; returns (name, mesh, position)."""
     c = mesh.recenter()
@@ -113,17 +123,17 @@ def glass_streaks(s, W, y0, y1, col, a=0.5, xs=(0.3, 0.74), widths=(0.07, 0.03))
 def _cola_parts(seg=24, fillet=4, cap_seg=42):
     R = 0.145
     wr = _cola_parts.wrap
-    body = round_profile([(0, -0.31), (0.112, -0.31), (0.1435, -0.285), (0.1435, 0.035), (0.056, 0.185),
-                          (0.049, 0.262), (0.057, 0.266), (0.057, 0.282), (0.03, 0.284)],
-                         [0, 0, 0.03, 0.07, 0.05, 0.0, 0.004, 0.004, 0], fillet)
+    body = round_profile([(0, -0.31), (0.112, -0.31), (0.1435, -0.285), (0.1435, -0.02), (0.052, 0.12),
+                          (0.047, 0.258), (0.058, 0.262), (0.058, 0.282), (0.03, 0.284)],
+                         [0, 0, 0.03, 0.085, 0.075, 0.0, 0.004, 0.004, 0], fillet)
     glass = wr.lathe(body, seg, crease=60)
-    label = wr.lathe([(0.1425, -0.238), (0.145, -0.234), (0.145, -0.008), (0.1425, -0.004)], seg, crease=30)
+    label = wr.lathe([(0.1425, -0.25), (0.145, -0.246), (0.145, -0.056), (0.1425, -0.052)], seg, crease=30)
     red = SW.get("cap_red", "#dc2a20", (0.1, 0.3, 0.35))
 
     def flute(phi, r, y):
-        w = np.clip((0.298 - y) / 0.03, 0, 1) if r > 0.05 else 0.0
+        w = np.clip((0.296 - y) / 0.03, 0, 1) if r > 0.055 else 0.0
         return 1 + 0.05 * w * np.cos(21 * phi)
-    cap = lathe([(0.054, 0.266), (0.0655, 0.2665), (0.063, 0.292), (0.057, 0.305), (0.046, 0.31), (0, 0.31)], cap_seg,
+    cap = lathe([(0.054, 0.258), (0.0715, 0.2585), (0.069, 0.29), (0.062, 0.305), (0.05, 0.31), (0, 0.31)], cap_seg,
                 SW.sheet.name, flat_uv=red, rmod=flute, crease=65)
     return glass, label, cap
 
@@ -133,19 +143,21 @@ def _paint_cola():
     _cola_parts.wrap = wr
     s, W, H = wr.s, wr.W, wr.WH
     py = wr.py
-    # cola through dark glass
-    s.grad_v(0, py(0.19), W, H, "#4a1a0c", "#2a0d06")
-    glass_streaks(s, W, py(0.17), py(-0.27), "#a8491f", 0.55)
-    glass_streaks(s, W, py(0.17), py(-0.27), "#ffd9a8", 0.35, xs=(0.285,), widths=(0.022,))
-    # empty neck: amber glass
-    s.grad_v(0, 0, W, py(0.19), "#c9812e", "#a55a1c")
-    glass_streaks(s, W, 0, py(0.2), "#ffd591", 0.6)
-    s.rect_(0, py(0.19) - 1.5, W, py(0.19) + 2, "#7a3414")
-    s.rect_(0, py(0.19) + 2, W, py(0.19) + 4, "#d8a05a", a=0.5)
+    # cola through dark glass: almost black with warm caramel light on the edges
+    lvl = 0.165
+    s.grad_v(0, py(lvl), W, H, "#3a1309", "#170604")
+    glass_streaks(s, W, py(lvl - 0.03), py(-0.27), "#8a3a16", 0.5)
+    glass_streaks(s, W, py(lvl - 0.03), py(-0.27), "#ffd9a8", 0.4, xs=(0.285,), widths=(0.022,))
+    glass_streaks(s, W, py(lvl - 0.03), py(-0.27), "#6a2a10", 0.45, xs=(0.92,), widths=(0.05,))
+    # empty neck: clear glass (opaque fake, cool grey-blue with bright streaks)
+    s.grad_v(0, 0, W, py(lvl), "#dcebef", "#a9c3cc")
+    glass_streaks(s, W, 0, py(lvl + 0.01), "#ffffff", 0.75)
+    s.rect_(0, py(lvl) - 2.5, W, py(lvl) + 1.5, "#7a3a1a")        # foam line at the liquid level
+    s.rect_(0, py(lvl) - 4.5, W, py(lvl) - 2.5, "#f0d2a8", a=0.8)
     # thick glass at the base
-    s.grad_v(0, py(-0.275), W, H, "#3a150a", "#7a3a18")
+    s.grad_v(0, py(-0.278), W, H, "#2a0e07", "#6a3216")
     # ---- label ----
-    y0, y1 = py(-0.006), py(-0.236)
+    y0, y1 = py(-0.054), py(-0.248)
     lh = y1 - y0
     red, red_d, cream = "#e23a2c", "#b92318", "#fbe9c6"
     s.rect_(0, y0, W, y1, red, (0.0, 0.42, 0.0))
@@ -178,13 +190,17 @@ def cola_glass():
     glass.set_mat("main")
     intact = glass + label + cap
     # debris: shards with the label on them + neck/cap + cola puddle blobs
-    g2, l2, c2 = _cola_parts(seg=16, fillet=2, cap_seg=14)
+    g2, l2, c2 = _cola_parts(seg=12, fillet=2, cap_seg=12)
     upper = g2.P[:, :, 1].mean(axis=1) > 0.06
-    neck = g2.select(upper) + c2
+
+    def neck_fn(seg):
+        g, _, c = _cola_parts(seg=seg, fillet=2, cap_seg=seg)
+        return g.select(g.P[:, :, 1].mean(axis=1) > 0.06) + c
+    neck = fit(neck_fn, 290, (12, 10, 8))
     shell = g2.select(~upper) + l2
     seeds = [(0.6, -0.2), (2.2, -0.05), (3.6, -0.22), (5.0, -0.08), (4.2, -0.3)]
     shards = ml.shell_pieces(shell, seeds, 0.008)
-    cola = SW.get("cola_liquid", "#3a1408", GLASS)
+    cola = SW.get("cola_liquid", "#2a0e06", GLASS)
     deb = [piece("Neck", neck)]
     deb += [piece(f"Shard{i + 1}", sh) for i, sh in enumerate(shards)]
     deb.append(piece("Splash1", blob(0.075, 11, 0.4, cola).translate(0.04, -0.2, 0.03)))
@@ -256,10 +272,8 @@ def _paint_orange_bottle():
 
 @product("orange_bottle")
 def orange_bottle():
-    body, cap = _orange_bottle_parts()
-    intact = body + cap
-    b2, c2 = _orange_bottle_parts(fine=True)
-    dm = b2 + c2
+    intact = fit(lambda sg: merge(_orange_bottle_parts(seg=sg, fillet=3, cap_seg=sg)), 1950)
+    dm = fit(lambda sg: merge(_orange_bottle_parts(seg=sg, fillet=2, cap_seg=sg, fine=True)), 1950)
     dent(dm, (0.13, -0.06, 0.07), 0.2, 0.06)
     dent(dm, (-0.1, 0.07, 0.11), 0.15, 0.04)
     dent(dm, (-0.05, -0.2, -0.14), 0.16, 0.035)
@@ -392,7 +406,7 @@ def _can_product(pid):
     def build():
         wr = PRODUCTS[pid].wrap
         intact = merge(_can_parts(wr))
-        dm = merge(_can_parts(wr, fine=True))
+        dm = fit(lambda sg: merge(_can_parts(wr, seg=sg, fine=True)), 1950)
         seed = sum(map(ord, pid))
         dent(dm, (0.12, 0.03, 0.1), 0.17, 0.055)
         dent(dm, (-0.13, -0.09, 0.05), 0.14, 0.04)
@@ -486,7 +500,7 @@ def _paint_jar(pid):
     s, W, H = wr.s, wr.W, wr.WH
     py = wr.py
     jam, dark, light = st["jam"], st["dark"], st["light"]
-    s.grad_v(0, 0, W, H, mix(jam, light, 0.25), mix(jam, dark, 0.55))
+    s.grad_v(0, 0, W, H, mix(jam, light, 0.1), mix(jam, dark, 0.6))
     if st["fruit"] == "balls":
         # candied orange spheres packed in the jar
         rng = np.random.default_rng(9)
@@ -553,9 +567,9 @@ def _candied(s, x, y, r, rng):
 def _jar_product(pid):
     def build():
         st = JAR_STYLES[pid]
-        intact = merge(_jar_parts(pid))
+        intact = fit(lambda sg: merge(_jar_parts(pid, seg=sg, fillet=3, cloth_seg=sg + 4)), 1950, (22, 20, 18, 16))
         R, hh = _jar_geo(pid)
-        low = _jar_parts(pid, seg=16, fillet=2, cloth_seg=16, string=False)
+        low = _jar_parts(pid, seg=16, fillet=2, cloth_seg=14, string=False)
         lid = low[1] + low[2]
         seeds = [(0.4, -hh * 0.5), (2.0, 0.0), (3.14, -hh * 0.6), (4.4, 0.02), (5.5, -hh * 0.4)]
         if hh > 0.2:
@@ -610,12 +624,12 @@ def _paint_chips():
     PRODUCTS["chips_tube"].wrap = wr
     s, W, H = wr.s, wr.W, wr.WH
     py = wr.py
-    s.grad_v(0, 0, W, H, "#ff9a22", "#ec6a0e")
+    s.grad_v(0, 0, W, H, "#fb8c1c", "#e9650c")
     cx = W / 2
     # darker rounded panel behind the chips
-    s.soft(lambda m: m.ell(cx, H * 0.5, W * 0.36, H * 0.34), 10, "#ffb53a", 0.55)
+    s.soft(lambda m: m.ell(cx, H * 0.5, W * 0.36, H * 0.34), 10, "#ffa42e", 0.35)
     for (oy, rot, sc) in ((0.28, -14, 1.0), (0.0, 8, 1.05), (-0.27, -10, 0.98)):
-        art.chip(s, cx + (4 if rot > 0 else -3), H * (0.5 + oy * 0.62), W * 0.31 * sc, H * 0.105 * sc, rot)
+        art.chip(s, cx + (4 if rot > 0 else -3), H * (0.5 + oy * 0.6), W * 0.275 * sc, H * 0.095 * sc, rot)
     # side decoration: little chips + dots, tiles over the seam
     for dx in (0, W):
         art.chip(s, dx, H * 0.3, W * 0.1, H * 0.036, 25)
@@ -636,12 +650,10 @@ def _paint_chips():
     x0, y0, n = 0, wr.WH, 96
     s.rect_(x0, y0, x0 + n, y0 + n, "#f6ecd8", PLASTIC)
     c = (x0 + n / 2, y0 + n / 2)
-    s.ell(*c, 40, col="#e9dcc0", pbr=PLASTIC)
-    s.ell(*c, 36, col="#d5dbe5", pbr=METAL)
-    for i in range(12):
-        a0 = i * 30
-        s.poly([c] + ellipse_pts(c[0], c[1], 36, 36, 0, 4, a0, a0 + 15), "#eef2f7", a=0.7)
-    s.ell(*c, 9, col="#c2c9d6", pbr=METAL)
+    s.ell(*c, 41, col="#e6d6b6", pbr=PLASTIC)
+    s.ell(*c, 38, col="#fbf3e2", pbr=PLASTIC)
+    s.ring(c[0], c[1], 27, 2.2, "#eadcc0", PLASTIC)
+    s.ell(*c, 7, col="#eadcc0", pbr=PLASTIC)
 
 
 def chip_mesh(rx=0.062, rz=0.043, bend=0.02, nr=4, na=12):
@@ -664,16 +676,17 @@ def chip_mesh(rx=0.062, rz=0.043, bend=0.02, nr=4, na=12):
 @product("chips_tube")
 def chips_tube():
     intact = merge(_chips_parts())
-    parts, _ = _chips_parts(fine=True, lid_on=False)
-    dm = merge(parts)
+    def dm_fn(sg):
+        m = merge(_chips_parts(seg=sg, fine=True, lid_on=False)[0])
+        for (x, z, ry, rx_) in ((0.0, 0.01, 20, 62), (0.03, -0.02, 110, 70), (-0.04, 0.0, 200, 55)):
+            m = m + chip_mesh().rotate("x", rx_).rotate("y", ry).translate(x, 0.218, z)
+        return m
+    dm = fit(dm_fn, 1950)
     dent(dm, (0.12, 0.02, 0.1), 0.2, 0.045)
     dent(dm, (-0.14, -0.12, 0.03), 0.16, 0.035)
     crumple(dm, 31, 0.007, 12.0, 0.18)
-    # a few chips peeking out of the open top
-    for i, (x, z, ry, rx_) in enumerate(((0.0, 0.01, 20, 62), (0.03, -0.02, 110, 70), (-0.04, 0.0, 200, 55))):
-        dm = dm + chip_mesh().rotate("x", rx_).rotate("y", ry).translate(x, 0.218, z)
     ml.clamp_to(dm, np.array(dims("chips_tube")) / 2)
-    _, lid = _chips_parts(seg=16, fillet=1, lid_on=False)
+    _, lid = _chips_parts(seg=14, fillet=1, lid_on=False)
     deb = [piece("Lid", lid.translate(0.03, 0.0, 0.04))]
     for i, (x, y, z, r1, r2) in enumerate(((0.05, 0.2, 0.05, 30, 20), (-0.04, 0.16, 0.06, 100, -30), (0.0, 0.12, -0.04, 200, 45),
                                            (0.06, 0.08, 0.0, 300, 10), (-0.05, 0.22, -0.02, 150, -15))):
@@ -821,41 +834,42 @@ def _pack_section(n=4.0, K=36):
 
 
 def _pack_parts(K=36, fine=False):
+    """Pillow pack lying on its long edge like in the concept: the big faces look at +-Z (towards the player),
+    the two crimped fins are vertical (pinched in Z) so their zig-zag edges read in the side-on gameplay view."""
     sh = PRODUCTS["cookie_pack"].sheet
     P = PRODUCTS["cookie_pack"].perim
     zu, yu, _ = _pack_section(K=K)
     a, B = 0.17, 0.10
-    x_in, x_fin = 0.125, 0.226
+    x_in, x_fin = 0.15, 0.228
     ss = [0.0, 0.22, 0.45, 0.65, 0.82, 0.93, 1.0]
-    xs = [-(x_in + (x_fin - x_in) * s) for s in ss[::-1]] + ([-0.06, 0.0, 0.06] if fine else [0.0]) + \
+    xs = [-(x_in + (x_fin - x_in) * s) for s in ss[::-1]] + ([-0.075, 0.0, 0.075] if fine else [0.0]) + \
          [(x_in + (x_fin - x_in) * s) for s in ss]
     rings, vs = [], []
     for x in xs:
         s = np.clip((abs(x) - x_in) / (x_fin - x_in), 0, 1)
-        b = max(B * math.cos(math.pi / 2 * s) ** 0.75, 0.0035)
-        aw = a * (1 - 0.03 * math.sin(math.pi * (1 - s)) if False else 1.0)
-        rings.append(np.stack([np.full(K, x), yu * b, zu * aw], axis=1))
+        aw = max(a * math.cos(math.pi / 2 * s) ** 0.75, 0.0035)
+        b = B * (1 - 0.03 * s)
+        puff = 1 + 0.0 * s
+        rings.append(np.stack([np.full(K, x), yu * b * puff, zu * aw], axis=1))
         vs.append((x + 0.26) / 0.52)
     us = np.arange(K + 1) / K
     body = loft(rings, us, vs, sh.name, crease=62)
     body.UV = body.UV[:, :, ::-1].copy()                    # (u, v) = (x fraction, perimeter fraction)
     fins = []
     for sx in (-1, 1):
-        nt = 9
+        nt = 6
         outer = []
         for i in range(nt * 2 + 1):
-            z = -a + 2 * a * i / (nt * 2)
-            outer.append((0.26 - (0.011 if i % 2 else 0.0), z))
-        poly = [(0.222, -a)] + outer + [(0.222, a)]
-        poly = [(sx * x, z) for x, z in poly]
+            y = -B + 2 * B * i / (nt * 2)
+            outer.append((0.26 - (0.011 if i % 2 else 0.0), y))
+        poly = [(0.222, -B)] + outer + [(0.222, B)]
+        poly = [(sx * x, y) for x, y in poly]
         if sx < 0:
             poly = poly[::-1]
-        # extrude_poly builds in XY extruded along Z -> map (x, z) -> (x, y) then rotate so thickness is Y
-        m = ml.extrude_poly([(x, -z) for x, z in poly][::-1], 0.007, sh.name)
-        m.rotate("x", 90)
+        m = ml.extrude_poly(poly, 0.007, sh.name)           # XY polygon, thickness along Z
         pts = m.P.reshape(-1, 3)
         u = (pts[:, 0] + 0.26) / 0.52
-        v = 0.5 + pts[:, 2] / P
+        v = 0.75 - pts[:, 1] / P                            # front-face strip of the wrapper sheet
         m.UV = np.stack([u, v], axis=1).reshape(-1, 3, 2)
         fins.append(m)
     return body, fins
@@ -887,10 +901,14 @@ def _paint_cookie_pack():
     # front and back sides: a row of smaller cookies on a darker band
     for yc, flip in ((yc_front, 1), (yc_back, -1)):
         s.soft(lambda m: m.rect_(0, yc - 0.075 * ppm, W, yc + 0.075 * ppm), 6, blue_d, 0.45)
-        for ox, r in ((-0.11, 0.05), (0.0, 0.06), (0.11, 0.05)):
-            art.cookie(s, cx + ox * ppm, yc - flip * 3, r * ppm, tilt=0.14 * flip, squash=0.88)
-        for ox in (-0.165, -0.055, 0.055, 0.165):
-            art.sparkle(s, cx + ox * ppm, yc + flip * 0.045 * ppm, 4, "#bcd8ff", 0.9)
+        # one big sandwich cookie facing the player (the pack is seen from the side in the tower)
+        s.soft(lambda m: m.ell(cx, yc, 0.11 * ppm, 0.085 * ppm), 8, "#8fc0ff", 0.55)
+        art.cookie(s, cx, yc - flip * 2, 0.079 * ppm, tilt=0.12 * flip, squash=0.9)
+        for (ox, oy, r, rot) in ((-0.135, -0.03, 5.5, -50), (0.135, 0.03, 5, 130), (-0.165, 0.035, 3.5, 200),
+                                 (0.17, -0.035, 3.5, 20)):
+            art.drop(s, cx + ox * ppm, yc + flip * oy * ppm, r, "#fff6e2", rot)
+        for ox in (-0.2, 0.2):
+            art.sparkle(s, cx + ox * ppm, yc - flip * 0.01 * ppm, 5, "#ffffff", 0.9)
     # bottom: lap seal seam
     for yb in (0.0, H):
         s.rect_(0, yb - 5, W, yb + 5, blue_d, a=0.6)
@@ -914,7 +932,7 @@ def cookie_pack():
     intact = body + merge(fins)
     b2, f2 = _pack_parts(fine=True)
     dm = b2 + merge(f2)
-    dent(dm, (0.08, 0.1, 0.1), 0.2, 0.05, direction=(0, -1, -0.3))
+    dent(dm, (0.08, 0.06, 0.17), 0.2, 0.05, direction=(0, -0.3, -1))
     dent(dm, (-0.12, 0.1, -0.05), 0.16, 0.04, direction=(0, -1, 0))
     crumple(dm, 9, 0.014, 16.0, 0.22)
     ml.clamp_to(dm, np.array(dims("cookie_pack")) / 2)
@@ -1231,9 +1249,8 @@ def _paint_kraft(pid, big):
         art.fragile_glass(s, x0 + w * 0.4, y0 + h * 0.7, ih, ink)
         s.rrect(x0 + w * 0.58, y0 + h * 0.52, x0 + w * 0.9, y0 + h * 0.86, 5, "#f6ead0", PAPER)
         s.rrect(x0 + w * 0.61, y0 + h * 0.56, x0 + w * 0.87, y0 + h * 0.64, 3, "#28a8df")
-        for k in range(3):
-            s.rrect(x0 + w * 0.61, y0 + h * (0.68 + 0.055 * k), x0 + w * (0.87 - 0.06 * k), y0 + h * (0.705 + 0.055 * k), 2,
-                    "#cdbb98")
+        for k, c in enumerate(("#e76a51", "#f7c34f", "#14a4af")):      # three colour dots (no text-like lines)
+            s.ell(x0 + w * (0.66 + 0.08 * k), y0 + h * 0.75, h * 0.045, col=c)
     _edge_shade(s, bs.F, 0.14)
 
 
@@ -1300,7 +1317,7 @@ def _carton_parts(pid, cs=3, rows=1):
             ccx, ccz = sx * (hw - rr), sz * (hd - rr)
             for k in range(cs + 1):
                 a = math.radians(a0 - 90 * k / cs)
-                pts.append((ccx + rr * math.cos(a), y, ccz - rr * math.sin(a)))
+                pts.append((ccx + rr * math.cos(a), y, ccz + rr * math.sin(a)))
         return np.array(pts)
     # u: perimeter fraction at the 4 corners
     per = 2 * (w + d)
@@ -1448,7 +1465,7 @@ def _paint_juice():
 
 def _carton_product(pid):
     def build():
-        intact = merge(_carton_parts(pid))
+        intact = merge(_carton_parts(pid, cs=5, rows=4))
         w, h, d = dims(pid)
         dm = merge(_carton_parts(pid, cs=3, rows=6))
         dm_body = dm
@@ -1482,47 +1499,47 @@ ICE_W, ICE_H, ICE_DENS = 768, 384, 533.3
 
 
 def _paint_ice():
-    s = ATLAS.add(Sheet("ice", ICE_W, ICE_H, "#3fb4f2", ICE))
+    s = ATLAS.add(Sheet("ice", ICE_W, ICE_H, "#2f9df0", ICE))
     PRODUCTS["ice_beam"].sheet = s
     W, H = ICE_W, ICE_H
     rng = np.random.default_rng(42)
-    # large fractured facets (lighter / darker polygons)
-    s.grad_v(0, 0, W, H, "#4cbcf6", "#2f9fe8")
-    pts = rng.uniform([0, 0], [W, H], (46, 2))
+    # saturated toy-ice blue with big soft facets (lighter / deeper polygons), calm enough to read as one block
+    s.grad_v(0, 0, W, H, "#30a0f2", "#1e86e4")
+    pts = rng.uniform([0, 0], [W, H], (34, 2))
     for i, (x, y) in enumerate(pts):
         n = rng.integers(4, 7)
         ang = np.sort(rng.uniform(0, 2 * np.pi, n))
-        rad = rng.uniform(26, 78, n)
+        rad = rng.uniform(34, 96, n)
         poly = [(x + rad[k] * math.cos(ang[k]), y + rad[k] * math.sin(ang[k])) for k in range(n)]
-        col = "#7fd4ff" if i % 3 else "#1f8ee0"
-        s.poly(poly, col, a=float(rng.uniform(0.14, 0.3)))
-    # soft frosty clouds
-    for _ in range(26):
+        col = "#5cc2fb" if i % 3 else "#1a7fdc"
+        s.poly(poly, col, a=float(rng.uniform(0.10, 0.22)))
+    # a few soft inner glows
+    for _ in range(10):
         x, y = rng.uniform(0, W), rng.uniform(0, H)
-        r = rng.uniform(18, 46)
-        s.glow(x, y, r, "#b8ecff", float(rng.uniform(0.2, 0.45)))
-    # cracks: branching polylines, white core with cyan halo
+        r = rng.uniform(26, 60)
+        s.glow(x, y, r, "#7fd2ff", float(rng.uniform(0.15, 0.3)))
+    # sparse cracks: deep-blue groove with a thin light edge (like the concept's chunky blocks)
 
     def crack(x, y, ang, length, width, depth=0):
         pts_ = [(x, y)]
-        n = int(length / 14) + 2
+        n = int(length / 16) + 2
         for _ in range(n):
-            ang_ = ang + rng.normal(0, 0.45)
-            x += 14 * math.cos(ang_)
-            y += 14 * math.sin(ang_)
+            ang_ = ang + rng.normal(0, 0.38)
+            x += 16 * math.cos(ang_)
+            y += 16 * math.sin(ang_)
             pts_.append((x, y))
-            if depth < 2 and rng.uniform() < 0.3:
-                crack(x, y, ang_ + rng.choice([-1, 1]) * rng.uniform(0.6, 1.2), length * 0.5, width * 0.7, depth + 1)
-        s.line(pts_, width * 3.2, "#8fdcff", a=0.45)
-        s.line(pts_, width, "#eafaff", a=0.95)
-    for _ in range(30):
-        crack(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0, 2 * np.pi), rng.uniform(40, 130), rng.uniform(1.0, 1.9))
-    # sparkles / trapped bubbles
-    for _ in range(90):
-        x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0.8, 2.2)
-        s.ell(x, y, r, col="#f2fcff", a=0.85)
-    for _ in range(14):
-        art.sparkle(s, rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 8), "#ffffff", 0.9, rng.uniform(0, 45))
+            if depth < 1 and rng.uniform() < 0.22:
+                crack(x, y, ang_ + rng.choice([-1, 1]) * rng.uniform(0.6, 1.1), length * 0.5, width * 0.75, depth + 1)
+        s.line([(px + 1.2, py_ + 1.2) for px, py_ in pts_], width * 1.2, "#bfeaff", a=0.55)
+        s.line(pts_, width * 1.5, "#1668c8", a=0.75)
+    for _ in range(11):
+        crack(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0, 2 * np.pi), rng.uniform(50, 150), rng.uniform(1.2, 2.0))
+    # tiny trapped bubbles + a few sparkles
+    for _ in range(40):
+        x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0.9, 2.2)
+        s.ell(x, y, r, col="#d8f4ff", a=0.7)
+    for _ in range(7):
+        art.sparkle(s, rng.uniform(0, W), rng.uniform(0, H), rng.uniform(4, 7), "#ffffff", 0.85, rng.uniform(0, 45))
 
 
 def _ice_rects(size, seed):
@@ -1556,6 +1573,9 @@ def _ice_block(size, seed, r=0.034, cell=0.13):
         amt = 0.004 * (0.5 + 0.5 * nz(p)) + 0.0025 * (0.5 + 0.5 * nz2(p))
         return p - dirv * amt[:, None]
     m.deform(chisel)
+    lo, hi = m.bounds()                                    # the chisel only pulls inwards: fit the collider exactly
+    m.translate(*(-(lo + hi) / 2))
+    m.scale(*(np.array(size) / (hi - lo)))
     m.set_crease(80)
 
     def frost(p, c):
@@ -1563,9 +1583,9 @@ def _ice_block(size, seed, r=0.034, cell=0.13):
         q = np.abs(p) / half
         edge = np.sort(q, axis=1)[:, 1]                    # second largest normalised coord: 1 on edges
         dist = np.sort((half - np.abs(p)), axis=1)[:, 1]   # distance to the nearest edge (metres)
-        k = np.clip(dist / 0.07, 0, 1)
-        shade = 1.0 - 0.2 * k
-        return c * np.stack([shade * 0.96, shade * 0.985, np.ones_like(shade)], axis=1)
+        k = np.clip(dist / 0.06, 0, 1)
+        shade = 1.0 - 0.16 * k
+        return c * np.stack([shade * 0.94, shade * 0.975, np.ones_like(shade)], axis=1)
     m.tint(frost)
     m.set_mat("main")
     return m

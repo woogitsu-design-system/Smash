@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/orange_jar.res" id="1_rmdic"]
+
+[node name="OrangeJar" type="Node3D" unique_id=3199679]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1282172439]
+mesh = ExtResource("1_rmdic")

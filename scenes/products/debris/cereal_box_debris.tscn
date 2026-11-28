@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cereal_box_debris_0.res" id="1_51dbj"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cereal_box_debris_1.res" id="2_drf35"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cereal_box_debris_2.res" id="3_gwtef"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cereal_box_debris_3.res" id="4_l7hha"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cereal_box_debris_4.res" id="5_2g4qu"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cereal_box_debris_5.res" id="6_vgj82"]
+
+[node name="CerealBoxDebris" type="Node3D" unique_id=746546679]
+
+[node name="Flap" type="MeshInstance3D" parent="." unique_id=144563048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.458157e-05, 0.25380507, 0.023438077)
+mesh = ExtResource("1_51dbj")
+
+[node name="Cereal1" type="MeshInstance3D" parent="." unique_id=1423739793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09733093, 0.1512077, 0.030397367)
+mesh = ExtResource("2_drf35")
+
+[node name="Cereal2" type="MeshInstance3D" parent="." unique_id=933348743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.102081314, 0.04913001, 0.086366326)
+mesh = ExtResource("3_gwtef")
+
+[node name="Cereal3" type="MeshInstance3D" parent="." unique_id=612419032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005020002, -0.07239998, -0.035852335)
+mesh = ExtResource("4_l7hha")
+
+[node name="Cereal4" type="MeshInstance3D" parent="." unique_id=434796216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043372408, 0.22365914, -0.03453121)
+mesh = ExtResource("5_2g4qu")
+
+[node name="Cereal5" type="MeshInstance3D" parent="." unique_id=65562898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.092726365, -0.116681546, 0.0023437794)
+mesh = ExtResource("6_vgj82")

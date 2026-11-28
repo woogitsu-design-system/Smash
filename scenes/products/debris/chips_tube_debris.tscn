@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_debris_0.res" id="1_0x8v7"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_debris_1.res" id="2_q3iyb"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_debris_2.res" id="3_6q1pc"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_debris_3.res" id="4_trplt"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_debris_4.res" id="5_mlk03"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/chips_tube_debris_5.res" id="6_q0ccu"]
+
+[node name="ChipsTubeDebris" type="Node3D" unique_id=205819329]
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=2012266144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.249, 0.04)
+mesh = ExtResource("1_0x8v7")
+
+[node name="Chip1" type="MeshInstance3D" parent="." unique_id=1395780550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0517101, 0.19411235, 0.04962291)
+mesh = ExtResource("2_q3iyb")
+
+[node name="Chip2" type="MeshInstance3D" parent="." unique_id=1999574853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03408981, 0.15189344, 0.061736483)
+mesh = ExtResource("3_6q1pc")
+
+[node name="Chip3" type="MeshInstance3D" parent="." unique_id=309947863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004836895, 0.110335335, -0.03981098)
+mesh = ExtResource("4_trplt")
+
+[node name="Chip4" type="MeshInstance3D" parent="." unique_id=1796827602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.061087854, 0.077794425, 0.0008682409)
+mesh = ExtResource("5_mlk03")
+
+[node name="Chip5" type="MeshInstance3D" parent="." unique_id=35534564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.051294096, 0.21593793, -0.020764353)
+mesh = ExtResource("6_q0ccu")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/shipping_box.res" id="1_kip0y"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/shipping_box_damaged.res" id="2_4e78h"]
+
+[node name="ShippingBox" type="Node3D" unique_id=714287982]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=698145721]
+mesh = ExtResource("1_kip0y")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=519804210]
+visible = false
+mesh = ExtResource("2_4e78h")
