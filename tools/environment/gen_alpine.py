@@ -132,7 +132,8 @@ mark('window centre', hl(WIN[0], WIN[1] + WIN[3] / 2, 0)); mark('window sill', h
 
 # lanterns under the canopy (hung from the purlin) + their light
 for (lx, ch) in ((8.85, 0.3), (2.2, 0.26)):
-    ln = H.lantern(0.72, 0.2, ch, glass=A.WARM, emit=2.1)
+    ln = H.lantern(0.72, 0.2, ch, glass='#FFAA3A', emit=1.6)
+    ln['halos'] = [(q, sz * 0.9, np.asarray(c) * 1.5) for (q, sz, c) in ln['halos']]
     p = sl(lx, PY, PZ)
     put(ln, p, 0.0)
     yl = PY - ch - 0.17 - 0.72 * 0.55
@@ -204,9 +205,9 @@ for i, xl in enumerate((16.5, 26.9, 37.3, 47.7)):
 
 # ------------------------------------------------------------------ deck: polished planks, clipped to the wedge
 DX0, DX1, DZ0, DZ1 = -8.0, 4.2, -12.5, 8.6
-DECK_COLS = ['#B9652C', '#C47032', '#AD5B26', '#CC7A3A', '#B2602A', '#C06C30', '#A65523', '#C87536']
+DECK_COLS = ['#9A4A1B', '#A65320', '#8E4217', '#B05C25', '#94461A', '#A0501E', '#883E15', '#AC5822']
 seed(341)
-dk = P.plank_deck(DX0, DX1, DZ0, DZ1, plank_w=0.31, seg_len=1.6, colors=DECK_COLS, rough=0.24, len_range=(2.2, 4.4))
+dk = P.plank_deck(DX0, DX1, DZ0, DZ1, plank_w=0.245, seg_len=1.7, colors=DECK_COLS, rough=0.3, len_range=(2.2, 4.4))
 
 
 def _left_x(z):
@@ -263,7 +264,7 @@ def ground(X, Z):
     b = smooth(0, 30, np.hypot(dx, dz))                                  # 0 inside the flat station zone
     roll = 1.4 * np.sin(X * 0.045 + 1.0) * np.sin(Z * 0.04 + 2.0) + 0.7 * np.sin(X * 0.1 + Z * 0.07 + 0.5)
     valley = -9.0 * np.exp(-((Z + 94.0) / 20.0) ** 2) * (0.75 + 0.25 * np.cos(X * 0.02))
-    rise = 17.0 * smooth(-112, -235, Z) + 6.0 * np.sin(X * 0.028 + 0.6) * smooth(-105, -160, Z) + 3.5 * np.sin(X * 0.06 + 2.1) * smooth(-120, -200, Z)
+    rise = 23.0 * smooth(-112, -235, Z) + 6.0 * np.sin(X * 0.028 + 0.6) * smooth(-105, -160, Z) + 3.5 * np.sin(X * 0.06 + 2.1) * smooth(-120, -200, Z)
     side = 9.0 * smooth(38, 130, np.abs(X)) * smooth(10, -60, Z)
     return -0.95 + b * (roll + valley + rise + side)
 
@@ -271,7 +272,7 @@ def ground(X, Z):
 def ground_col(fc, fn):
     rr = np.random.default_rng(17)
     tone = rr.uniform(0, 1, len(fc))
-    g0 = col('#5DAA40', 0.9); g1 = col('#8FCB50', 0.9); gd = col('#2F7B44', 0.9)
+    g0 = col('#539A3A', 0.9); g1 = col('#7CB948', 0.9); gd = col('#2C7340', 0.9)
     c = g0[None, :] * (1 - tone)[:, None] + g1[None, :] * tone[:, None]
     forest = (np.sin(fc[:, 0] * 0.043 + 1.3) * np.sin(fc[:, 2] * 0.05 + 0.4) + 0.35 * np.sin(fc[:, 0] * 0.11 + fc[:, 2] * 0.09) > 0.22) & (fc[:, 2] < -105)
     c = np.where(forest[:, None], gd[None, :] * (0.85 + 0.3 * tone)[:, None], c)
@@ -287,18 +288,18 @@ zs = np.array([16, 8, 0, -8, -16, -24, -32, -40, -48, -56, -64, -72, -80, -88, -
 W.add('far', A.terrain(ground, xs, zs, ground_col))
 
 seed(361)
-VIA = (-86.0, -8.6, -99.0); VRY = 5.0
+VIA = (-86.0, -4.4, -99.0); VRY = 5.0
 W.add('far', A.viaduct(n=16, span=9.4, y_top=16.0, y_spring=9.2), VIA, VRY)
 mark('viaduct top (centre)', at((75.0, 16.0, 2.1), VIA, VRY)); mark('viaduct arch crown', at((70.5 + 4.7, 12.9, 2.1), VIA, VRY))
 for (x, z, s, ry) in ((-30.0, -152.0, 1.0, 20), (24.0, -168.0, 1.1, -15), (62.0, -146.0, 0.95, -30), (-66.0, -172.0, 1.1, 35), (40.0, -205.0, 1.2, 10),
                       (16.0, -131.0, 0.9, -5)):
     W.add('far', A.chalet(), (x, float(ground(x, z)) - 0.3, z), ry, s)
     mark('chalet %d' % x, (x, float(ground(x, z)) + 3.0, z))
-for (x, z, R, h, sd, sn) in ((50.0, -296.0, 88.0, 49.0, 3, 0.36), (-36.0, -302.0, 82.0, 50.0, 5, 0.4), (-122.0, -286.0, 92.0, 46.0, 7, 0.42),
-                             (132.0, -282.0, 96.0, 48.0, 9, 0.4), (6.0, -322.0, 74.0, 40.0, 11, 0.42), (-80.0, -316.0, 72.0, 38.0, 13, 0.45),
-                             (92.0, -318.0, 74.0, 42.0, 15, 0.42)):
-    W.add('far', A.peak(R, h, sd, snow=sn), (x, 9.0, z))
-    mark('peak x=%d summit' % x, (x, 9.0 + h, z))
+for (x, z, R, h, sd, sn) in ((50.0, -296.0, 88.0, 48.0, 3, 0.44), (-36.0, -302.0, 82.0, 48.0, 5, 0.48), (-122.0, -286.0, 92.0, 44.0, 7, 0.5),
+                             (132.0, -282.0, 96.0, 46.0, 9, 0.48), (6.0, -322.0, 74.0, 39.0, 11, 0.5), (-80.0, -316.0, 72.0, 37.0, 13, 0.52),
+                             (92.0, -318.0, 74.0, 41.0, 15, 0.5)):
+    W.add('far', A.peak(R, h, sd, snow=sn), (x, 11.0, z))
+    mark('peak x=%d summit' % x, (x, 11.0 + h, z))
 
 # ------------------------------------------------------------------ pines (MultiMesh)
 seed(371)
@@ -335,7 +336,8 @@ for i in range(22):                                       # side slopes framing 
 # ------------------------------------------------------------------ clouds (soft, behind and above the peaks)
 seed(381)
 for (x, y, z, w, h) in [(70, 62, -330, 70, 20), (-20, 74, -340, 56, 16), (-96, 58, -320, 60, 16), (10, 104, -330, 50, 13), (118, 92, -318, 54, 14),
-                        (-56, 112, -330, 46, 12), (40, 132, -320, 60, 15), (-130, 96, -300, 50, 13)]:
+                        (-56, 112, -330, 46, 12), (40, 132, -320, 60, 15), (-130, 96, -300, 50, 13), (24, 50, -352, 64, 17),
+                        (-70, 46, -348, 52, 14), (96, 44, -340, 46, 12), (150, 60, -300, 44, 12)]:
     W.add('clouds', P.cloud(w, h, h * 1.1, 7), (x, y, z))
 
 # ------------------------------------------------------------------ instances + glow
@@ -413,17 +415,17 @@ if os.environ.get('SCREEN'):
 
 SUN = np.array([0.46, -0.6, -0.65])
 W.extra = dict(
-    env=dict(exposure=1.0, white=5.0, sky_contribution=0.45, ambient_energy=0.9, ambient_color='#F4E9DC',
+    env=dict(exposure=1.0, white=5.0, sky_contribution=0.45, ambient_energy=0.76, ambient_color='#F4E9DC',
              fog=True, fog_color='#CFE5F8', fog_density=0.62, fog_begin=55.0, fog_end=620.0, fog_curve=1.0,
-             saturation=1.22, contrast=1.07, brightness=1.0, glow=False),
+             saturation=1.25, contrast=1.08, brightness=1.0, glow=False),
     sky=dict(zenith_color='#1156D6', mid_color='#3690F0', horizon_color='#BFE3FB', ground_color='#7FB7DA',
              sun_color='#FFF4D8', energy=1.0),
-    sun=dict(dir=[float(v) for v in SUN], color='#FFF3DA', energy=2.15, shadow_distance=19.0, split=0.42),
+    sun=dict(dir=[float(v) for v in SUN], color='#FFF1D6', energy=2.3, shadow_distance=19.0, split=0.42),
     deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
-    deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.65, sheen_color='#FFE9CF', sheen_amount=0.42, sheen_power=3.2,
+    deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.6, sheen_color='#FFD9A6', sheen_amount=0.22, sheen_power=3.0,
                     streak_scale=1.0, streak_amount=0.7),
     glow_decal=dict(shader='glow_decal', intensity=0.55),
-    cloud=dict(sun_dir=[float(-v) for v in SUN], shade_color='#C3D8F2', haze_color='#C9E4F9'),
+    cloud=dict(sun_dir=[float(-v) for v in SUN], shade_color='#D2E3F7', haze_color='#C9E4F9'),
     preview=dict(table_a='#F5C63C', table_b='#D83A2E'),
     nodes=[],
 )
