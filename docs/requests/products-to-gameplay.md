@@ -26,3 +26,23 @@ never sees the hit (no dent / break / impact sound). Measured with `tools/produc
 **Request:** raise it to ~24 (`max_contacts_reported = 24`) in `ProductBody.setup`. This also affects cardboard boxes
 and ice blocks in stacks. The crate thresholds in `data/products.json` (4.5 / 5.0 / 6.0) were chosen from the
 24-contact distribution; resting impulses stay ≤ 0.6 N·s so stability is not affected by the cap.
+
+## 7. Candy Works products (2026-11-29) — notes for level tooling, nothing blocking
+New ids (all tagged `candy`): `gumball_jar`, `lollipop_box`, `choco_stack`, `gummy_tub`, `candy_cane_beam`,
+`cupcake_tray`, `macaron_stack`, `toffee_tin`, `marshmallow_block`, `iron_weight`, `jelly_block`, `golden_candy`.
+Table and measurements: `docs/agents/products.md` ("Candy Works products").
+- **`iron_weight`** (6 kg, `none`, friction 0.6): unbreakable base / anchor. Resting on top of light goods it did not
+  dent them in the bench (cookie_pack, cereal_box, marshmallow, cupcake_tray, macaron_stack, lollipop_box, gumball_jar),
+  but its resting load is ≈ 1.0 N·s per tick, close to the 1.4–1.6 dent thresholds — a weight that *drops* onto
+  cardboard will dent it. Run your stability test on any level that puts it above fragile goods.
+- **`jelly_block`** (`rubber`, bounce 0.55, `none`): Godot adds the bounce of both bodies, so the normal ball (0.25)
+  rebounds to ≈ 60 % of its drop height. Expect a larger lite/real gap in the solver.
+- **`golden_candy`** (`special`, `none`): bonus target via `remove_tagged` with tag `golden` (or the product id). It
+  cannot be destroyed, only knocked off. HUD goal icon falls back to the jar shape tinted gold — a dedicated icon
+  would be a ui-lane nicety.
+- **`candy_cane_beam`**: material `glass` + `crumble` (crack, then snap; one hit ≥ 6.4 N·s snaps it). It has no
+  Damaged mesh, so the first stage shows only the crack VFX, like ice. It is not counted by `break_ice`.
+- **`macaron_stack`**: `shatter` at 2.2 N·s (weaker than glass) — counts as removed when it bursts.
+- **`marshmallow_block`**: friction 0.9, 0.12 kg, dents at 1.5 N·s; `debris_scene` is null (like the cans).
+- **Not built — needs your code:** an explosive snack (catalogue B4: radial push on break, a `burst` block in the
+  product entry). Say the word and products will supply the popcorn bucket visual + debris.
