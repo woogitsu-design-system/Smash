@@ -95,6 +95,16 @@ static func icon(name: String) -> Texture2D:
 	_icons[name] = tex
 	return tex
 
+## Large (512 px) version of an icon for hero art (chest, gift…); falls back to the normal one.
+static func big_icon(name: String) -> Texture2D:
+	var key := "big/" + name
+	if _icons.has(key):
+		return _icons[key]
+	var path := ICON_DIR + "big/" + name + ".svg"
+	var tex: Texture2D = load(path) if ResourceLoader.exists(path) else icon(name)
+	_icons[key] = tex
+	return tex
+
 static func icon_rect(name: String, size: float = 64.0) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = icon(name)

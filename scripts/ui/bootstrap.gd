@@ -1,6 +1,6 @@
 extends Control
-## Main scene: a short splash, then straight into the highest unlocked level.
-## (MainMenu / map does not exist yet — when it does, Router.go_to_map() takes over here.)
+## Main scene: a short splash, then the world map (scenes/menu/MainMenu.tscn) through the Router.
+## Fallback when the map scene is missing: straight into the newest authored unlocked level.
 
 const MIN_SPLASH_SECONDS := 0.9
 const MAP_SCENE := "res://scenes/menu/MainMenu.tscn"

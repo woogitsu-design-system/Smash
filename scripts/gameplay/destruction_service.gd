@@ -141,6 +141,9 @@ func _spawn_debris(profile: Dictionary, xform: Transform3D, inherit_velocity: Ve
 		var local := mi.transform
 		if mi.get_parent() != null:
 			mi.get_parent().remove_child(mi)
+		# instanced children keep `owner = <debris scene root>`; re-parenting them under a pooled
+		# body would log "will make owner ... inconsistent" for every piece.
+		mi.owner = null
 		_activate(mi, xform * local, xform.origin, inherit_velocity, energy)
 	for i in range(n, pieces.size()):
 		if pieces[i].get_parent() == null:

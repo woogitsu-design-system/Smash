@@ -3,9 +3,9 @@ extends Control
 ## Gameplay HUD (CONTRACTS.md §3 + §5). Root is a full-rect Control with mouse_filter IGNORE so
 ## aiming gestures pass through; only buttons stop the mouse.
 ##
-## STATUS: functional baseline — top pills (level, goal, pause), ammo pill, combo / message pops,
-## simple pause / victory / defeat cards, booster cycle button. See docs/agents/ui.md for the
-## polish TODO (star animation, coin count-up, 3-slot booster picker, sound toggles in pause).
+## Top pills (level, goal, pause), ammo pill, combo / message pops, pause (with settings) / victory /
+## defeat cards, and one compact booster button that opens a 3-slot picker (hidden when the player
+## owns no boosters).
 
 signal pause_pressed
 signal retry_pressed
@@ -35,6 +35,10 @@ var _ammo_pill: PanelContainer
 var _ammo_label: Label
 var _aim_hint: PanelContainer
 var _booster_button: ChunkyButton
+var _booster_tray: PanelContainer
+var _booster_slots: Dictionary = {}        ## id -> ChunkyButton
+var _booster_badge: PanelContainer
+var _booster_badge_label: Label
 var _popups: Control
 var _overlay: ColorRect
 var _card_holder: CenterContainer
@@ -72,7 +76,7 @@ func _build() -> void:
 	goal_row.add_child(_goal_icon)
 	goal_row.add_child(_goal_label)
 	goal_pill.add_child(goal_row)
-	_pause_button = UIKit.icon_button("pause", "orange", 112, 34)
+	_pause_button = UIKit.icon_button("pause", "orange", 124, 38)
 	_pause_button.name = "PauseButton"
 	_pause_button.sfx = "pause"
 	_pause_button.pressed.connect(_on_pause_button)
@@ -99,7 +103,7 @@ func _build() -> void:
 	_aim_hint.add_child(UIKit.label("HUD_AIM_HINT", 34))
 	_aim_hint.visible = false
 	_aim_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_booster_button = UIKit.icon_button("ball", "teal", 120, 36)
+	_booster_button = UIKit.icon_button("ball", "teal", 128, 38)
 	_booster_button.name = "BoosterButton"
 	_booster_button.sfx = "booster_select"
 	_booster_button.visible = false
@@ -109,6 +113,38 @@ func _build() -> void:
 	_bottom.add_child(_aim_hint)
 	_bottom.add_child(UIKit.spacer())
 	_bottom.add_child(_booster_button)
+
+	_booster_badge = UIKit.panel("coral", 26, 4, 12, 0)
+	_booster_badge_label = UIKit.label("0", 32, UIKit.WHITE, 6)
+	_booster_badge.add_child(_booster_badge_label)
+	_booster_badge.position = Vector2(80, -14)
+	_booster_badge.visible = false
+	_booster_button.add_child(_booster_badge)
+
+	# 3-slot booster picker, opened by the booster button
+	_booster_tray = UIKit.panel("navy", 44, 8, 18, 14)
+	_booster_tray.name = "BoosterTray"
+	_booster_tray.mouse_filter = Control.MOUSE_FILTER_STOP
+	_booster_tray.visible = false
+	var tray_row := UIKit.hbox(14)
+	_booster_tray.add_child(tray_row)
+	for id: String in ["heavy", "burst", "bounce"]:
+		var slot := UIKit.icon_button("booster_" + id, "teal", 124, 36)
+		slot.name = "Slot_" + id
+		slot.sfx = "booster_select"
+		slot.add_theme_constant_override("icon_max_width", 84)
+		slot.pressed.connect(_on_booster_slot.bind(id))
+		var count := UIKit.label("0", 34, UIKit.WHITE, 8)
+		count.name = "Count"
+		count.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+		count.offset_left = -52.0
+		count.offset_top = -62.0
+		count.offset_right = -8.0
+		count.offset_bottom = -16.0
+		slot.add_child(count)
+		tray_row.add_child(slot)
+		_booster_slots[id] = slot
+	add_child(_booster_tray)
 
 	_popups = Control.new()
 	_popups.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -175,6 +211,8 @@ func set_shots(remaining: int) -> void:
 
 func set_aiming(active: bool) -> void:
 	_aim_hint.visible = active and _state == "play"
+	if active:
+		_close_booster_tray()
 
 func show_combo(count: int, screen_pos: Vector2) -> void:
 	if count < 2:
@@ -199,6 +237,16 @@ func set_boosters(counts: Dictionary, selected: String) -> void:
 	_booster_button.visible = owned > 0
 	_booster_button.icon = UIKit.icon("ball" if _booster_selected.is_empty() else "booster_" + _booster_selected)
 	_booster_button.set_kind("teal" if _booster_selected.is_empty() else "yellow")
+	_booster_badge.visible = owned > 0
+	_booster_badge_label.text = str(int(counts.get(_booster_selected, 0)) if not _booster_selected.is_empty() else owned)
+	for id: String in _booster_slots:
+		var slot: ChunkyButton = _booster_slots[id]
+		var n := maxi(0, int(counts.get(id, 0)))
+		slot.set_kind("yellow" if id == _booster_selected else ("teal" if n > 0 else "disabled"))
+		slot.modulate.a = 1.0 if n > 0 else 0.7
+		(slot.get_node("Count") as Label).text = str(n)
+	if owned <= 0:
+		_close_booster_tray()
 
 func show_pause(visible_now: bool) -> void:
 	if not visible_now:
@@ -208,16 +256,37 @@ func show_pause(visible_now: bool) -> void:
 		return
 	if _state != "play":
 		return
+	_close_booster_tray()
 	_state = "pause"
 	var card := _open_card("PAUSE_TITLE")
 	card.add_child(_card_button("BTN_RESUME", "green", "play", func() -> void: _emit_or(resume_pressed, func() -> void: show_pause(false))))
 	card.add_child(_card_button("BTN_RESTART", "teal", "retry", func() -> void: _emit_or(retry_pressed, Router.reload_level)))
 	card.add_child(_card_button("BTN_MAP", "navy", "map", func() -> void: _emit_or(map_pressed, Router.go_to_map)))
+	var settings := _card_button("SETTINGS_TITLE", "cream", "gear", open_settings, 44, 104.0)
+	settings.name = "SettingsButton"
+	settings.add_theme_color_override("font_color", UIKit.INK)
+	for c: String in ["font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		settings.add_theme_color_override(c, UIKit.INK)
+	settings.add_theme_constant_override("outline_size", 0)
+	settings.add_theme_constant_override("shadow_outline_size", 0)
+	settings.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	settings.add_theme_color_override("icon_normal_color", UIKit.INK)
+	settings.add_theme_color_override("icon_hover_color", UIKit.INK)
+	settings.add_theme_color_override("icon_pressed_color", UIKit.INK)
+	card.add_child(settings)
+
+## Settings popup on top of the pause card (music, sfx, haptics, language, fps, left-handed).
+func open_settings() -> void:
+	for c: Node in get_children():
+		if c is UIModal:
+			return
+	SettingsPanel.new().open(self)
 
 ## result = Profile.commit_level_result(...) return value; shows exactly those numbers.
 func show_victory(result: Dictionary) -> void:
 	_state = "victory"
 	set_aiming(false)
+	_close_booster_tray()
 	var card := _open_card("VICTORY_TITLE")
 	var stars := clampi(int(result.get("stars", 0)), 0, 3)
 	var star_row := UIKit.hbox(10)
@@ -239,6 +308,11 @@ func show_victory(result: Dictionary) -> void:
 	else:
 		card.add_child(UIKit.ink_label("VICTORY_NO_REWARD", 38))
 	card.add_child(UIKit.ink_label(tr("VICTORY_BALANCE") % UIKit.format_int(int(result.get("balance", 0))), 36, UIKit.CREAM_DARK.darkened(0.3)))
+	if int(result.get("chests_claimable", 0)) > 0:
+		card.add_child(_notice_row("chest", tr("VICTORY_CHEST_READY")))
+	var unlocked_world := str(result.get("world_unlocked", ""))
+	if not unlocked_world.is_empty():
+		card.add_child(_notice_row("map", tr("VICTORY_WORLD_UNLOCKED") % tr("WORLD_" + unlocked_world.to_upper())))
 	if int(result.get("next_level", int(result.get("unlocked_level", 0)))) > int(result.get("level_id", _level_id)):
 		card.add_child(_card_button("BTN_NEXT", "green", "arrow", func() -> void: _emit_or(next_pressed, func() -> void: Router.play_level(int(result.get("level_id", _level_id)) + 1)), 60, 140))
 	card.add_child(_card_button("BTN_REPLAY", "teal", "retry", func() -> void: _emit_or(retry_pressed, Router.reload_level)))
@@ -248,6 +322,7 @@ func show_defeat(level_id: int, goal_current: int, goal_required: int) -> void:
 	_state = "defeat"
 	_level_id = level_id
 	set_aiming(false)
+	_close_booster_tray()
 	var card := _open_card("DEFEAT_TITLE")
 	card.add_child(UIKit.ink_label(tr("DEFEAT_PROGRESS") % [goal_current, goal_required], 46))
 	card.add_child(UIKit.ink_label("DEFEAT_HINT", 36))
@@ -267,15 +342,40 @@ func _on_pause_button() -> void:
 		_emit_or(pause_pressed, func() -> void: show_pause(true))
 
 func _on_booster_button() -> void:
-	# Baseline: cycles through owned boosters ("" → heavy → burst → bounce → ""). TODO: 3-slot picker.
-	var idx := BOOSTER_ORDER.find(_booster_selected)
-	for step in range(1, BOOSTER_ORDER.size() + 1):
-		var candidate: String = BOOSTER_ORDER[(idx + step) % BOOSTER_ORDER.size()]
-		if candidate.is_empty() or int(_booster_counts.get(candidate, 0)) > 0:
-			set_boosters(_booster_counts, candidate)
-			booster_selected.emit(candidate)
-			UIKit.punch(_booster_button, 1.2)
-			return
+	if _booster_tray.visible:
+		_close_booster_tray()
+	else:
+		_open_booster_tray()
+
+func is_booster_tray_open() -> bool:
+	return _booster_tray.visible
+
+func _open_booster_tray() -> void:
+	if _state != "play":
+		return
+	_booster_tray.visible = true
+	_booster_tray.reset_size()
+	var view := get_viewport_rect().size
+	var b := _booster_button.get_global_rect()
+	var x := b.end.x - _booster_tray.size.x if not Settings.left_handed else b.position.x
+	_booster_tray.global_position = Vector2(clampf(x, 16.0, maxf(16.0, view.x - _booster_tray.size.x - 16.0)),
+		b.position.y - _booster_tray.size.y - 18.0)
+	UIKit.pop(_booster_tray, 0.7, 0.22)
+
+func _close_booster_tray() -> void:
+	if _booster_tray != null:
+		_booster_tray.visible = false
+
+## Tap a slot: select it (one booster per shot); tap the selected one again to go back to the normal ball.
+func _on_booster_slot(id: String) -> void:
+	if int(_booster_counts.get(id, 0)) <= 0:
+		UIKit.shake(_booster_slots[id], 8.0)
+		return
+	var choice := "" if _booster_selected == id else id
+	set_boosters(_booster_counts, choice)
+	booster_selected.emit(choice)
+	UIKit.punch(_booster_button, 1.2)
+	_close_booster_tray()
 
 ## Android back / Esc: play → pause, pause → resume, result → map.
 func _on_back() -> bool:
@@ -328,6 +428,19 @@ func _card_button(text_key: String, kind: String, icon_name: String, action: Cal
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.pressed.connect(action)
 	return b
+
+func _notice_row(icon_name: String, text: String) -> PanelContainer:
+	var pill := UIKit.panel("navy", 30, 0, 22, 8)
+	pill.name = "Notice_" + icon_name
+	var row := UIKit.hbox(12)
+	pill.add_child(row)
+	row.add_child(UIKit.icon_rect(icon_name, 52))
+	var l := UIKit.label(text, 32, UIKit.WHITE, 0)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(560, 0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	row.add_child(l)
+	return pill
 
 func _reward_row(text: String, amount: int, size: int) -> HBoxContainer:
 	var row := UIKit.hbox(14)

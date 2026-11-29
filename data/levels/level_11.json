@@ -1,0 +1,398 @@
+{
+ "schema_version": 2,
+ "id": 11,
+ "world": "boardwalk",
+ "title": "Ice Works",
+ "design": "25 objects, new goal: clear all 9 ice blocks - five in the tower, four standing around the plinth",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "break_ice",
+  "required": 9
+ },
+ "base_shots": 9,
+ "stars": {
+  "three_star_max_shots": 4,
+  "two_star_max_shots": 6
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "wood_crate",
+   "position": [
+    -0.27,
+    1.01,
+    0.21
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "wood_crate",
+   "position": [
+    0.27,
+    1.01,
+    0.21
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "wood_crate",
+   "position": [
+    -0.27,
+    1.01,
+    -0.21
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "wood_crate",
+   "position": [
+    0.27,
+    1.01,
+    -0.21
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "ice_pillar",
+   "position": [
+    -0.82,
+    1.11,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "ice_pillar",
+   "position": [
+    0.82,
+    1.11,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "ice_cube",
+   "position": [
+    -0.32,
+    1.0,
+    0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "ice_cube",
+   "position": [
+    0.32,
+    1.0,
+    0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "soda_blue",
+   "position": [
+    -0.36,
+    1.4545,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "jam_red",
+   "position": [
+    0.0,
+    1.39,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "soda_lime",
+   "position": [
+    0.36,
+    1.4545,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "ice_beam",
+   "position": [
+    0.0,
+    1.789,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "ice_cube",
+   "position": [
+    -0.5,
+    2.089,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "jam_orange",
+   "position": [
+    0.0,
+    2.059,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "ice_cube",
+   "position": [
+    0.5,
+    2.089,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "ice_beam",
+   "position": [
+    0.0,
+    2.389,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "chips_tube",
+   "position": [
+    -0.6,
+    2.759,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "soda_lime",
+   "position": [
+    -0.3,
+    2.7235,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "soda_blue",
+   "position": [
+    0.0,
+    2.7235,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "soda_lime",
+   "position": [
+    0.3,
+    2.7235,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "chips_tube",
+   "position": [
+    0.6,
+    2.759,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "ice_beam",
+   "position": [
+    0.0,
+    3.129,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "cola_glass",
+   "position": [
+    -0.3,
+    3.539,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "cola_glass",
+   "position": [
+    0.3,
+    3.539,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p25",
+   "product_id": "cookie_pack",
+   "position": [
+    0.0,
+    3.949,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

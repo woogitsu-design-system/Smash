@@ -32,11 +32,13 @@
   ],
   "skins": [
     { "id": "default", "cost": 0, "stars_required": 0, "swatch": ["#14A4AF", "#E76A51", "#F3D5A1"] },
-    { "id": "sunset", "cost": 400, "stars_required": 0, "swatch": ["#F39832", "#E54E42", "#F7C34F"] },
-    { "id": "mint", "cost": 0, "stars_required": 25, "swatch": ["#8FD9B6", "#F5E8D3", "#E76A51"] },
-    { "id": "ocean", "cost": 900, "stars_required": 0, "swatch": ["#28A8DF", "#203A51", "#F5E8D3"] },
-    { "id": "festival", "cost": 0, "stars_required": 75, "swatch": ["#E54E42", "#F7C34F", "#28A8DF"] },
-    { "id": "midnight", "cost": 1800, "stars_required": 0, "swatch": ["#24374D", "#F7C34F", "#7A5BD0"] }
+    { "id": "sunset", "cost": 400, "stars_required": 0, "swatch": ["#F58A2C", "#D9437A", "#FFDF85"] },
+    { "id": "mint", "cost": 0, "stars_required": 25, "swatch": ["#7FDDB8", "#F9A9BC", "#FFF6E8"] },
+    { "id": "ocean", "cost": 900, "stars_required": 0, "swatch": ["#1E6FD9", "#33C4EA", "#F2F8FC"] },
+    { "id": "harbor", "cost": 1200, "stars_required": 0, "swatch": ["#7A3CC8", "#FFC928", "#2D5FD3"] },
+    { "id": "festival", "cost": 0, "stars_required": 75, "swatch": ["#E6403A", "#2A8FE0", "#F7C34F"] },
+    { "id": "alpine", "cost": 1500, "stars_required": 0, "swatch": ["#9440C4", "#FFCB2E", "#E5482F"] },
+    { "id": "midnight", "cost": 1800, "stars_required": 0, "swatch": ["#27355C", "#F2B53C", "#C9D4F0"] }
   ],
   "star_chest": {
     "stars_per_chest": 10,

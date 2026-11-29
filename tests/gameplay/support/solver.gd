@@ -20,6 +20,9 @@ var jitter: float = 0.0            ## metres of deterministic candidate jitter (
 var jitter_seed: int = 1
 var verbose: bool = false
 var sims_run: int = 0
+var extra_options: Dictionary = {}  ## passed to every simulated Gameplay (e.g. {"goal_required": 99} for profiling)
+var profile: Array = []            ## best exact removed count after each shot of the last solve()
+var profile_left: Array = []       ## ... and what was still on the table in that state ("id:product")
 
 
 func _init(p_tree: SceneTree) -> void:
@@ -29,7 +32,7 @@ func _init(p_tree: SceneTree) -> void:
 
 ## Replay a full shot sequence from a fresh level. Returns the exact resulting state.
 func replay(level_id: int, shots: Array) -> Dictionary:
-	var s := sim.create(level_id)
+	var s := sim.create(level_id, {}, extra_options)
 	if s.game.load_failed:
 		s.free_sim()
 		return {"ok": false, "error": "level failed to load"}
@@ -51,6 +54,11 @@ func _state_of(s: LevelSim.Sim, shots: Array) -> Dictionary:
 		"shots_used": g.shots_used, "stars": g.stars, "score": 0.0, "snapshot": {},
 		"all_fired": s.fired >= shots.size(),
 	}
+	var left := PackedStringArray()
+	for b: ProductBody in g.bodies:
+		if is_instance_valid(b) and not b.is_destroyed and not g.tracker.is_gone(b.item_id):
+			left.append("%s:%s" % [b.item_id, b.profile.get("id", "?")])
+	st["left"] = left
 	if not won and not lost:
 		st["snapshot"] = g.get_snapshot()
 		st["score"] = _score(g)
@@ -127,6 +135,8 @@ func solve(level_id: int, max_shots: int) -> Dictionary:
 		return {"solved": false, "error": root_state["error"]}
 	var beam: Array = [root_state]
 	var best: Dictionary = root_state
+	profile = []
+	profile_left = []
 	for depth in max_shots:
 		var children: Array = []
 		for st: Dictionary in beam:
@@ -135,7 +145,7 @@ func solve(level_id: int, max_shots: int) -> Dictionary:
 			while i < cands.size():
 				var sims: Array = []
 				for j in range(i, mini(i + batch_size, cands.size())):
-					var s := sim.create(level_id, st["snapshot"])
+					var s := sim.create(level_id, st["snapshot"], extra_options)
 					s.shots = [cands[j]]
 					s.tag = cands[j]
 					sims.append(s)
@@ -170,6 +180,12 @@ func solve(level_id: int, max_shots: int) -> Dictionary:
 				continue
 			tried += 1
 			var exact: Dictionary = await replay(level_id, ch["shots"])
+			if profile.size() <= depth:
+				profile.append(exact["removed"])
+				profile_left.append(exact["left"])
+			elif exact["removed"] > profile[depth]:
+				profile[depth] = exact["removed"]
+				profile_left[depth] = exact["left"]
 			if exact["won"]:
 				exact["solved"] = true
 				exact["sims"] = sims_run

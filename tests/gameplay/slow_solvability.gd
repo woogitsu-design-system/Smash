@@ -52,13 +52,13 @@ func _initialize() -> void:
 			if f != null:
 				var shots_arr: Array = []
 				for v: Vector3 in res.get("shots", []):
-					shots_arr.append([snappedf(v.x, 0.0001), snappedf(v.y, 0.0001), snappedf(v.z, 0.0001)])
+					shots_arr.append([v.x, v.y, v.z])   # exact float32 values: a rounded aim point is a different shot
 				f.store_string(JSON.stringify({
 					"level": level_id, "solved": res.get("solved", false), "stars": res.get("stars", 0),
 					"shots_used": res.get("shots_used", 0), "three_star_max_shots": level.three_star_max_shots,
 					"removed": res.get("removed", 0), "required": res.get("required", level.goal_required),
 					"sims": res.get("sims", 0), "seconds": secs, "shots": shots_arr,
-				}, " "))
+				}, " ", true, true))
 				f.close()
 	print("solvability: %d level(s), %d failure(s)" % [total, failures])
 	quit(1 if failures > 0 else 0)

@@ -52,31 +52,44 @@ func configure(p_world: String, p_tower_top_y: float) -> void:
 	refit()
 
 
+## Concept framing ("from behind and above the toy cannon"): the camera sits a little higher and
+## further back than the Arena default (still inside its +-0.5 m envelope) and looks down ~9 deg, so
+## that on 9:16 the table is ~60 % of the screen width, the cannon carriage ~42 % (clear of the
+## ammo pill) with its top at ~3/4 of the screen height, and the tallest allowed tower ends just
+## below the HUD pills.
+const CAMERA_OFFSET := Vector3(0.0, 0.45, 0.5)
+const TAN_HALF_FOV_REF := 0.45          ## 48.5 deg vertical on 9:16
+const FRAME_TOP_Y := 4.10               ## tallest tower the layout tool allows
+const TOP_FRACTION := 0.11              ## screen fraction (from the top) where FRAME_TOP_Y lands
+const TOP_FRACTION_TALL := 0.15         ## tall phones: notch / status bar + HUD sit lower
+
+
 ## Framing for a given aspect (width / height) and tower top. Pure function (tests use it).
 static func compute_framing(aspect: float, top_y: float, world: String = "boardwalk") -> Dictionary:
-	var pos := Arena.CAMERA_POS
-	var target := Arena.CAMERA_TARGET
-	var fov := Arena.CAMERA_FOV
-	# Shorter towers: come a little closer and look a little lower so the tower still
-	# fills the play area (stays inside the ±0.5 m / ±3° envelope of the contract).
-	var s := clampf((4.0 - top_y) / 1.5, 0.0, 1.0)
-	pos.z -= 0.5 * s
-	pos.y -= 0.06 * s      # stay high: looking down a little keeps the cannon below the table rim
-	target.y -= 0.42 * s
-	fov -= 3.0 * s
-	# Tall phones: keep the table inside the frame horizontally by widening the lens
-	# (and stepping back a touch); tablets get a slightly tighter lens.
-	if aspect < REF_ASPECT:
-		var k := REF_ASPECT / maxf(aspect, 0.3)
-		var half := deg_to_rad(fov * 0.5)
-		fov = rad_to_deg(2.0 * atan(tan(half) * pow(k, 0.8)))
-		pos.z += 0.25 * clampf((k - 1.0) / 0.25, 0.0, 1.0)
-	elif aspect > 0.7:
-		fov -= 1.0
+	var pos := Arena.CAMERA_POS + CAMERA_OFFSET
 	var tw: Dictionary = WORLD_TWEAKS.get(world, WORLD_TWEAKS["boardwalk"])
 	pos.y += float(tw["height"])
-	fov += float(tw["fov"])
-	return {"position": pos, "target": target, "fov": clampf(fov, 36.0, 58.0)}
+	var t := TAN_HALF_FOV_REF
+	var top_fraction := TOP_FRACTION
+	if aspect < REF_ASPECT:
+		# tall phones: widen the lens so the table keeps (almost) its share of the width; the
+		# extra height shows more sky above and more of the cannon below.
+		var k := REF_ASPECT / maxf(aspect, 0.3)
+		t *= pow(k, 0.7)
+		top_fraction = lerpf(TOP_FRACTION, TOP_FRACTION_TALL, clampf((k - 1.0) / 0.22, 0.0, 1.0))
+	elif aspect > REF_ASPECT:
+		# tablets: plenty of width, come in a touch
+		t *= 1.0 - 0.04 * clampf((aspect - REF_ASPECT) / 0.19, 0.0, 1.0)
+	# short towers: a slightly tighter lens and a lower frame top, so they do not look lost
+	var s := clampf((4.0 - top_y) / 1.5, 0.0, 1.0)
+	t *= 1.0 - 0.05 * s
+	var frame_top := FRAME_TOP_Y - 0.2 * s
+	# pitch (down positive) that puts `frame_top` (at the tower plane z = 0) on `top_fraction`
+	var a_top := atan2(pos.y - frame_top, pos.z - Arena.PLATFORM_CENTER.z)
+	var pitch := a_top + atan((1.0 - 2.0 * top_fraction) * t)
+	var target := Vector3(0.0, pos.y - (pos.z - Arena.PLATFORM_CENTER.z) * tan(pitch), Arena.PLATFORM_CENTER.z)
+	var fov := rad_to_deg(2.0 * atan(t)) + float(tw["fov"])
+	return {"position": pos, "target": target, "fov": clampf(fov, 36.0, 62.0)}
 
 
 ## Normalised screen position (0..1, origin top-left) of a world point for a framing.

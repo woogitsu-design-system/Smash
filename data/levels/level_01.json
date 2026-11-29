@@ -3,14 +3,14 @@
  "id": 1,
  "world": "boardwalk",
  "title": "First Stack",
- "design": "12 objects, easy support: three tiers on two cartons",
+ "design": "12 objects, easy support: a squat three-box base (the wooden crate stays put), cans and bottles on ice above",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 8
+  "required": 9
  },
  "base_shots": 6,
  "stars": {
@@ -20,10 +20,10 @@
  "products": [
   {
    "id": "p01",
-   "product_id": "cereal_box",
+   "product_id": "cracker_box",
    "position": [
-    -0.42,
-    1.075,
+    -0.54,
+    1.01,
     0.0
    ],
    "rotation_degrees": [
@@ -35,10 +35,10 @@
   },
   {
    "id": "p02",
-   "product_id": "milk_carton",
+   "product_id": "wood_crate",
    "position": [
-    0.42,
-    1.075,
+    0.0,
+    1.01,
     0.0
    ],
    "rotation_degrees": [
@@ -50,10 +50,10 @@
   },
   {
    "id": "p03",
-   "product_id": "ice_beam",
+   "product_id": "cracker_box",
    "position": [
-    0.0,
-    1.45,
+    0.54,
+    1.01,
     0.0
    ],
    "rotation_degrees": [
@@ -65,10 +65,10 @@
   },
   {
    "id": "p04",
-   "product_id": "soda_blue",
+   "product_id": "ice_beam",
    "position": [
-    -0.45,
-    1.7845,
+    0.0,
+    1.32,
     0.0
    ],
    "rotation_degrees": [
@@ -80,10 +80,10 @@
   },
   {
    "id": "p05",
-   "product_id": "soda_lime",
+   "product_id": "soda_blue",
    "position": [
-    0.0,
-    1.7845,
+    -0.45,
+    1.6545,
     0.0
    ],
    "rotation_degrees": [
@@ -95,10 +95,10 @@
   },
   {
    "id": "p06",
-   "product_id": "soda_blue",
+   "product_id": "jam_red",
    "position": [
-    0.45,
-    1.7845,
+    0.0,
+    1.59,
     0.0
    ],
    "rotation_degrees": [
@@ -110,10 +110,10 @@
   },
   {
    "id": "p07",
-   "product_id": "ice_beam",
+   "product_id": "soda_lime",
    "position": [
-    0.0,
-    2.119,
+    0.45,
+    1.6545,
     0.0
    ],
    "rotation_degrees": [
@@ -125,10 +125,10 @@
   },
   {
    "id": "p08",
-   "product_id": "jam_red",
+   "product_id": "ice_slab",
    "position": [
-    -0.36,
-    2.389,
+    0.0,
+    1.989,
     0.0
    ],
    "rotation_degrees": [
@@ -140,10 +140,10 @@
   },
   {
    "id": "p09",
-   "product_id": "jam_orange",
+   "product_id": "cola_glass",
    "position": [
-    0.36,
-    2.389,
+    -0.2,
+    2.399,
     0.0
    ],
    "rotation_degrees": [
@@ -155,10 +155,10 @@
   },
   {
    "id": "p10",
-   "product_id": "ice_beam",
+   "product_id": "cola_glass",
    "position": [
-    0.0,
-    2.659,
+    0.2,
+    2.399,
     0.0
    ],
    "rotation_degrees": [
@@ -170,10 +170,10 @@
   },
   {
    "id": "p11",
-   "product_id": "cola_glass",
+   "product_id": "cookie_pack",
    "position": [
-    -0.3,
-    3.069,
+    0.0,
+    2.809,
     0.0
    ],
    "rotation_degrees": [
@@ -185,10 +185,10 @@
   },
   {
    "id": "p12",
-   "product_id": "cola_glass",
+   "product_id": "jam_orange",
    "position": [
-    0.3,
-    3.069,
+    0.0,
+    3.079,
     0.0
    ],
    "rotation_degrees": [

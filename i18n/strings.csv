@@ -100,3 +100,11 @@ QUIT_BODY,Your progress is saved.,Twój postęp jest zapisany.
 TOAST_LEVEL_SOON,This level is still being built,Ten poziom jest jeszcze w budowie
 TOAST_SAVE_FAILED,Could not save progress,Nie udało się zapisać postępu
 BOOT_LOADING,Loading…,Wczytywanie…
+MAP_LEVEL_N,Level %d,Poziom %d
+MAP_SOON,Coming soon,Już wkrótce
+MAP_ALL_DONE_SHORT,All done!,Komplet!
+CHEST_NEED,Collect %d more stars to earn a chest,"Zbierz jeszcze %d gwiazdek, aby zdobyć skrzynię"
+CHEST_NEXT,Next chest,Następna skrzynia
+SKIN_HARBOR,Harbor,Portowa
+SKIN_ALPINE,Alpine,Alpejska
+WORKSHOP_DRAG_HINT,Drag to rotate,"Przeciągnij, aby obrócić"
