@@ -48,7 +48,7 @@ portrait 1080×1920 reference (stretch `canvas_items`, aspect `expand`).
 ## 2. World-space contract (`scripts/core/arena.gd`, class `Arena`)
 - Metres, kg, +Y up. The gameplay camera looks down **-Z**. Deck top at `y = 0`.
 - Toy table (platform) centred at origin, playable top radius **1.08**, top surface **y = 0.80**.
-- Cannon turntable centre at **(0, 0, 3.6)** on the deck; muzzle roughly at y ≈ 1.0–1.2, pointing -Z.
+- Cannon turntable centre at **(0, 0, 3.6)** on the deck; pitch pivot at **(0, 0.735, 3.6)**, muzzle 0.62 m ahead of it, pointing -Z (lowered 2026-11-29 so the barrel does not hide the table).
 - Default camera: position **(0, 2.25, 6.6)**, looking at **(0, 1.85, 0)**, vertical FOV **46°**. Gameplay may tune
   slightly; environment must look good from any camera within ±0.5 m of this and ±3° FOV.
 - Tower: up to ~3.2 m tall above the table (top up to y ≈ 4.0), footprint within the table radius.

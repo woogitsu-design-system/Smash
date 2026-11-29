@@ -211,3 +211,4 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
   table's base only. On 9:16 the turntable is mostly below the frame (barrel, wheels and the disc's far edge remain).
 - For the lead (not cannon lane): CONTRACTS.md line 51 "muzzle roughly at y = 1.0-1.2" is stale (idle muzzle y 0.735);
   the workshop (`scripts/ui/workshop_stage.gd`) shows `Cannon.tscn`, now 0.25 m shorter - not re-rendered.
+- Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (slow solution-replay tests not run: RUN_SLOW unset; they need the re-solved levels).
