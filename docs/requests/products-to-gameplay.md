@@ -33,8 +33,10 @@ New ids (all tagged `candy`): `gumball_jar`, `lollipop_box`, `choco_stack`, `gum
 Table and measurements: `docs/agents/products.md` ("Candy Works products").
 - **`iron_weight`** (6 kg, `none`, friction 0.6): unbreakable base / anchor. Resting on top of light goods it did not
   dent them in the bench (cookie_pack, cereal_box, marshmallow, cupcake_tray, macaron_stack, lollipop_box, gumball_jar),
-  but its resting load is ≈ 1.0 N·s per tick, close to the 1.4–1.6 dent thresholds — a weight that *drops* onto
-  cardboard will dent it. Run your stability test on any level that puts it above fragile goods.
+  and a weight dropped 0.6 m onto a `cookie_pack` did not dent it either: the reported contact impulse of a body
+  stays near its own m·g/60 (weight 0.98 N·s, light goods ≤ 0.16), whatever rests on it. So the weight crushes
+  nothing by itself; only the ball or a fall of the light item damages it. It carries the `metal` tag — a
+  `remove_tagged: metal` goal would count this unbreakable item as a target (use product ids or `tin`/`can`).
 - **`jelly_block`** (`rubber`, bounce 0.55, `none`): Godot adds the bounce of both bodies, so the normal ball (0.25)
   rebounds to ≈ 60 % of its drop height. Expect a larger lite/real gap in the solver.
 - **`golden_candy`** (`special`, `none`): bonus target via `remove_tagged` with tag `golden` (or the product id). It

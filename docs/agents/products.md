@@ -1,4 +1,4 @@
-# products agent — status: all 26 products built, tested, in the game
+# products agent — status: all 38 products built and tested (26 in levels 1–60, 12 new for Candy Works)
 
 ## What exists
 - `data/products.json` — schema v2, 26 products (14 DevKit ids with unchanged dimensions + `jam_blue`, `orange_jar`,
@@ -155,9 +155,14 @@ Step 3 (done) — checks:
   cupcake_tray / macaron_stack / lollipop_box / gumball_jar / jelly; 3 weights; goods on weight / jelly / marshmallow).
   Ball dropped 1.5 m rebounds 0.88 m off jelly (0.11 off a crate, 0.20 marshmallow, 0.08 weight). A 15 m/s normal ball
   pushes the weight 0.13 m on a flat floor (wood_crate_long 0.34 m, wood_crate 0.80 m).
+- Positive controls in the same run: a 15 m/s ball breaks `gumball_jar` and `macaron_stack` (signals are wired).
+  Measured resting impulse (bodies kept awake, summed per collider like `ProductBody`): each body reports about its
+  **own** weight per tick (m·g/60: weight 0.98 N·s, cane 0.16, jar 0.14, others ≤ 0.10) — the load above does not show
+  up, also not in a 4-weight stack. A weight dropped 0.6 m onto a `cookie_pack` did **not** dent it (dents 0).
 - Finding: Godot/Jolt **adds** the two bounce values (jelly 0.75 + ball 0.25 returned 91 % of the drop height), so
   jelly bounce was set to 0.55.
 - `tools/sandbox.sh prod import && tools/ci/run_tests.sh /tmp/ssbox/prod` → 14/14 PASS (products catalogue included).
 Not done / limits: stability bench is a flat static floor, not the real platform or a real level; no in-game render in
 the Candy Works world; slow solver not run (no existing level uses the new ids); the weight was not tested under a
 falling load (only resting); gummy-tub dent is subtle; no explosive product (B4 needs gameplay code — see requests).
+- In-world render (Candy Works scene, `SHOWCASE_WORLD=res://scenes/world/candy_works/CandyWorks.tscn`, new env switch in the showcase script): `docs/screenshots/products/candy_products_in_world.png`. Pastel items (marshmallow, macarons) are the closest to the pink/mint walls; not checked on the real table through the gameplay camera.

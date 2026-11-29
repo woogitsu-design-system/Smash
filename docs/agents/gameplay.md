@@ -55,6 +55,18 @@ level  brown%  ice%  colour%   pieces brown/ice/colour
    Before renders of 21–40 (405x720, frozen sandbox `hc_before`) kept in `/tmp/hc/before`; backups of the old level
    files, recipes and `solutions.json` in `/tmp/hc/`. Level 33 (25.6 %) is already inside the target and stays as is.
 
+2. New recipes for 19 levels (33 untouched), written in the work copy. Levers, smallest physics impact first:
+   `shipping_box` → `cracker_box` (same size / mass / friction); `cardboard_box_large` → `cookie_box` / `cereal_box:sx`
+   (lying, 0.50 high) / cracker boxes; upper-storey crate legs → cracker boxes (`LEGS3_BOX`); cage posts of small crates →
+   cans / tins / jam jars; a second long-crate deck → row of four cracker boxes (`BOXES_4`), four cookie packs
+   (`PACKS_4`), ice slabs or an ice beam. Kept in wood: one rack (`LEGS3` + `LINTELS`) or the long-crate decks that are the
+   level's idea. All 20 pass stability; draft contact sheet looked at (clearly more colourful, racks still read as wood).
+3. Removal profiles (solver settings, `/tmp/hc/prof1..3`) → `required` re-calibrated where the lighter towers got easier:
+   25 `count(20)` → `count(23)` (full clear, 23 objects), 30 `count(28)` → `count(35)` of 36, 34 `ice(12)` → `ice(15)`
+   (all ice; two more slabs), 36 `count(27)` → `count(28)` of 34, 40 `count(34)` → `count(39)` (full clear, 39 objects).
+   Level 31 with ice-slab deck fell to 3 shots → deck of cracker boxes over tins caged between jam jars (4 shots).
+   Level 39 with three cracker-box legs fell to 6 shots → centre leg stays wood, two tins stowed behind the rack (8 shots).
+
 ## M0 foundations + level-granted balls (2026-11-29 evening, DONE)
 Task: milestone M0 of `docs/research/levels_1000.md` (no new levels, no physics change) plus the owner-approved
 mechanic "level-granted special balls". Baseline before any edit (sandbox `gp`): CI suite all PASS, replay 60 / 0.

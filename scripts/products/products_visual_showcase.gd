@@ -1,7 +1,7 @@
 extends Node3D
 ## Close-up product review scene (art iteration only, not shipped gameplay).
 ## Env: SHOWCASE_IDS=id,id,... (default: the 9 hero products; "all" = whole catalogue)
-##      SHOWCASE_MODE=intact|damaged|debris|tower (tower = concept-like stack seen by the gameplay camera)   SHOWCASE_YAW=<deg>   SHOWCASE_ROW=<max row width m>
+##      SHOWCASE_MODE=intact|damaged|debris|tower (tower = concept-like stack seen by the gameplay camera)   SHOWCASE_YAW=<deg>   SHOWCASE_ROW=<max row width m>   SHOWCASE_WORLD=<world scene, default Boardwalk>
 
 const HERO: PackedStringArray = ["cola_glass", "soda_blue", "chips_tube", "cookie_pack", "jam_red", "jam_blue",
 		"cereal_box", "milk_carton", "ice_beam"]
@@ -25,8 +25,11 @@ func _ready() -> void:
 	var yaw := float(OS.get_environment("SHOWCASE_YAW")) if OS.get_environment("SHOWCASE_YAW") != "" else 24.0
 	var row_w := float(OS.get_environment("SHOWCASE_ROW")) if OS.get_environment("SHOWCASE_ROW") != "" else 1.5
 
-	if OS.get_environment("SHOWCASE_PLAIN") == "" and ResourceLoader.exists(BOARDWALK):
-		add_child((load(BOARDWALK) as PackedScene).instantiate())
+	var world := OS.get_environment("SHOWCASE_WORLD")   # e.g. res://scenes/world/candy_works/CandyWorks.tscn
+	if world == "" or not ResourceLoader.exists(world):
+		world = BOARDWALK
+	if OS.get_environment("SHOWCASE_PLAIN") == "" and ResourceLoader.exists(world):
+		add_child((load(world) as PackedScene).instantiate())
 	else:
 		_plain_light()
 

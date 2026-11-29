@@ -45,6 +45,21 @@ class Stack:
 		if owner_script._t > 1.0:
 			peak = maxf(peak, i)
 
+	## Largest per-collider contact impulse on any body of the stack this tick (same sum as ProductBody).
+	func sample() -> void:
+		if owner_script._t <= 1.0:
+			return
+		for b in bodies:
+			if not is_instance_valid(b) or b.is_destroyed:
+				continue
+			var st := PhysicsServer3D.body_get_direct_state(b.get_rid())
+			var by := {}
+			for i in st.get_contact_count():
+				var cid := st.get_contact_collider_id(i)
+				by[cid] = by.get(cid, Vector3.ZERO) + st.get_contact_impulse(i)
+			for v: Vector3 in by.values():
+				peak = maxf(peak, v.length())
+
 
 func _initialize() -> void:
 	await process_frame
@@ -63,9 +78,26 @@ func _initialize() -> void:
 	for ids: Array in MIXED:
 		stacks.append(_stack(ids, x))
 		x += 4.0
+	# positive controls: these MUST report damage, otherwise the "dents 0 / breaks 0" columns prove nothing
+	var ctl_drop := _stack(["cookie_pack"], x)
+	ctl_drop.bodies.append_array(_stack(["iron_weight"], x).bodies)
+	ctl_drop.bodies[1].dent_requested.connect(ctl_drop.on_dent)
+	ctl_drop.bodies[1].global_position.y = 0.2 + 0.18 + 0.6          # weight dropped 0.6 m onto the pack
+	var ctl_ball := _stack(["gumball_jar"], x + 4.0)
+	var ctl_ball2 := _stack(["macaron_stack"], x + 8.0)
+	var cfg0 := ProjectileFactory.load_config()
+	_ball(cfg0, Vector3(x + 4.0, 0.23, 2.0), Vector3(0, 0.6, -float(cfg0["base_speed"])))
+	_ball(cfg0, Vector3(x + 8.0, 0.25, 2.0), Vector3(0, 0.6, -float(cfg0["base_speed"])))
 	for i in 300:
 		await physics_frame
 		_t += 1.0 / 60.0
+		for s in stacks:
+			s.sample()
+	print("== positive controls ==")
+	# informational (not a control): the reported impulse is limited by the light body's own mass
+	print("info weight dropped 0.6 m on cookie_pack: dents %d" % ctl_drop.dents)
+	print("%s 15 m/s ball into gumball_jar: breaks %d" % ["OK  " if ctl_ball.breaks > 0 else "FAIL", ctl_ball.breaks])
+	print("%s 15 m/s ball into macaron_stack: breaks %d" % ["OK  " if ctl_ball2.breaks > 0 else "FAIL", ctl_ball2.breaks])
 	print("== towers (bottom -> top), 5 s, damage on ==")
 	var bad := 0
 	for s in stacks:
@@ -81,7 +113,7 @@ func _initialize() -> void:
 		var ok := drift < 0.03 and sink < 0.03 and speed < 0.05 and s.dents == 0 and s.breaks == 0
 		if not ok:
 			bad += 1
-		print("%s %-70s drift %.3f  dy %.3f  speed %.3f  dents %d  breaks %d  peak impulse after 1 s %.2f" % [
+		print("%s %-70s drift %.3f  dy %.3f  speed %.3f  dents %d  breaks %d  resting impulse (max, after 1 s) %.2f" % [
 				"OK  " if ok else "FAIL", s.key, drift, sink, speed, s.dents, s.breaks, s.peak])
 	print("towers: %d/%d stable and undamaged" % [stacks.size() - bad, stacks.size()])
 	await _balls()
@@ -101,6 +133,7 @@ func _stack(ids: Array, x: float) -> Stack:
 		_world.add_child(b)
 		b.global_position = Vector3(x, y + dims.y * 0.5 + 0.002, 0)
 		b.damage_enabled = true
+		b.can_sleep = false          # keep reporting contacts so the resting load is measured
 		b.dent_requested.connect(s.on_dent)
 		b.break_requested.connect(s.on_break)
 		b.impact_reported.connect(s.on_impact)
