@@ -94,6 +94,16 @@ class Kit:
                                 [c for (p, s, c) in self.bulbs], material='halo', shadow=False)
 
 
+def hang(mesh, pivot_y, phase):
+    """tag an already placed mesh for shaders/world/env_swing.gdshader: UV.x = drop below the hook (pivot_y), UV.y = phase
+    (integer part = swing direction 0..15 in 22.5 deg steps, fraction = time offset). The grain channels are cleared."""
+    m = mesh.copy()
+    m.uv[:, 0] = np.clip(pivot_y - m.v[:, 1], 0.0, None)
+    m.uv[:, 1] = phase
+    m.uv2[:, 0] = 0.0
+    return m
+
+
 # ------------------------------------------------------------------ instanced meshes
 def flower_puff_mesh():
     m = blob(1.0, 8, 5, noise=0.22, freq=3.0)

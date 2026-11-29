@@ -328,6 +328,9 @@ func _build_world(world: String) -> bool:
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		var cols: Variant = e.get("colors")
 		mm.use_colors = cols != null
+		# optional per-instance custom data (INSTANCE_CUSTOM in the shader), e.g. (drop, phase) of a swinging lantern's glow
+		var custom: Variant = e.get("custom")
+		mm.use_custom_data = custom != null
 		mm.mesh = mesh2
 		var xf: Array = e["transforms"]
 		mm.instance_count = xf.size()
@@ -339,6 +342,9 @@ func _build_world(world: String) -> bool:
 			stored.append(Transform3D(b, Vector3(t[3], t[7], t[11])))
 			if cols != null:
 				mm.set_instance_color(i, _col((cols as Array)[i]))
+			if custom != null:
+				var cd: Array = (custom as Array)[i]
+				mm.set_instance_custom_data(i, Color(cd[0], cd[1], cd[2], cd[3]))
 		if e.has("custom_aabb"):
 			var a: Array = e["custom_aabb"]
 			mm.custom_aabb = AABB(Vector3(a[0], a[1], a[2]), Vector3(a[3], a[4], a[5]))

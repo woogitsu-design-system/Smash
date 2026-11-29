@@ -28,9 +28,12 @@ W.bucket('props_ns', 'vcol', shadow=False)
 W.bucket('far', 'vcol', shadow=False)
 W.bucket('clouds', 'cloud', shadow=False, cull_margin=40.0)
 W.bucket('glowpools', 'glow_decal', shadow=False)
+W.bucket('swing', 'swing', shadow=True, cull_margin=0.3)            # hanging lanterns (vertex-shader pendulum)
+W.bucket('tunnel', 'vcol', shadow=False)
 K.map['s_noshadow'] = 'props_ns'
 SUN = np.array([0.24, -0.62, -0.75])      # direction the sunlight travels: from behind the camera, a little from the left
 HALOS = []
+HALO_SW = []        # per glow sprite: (drop below the hook, phase) for env_sway, (0, 0) = static
 FLOWERS = []
 LAMPS = []          # (world pos, radius, strength): warm light baked into the vertex emission of nearby props
 
@@ -39,8 +42,13 @@ def put(prop, pos=(0, 0, 0), ry=0.0, s=1.0, mapping=None):
     """Kit.put + collects 'halos' (glow sprites) and 'flowers' (daisy instances), drops non-geometry keys"""
     prop = dict(prop)
     R = rot_matrix(1, math.radians(ry)) * s
+    sw = prop.pop('swing', None)             # phase (env_sway.gdshaderinc): the prop hangs from its origin and sways
+    if sw is not None:
+        W.add('swing', P.hang(prop.pop('s').placed(pos, ry, s), pos[1], sw))
     for (p, sc, c) in prop.pop('halos', []):
-        HALOS.append((P._xf_pt(p, pos, ry, s), sc * s, c))
+        q = P._xf_pt(p, pos, ry, s)
+        HALOS.append((q, sc * s, c))
+        HALO_SW.append((max(pos[1] - q[1], 0.0), sw) if sw is not None else (0.0, 0.0))
     for (M, c) in prop.pop('flowers', []):
         M2 = np.zeros((3, 4))
         M2[:, :3] = R @ M[:, :3]
@@ -132,8 +140,9 @@ mark('house gable apex', hl(HD['Wd'] / 2, HD['apex_y'], HD['over_z']))
 mark('window centre', hl(WIN[0], WIN[1] + WIN[3] / 2, 0)); mark('window sill', hl(WIN[0], WIN[1], 0))
 
 # lanterns under the canopy (hung from the purlin) + their light
-for (lx, ch) in ((8.85, 0.3), (2.2, 0.26)):
+for (lx, ch, swp) in ((8.85, 0.3, 3.3), (2.2, 0.26, 5.7)):
     ln = H.lantern(0.72, 0.2, ch, glass='#FFAA3A', emit=1.6)
+    ln['swing'] = swp
     p = sl(lx, PY, PZ)
     hsz = 1.05 if p[2] < -3.9 else min(1.05, -1.64 - p[0])      # glow sprites are geometry too: keep them out of the table lane
     ln['halos'] = [(q, hsz, np.asarray(c) * 1.25) for (q, sz, c) in ln['halos']]
@@ -184,13 +193,18 @@ for k in (5.5, 6.5, 7.5, 8.5, 10.5):
     seed(int(bxl * 10))
     put(A.flower_box(1.15, 0.28, 0.22, n=30), tl(bxl, 0.63, RZ - 0.2), TRY + 180)
     mark('flower box xl=%.1f' % bxl, tl(bxl, 1.0, RZ - 0.2))
-for (k, hh) in ((7.0, 4.2), (11.0, 4.0)):
+# one street lamp, standing on the railing line (it replaces the post there): on a phone its whole head stays right of the
+# strip a full-width tower can cover (|ndc x| < 0.61 -> 80.5 %), see `SCREEN=1`. The second lamp further down the platform
+# was removed: it stood at 61 % of the width, i.e. always behind the tower.
+for (k, hh) in ((7.0, 4.2),):
     lxl = 1.0 + k * RSP
     lp = A.street_lamp(hh)
-    p = tl(lxl, 0, RZ - 0.4)
+    p = tl(lxl, 0, RZ + 0.06)
     put(lp, p, TRY)
     LAMPS.append((np.array([p[0], lp['dims']['lamp_y'], p[2]]), 2.0, 0.5))
     mark('street lamp xl=%.1f top' % lxl, (p[0], hh, p[2])); mark('street lamp xl=%.1f foot' % lxl, p)
+    for (dx_, nm) in ((-0.34, 'left arm'), (0.34, 'right arm')):
+        mark('street lamp xl=%.1f %s' % (lxl, nm), (p[0] + dx_, hh - 0.6, p[2]))
 # end of the platform: short railing across
 ez = -12.2
 put(P.railing((HS[0] + HD['Wd'] + 0.5, 0, ez), (float(edge_x(ez)) - 0.6, 0, ez), h=0.94, spacing=1.4, c_post=A.WOOD, c_rail=A.WOOD_L))
@@ -200,12 +214,23 @@ seed(331)
 RAIL_Y = -0.42
 CS = 1.15                                # carriage scale
 TZ = 0.3 + 1.25 * CS                     # track centre, local z (near side 0.3 off the platform edge)
-W.add('props_ns', A.track(64.0, y_rail=RAIL_Y, sleepers_to=48.0).move(-2.0, 0, TZ), TR, TRY)
-for i, xl in enumerate((16.5, 26.9, 37.3, 47.7)):
-    car = A.carriage(8.6, 2.5, lit_side=-1).scale(CS).move(xl, RAIL_Y, TZ)
-    W.add('props_ns', car, TR, TRY)
+PORTAL = 57.0                            # tunnel portal, local x along the track
+W.add('props_ns', A.track(PORTAL + 2.0 + 2.0, y_rail=RAIL_Y, sleepers_to=PORTAL + 2.6).move(-2.0, 0, TZ), TR, TRY)
+# the train = 4 instances of one carriage under Scenery/Train (scripts/world/train.gd): parked here, it leaves along +X
+# (away from the camera) into the tunnel and comes back. Instance transforms are local to the Train node (= track frame).
+CAR_X = (16.5, 26.9, 37.3, 47.7)
+CAR_HALF = 4.3 * CS + 0.03
+car_mesh = A.carriage(8.6, 2.5, lit_side=-1)
+TRAIN_XF = []
+for i, xl in enumerate(CAR_X):
+    M = np.zeros((3, 4)); M[:, :3] = np.eye(3) * CS; M[:, 3] = (xl, RAIL_Y, TZ)
+    TRAIN_XF.append(M)
     mark('carriage %d near end (roof)' % i, tl(xl - 4.3 * CS, RAIL_Y + 2.95 * CS, TZ - 1.25 * CS))
     mark('carriage %d far end (floor)' % i, tl(xl + 4.3 * CS, RAIL_Y + 0.62 * CS, TZ - 1.25 * CS))
+TRAIN_HIDE = PORTAL + 0.6 + CAR_HALF + 0.1           # carriage centre from which it is completely behind the portal wall
+TRAIN_TRAVEL = TRAIN_HIDE - CAR_X[0] + 1.0
+W.add('tunnel', A.tunnel_hill().move(PORTAL, RAIL_Y, TZ), TR, TRY)
+mark('tunnel portal (crown)', tl(PORTAL, RAIL_Y + 4.0, TZ)); mark('tunnel hill top', tl(PORTAL + 8.0, RAIL_Y + 5.8, TZ))
 
 # ------------------------------------------------------------------ deck: polished planks, clipped to the wedge
 DX0, DX1, DZ0, DZ1 = -8.0, 4.2, -12.5, 8.6
@@ -353,13 +378,21 @@ for (x, y, z, w, h) in [(70, 62, -330, 70, 20), (-20, 74, -340, 56, 16), (-96, 5
                         (-70, 46, -348, 52, 14), (96, 44, -340, 46, 12), (150, 60, -300, 44, 12)]:
     W.add('clouds', P.cloud(w, h, h * 1.1, 5), (x, y, z))
 
+for (dx_, dz_, yy_, h_) in ((5.0, -1.6, 5.0, 3.6), (8.5, 1.2, 5.3, 4.4), (11.5, -0.8, 4.9, 3.8), (14.0, 1.6, 3.4, 3.2), (7.0, 3.6, 2.6, 3.4),
+                           (10.0, -3.8, 2.4, 3.8), (3.2, 4.4, 0.6, 3.0), (3.0, -4.6, 0.4, 3.4)):
+    q = tl(PORTAL + dx_, RAIL_Y + yy_, TZ + dz_)
+    pine(q[0], q[2], h_, y=q[1] - 0.25)
+
 # ------------------------------------------------------------------ instances + glow
 K.finish_instances()
 if FLOWERS:
     W.add_multimesh('flowers', A.daisy_mesh(), [M for (M, c) in FLOWERS], [c for (M, c) in FLOWERS], material='wind', shadow=False)
 W.add_multimesh('pines', A.pine_mesh(), [(p, ry, s) for (p, ry, s, c) in PINES], [c for (p, ry, s, c) in PINES], material='vcol', shadow=False)
 quad = Mesh([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]], np.tile([0, 0, 1], (4, 1)), [[0, 1, 2], [0, 2, 3]], uv=[[0, 0], [1, 0], [1, 1], [0, 1]])
-W.add_multimesh('glow', quad, [(p, 0.0, s) for (p, s, c) in HALOS], [c for (p, s, c) in HALOS], material='halo', shadow=False)
+W.add_multimesh('glow', quad, [(p, 0.0, s) for (p, s, c) in HALOS], [c for (p, s, c) in HALOS], material='halo', shadow=False,
+                custom=[[float(d), float(ph), 0.0, 0.0] for (d, ph) in HALO_SW])
+W.add_multimesh('carriages', car_mesh, TRAIN_XF, None, material='vcol', shadow=False, parent='Scenery/Train',
+                custom_aabb=[CAR_X[0] - CAR_HALF - 0.5, -0.5, TZ - 2.0, TRAIN_HIDE + CAR_HALF + 1.0 - (CAR_X[0] - CAR_HALF - 0.5), 4.6, 4.0])
 # pools of warm light on the deck under the lanterns / lamps
 for (lp, rad, st_) in LAMPS:
     q = np.array([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]], dtype=np.float64) * rad * 1.15
@@ -441,8 +474,10 @@ W.extra = dict(
     deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.3, sheen_color='#FFD29A', sheen_amount=0.34, sheen_power=2.4,
                     streak_scale=1.0, streak_amount=0.85),
     glow_decal=dict(shader='glow_decal', intensity=0.55),
+    swing=dict(shader='env_swing'),
     cloud=dict(sun_dir=[float(-v) for v in SUN], lit_color=[1.45, 1.44, 1.42], shade_color=[0.9, 0.98, 1.12], haze_color='#C9E4F9'),
     preview=dict(table_a='#F5C63C', table_b='#D83A2E'),
-    nodes=[],
+    nodes=[dict(path='Scenery/Train', pos=list(TR), rot=[0, TRY, 0], script='res://scripts/world/train.gd',
+                props=dict(travel=float(TRAIN_TRAVEL), hide_beyond=float(TRAIN_HIDE), dwell=14.0, depart=20.0, away=6.0, arrive=20.0))],
 )
 W.export(os.path.join(HERE, '_build', 'alpine'))

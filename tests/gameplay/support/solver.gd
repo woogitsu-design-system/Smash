@@ -23,6 +23,7 @@ var sims_run: int = 0
 var extra_options: Dictionary = {}  ## passed to every simulated Gameplay (e.g. {"goal_required": 99} for profiling)
 var profile: Array = []            ## best exact removed count after each shot of the last solve()
 var profile_left: Array = []       ## ... and what was still on the table in that state ("id:product")
+const CRACKED_CRATE_BONUS := 3.0   ## tie-break score for a cracked (first crumble stage) wooden crate, see _score()
 
 
 func _init(p_tree: SceneTree) -> void:
@@ -70,7 +71,13 @@ func _state_of(s: LevelSim.Sim, shots: Array) -> Dictionary:
 func _score(g: Node) -> float:
 	var sc := 0.0
 	for b: ProductBody in g.bodies:
-		if b.is_destroyed or not b.counts_for_goal or g.tracker.is_gone(b.item_id):
+		if b.is_destroyed or g.tracker.is_gone(b.item_id):
+			continue
+		# A cracked wooden crate is half-way gone (two-hit crumble): without this the greedy search never
+		# "sees" the first hit on a crate, counting or shielding, because it removes nothing.
+		if b.is_damaged and b.damage_mode == "crumble" and str(b.profile.get("material", "")) == "wood":
+			sc += CRACKED_CRATE_BONUS
+		if not b.counts_for_goal:
 			continue
 		var p := b.global_position
 		sc += Vector2(p.x, p.z).length() / g.level.platform_radius
