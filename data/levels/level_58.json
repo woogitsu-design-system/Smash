@@ -14,7 +14,7 @@
  },
  "base_shots": 16,
  "stars": {
-  "three_star_max_shots": 8,
+  "three_star_max_shots": 11,
   "two_star_max_shots": 12
  },
  "products": [

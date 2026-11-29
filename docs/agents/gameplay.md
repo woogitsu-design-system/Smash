@@ -64,8 +64,16 @@ Work log (steps, each finished step is appended here):
    1–3: 2; 4,5: 3; 6: 4; 7: 3; 8: 5; 9: 4; 10: 5; 11: 3; 12: 4; 13: 5; 14: 6; 15: 4; 16: 4; 17–19: 5; 20: 6; 21: 4; 22: 5;
    23: 6; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7; 31: **9** (lite 4); 32: 5; 33: 4; 34: 4; 35: 6; 36: 7; 37: 8;
    38: 6; 39: 8; 49: 6; 50: 7; 52: 6; 57: 7. The first background job hit its 30-min limit at level 39; the remaining 17
-   (40–48, 51, 53–56, 58–60) were restarted (`/tmp/gp/real3b.log`) — running.
-   Next: thresholds into the recipe `stars`, final lite run without SOLVE_EXTRA → merge → replay → CI suite.
+   (40–48, 51, 53–56, 58–60) were restarted and finished: 40: 8; 41: 7; 42: 5; 43: 5; 44: 4; 45: 7; 46: 6; 47: 6; 48: 5;
+   51: 6; 53: 9; 54: 9; 55: 5; 56: 9; 58: 7; 59: 11; 60: 11.
+9. `DestructionService.dent()` now calls `VFXPool.spawn_crack(material, pos, tint)` on the first crumble stage
+   (request at the bottom of `docs/requests/cannon-to-gameplay.md`; cosmetic only, not active in lite).
+   **Not done, logged only:** the same request notes that products can hang in the air > 1 s when a *sleeping* support is
+   shattered without a ball (review tool); waking the neighbours of a destroyed body would change the physics behind all
+   60 proofs, so it needs its own re-solve pass.
+10. Thresholds written into the recipe `stars` (`/tmp/gp/apply.py`: 3★ = max(lite + 1, real)), JSON rebuilt. Final lite run
+    of all 60 without `SOLVE_EXTRA` (`/tmp/gp/final`, box `gp_final`) — running; then merge → replay → CI suite.
+    Level 31: real-scene search needed 9 shots (lite 4) → provisional 3★ 9 / 2★ 11; a beam-5 real retry is queued.
 
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,

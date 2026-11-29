@@ -31,8 +31,9 @@ lines = ["# Gameplay — automated solutions (base cannon, energy 1.0, no bonus 
          "`tests/gameplay/slow_solvability.gd` (beam search, beam 3, 5 aim points per product; every reported line is an",
          "exact from-scratch replay through the real `Gameplay` scene in lite mode). Replay them with",
          "`tests/gameplay/slow_solutions_replay.gd` (data: `tests/gameplay/solutions.json`).", "",
-         "The solver is greedy, so `solver shots` is an upper bound of the true minimum. Policy: 3★ threshold = solver",
-         "shots + 1 (level 1: equal), so three stars need near-solver play but not a perfect run.", "",
+         "The solver is greedy, so `solver shots` is an upper bound of the true minimum. Policy (2026-11-29, breakable",
+         "crates + launch pivot y 0.735): 3★ threshold = max(lite solver shots + 1, real-scene solver shots); the",
+         "real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.", "",
          "| L | title | objects | goal | shots | 3★ / 2★ | solver shots | removed | sims | aim points (x, y, z) |",
          "|---:|---|---:|---|---:|---:|---:|---:|---:|---|"]
 for s in out:

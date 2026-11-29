@@ -119,6 +119,9 @@ func dent(body: ProductBody, hit_position: Vector3, impulse: float) -> void:
 			_spawn_debris(body.profile, body.global_transform, body.linear_velocity, MAX_SPILL_PIECES, 0.6)
 		if vfx != null and vfx.has_method("spawn_impact"):
 			vfx.call("spawn_impact", hit_position, Vector3.UP, clampf(impulse / 6.0, 0.3, 1.0))
+		# first crumble stage (cracked crate / ice): splinters + dust so it does not read as a plain ball impact
+		if body.damage_mode == "crumble" and vfx != null and vfx.has_method("spawn_crack"):
+			vfx.call("spawn_crack", body.material_name, hit_position, body.tint)
 		# first (crack) stage: wood has its own "crack_wood" recording; the full break keeps "break_wood"
 		if audio != null and audio.has_method("play_crack"):
 			audio.call("play_crack", body.material_name, impulse, hit_position)
