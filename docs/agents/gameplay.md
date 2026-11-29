@@ -42,8 +42,26 @@ Work log (steps, each finished step is appended here):
    nothing), so crates were never finished. **Solver fix** (`tests/gameplay/support/solver.gd::_score`): tie-break
    bonus for a cracked wooden crate (+3) and for a broken non-counting (shield) crate (+6). With it 54 → 9 shots,
    56 → 9 shots, 23 → 3 shots (unchanged).
-6. Lite solve of all 60 with the fixed solver (`/tmp/gp/lite3`) — running. Then the real-scene run, thresholds, rebuilds
-   (candidates: 6 and 23 — trivial; curve dips 9, 13, 48, 49, 52, 55).
+6. Lite solve of all 60 with the fixed solver (`/tmp/gp/lite3`), solver shots: 1–3: 2; 4,5: 3; 6: 2; 7,8: 5; 9: 3; 10: 5;
+   11: 3; 12: 4; 13: 3; 14,15: 4; 16–19: 5; 20: 6; 21: 5; 22: 6; 23: 3; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7;
+   31: 4; 32: 5; 33: 4; 34: 5; 35: 5; 36: 8; 37: 8; 38: 7; 39: 8; 40: 8; 41: 6; 42: 6; 43: 7; 44: 5; 45: 7; 46: 6; 47: 8;
+   48: 6; 49: 4; 50: 6; 51: 7; 52: 4; 53: 10; 54: 9; 55: 6; 56: 9; 57: 4; 58: 10; 59: 9; 60: 11.
+7. **Rebuilds** (recipes edited, JSON rebuilt; lab variants solved first in box `gp_lab`, ids 1xx from `/tmp/gp/lab.py`).
+   Cut-off: levels 1–3 are the tutorial (2 solver shots, kept). Trivial: 6 (2 shots), 23 (3 shots in the harbor);
+   curve dips: 9, 13, 49, 50 (milestone at 6), 52, 57.
+   | L | change | lite before → after |
+   |---|---|---|
+   | 6 | `count(16)` → `count(17)` | 2 → 3 |
+   | 9 | all 6 red jars instead of 5 | 3 → 4 |
+   | 13 | `count(21)` → `count(22)` | 3 → 4 |
+   | 23 | `count(23)` → `count(25)` (full clear) | 3 → 5 |
+   | 49 | + 2 cookie boxes standing behind the rack, `tagged(13)` | 4 → 6 |
+   | 50 | the two milk cartons at the back became small crates, `count(33)` (full clear) | 6 → 9 |
+   | 52 | + 2 ice pillars behind the glacier, `ice(20)` | 4 → 7 |
+   | 57 | + 2 juice cartons behind the car, `tagged(19)` (all drinks) | 4 → 6 |
+   Crates now cost ≈ 1 shot each once the collapse has cracked them (profile of 6, 13, 23: one crate per shot in the tail).
+8. Real-scene runs: `/tmp/gp/real3` (52 unchanged levels, JOBS=2) and `/tmp/gp/real4` (the 8 rebuilt) — running.
+   Next: thresholds into the recipe `stars`, final lite run without SOLVE_EXTRA → merge → replay → CI suite.
 
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,

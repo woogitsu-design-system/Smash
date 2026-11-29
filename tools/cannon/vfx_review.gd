@@ -60,7 +60,7 @@ func _initialize() -> void:
 		"fx":
 			pos = Vector3(0.0, g.level.tower_top_y + 0.45, 0.0)
 			g.vfx.call("spawn_break", what[1], pos, Color(what[2]) if what.size() > 2 else Color.WHITE)
-	var sp := cam.unproject_position(pos) * (Vector2(root.get_texture().get_size()) / root.get_visible_rect().size)
+	var sp := cam.unproject_position(pos)
 	print("VFXPOS %d %d" % [int(sp.x), int(sp.y)])
 	var frame := 0
 	for o in offsets:

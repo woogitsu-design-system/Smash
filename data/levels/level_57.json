@@ -3,14 +3,14 @@
  "id": 57,
  "world": "alpine",
  "title": "Refreshment Car",
- "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks",
+ "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks, two cartons standing behind the car",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_tagged",
-  "required": 16,
+  "required": 19,
   "tags": [
    "drink"
   ]
@@ -98,6 +98,36 @@
   },
   {
    "id": "p06",
+   "product_id": "juice_carton",
+   "position": [
+    -0.45,
+    1.1,
+    -0.74
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "juice_carton",
+   "position": [
+    0.45,
+    1.1,
+    -0.74
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
    "product_id": "wood_crate",
    "position": [
     -0.55,
@@ -112,7 +142,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p07",
+   "id": "p09",
    "product_id": "apple_can",
    "position": [
     0.0,
@@ -127,7 +157,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p08",
+   "id": "p10",
    "product_id": "wood_crate",
    "position": [
     0.55,
@@ -142,7 +172,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p09",
+   "id": "p11",
    "product_id": "ice_slab",
    "position": [
     -0.4,
@@ -157,7 +187,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p10",
+   "id": "p12",
    "product_id": "ice_slab",
    "position": [
     0.4,
@@ -172,7 +202,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p11",
+   "id": "p13",
    "product_id": "juice_carton",
    "position": [
     -0.6,
@@ -187,7 +217,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p12",
+   "id": "p14",
    "product_id": "juice_carton",
    "position": [
     -0.2,
@@ -202,7 +232,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p13",
+   "id": "p15",
    "product_id": "juice_carton",
    "position": [
     0.2,
@@ -217,7 +247,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p14",
+   "id": "p16",
    "product_id": "juice_carton",
    "position": [
     0.6,
@@ -232,7 +262,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p15",
+   "id": "p17",
    "product_id": "ice_beam",
    "position": [
     0.0,
@@ -247,7 +277,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p16",
+   "id": "p18",
    "product_id": "milk_carton",
    "position": [
     -0.54,
@@ -262,7 +292,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p17",
+   "id": "p19",
    "product_id": "milk_carton",
    "position": [
     -0.18,
@@ -277,7 +307,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p18",
+   "id": "p20",
    "product_id": "milk_carton",
    "position": [
     0.18,
@@ -292,7 +322,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p19",
+   "id": "p21",
    "product_id": "milk_carton",
    "position": [
     0.54,
@@ -307,7 +337,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
+   "id": "p22",
    "product_id": "ice_beam",
    "position": [
     0.0,
@@ -322,7 +352,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p21",
+   "id": "p23",
    "product_id": "cola_glass",
    "position": [
     -0.45,
@@ -337,7 +367,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p22",
+   "id": "p24",
    "product_id": "cola_glass",
    "position": [
     -0.15,
@@ -352,7 +382,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p23",
+   "id": "p25",
    "product_id": "cola_glass",
    "position": [
     0.15,
@@ -367,7 +397,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p24",
+   "id": "p26",
    "product_id": "cola_glass",
    "position": [
     0.45,

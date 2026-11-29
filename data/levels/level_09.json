@@ -3,14 +3,14 @@
  "id": 9,
  "world": "boardwalk",
  "title": "Red Jar Hunt",
- "design": "25 objects, tagged goal: 5 of the 6 red jam jars - two ride the tower, four hide in niches between crate columns",
+ "design": "25 objects, tagged goal: all 6 red jam jars - two ride the tower, four hide in niches between crate columns",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_tagged",
-  "required": 5,
+  "required": 6,
   "product_ids": [
    "jam_red"
   ]

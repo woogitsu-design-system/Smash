@@ -89,7 +89,7 @@
    "objects": 20,
    "goal": {
     "type": "remove_count",
-    "required": 16
+    "required": 17
    },
    "base_shots": 9,
    "three_star_max_shots": 4,
@@ -134,7 +134,7 @@
    "objects": 25,
    "goal": {
     "type": "remove_tagged",
-    "required": 5,
+    "required": 6,
     "product_ids": [
      "jam_red"
     ]
@@ -142,7 +142,7 @@
    "base_shots": 10,
    "three_star_max_shots": 5,
    "two_star_max_shots": 8,
-   "design": "25 objects, tagged goal: 5 of the 6 red jam jars - two ride the tower, four hide in niches between crate columns",
+   "design": "25 objects, tagged goal: all 6 red jam jars - two ride the tower, four hide in niches between crate columns",
    "file": "res://data/levels/level_09.json"
   },
   {
@@ -197,7 +197,7 @@
    "objects": 24,
    "goal": {
     "type": "remove_count",
-    "required": 21
+    "required": 22
    },
    "base_shots": 11,
    "three_star_max_shots": 5,
@@ -355,7 +355,7 @@
    "objects": 25,
    "goal": {
     "type": "remove_count",
-    "required": 23
+    "required": 25
    },
    "base_shots": 13,
    "three_star_max_shots": 6,
@@ -769,10 +769,10 @@
    "id": 49,
    "world": "alpine",
    "title": "Cookie Express",
-   "objects": 23,
+   "objects": 25,
    "goal": {
     "type": "remove_tagged",
-    "required": 11,
+    "required": 13,
     "tags": [
      "cookies"
     ]
@@ -780,7 +780,7 @@
    "base_shots": 13,
    "three_star_max_shots": 6,
    "two_star_max_shots": 9,
-   "design": "tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks",
+   "design": "tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks, and two boxes standing behind the rack",
    "file": "res://data/levels/level_49.json"
   },
   {
@@ -790,12 +790,12 @@
    "objects": 33,
    "goal": {
     "type": "remove_count",
-    "required": 32
+    "required": 33
    },
    "base_shots": 19,
    "three_star_max_shots": 11,
    "two_star_max_shots": 15,
-   "design": "milestone: the bench with ice behind it, a tall ice tower on two crate legs with two more crates half-way up",
+   "design": "milestone: the bench with ice behind it, a tall ice tower on two crate legs with two more crates half-way up, two small crates behind it",
    "file": "res://data/levels/level_50.json"
   },
   {
@@ -817,15 +817,15 @@
    "id": 52,
    "world": "alpine",
    "title": "Glacier",
-   "objects": 27,
+   "objects": 29,
    "goal": {
     "type": "break_ice",
-    "required": 18
+    "required": 20
    },
    "base_shots": 14,
    "three_star_max_shots": 7,
    "two_star_max_shots": 10,
-   "design": "ice goal: a glacier of pillars, cubes and slabs - and three cubes sitting safe behind the bench",
+   "design": "ice goal: a glacier of pillars, cubes and slabs - three cubes sitting safe behind the bench and two pillars standing behind the glacier",
    "file": "res://data/levels/level_52.json"
   },
   {
@@ -896,10 +896,10 @@
    "id": 57,
    "world": "alpine",
    "title": "Refreshment Car",
-   "objects": 24,
+   "objects": 26,
    "goal": {
     "type": "remove_tagged",
-    "required": 16,
+    "required": 19,
     "tags": [
      "drink"
     ]
@@ -907,7 +907,7 @@
    "base_shots": 16,
    "three_star_max_shots": 8,
    "two_star_max_shots": 12,
-   "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks",
+   "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks, two cartons standing behind the car",
    "file": "res://data/levels/level_57.json"
   },
   {

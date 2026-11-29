@@ -10,6 +10,7 @@ c = int(crop)
 tile = 240
 imgs = [Image.open(f"{pfx}_{f}.png").convert("RGB") for f in frames]
 W, H = imgs[0].size
+x, y = x * W // 1080, y * W // 1080              # unproject_position is in the 1080-wide base viewport
 x0 = min(max(x - c // 2, 0), W - c)
 y0 = min(max(y - c * 6 // 10, 0), H - c)          # a little more room above the effect than below
 sheet = Image.new("RGB", (tile * len(imgs) + 4 * (len(imgs) - 1), tile + 18), (24, 24, 28))
