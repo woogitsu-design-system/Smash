@@ -1,5 +1,7 @@
 # Gameplay agent — status
 
+**Read the "Breakable-crate + lower-pivot pass" section first: thresholds and solver numbers in this summary are from before it.**
+
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
 Platform / Cannon / HUD / products. **All 60 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
 Alpine Station 41–60), all pass the no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus
@@ -10,7 +12,7 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Breakable-crate pass (2026-11-29, IN PROGRESS — newest section, supersedes older numbers below)
+## Breakable-crate + lower-pivot pass (2026-11-29, DONE — newest section, supersedes older numbers below)
 Trigger: wooden crates became breakable (`crumble`, break_impulse 4.5 / 5.0 / 6.0: a normal ball cracks, the second hit
 breaks, a heavy ball breaks at once), `max_contacts_reported` 8 → 24, water past the deck edge in the real scenes.
 Owner decision: re-solve all 60, new 3★ thresholds, rebuild levels that became trivial (1–2 solver shots; the opening
@@ -71,9 +73,95 @@ Work log (steps, each finished step is appended here):
    **Not done, logged only:** the same request notes that products can hang in the air > 1 s when a *sleeping* support is
    shattered without a ball (review tool); waking the neighbours of a destroyed body would change the physics behind all
    60 proofs, so it needs its own re-solve pass.
-10. Thresholds written into the recipe `stars` (`/tmp/gp/apply.py`: 3★ = max(lite + 1, real)), JSON rebuilt. Final lite run
-    of all 60 without `SOLVE_EXTRA` (`/tmp/gp/final`, box `gp_final`) — running; then merge → replay → CI suite.
-    Level 31: real-scene search needed 9 shots (lite 4) → provisional 3★ 9 / 2★ 11; a beam-5 real retry is queued.
+10. Thresholds written into the recipe `stars` (`/tmp/gp/apply.py`: 3★ = max(lite + 1, real)), JSON rebuilt.
+    Level 31: the beam-3 real-scene search needed 9 shots (lite 4); a beam-5 real search (`SOLVE_BEAM=5`) found 7 →
+    3★ 7 / 2★ 9 (was 5 / 8). 2★ thresholds and base shots are otherwise unchanged.
+11. Final lite run of all 60 without `SOLVE_EXTRA` (`/tmp/gp/final`): **60 PASS**, stability 60/60. Merged into
+    `tests/gameplay/solutions.json` + `docs/agents/gameplay_solutions.md`. `slow_solutions_replay.gd`: **60 levels,
+    0 failures**. `tools/ci/run_tests.sh /tmp/ssbox/gameplay`: all 12 suites PASS (unit, cannon, 3 × environment,
+    flow, stability, water, integration, products, hud, menus).
+
+12. After the `spawn_crack` edit: real-scene re-check of 6, 13, 23, 57 at the final thresholds (no `SOLVE_EXTRA`) — 4 PASS
+    with the same shot counts (4, 5, 6, 7). Level 31's solver output regenerated at the final threshold; replay re-run: 60 / 0.
+    Rebuild kinds: 6, 9, 13, 23 = goal only (`required`); 49, 50, 52, 57 = layout + goal. 21–23 are now three full clears in a row.
+
+**Result (final).** lite = `slow_solvability.gd` shots, real = same search with `SOLVE_REAL=1` (beam 3 unless noted).
+
+| L | old 3★ | new 3★ | lite | real | 2★ / shots | rebuilt |
+|---:|---:|---:|---:|---:|---|---|
+| 1 | 2 | 3 | 2 | 2 | 4 / 6 |  |
+| 2 | 3 | 3 | 2 | 2 | 5 / 7 |  |
+| 3 | 3 | 3 | 2 | 2 | 5 / 7 |  |
+| 4 | 4 | 4 | 3 | 3 | 6 / 8 |  |
+| 5 | 4 | 4 | 3 | 3 | 6 / 8 |  |
+| 6 | 4 | 4 | 3 | 4 | 6 / 9 | yes |
+| 7 | 5 | 6 | 5 | 3 | 7 / 9 |  |
+| 8 | 5 | 6 | 5 | 5 | 8 / 10 |  |
+| 9 | 5 | 5 | 4 | 4 | 8 / 10 | yes |
+| 10 | 6 | 6 | 5 | 5 | 9 / 12 |  |
+| 11 | 4 | 4 | 3 | 3 | 6 / 9 |  |
+| 12 | 4 | 5 | 4 | 4 | 7 / 10 |  |
+| 13 | 5 | 5 | 4 | 5 | 8 / 11 | yes |
+| 14 | 5 | 6 | 4 | 6 | 8 / 11 |  |
+| 15 | 5 | 5 | 4 | 4 | 8 / 12 |  |
+| 16 | 6 | 6 | 5 | 4 | 9 / 12 |  |
+| 17 | 6 | 6 | 5 | 5 | 9 / 12 |  |
+| 18 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 19 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 20 | 7 | 7 | 6 | 6 | 10 / 14 |  |
+| 21 | 6 | 6 | 5 | 4 | 9 / 13 |  |
+| 22 | 6 | 7 | 6 | 5 | 9 / 13 |  |
+| 23 | 6 | 6 | 5 | 6 | 9 / 13 | yes |
+| 24 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 25 | 7 | 7 | 6 | 6 | 10 / 14 |  |
+| 26 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 27 | 5 | 5 | 4 | 4 | 8 / 12 |  |
+| 28 | 7 | 7 | 6 | 6 | 10 / 14 |  |
+| 29 | 7 | 6 | 5 | 5 | 10 / 14 |  |
+| 30 | 8 | 8 | 7 | 7 | 12 / 16 |  |
+| 31 | 5 | 7 | 4 | 7 (beam 5; beam 3: 9) | 9 / 12 |  |
+| 32 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 33 | 6 | 5 | 4 | 4 | 9 / 13 |  |
+| 34 | 6 | 6 | 5 | 4 | 9 / 13 |  |
+| 35 | 7 | 6 | 5 | 6 | 10 / 14 |  |
+| 36 | 7 | 9 | 8 | 7 | 10 / 14 |  |
+| 37 | 8 | 9 | 8 | 8 | 12 / 16 |  |
+| 38 | 9 | 8 | 7 | 6 | 13 / 17 |  |
+| 39 | 9 | 9 | 8 | 8 | 13 / 17 |  |
+| 40 | 10 | 9 | 8 | 8 | 14 / 18 |  |
+| 41 | 7 | 7 | 6 | 7 | 10 / 14 |  |
+| 42 | 7 | 7 | 6 | 5 | 10 / 14 |  |
+| 43 | 7 | 8 | 7 | 5 | 10 / 14 |  |
+| 44 | 6 | 6 | 5 | 4 | 9 / 13 |  |
+| 45 | 7 | 8 | 7 | 7 | 10 / 14 |  |
+| 46 | 8 | 7 | 6 | 6 | 12 / 16 |  |
+| 47 | 7 | 9 | 8 | 6 | 10 / 14 |  |
+| 48 | 9 | 7 | 6 | 5 | 13 / 17 |  |
+| 49 | 6 | 7 | 6 | 6 | 9 / 13 | yes |
+| 50 | 11 | 10 | 9 | 7 | 15 / 19 | yes |
+| 51 | 9 | 8 | 7 | 6 | 13 / 17 |  |
+| 52 | 7 | 8 | 7 | 6 | 10 / 14 | yes |
+| 53 | 9 | 11 | 10 | 9 | 13 / 17 |  |
+| 54 | 9 | 10 | 9 | 9 | 13 / 17 |  |
+| 55 | 9 | 7 | 6 | 5 | 13 / 17 |  |
+| 56 | 10 | 10 | 9 | 9 | 14 / 18 |  |
+| 57 | 8 | 7 | 6 | 7 | 12 / 16 | yes |
+| 58 | 8 | 11 | 10 | 7 | 12 / 16 |  |
+| 59 | 11 | 11 | 9 | 11 | 15 / 19 |  |
+| 60 | 12 | 12 | 11 | 11 | 16 / 20 |  |
+
+Notes / gaps of this pass:
+- Zero real-scene margin (real = 3★): 6, 13, 14, 23, 35, 41, 57, 59 (and 31 with beam 5). Level 14, 31 and 59 are where
+  the real-scene search needed 2+ more shots than lite; 7, 43, 47, 50, 58 are the opposite (real 2–3 fewer).
+- Level 1 now follows the uniform rule (3★ 3, was 2 = solver).
+- Easy spots left on purpose: 1–3 (tutorial, 2 shots), 11 (first ice goal, 3), 27 / 33 (4). 31 has a loose 3★ (lite 4,
+  3★ 7) because of the real-scene result.
+- The solver's `_score` now rewards cracked / broken crates (see step 5) — keep it when adding levels.
+- Lower pivot (0.735, below the table top 0.80): shots at pieces lying flat on the table arrive on a rising arc and can
+  clip the rim; `aim.min_y` (0.35) was left as is. Not play-tested by a human.
+- Old sections below still describe the pre-crate thresholds and "immovable plinths"; this section wins.
+- Scratch tools used (`/tmp/gp/run.sh`, `apply.py`, `lab.py`) are not in the repo; `check_levels.sh` does the same
+  without the sandbox pivot patch (no longer needed).
 
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,

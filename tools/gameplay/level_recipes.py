@@ -443,7 +443,7 @@ level(30, "harbor", "Harbor Master", count(28), 16, (8, 12), [
     "cookie_pack@-0.36 cookie_pack@0.36",
 ], design="milestone: a two-storey crate rack with goods stowed in its niches, two heavy decks and a tower on top")
 
-level(31, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 12, (9, 11), [
+level(31, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 12, (7, 9), [
     LEGS3 + " peanut_tin:sx@-0.42 peanut_tin:sx@0.42 peanut_tin:sz@-0.62,0.6 peanut_tin@0,0.8 peanut_tin:sz@0.62,0.6",
     LINTELS,
     SMALL3 + " soda_blue:sz@-0.36 soda_blue:sz@0.36",

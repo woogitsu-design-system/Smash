@@ -489,8 +489,8 @@
     ]
    },
    "base_shots": 12,
-   "three_star_max_shots": 9,
-   "two_star_max_shots": 11,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 9,
    "design": "tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice",
    "file": "res://data/levels/level_31.json"
   },
