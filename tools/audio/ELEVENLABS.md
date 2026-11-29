@@ -28,3 +28,6 @@ stereo OGG q4, 60–75 s loops. `impact_cardboard_a` and `impact_rubber_b` are p
 | music_harbor | harbour festival, light sea-shanty: accordion, fiddle, guitar, tin whistle |
 | music_alpine | alpine village: accordion, glockenspiel, guitar, pizzicato, whistled melody |
 | music_menu | cozy menu theme: marimba, soft pads, plucked guitar |
+| splash | small object plopping into sea water, short light splash (added 2026-11-29) |
+| splash_big | heavier object splashing into sea water, bigger splash with droplets (added 2026-11-29) |
+| crack_wood | wooden crate cracking under impact, short dry wood crack, not fully breaking (added 2026-11-29) |

@@ -53,8 +53,10 @@ portrait 1080×1920 reference (stretch `canvas_items`, aspect `expand`).
   slightly; environment must look good from any camera within ±0.5 m of this and ±3° FOV.
 - Tower: up to ~3.2 m tall above the table (top up to y ≈ 4.0), footprint within the table radius.
 - Environment keeps the volume **|x| < 2.3, z ∈ [-2.5, 5.5]** free of props above the deck (the play lane), and must not
-  put colliders anywhere except the deck floor (environment gets **one** `StaticBody3D` deck collider: a large box whose
-  top is at y = 0, collision layer 1). Decorations have no physics.
+  put colliders anywhere except the deck floor (environment gets **one** `StaticBody3D` deck collider whose
+  top is at y = 0, collision layer 1). Worlds with sea (boardwalk, harbor) size it to the visible deck only and put
+  `water_y` (float) and `deck_rect` (Rect2 in x/z) metadata on the world root; gameplay's `WaterService` makes products
+  past the edge splash and float (cardboard/plastic/wood/ice/ball) or sink (glass/metal). Alpine keeps a large floor. Decorations have no physics.
 - Physics layers: 1 = static world (deck, platform), 2 = products, 3 = projectile, 4 = debris/fragments.
 - Bodies falling below `Arena.KILL_Y` (-3) are removed by gameplay. Products may fly off the deck edge — fine.
 
@@ -124,8 +126,9 @@ portrait 1080×1920 reference (stretch `canvas_items`, aspect `expand`).
   func spawn_muzzle(xform: Transform3D) -> void                              # muzzle puff/ring
   func spawn_dust(pos: Vector3) -> void                                      # object hits the deck
   func spawn_trail_attach(target: Node3D) -> void                            # subtle trail on the ball (auto-detaches when freed)
+  func spawn_splash(pos: Vector3, size: float) -> void                        # water splash: droplets, rings, foam for big objects
   ```
-- `scripts/autoload/audio_service.gd` (autoload `AudioService`) — replace the stub, keep the API (see stub file).
+- `scripts/autoload/audio_service.gd` (autoload `AudioService`) — replace the stub, keep the API (see stub file). Added 2026-11-29: `play_splash(size: float, pos: Vector3)` (splash / splash_big) and `play_crack(material, impulse, pos)` (crack_wood on a wood product's first damage stage).
   Sounds are original, synthesized by your own scripts (`tools/audio/`), stored in `assets/audio/`. Respect
   `Settings.music_enabled` / `Settings.sfx_enabled` (listen to `Settings.changed`). Voice-limit impacts.
   Include a short cheerful looping boardwalk music track and a menu track, victory/defeat jingles.
