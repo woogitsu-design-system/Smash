@@ -340,6 +340,7 @@ func _configure() -> void:
 	aim.speed = factory.launch_speed(energy_multiplier)
 	camera_rig.configure(level.world, level.tower_top_y)
 	_hud_call("setup", [level.id, level.goal_type, level.goal_required, shots_left])
+	_hud_call("set_goal_hint", [level.goal_tags, level.goal_product_ids])
 	_hud_call("set_goal_progress", [0, level.goal_required])
 	_hud_call("set_shots", [shots_left])
 	_refresh_boosters()

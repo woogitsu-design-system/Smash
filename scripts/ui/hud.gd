@@ -14,7 +14,10 @@ signal map_pressed
 signal resume_pressed
 signal booster_selected(id: String)       ## "" = normal ball
 
-const GOAL_ICONS := {"remove_count": "crate", "remove_tagged": "jar"}
+const GOAL_ICONS := {"remove_count": "crate", "remove_percent": "crate", "remove_tagged": "goal_jar", "break_ice": "goal_ice"}
+const PRODUCTS_PATH := "res://data/products.json"
+const HINT_GLASS := Color("8fdcf0")
+const HINT_METAL := Color("cfd9e2")
 const BOOSTER_ORDER: Array[String] = ["", "heavy", "burst", "bounce"]
 
 var _level_id: int = 1
@@ -29,7 +32,9 @@ var _top: HBoxContainer
 var _bottom: HBoxContainer
 var _level_label: Label
 var _goal_icon: TextureRect
+var _goal_icon_top: TextureRect           ## untinted detail layer (lid, label) over a tinted goal icon
 var _goal_label: Label
+var _combo_pop: Label                     ## the one live "Combo ×n" label (replaced, never stacked)
 var _pause_button: ChunkyButton
 var _ammo_pill: PanelContainer
 var _ammo_label: Label
@@ -72,6 +77,10 @@ func _build() -> void:
 	goal_pill.name = "GoalPill"
 	var goal_row := UIKit.hbox(12)
 	_goal_icon = UIKit.icon_rect("crate", 64)
+	_goal_icon_top = UIKit.icon_rect("", 64)
+	_goal_icon_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIKit.full_rect(_goal_icon_top)
+	_goal_icon.add_child(_goal_icon_top)
 	_goal_label = UIKit.label("0/0", 50)
 	goal_row.add_child(_goal_icon)
 	goal_row.add_child(_goal_label)
@@ -187,7 +196,7 @@ func setup(level_id: int, goal_type: String, goal_required: int, shots: int) -> 
 	_goal_type = goal_type
 	_state = "play"
 	_close_card()
-	_goal_icon.texture = UIKit.icon(GOAL_ICONS.get(goal_type, "crate"))
+	_set_goal_icon(str(GOAL_ICONS.get(goal_type, "crate")), Color("e8b04a") if goal_type == "remove_tagged" else Color.WHITE)
 	_refresh_texts()
 	set_goal_progress(0, goal_required)
 	_shots = shots
@@ -214,10 +223,59 @@ func set_aiming(active: bool) -> void:
 	if active:
 		_close_booster_tray()
 
+## Optional (gameplay calls it `has_method`-guarded right after `setup`): what a `remove_tagged` goal counts.
+## Picks a jar / tin / cookie icon and tints it with the product colour so the pill shows what to knock off.
+func set_goal_hint(tags: Array, product_ids: Array) -> void:
+	if _goal_type != "remove_tagged":
+		return
+	var shape := "goal_jar"
+	var tint := Color("e8b04a")
+	var product: Dictionary = {}
+	if not product_ids.is_empty():
+		product = _product_info(str(product_ids[0]))
+	var all_tags: Array = tags.duplicate()
+	all_tags.append_array(product.get("tags", []))
+	if all_tags.has("cookies"):
+		shape = "goal_cookie"
+		tint = Color.WHITE
+	elif all_tags.has("metal") or all_tags.has("tin") or all_tags.has("can"):
+		shape = "goal_tin"
+		tint = HINT_METAL
+	elif all_tags.has("glass"):
+		tint = HINT_GLASS
+	if shape != "goal_cookie" and product.has("tint"):
+		var c := Color(str(product["tint"]))
+		tint = Color.from_hsv(c.h, minf(c.s, 0.78), maxf(c.v, 0.88))   # keep it readable on the navy pill
+	_set_goal_icon(shape, tint)
+	UIKit.punch(_goal_icon, 1.15)
+
+func _set_goal_icon(icon_name: String, tint: Color) -> void:
+	var tex := UIKit.icon(icon_name)
+	_goal_icon.texture = tex if tex != null else UIKit.icon("crate")
+	_goal_icon.self_modulate = tint if tex != null else Color.WHITE
+	_goal_icon_top.texture = UIKit.icon(icon_name + "_top") if tex != null else null
+
+static var _products_cache: Dictionary = {}
+
+func _product_info(id: String) -> Dictionary:
+	if _products_cache.is_empty() and FileAccess.file_exists(PRODUCTS_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PRODUCTS_PATH))
+		if parsed is Dictionary and (parsed as Dictionary).get("products", null) is Array:
+			for p: Variant in (parsed as Dictionary)["products"]:
+				if p is Dictionary:
+					_products_cache[str((p as Dictionary).get("id", ""))] = p
+	var info: Variant = _products_cache.get(id, {})
+	return info if info is Dictionary else {}
+
+## One combo label at a time: a chain step replaces the previous label (and inherits its spot when the
+## new one would land on top of it), growing with the count — big collapses no longer stack 8 labels.
 func show_combo(count: int, screen_pos: Vector2) -> void:
 	if count < 2:
 		return
-	_spawn_pop(tr("HUD_COMBO") % count, 56, UIKit.GOLD, screen_pos, 0.8)
+	if is_instance_valid(_combo_pop):
+		_combo_pop.queue_free()
+	var font_px := 56 + 4 * mini(count - 2, 8)
+	_combo_pop = _spawn_pop(tr("HUD_COMBO") % count, font_px, UIKit.GOLD, screen_pos, 0.9)
 
 ## key: "MEGA_SMASH" | "LAST_SHOT" | "COMBO" (translated through "MSG_<key>") or any translation key.
 func show_message(key: String) -> void:
@@ -388,7 +446,7 @@ func _on_back() -> bool:
 			_emit_or(map_pressed, Router.go_to_map)
 	return true
 
-func _spawn_pop(text: String, size: int, color: Color, at: Vector2, life: float) -> void:
+func _spawn_pop(text: String, size: int, color: Color, at: Vector2, life: float) -> Label:
 	var l := UIKit.label(text, size, color)
 	_popups.add_child(l)
 	l.reset_size()
@@ -400,6 +458,7 @@ func _spawn_pop(text: String, size: int, color: Color, at: Vector2, life: float)
 	tw.tween_property(l, "position:y", l.position.y - 70.0, life)
 	tw.parallel().tween_property(l, "modulate:a", 0.0, 0.25).set_delay(life - 0.25)
 	tw.tween_callback(l.queue_free)
+	return l
 
 func _open_card(title_key: String) -> VBoxContainer:
 	_close_card()
