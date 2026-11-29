@@ -478,6 +478,24 @@
   {
    "id": 31,
    "world": "harbor",
+   "title": "Tin Parade",
+   "objects": 31,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 19,
+    "tags": [
+     "metal"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice",
+   "file": "res://data/levels/level_31.json"
+  },
+  {
+   "id": 32,
+   "world": "harbor",
    "title": "Cookie Stowaways",
    "objects": 26,
    "goal": {
@@ -491,24 +509,6 @@
    "three_star_max_shots": 6,
    "two_star_max_shots": 9,
    "design": "tagged goal: every pack and box of cookies - most of them stowed two-deep in the niches of a tall crate rack",
-   "file": "res://data/levels/level_31.json"
-  },
-  {
-   "id": 32,
-   "world": "harbor",
-   "title": "Tin Parade",
-   "objects": 31,
-   "goal": {
-    "type": "remove_tagged",
-    "required": 19,
-    "tags": [
-     "metal"
-    ]
-   },
-   "base_shots": 13,
-   "three_star_max_shots": 6,
-   "two_star_max_shots": 9,
-   "design": "tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice",
    "file": "res://data/levels/level_32.json"
   },
   {

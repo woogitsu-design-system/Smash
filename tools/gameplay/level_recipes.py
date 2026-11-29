@@ -443,19 +443,7 @@ level(30, "harbor", "Harbor Master", count(28), 16, (8, 12), [
     "cookie_pack@-0.36 cookie_pack@0.36",
 ], design="milestone: a two-storey crate rack with goods stowed in its niches, two heavy decks and a tower on top")
 
-level(31, "harbor", "Cookie Stowaways", tagged(14, tags=["cookies"]), 13, (6, 9), [
-    LEGS3 + " cookie_box@-0.42,0.13 cookie_box@-0.42,-0.13 cookie_box@0.42,0.13 cookie_box@0.42,-0.13 "
-    "cookie_pack@-0.3,0.72 cookie_pack@0.3,0.72",
-    LEGS3_BOX + " cookie_pack@-0.42/90 cookie_pack@0.42/90",
-    LINTELS,
-    "cookie_box@-0.75 orange_jar@-0.3 orange_jar@0.3 cookie_box@0.75",
-    "wood_crate_long",
-    "cookie_pack@-0.27 cookie_pack@0.27",
-    "cookie_box@-0.27 cookie_box@0.27",
-    "cookie_pack@0",
-], design="tagged goal: every pack and box of cookies - most of them stowed two-deep in the niches of a tall crate rack")
-
-level(32, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 13, (6, 9), [
+level(31, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 12, (5, 8), [
     LEGS3 + " peanut_tin:sx@-0.42 peanut_tin:sx@0.42 peanut_tin:sz@-0.62,0.6 peanut_tin@0,0.8 peanut_tin:sz@0.62,0.6",
     LINTELS,
     SMALL3 + " soda_blue:sz@-0.36 soda_blue:sz@0.36",
@@ -466,6 +454,18 @@ level(32, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 13, (6, 9), [
     "ice_beam",
     "peanut_tin@-0.36 peanut_tin@0 peanut_tin@0.36",
 ], design="tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice")
+
+level(32, "harbor", "Cookie Stowaways", tagged(14, tags=["cookies"]), 13, (6, 9), [
+    LEGS3 + " cookie_box@-0.42,0.13 cookie_box@-0.42,-0.13 cookie_box@0.42,0.13 cookie_box@0.42,-0.13 "
+    "cookie_pack@-0.3,0.72 cookie_pack@0.3,0.72",
+    LEGS3_BOX + " cookie_pack@-0.42/90 cookie_pack@0.42/90",
+    LINTELS,
+    "cookie_box@-0.75 orange_jar@-0.3 orange_jar@0.3 cookie_box@0.75",
+    "wood_crate_long",
+    "cookie_pack@-0.27 cookie_pack@0.27",
+    "cookie_box@-0.27 cookie_box@0.27",
+    "cookie_pack@0",
+], design="tagged goal: every pack and box of cookies - most of them stowed two-deep in the niches of a tall crate rack")
 
 level(33, "harbor", "Carnival Pyramid", tagged(25, product_ids=["peanut_tin", "orange_jar"]), 13, (6, 9), [
     LEGS3 + " peanut_tin@-0.42 peanut_tin@0.42 peanut_tin:sz@-0.6,0.62 peanut_tin:sz@0,0.7 peanut_tin:sz@0.6,0.62",
