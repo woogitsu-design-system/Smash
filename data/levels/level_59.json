@@ -3,26 +3,26 @@
  "id": 59,
  "world": "alpine",
  "title": "The Viaduct",
- "design": "the viaduct: wooden piers topped with ice, ice arches with goods stowed under them, and a train of crates crossing on top",
+ "design": "the viaduct: wooden piers topped with ice, jars and ice stowed under the arches against a back wall, a train of crates crossing on top",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 27
+  "required": 31
  },
- "base_shots": 17,
+ "base_shots": 18,
  "stars": {
-  "three_star_max_shots": 10,
-  "two_star_max_shots": 13
+  "three_star_max_shots": 11,
+  "two_star_max_shots": 15
  },
  "products": [
   {
    "id": "p01",
    "product_id": "wood_crate",
    "position": [
-    -0.78,
+    -0.82,
     1.01,
     0.0
    ],
@@ -52,7 +52,7 @@
    "id": "p03",
    "product_id": "wood_crate",
    "position": [
-    0.78,
+    0.82,
     1.01,
     0.0
    ],
@@ -65,11 +65,11 @@
   },
   {
    "id": "p04",
-   "product_id": "apple_can",
+   "product_id": "wood_crate_long",
    "position": [
-    -0.39,
-    1.0345,
-    0.0
+    0.0,
+    1.01,
+    -0.74
    ],
    "rotation_degrees": [
     0.0,
@@ -80,11 +80,11 @@
   },
   {
    "id": "p05",
-   "product_id": "soda_blue",
+   "product_id": "jam_red",
    "position": [
-    0.39,
-    1.0345,
-    0.0
+    -0.41,
+    0.97,
+    0.1
    ],
    "rotation_degrees": [
     0.0,
@@ -95,11 +95,11 @@
   },
   {
    "id": "p06",
-   "product_id": "juice_carton",
+   "product_id": "jam_red",
    "position": [
-    -0.4,
-    1.1,
-    0.72
+    0.41,
+    0.97,
+    0.1
    ],
    "rotation_degrees": [
     0.0,
@@ -110,11 +110,11 @@
   },
   {
    "id": "p07",
-   "product_id": "juice_carton",
+   "product_id": "ice_cube",
    "position": [
-    0.4,
-    1.1,
-    0.72
+    -0.41,
+    1.0,
+    -0.32
    ],
    "rotation_degrees": [
     0.0,
@@ -127,9 +127,9 @@
    "id": "p08",
    "product_id": "ice_cube",
    "position": [
-    -0.78,
-    1.42,
-    0.0
+    0.41,
+    1.0,
+    -0.32
    ],
    "rotation_degrees": [
     0.0,
@@ -140,11 +140,11 @@
   },
   {
    "id": "p09",
-   "product_id": "ice_cube",
+   "product_id": "juice_carton",
    "position": [
-    0.0,
-    1.42,
-    0.0
+    -0.4,
+    1.1,
+    0.72
    ],
    "rotation_degrees": [
     0.0,
@@ -155,11 +155,11 @@
   },
   {
    "id": "p10",
-   "product_id": "ice_cube",
+   "product_id": "juice_carton",
    "position": [
-    0.78,
-    1.42,
-    0.0
+    0.4,
+    1.1,
+    0.72
    ],
    "rotation_degrees": [
     0.0,
@@ -170,10 +170,10 @@
   },
   {
    "id": "p11",
-   "product_id": "jam_red",
+   "product_id": "ice_cube",
    "position": [
-    -0.39,
-    1.439,
+    -0.82,
+    1.42,
     0.0
    ],
    "rotation_degrees": [
@@ -185,10 +185,10 @@
   },
   {
    "id": "p12",
-   "product_id": "jam_orange",
+   "product_id": "ice_cube",
    "position": [
-    0.39,
-    1.439,
+    0.0,
+    1.42,
     0.0
    ],
    "rotation_degrees": [
@@ -200,6 +200,81 @@
   },
   {
    "id": "p13",
+   "product_id": "ice_cube",
+   "position": [
+    0.82,
+    1.42,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "jam_orange",
+   "position": [
+    -0.41,
+    1.31,
+    0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "jam_orange",
+   "position": [
+    0.41,
+    1.31,
+    0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "ice_cube",
+   "position": [
+    -0.41,
+    1.4,
+    -0.32
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "ice_cube",
+   "position": [
+    0.41,
+    1.4,
+    -0.32
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
    "product_id": "ice_slab",
    "position": [
     -0.4,
@@ -214,7 +289,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p14",
+   "id": "p19",
    "product_id": "ice_slab",
    "position": [
     0.4,
@@ -229,7 +304,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p15",
+   "id": "p20",
    "product_id": "ice_pillar",
    "position": [
     -0.65,
@@ -244,7 +319,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p16",
+   "id": "p21",
    "product_id": "juice_carton",
    "position": [
     -0.33,
@@ -259,7 +334,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p17",
+   "id": "p22",
    "product_id": "ice_pillar",
    "position": [
     0.0,
@@ -274,7 +349,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p18",
+   "id": "p23",
    "product_id": "juice_carton",
    "position": [
     0.33,
@@ -289,7 +364,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p19",
+   "id": "p24",
    "product_id": "ice_pillar",
    "position": [
     0.65,
@@ -304,86 +379,11 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
-   "product_id": "ice_slab",
-   "position": [
-    -0.4,
-    2.54,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p21",
-   "product_id": "ice_slab",
-   "position": [
-    0.4,
-    2.54,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p22",
-   "product_id": "wood_crate",
-   "position": [
-    -0.5,
-    2.85,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p23",
-   "product_id": "jam_red",
-   "position": [
-    0.0,
-    2.81,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p24",
-   "product_id": "wood_crate",
-   "position": [
-    0.5,
-    2.85,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
    "id": "p25",
    "product_id": "ice_slab",
    "position": [
     -0.4,
-    3.16,
+    2.54,
     0.0
    ],
    "rotation_degrees": [
@@ -398,7 +398,7 @@
    "product_id": "ice_slab",
    "position": [
     0.4,
-    3.16,
+    2.54,
     0.0
    ],
    "rotation_degrees": [
@@ -410,6 +410,81 @@
   },
   {
    "id": "p27",
+   "product_id": "wood_crate",
+   "position": [
+    -0.5,
+    2.85,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p28",
+   "product_id": "jam_red",
+   "position": [
+    0.0,
+    2.81,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p29",
+   "product_id": "wood_crate",
+   "position": [
+    0.5,
+    2.85,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p30",
+   "product_id": "ice_slab",
+   "position": [
+    -0.4,
+    3.16,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p31",
+   "product_id": "ice_slab",
+   "position": [
+    0.4,
+    3.16,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p32",
    "product_id": "cola_glass",
    "position": [
     -0.45,
@@ -424,7 +499,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p28",
+   "id": "p33",
    "product_id": "cola_glass",
    "position": [
     -0.15,
@@ -439,7 +514,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p29",
+   "id": "p34",
    "product_id": "cola_glass",
    "position": [
     0.15,
@@ -454,7 +529,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p30",
+   "id": "p35",
    "product_id": "cola_glass",
    "position": [
     0.45,

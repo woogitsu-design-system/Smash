@@ -218,7 +218,7 @@ def arc_brace(center, r, a0, a1, u=(1, 0, 0), v=(0, 1, 0), w=0.12, t=0.13, c=WOO
     return Mesh.merge(parts)
 
 
-def window(w=1.25, h=1.55, nx=3, ny=4, frame=WOOD_L, shutter=RED, emit=1.5):
+def window(w=1.25, h=1.55, nx=3, ny=4, frame=WOOD_L, shutter=RED, emit=0.95):
     """lit station window in the XY plane (centred on x, sill at y = 0, facing +Z): warm glowing panes, lattice,
     frame with sill + cornice, open shutters."""
     parts = []
@@ -230,7 +230,7 @@ def window(w=1.25, h=1.55, nx=3, ny=4, frame=WOOD_L, shutter=RED, emit=1.5):
     pane = surface(Pg, hint=(0, 0, 1))
     dx = pane.v[:, 0] / (w / 2); dy = (pane.v[:, 1] - h * 0.42) / (h * 0.6)
     glow = np.clip(1.0 - 0.55 * (dx * dx + dy * dy), 0.35, 1.0)
-    c0 = col('#F08A22', 0.25); c1 = col('#FFE08A', 0.25)
+    c0 = col('#E8791A', 0.25); c1 = col('#FFCB55', 0.25)
     pane.c[:] = c0[None, :] * (1 - glow)[:, None] + c1[None, :] * glow[:, None]
     pane.uv2[:, 1] = emit * (0.55 + 0.6 * glow)
     parts.append(pane)
@@ -263,7 +263,7 @@ def door(w=1.15, h=2.45, c=RED_D, frame=WOOD_L):
     for sx in (-1, 1):
         for (y0, hh) in ((0.14, 0.8), (1.06, 0.72)):
             parts.append(rbox(w / 2 - 0.14, hh, 0.03, 0.012).paint(jitter(mixc(c, '#000000', 0.15), 0.03, 0.5)).move(sx * w / 4, y0, 0.035))
-    tr = rbox(w - 0.18, 0.42, 0.02, 0.0).paint(col('#FFD277', 0.25)).emit(1.4).move(0, h - 0.56, 0.036)
+    tr = rbox(w - 0.18, 0.42, 0.02, 0.0).paint(col('#FFC14D', 0.25)).emit(1.0).move(0, h - 0.56, 0.036)
     parts.append(tr)
     parts.append(sphere(0.04, 8, 5, c=col('#D9B45A', 0.3)).move(w / 2 - 0.13, 1.0, 0.07))
     ft = 0.12
@@ -462,7 +462,7 @@ def station_house(Wd=5.5, D=5.2, base_h=1.25, eave_y=4.9, apex_y=7.75, over_x=0.
             continue
         b = rbox(Wd / npl - 0.012, hh, 0.08, 0.0).paint(jitter(['#B5713A', '#A9682F', '#C17E44'][i % 3], 0.04, 0.62)).wood(1, strength=0.8)
         S.append(b.move(x, eave_y, -0.05))
-    S.append(cyl(0.34, 0.06, 16, 0.01, c=col('#FFD277', 0.25)).emit(1.3).rx(90).move(cx, eave_y + rise * 0.42, 0.0))
+    S.append(cyl(0.34, 0.06, 16, 0.01, c=col('#FFC14D', 0.25)).emit(1.0).rx(90).move(cx, eave_y + rise * 0.42, 0.0))
     S.append(torus(0.36, 0.05, 18, 6, c=jitter(WOOD_L, 0.03, 0.5)).rx(90).move(cx, eave_y + rise * 0.42, 0.03))
     for a in (0, 90):
         S.append(rbox(0.7, 0.04, 0.03, 0.008).paint(jitter(WOOD_L, 0.03, 0.5)).move(0, -0.02, 0).rz(a).move(cx, eave_y + rise * 0.42, 0.04))
@@ -689,7 +689,7 @@ def carriage(L=8.6, W=2.5, body='#C0261E', band=CREAM, roof_c='#5C5552', n_win=7
             if sz == lit_side:
                 pane = rbox(ww, wh, 0.02, 0.0).move(x, wy0, zz + sz * 0.008)
                 t = np.clip((pane.v[:, 1] - wy0) / wh, 0, 1)
-                c0 = col('#E9A64E', 0.2); c1 = col('#FFE7AE', 0.2)
+                c0 = col('#E79A3C', 0.2); c1 = col('#FFDC90', 0.2)
                 pane.c[:] = c0[None, :] * (1 - t)[:, None] + c1[None, :] * t[:, None]
                 pane.emit(emit)
                 parts.append(pane)
@@ -792,7 +792,7 @@ def viaduct(n=12, span=9.4, pier_w=2.0, y_top=16.0, y_spring=9.0, depth=4.2, c='
 
 
 def peak(R=70.0, h=60.0, seed_=1, snow=0.5, na=34, nr=11, sharp=1.25, rock=('#5D6E8C', '#8794AB'), base=('#3F7F50', '#6FA85A'),
-         light=(-0.46, 0.6, 0.65)):
+         light=(-0.82, 0.5, 0.28)):
     """faceted alpine peak: radial ridges, a shoulder, snow cap with a ragged snowline, blue-grey rock, green foot.
     The sun shading is baked into the colours as well (crisp lit / blue shadow facets). Base y = 0."""
     rr = np.random.default_rng(seed_)
@@ -832,7 +832,7 @@ def peak(R=70.0, h=60.0, seed_=1, snow=0.5, na=34, nr=11, sharp=1.25, rock=('#5D
     # baked light: sunlit facets stay bright, the others fall to a blue shadow tone
     ndl = np.clip(fn @ _unit(light) * 1.25 + 0.12, 0, 1)
     lit = (0.5 + 0.5 * ndl)[:, None]
-    shadow = np.where(snowy[:, None], col('#9DB6E4')[None, :3], fcol[:, :3] * np.array([0.62, 0.7, 0.9]))
+    shadow = np.where(snowy[:, None], col('#86A5DC')[None, :3], fcol[:, :3] * np.array([0.55, 0.64, 0.86]))
     fcol[:, :3] = shadow * (1 - ndl)[:, None] + fcol[:, :3] * lit * ndl[:, None] / np.maximum(lit, 1e-6) * lit
     m.c[:] = np.repeat(np.clip(fcol, 0, 1), 3, axis=0)
     return m.fix_winding()

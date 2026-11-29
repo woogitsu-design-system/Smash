@@ -675,7 +675,7 @@
    "id": 43,
    "world": "alpine",
    "title": "Juice Stop",
-   "objects": 23,
+   "objects": 26,
    "goal": {
     "type": "remove_tagged",
     "required": 10,
@@ -686,22 +686,22 @@
    "base_shots": 14,
    "three_star_max_shots": 7,
    "two_star_max_shots": 10,
-   "design": "tagged goal: orange juice cartons - under the gate, on the platform, behind the tower and all the way up",
+   "design": "tagged goal: orange juice cartons - on the kiosk counter, safe behind it, and up on the ice shelves at the back",
    "file": "res://data/levels/level_43.json"
   },
   {
    "id": 44,
    "world": "alpine",
    "title": "Icicle Works",
-   "objects": 27,
+   "objects": 26,
    "goal": {
     "type": "break_ice",
-    "required": 13
+    "required": 12
    },
    "base_shots": 13,
    "three_star_max_shots": 6,
    "two_star_max_shots": 9,
-   "design": "ice goal: cubes in the niches of a crate rack with ice lintels, ice pillars carrying the storeys above",
+   "design": "ice goal: break the ice - pillars, decks and cubes, and one cube walled in by three crates that has to be crushed",
    "file": "res://data/levels/level_44.json"
   },
   {
@@ -711,7 +711,7 @@
    "objects": 27,
    "goal": {
     "type": "remove_count",
-    "required": 24
+    "required": 26
    },
    "base_shots": 15,
    "three_star_max_shots": 8,
@@ -750,7 +750,7 @@
    "base_shots": 14,
    "three_star_max_shots": 7,
    "two_star_max_shots": 10,
-   "design": "tagged goal: everything red - cola, strawberry jam, apple cans; three jars sit safe behind the bench",
+   "design": "tagged goal: everything red - cola, strawberry jam, apple cans; a jar and two bottles sit behind the bench",
    "file": "res://data/levels/level_47.json"
   },
   {
@@ -765,7 +765,7 @@
    "base_shots": 15,
    "three_star_max_shots": 8,
    "two_star_max_shots": 11,
-   "design": "top heavy: four crates ride high on ice pillars - knock the ice away and they come down hard",
+   "design": "top heavy: two long crates ride high on ice pillars - knock the ice away and they come down hard",
    "file": "res://data/levels/level_48.json"
   },
   {
@@ -790,15 +790,15 @@
    "id": 50,
    "world": "alpine",
    "title": "Station Master",
-   "objects": 36,
+   "objects": 33,
    "goal": {
     "type": "remove_count",
-    "required": 32
+    "required": 30
    },
    "base_shots": 18,
    "three_star_max_shots": 10,
    "two_star_max_shots": 14,
-   "design": "milestone: the bench, two two-deep crate piers and a two-row ice tower with one more crate near the top",
+   "design": "milestone: the bench with ice behind it, a tall ice tower on two crate legs with two more crates half-way up",
    "file": "res://data/levels/level_50.json"
   },
   {
@@ -823,7 +823,7 @@
    "objects": 27,
    "goal": {
     "type": "break_ice",
-    "required": 17
+    "required": 18
    },
    "base_shots": 14,
    "three_star_max_shots": 7,
@@ -834,23 +834,23 @@
   {
    "id": 53,
    "world": "alpine",
-   "title": "Freight Train",
-   "objects": 24,
+   "title": "Ski Slope",
+   "objects": 36,
    "goal": {
     "type": "remove_count",
-    "required": 21
+    "required": 32
    },
-   "base_shots": 15,
-   "three_star_max_shots": 8,
-   "two_star_max_shots": 11,
-   "design": "freight train: two long wagons on can wheels, side by side, with the cargo stacked across both",
+   "base_shots": 16,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "ski slope: nine separate stacks in three rising rows, like a grandstand - the front rows shelter the feet of the ones behind",
    "file": "res://data/levels/level_53.json"
   },
   {
    "id": 54,
    "world": "alpine",
    "title": "Glass Pass",
-   "objects": 24,
+   "objects": 26,
    "goal": {
     "type": "remove_tagged",
     "required": 13,
@@ -858,9 +858,9 @@
      "glass"
     ]
    },
-   "base_shots": 14,
-   "three_star_max_shots": 7,
-   "two_star_max_shots": 10,
+   "base_shots": 15,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 11,
    "design": "tagged goal: fragile glass - bottle necks peek over the bench, two jars hide between the crates behind it, the rest rides the ice",
    "file": "res://data/levels/level_54.json"
   },
@@ -887,12 +887,12 @@
    "objects": 32,
    "goal": {
     "type": "remove_count",
-    "required": 29
+    "required": 31
    },
    "base_shots": 17,
    "three_star_max_shots": 10,
    "two_star_max_shots": 13,
-   "design": "three ice summits, each on its own sleeper: three towers to bring down and three long crates to push off",
+   "design": "three ice summits side by side: the tall one in the middle stands on a sleeper, its neighbours on single crates",
    "file": "res://data/levels/level_56.json"
   },
   {
@@ -902,14 +902,14 @@
    "objects": 24,
    "goal": {
     "type": "remove_tagged",
-    "required": 16,
+    "required": 17,
     "tags": [
      "drink"
     ]
    },
    "base_shots": 15,
-   "three_star_max_shots": 8,
-   "two_star_max_shots": 11,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
    "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks",
    "file": "res://data/levels/level_57.json"
   },
@@ -917,40 +917,40 @@
    "id": 58,
    "world": "alpine",
    "title": "Frozen Vault",
-   "objects": 21,
+   "objects": 22,
    "goal": {
     "type": "break_ice",
-    "required": 12
+    "required": 13
    },
    "base_shots": 15,
    "three_star_max_shots": 8,
    "two_star_max_shots": 11,
-   "design": "ice goal: cubes locked in the niches of a crate rack, more ice in front of it, and a heavy crate deck standing on cracked ice pillars",
+   "design": "ice goal: cubes locked in a crate rack with a back wall - they cannot be pushed out, only crushed; a heavy deck on cracked pillars above",
    "file": "res://data/levels/level_58.json"
   },
   {
    "id": 59,
    "world": "alpine",
    "title": "The Viaduct",
-   "objects": 30,
+   "objects": 35,
    "goal": {
     "type": "remove_count",
-    "required": 27
+    "required": 31
    },
-   "base_shots": 17,
-   "three_star_max_shots": 10,
-   "two_star_max_shots": 13,
-   "design": "the viaduct: wooden piers topped with ice, ice arches with goods stowed under them, and a train of crates crossing on top",
+   "base_shots": 18,
+   "three_star_max_shots": 11,
+   "two_star_max_shots": 15,
+   "design": "the viaduct: wooden piers topped with ice, jars and ice stowed under the arches against a back wall, a train of crates crossing on top",
    "file": "res://data/levels/level_59.json"
   },
   {
    "id": 60,
    "world": "alpine",
    "title": "Summit Express",
-   "objects": 37,
+   "objects": 38,
    "goal": {
     "type": "remove_count",
-    "required": 33
+    "required": 36
    },
    "base_shots": 20,
    "three_star_max_shots": 12,

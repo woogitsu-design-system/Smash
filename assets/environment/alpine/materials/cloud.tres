@@ -6,7 +6,7 @@
 render_priority = 0
 shader = ExtResource("1_k6khv")
 shader_parameter/lit_color = Color(1, 1, 1, 1)
-shader_parameter/shade_color = Color(0.8235294, 0.8901961, 0.96862745, 1)
+shader_parameter/shade_color = Color(0.72, 0.84, 0.97, 1)
 shader_parameter/haze_color = Color(0.7882353, 0.89411765, 0.9764706, 1)
 shader_parameter/sun_dir = Vector3(-0.46, 0.6, 0.65)
 shader_parameter/drift_speed = 0.15

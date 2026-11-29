@@ -133,8 +133,9 @@ mark('window centre', hl(WIN[0], WIN[1] + WIN[3] / 2, 0)); mark('window sill', h
 # lanterns under the canopy (hung from the purlin) + their light
 for (lx, ch) in ((8.85, 0.3), (2.2, 0.26)):
     ln = H.lantern(0.72, 0.2, ch, glass='#FFAA3A', emit=1.6)
-    ln['halos'] = [(q, sz * 0.9, np.asarray(c) * 1.5) for (q, sz, c) in ln['halos']]
     p = sl(lx, PY, PZ)
+    hsz = 1.0 if p[2] < -3.4 else min(1.0, -1.64 - p[0])      # glow sprites are geometry too: keep them out of the table lane
+    ln['halos'] = [(q, hsz, np.asarray(c) * 1.5) for (q, sz, c) in ln['halos']]
     put(ln, p, 0.0)
     yl = PY - ch - 0.17 - 0.72 * 0.55
     LAMPS.append((np.array([p[0], yl, p[2]]), 2.4, 0.8))
@@ -205,7 +206,7 @@ for i, xl in enumerate((16.5, 26.9, 37.3, 47.7)):
 
 # ------------------------------------------------------------------ deck: polished planks, clipped to the wedge
 DX0, DX1, DZ0, DZ1 = -8.0, 4.2, -12.5, 8.6
-DECK_COLS = ['#9A4A1B', '#A65320', '#8E4217', '#B05C25', '#94461A', '#A0501E', '#883E15', '#AC5822']
+DECK_COLS = ['#A2541D', '#B06024', '#94481A', '#BC6C2C', '#9A4E1C', '#AA5A22', '#8C4216', '#B66628', '#C47532']
 seed(341)
 dk = P.plank_deck(DX0, DX1, DZ0, DZ1, plank_w=0.245, seg_len=1.7, colors=DECK_COLS, rough=0.3, len_range=(2.2, 4.4))
 
@@ -264,7 +265,7 @@ def ground(X, Z):
     b = smooth(0, 30, np.hypot(dx, dz))                                  # 0 inside the flat station zone
     roll = 1.4 * np.sin(X * 0.045 + 1.0) * np.sin(Z * 0.04 + 2.0) + 0.7 * np.sin(X * 0.1 + Z * 0.07 + 0.5)
     valley = -9.0 * np.exp(-((Z + 94.0) / 20.0) ** 2) * (0.75 + 0.25 * np.cos(X * 0.02))
-    rise = 23.0 * smooth(-112, -235, Z) + 6.0 * np.sin(X * 0.028 + 0.6) * smooth(-105, -160, Z) + 3.5 * np.sin(X * 0.06 + 2.1) * smooth(-120, -200, Z)
+    rise = 21.0 * smooth(-108, -205, Z) + 6.0 * np.sin(X * 0.028 + 0.6) * smooth(-105, -160, Z) + 3.5 * np.sin(X * 0.06 + 2.1) * smooth(-120, -200, Z)
     side = 9.0 * smooth(38, 130, np.abs(X)) * smooth(10, -60, Z)
     return -0.95 + b * (roll + valley + rise + side)
 
@@ -295,9 +296,9 @@ for (x, z, s, ry) in ((-30.0, -152.0, 1.0, 20), (24.0, -168.0, 1.1, -15), (62.0,
                       (16.0, -131.0, 0.9, -5)):
     W.add('far', A.chalet(), (x, float(ground(x, z)) - 0.3, z), ry, s)
     mark('chalet %d' % x, (x, float(ground(x, z)) + 3.0, z))
-for (x, z, R, h, sd, sn) in ((50.0, -296.0, 88.0, 48.0, 3, 0.44), (-36.0, -302.0, 82.0, 48.0, 5, 0.48), (-122.0, -286.0, 92.0, 44.0, 7, 0.5),
-                             (132.0, -282.0, 96.0, 46.0, 9, 0.48), (6.0, -322.0, 74.0, 39.0, 11, 0.5), (-80.0, -316.0, 72.0, 37.0, 13, 0.52),
-                             (92.0, -318.0, 74.0, 41.0, 15, 0.5)):
+for (x, z, R, h, sd, sn) in ((50.0, -296.0, 88.0, 48.0, 3, 0.6), (-36.0, -302.0, 82.0, 48.0, 5, 0.62), (-122.0, -286.0, 92.0, 44.0, 7, 0.64),
+                             (132.0, -282.0, 96.0, 46.0, 9, 0.62), (6.0, -322.0, 74.0, 39.0, 11, 0.66), (-80.0, -316.0, 72.0, 37.0, 13, 0.66),
+                             (92.0, -318.0, 74.0, 41.0, 15, 0.64)):
     W.add('far', A.peak(R, h, sd, snow=sn), (x, 11.0, z))
     mark('peak x=%d summit' % x, (x, 11.0 + h, z))
 
@@ -322,12 +323,12 @@ for i in range(34):                                       # the valley in front 
     if abs(x + 2.4 + (z + 46.0) * 0.1) < 4.0 and z > -60:
         continue
     pine(x, z, rnd(6.0, 9.5))
-for i in range(86):                                       # forests on the hills beyond
-    x = rnd(-150, 150); z = rnd(-225, -112)
+for i in range(150):                                      # forests on the hills beyond
+    x = rnd(-150, 150); z = rnd(-225, -118)
     k = math.sin(x * 0.043 + 1.3) * math.sin(z * 0.05 + 0.4)
-    if k < 0.05 and rnd() < 0.7:
+    if k < 0.05 and rnd() < 0.62:
         continue
-    pine(x, z, rnd(9.0, 14.0))
+    pine(x, z, rnd(7.0, 11.0))
 for i in range(22):                                       # side slopes framing the view
     sgn = -1 if i % 2 else 1
     x = sgn * rnd(22, 70); z = rnd(-60, -8)
@@ -398,6 +399,10 @@ def lane_report():
                 print('  LANE VIOLATION %s: bucket %s, %d tris, x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f' % (
                     name, b, mask.sum(), c[:, 0].min(), c[:, 0].max(), c[:, 1].min(), c[:, 1].max(), c[:, 2].min(), c[:, 2].max()))
                 bad += int(mask.sum())
+    for (p, sz, c) in HALOS:
+        if (p[0] + sz > -1.6 and p[0] - sz < 1.6 and -2.2 < p[2] < 2.2) or (p[0] + sz > -0.85 and p[0] - sz < 0.85 and 2.2 < p[2] < 7.5):
+            bad += 1
+            print('  LANE VIOLATION glow sprite at %.2f %.2f %.2f size %.2f' % (p[0], p[1], p[2], sz))
     for (M, c) in FLOWERS:
         x, y, z = M[:, 3]
         if y > 0.02 and ((abs(x) < 1.65 and -2.25 < z < 2.25) or (abs(x) < 0.9 and 2.2 < z < 7.5) or (y > 1.25 and 2.2 < z < 7.5 and abs(x) < 4.0)):
@@ -415,17 +420,17 @@ if os.environ.get('SCREEN'):
 
 SUN = np.array([0.46, -0.6, -0.65])
 W.extra = dict(
-    env=dict(exposure=1.0, white=5.0, sky_contribution=0.45, ambient_energy=0.76, ambient_color='#F4E9DC',
+    env=dict(exposure=1.0, white=5.0, sky_contribution=0.32, ambient_energy=0.76, ambient_color='#F4E9DC',
              fog=True, fog_color='#CFE5F8', fog_density=0.62, fog_begin=55.0, fog_end=620.0, fog_curve=1.0,
              saturation=1.25, contrast=1.08, brightness=1.0, glow=False),
     sky=dict(zenith_color='#1156D6', mid_color='#3690F0', horizon_color='#BFE3FB', ground_color='#7FB7DA',
              sun_color='#FFF4D8', energy=1.0),
     sun=dict(dir=[float(v) for v in SUN], color='#FFF1D6', energy=2.3, shadow_distance=19.0, split=0.42),
     deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
-    deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.6, sheen_color='#FFD9A6', sheen_amount=0.22, sheen_power=3.0,
+    deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.42, sheen_color='#FFD9A6', sheen_amount=0.22, sheen_power=3.0,
                     streak_scale=1.0, streak_amount=0.7),
     glow_decal=dict(shader='glow_decal', intensity=0.55),
-    cloud=dict(sun_dir=[float(-v) for v in SUN], shade_color='#D2E3F7', haze_color='#C9E4F9'),
+    cloud=dict(sun_dir=[float(-v) for v in SUN], lit_color=[1.45, 1.44, 1.42], shade_color=[0.9, 0.98, 1.12], haze_color='#C9E4F9'),
     preview=dict(table_a='#F5C63C', table_b='#D83A2E'),
     nodes=[],
 )

@@ -10,15 +10,15 @@
  },
  "goal": {
   "type": "remove_tagged",
-  "required": 16,
+  "required": 17,
   "tags": [
    "drink"
   ]
  },
  "base_shots": 15,
  "stars": {
-  "three_star_max_shots": 8,
-  "two_star_max_shots": 11
+  "three_star_max_shots": 9,
+  "two_star_max_shots": 12
  },
  "products": [
   {

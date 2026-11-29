@@ -3,7 +3,7 @@
  "id": 47,
  "world": "alpine",
  "title": "Red Signal",
- "design": "tagged goal: everything red - cola, strawberry jam, apple cans; three jars sit safe behind the bench",
+ "design": "tagged goal: everything red - cola, strawberry jam, apple cans; a jar and two bottles sit behind the bench",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
@@ -38,10 +38,10 @@
   },
   {
    "id": "p02",
-   "product_id": "jam_red",
+   "product_id": "cola_glass",
    "position": [
     -0.36,
-    0.97,
+    1.11,
     0.37
    ],
    "rotation_degrees": [
@@ -68,10 +68,10 @@
   },
   {
    "id": "p04",
-   "product_id": "jam_red",
+   "product_id": "cola_glass",
    "position": [
     0.36,
-    0.97,
+    1.11,
     0.37
    ],
    "rotation_degrees": [

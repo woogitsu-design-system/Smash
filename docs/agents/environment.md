@@ -1,8 +1,7 @@
 # Environment agent — status
 
-**Status: Boardwalk (concept 01) and Harbor (concept 02) are built, rendered, contract-tested and show up in the real game.**
-Last update: Harbor step 6 "final screenshots, tests, docs" (see the log at the bottom). Nothing is in progress.
-Alpine (concept 03) is not started.
+**Status: Boardwalk (concept 01) and Harbor (concept 02) are built, rendered, contract-tested and show up in the real game.
+Alpine (concept 03) is IN PROGRESS** — see "Alpine world" below and the Alpine log at the bottom for the last finished step.
 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
@@ -195,3 +194,14 @@ meadows. Reuse `pine`, `lamp_post`, `railing` + `flower_planter`, `plank_deck`, 
    the fence post in the phone's right strip, boat closer, bigger clouds; contrast (ambient 0.86, sun 2.05).
 6. Final screenshots (540x960, 540x1170, 768x1024, comparisons), camera-envelope spot check, full CI run, this document.
 
+
+
+### Alpine log
+1. `props_alpine.py` (station wing with canopy, gable station house, window/door, stone wall, bench, clock, bracket, street lamp,
+   hanging basket, flower box + daisy MultiMesh, suitcase, milk churn, track, carriage, viaduct, peak, chalet, pine MultiMesh,
+   terrain) + `gen_alpine.py`; `build_world.gd` got a generic "world material from a shader" branch; new shaders
+   `deck_gloss.gdshader` (polished planks) and `glow_decal.gdshader`. First build worked.
+2. Layout found with the `SCREEN=1` screen-position report: L-shaped station (canopy wing along the left + gable house facing
+   the camera at z = -8.6), track/railing 6 deg to the view axis on the right, viaduct raised so its arches clear the train roof.
+3. Colour pass (deeper deck, richer wood/red, baked sun shading on the peaks, warm windows), `tests/environment/test_alpine.gd`
+   written and passing (lane check caught an oversized lantern glow sprite).

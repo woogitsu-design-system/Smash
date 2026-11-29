@@ -3,14 +3,14 @@
  "id": 56,
  "world": "alpine",
  "title": "Triple Summit",
- "design": "three ice summits, each on its own sleeper: three towers to bring down and three long crates to push off",
+ "design": "three ice summits side by side: the tall one in the middle stands on a sleeper, its neighbours on single crates",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 29
+  "required": 31
  },
  "base_shots": 17,
  "stars": {
@@ -20,7 +20,7 @@
  "products": [
   {
    "id": "p01",
-   "product_id": "wood_crate_long",
+   "product_id": "wood_crate",
    "position": [
     -0.7,
     1.01,
@@ -50,7 +50,7 @@
   },
   {
    "id": "p03",
-   "product_id": "wood_crate_long",
+   "product_id": "wood_crate",
    "position": [
     0.7,
     1.01,

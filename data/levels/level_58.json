@@ -3,14 +3,14 @@
  "id": 58,
  "world": "alpine",
  "title": "Frozen Vault",
- "design": "ice goal: cubes locked in the niches of a crate rack, more ice in front of it, and a heavy crate deck standing on cracked ice pillars",
+ "design": "ice goal: cubes locked in a crate rack with a back wall - they cannot be pushed out, only crushed; a heavy deck on cracked pillars above",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "break_ice",
-  "required": 12
+  "required": 13
  },
  "base_shots": 15,
  "stars": {
@@ -65,11 +65,11 @@
   },
   {
    "id": "p04",
-   "product_id": "ice_cube",
+   "product_id": "wood_crate_long",
    "position": [
-    -0.42,
-    1.0,
-    0.0
+    0.0,
+    1.01,
+    -0.47
    ],
    "rotation_degrees": [
     0.0,
@@ -82,9 +82,9 @@
    "id": "p05",
    "product_id": "ice_cube",
    "position": [
-    0.42,
+    -0.42,
     1.0,
-    0.0
+    0.05
    ],
    "rotation_degrees": [
     0.0,
@@ -95,6 +95,21 @@
   },
   {
    "id": "p06",
+   "product_id": "ice_cube",
+   "position": [
+    0.42,
+    1.0,
+    0.05
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
    "product_id": "ice_cube",
    "position": [
     -0.5,
@@ -109,7 +124,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p07",
+   "id": "p08",
    "product_id": "ice_pillar",
    "position": [
     0.0,
@@ -124,7 +139,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p08",
+   "id": "p09",
    "product_id": "ice_cube",
    "position": [
     0.5,
@@ -139,7 +154,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p09",
+   "id": "p10",
    "product_id": "ice_slab",
    "position": [
     -0.42,
@@ -154,7 +169,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p10",
+   "id": "p11",
    "product_id": "ice_slab",
    "position": [
     0.42,
@@ -169,7 +184,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p11",
+   "id": "p12",
    "product_id": "ice_pillar",
    "position": [
     -0.62,
@@ -185,7 +200,7 @@
    "cracked": true
   },
   {
-   "id": "p12",
+   "id": "p13",
    "product_id": "cola_glass",
    "position": [
     -0.31,
@@ -200,7 +215,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p13",
+   "id": "p14",
    "product_id": "ice_pillar",
    "position": [
     0.0,
@@ -216,7 +231,7 @@
    "cracked": true
   },
   {
-   "id": "p14",
+   "id": "p15",
    "product_id": "cola_glass",
    "position": [
     0.31,
@@ -231,7 +246,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p15",
+   "id": "p16",
    "product_id": "ice_pillar",
    "position": [
     0.62,
@@ -247,7 +262,7 @@
    "cracked": true
   },
   {
-   "id": "p16",
+   "id": "p17",
    "product_id": "wood_crate_long",
    "position": [
     0.0,
@@ -262,7 +277,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p17",
+   "id": "p18",
    "product_id": "ice_cube",
    "position": [
     -0.3,
@@ -277,7 +292,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p18",
+   "id": "p19",
    "product_id": "ice_cube",
    "position": [
     0.3,
@@ -292,7 +307,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p19",
+   "id": "p20",
    "product_id": "ice_slab",
    "position": [
     0.0,
@@ -307,7 +322,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
+   "id": "p21",
    "product_id": "jam_red",
    "position": [
     -0.2,
@@ -322,7 +337,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p21",
+   "id": "p22",
    "product_id": "jam_orange",
    "position": [
     0.2,

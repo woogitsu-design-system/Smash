@@ -10,7 +10,7 @@
  },
  "goal": {
   "type": "break_ice",
-  "required": 17
+  "required": 18
  },
  "base_shots": 14,
  "stars": {
