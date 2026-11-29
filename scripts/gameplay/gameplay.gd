@@ -47,6 +47,7 @@ var flow: GameFlow
 var tracker: GoalTracker
 var combo: ComboTracker
 var destruction: DestructionService
+var water: WaterService                  ## null when the world has no water (alpine, lite sims)
 var factory: ProjectileFactory
 var aim: AimController
 var guide: TrajectoryGuide
@@ -230,6 +231,17 @@ func _build_world() -> void:
 		environment.add_child(FallbackWorld.make_environment(false))
 	environment.name = "Environment"
 	add_child(environment)
+	# sea around the deck (boardwalk / harbor declare `water_y` + `deck_rect`); lite sims have no scenery,
+	# so no water - anything that could reach it has already left the table, the verdict is the same
+	if not lite and environment.has_meta(&"water_y"):
+		var ws := WaterService.new()
+		ws.name = "WaterService"
+		if ws.configure_from(environment):
+			water = ws
+			add_child(ws)
+			ws.body_removed.connect(_on_water_body_removed)
+		else:
+			ws.free()
 
 	# toy table
 	platform = _instance_scene(PLATFORM_SCENE) as Node3D
@@ -270,6 +282,10 @@ func _build_world() -> void:
 			add_child(vfx)
 	destruction.vfx = vfx
 	destruction.audio = _audio
+	if water != null:
+		water.vfx = vfx
+		water.audio = _audio
+		destruction.water = water
 
 	# HUD
 	if not lite and bool(options.get("hud", true)):
@@ -393,6 +409,8 @@ func _physics_process(delta: float) -> void:
 			if flow.tick_resolving(delta, _relevant_motion(), tracker.is_goal_reached()):
 				_verdict()
 	_cull_fallen()
+	if water != null:
+		_scan_water()
 	if not _debug_targets.is_empty() and is_ready_to_shoot():   # dev renders only (debug_fire with several targets)
 		fire_at(_debug_targets.pop_front())
 
@@ -455,6 +473,34 @@ func _cull_fallen() -> void:
 		i -= 1
 	if is_instance_valid(projectile) and projectile.global_position.y < Arena.KILL_Y:
 		projectile.queue_free()
+		projectile = null
+
+
+## Products and the ball that reach the sea: WaterService splashes them and takes over (float / sink,
+## then frees them). A product in the water is counted as removed at once.
+func _scan_water() -> void:
+	var wy := water.water_y
+	var i := bodies.size() - 1
+	while i >= 0:   # index loop: a full water pool finishes its oldest body, which erases it from `bodies`
+		if i >= bodies.size():
+			i = bodies.size() - 1
+			continue
+		var b := bodies[i]
+		i -= 1
+		if b.is_destroyed or b.global_position.y - b.bounding_radius > wy:
+			continue
+		var size := clampf(0.2 + b.mass * 0.3 + b.bounding_radius * 0.4, 0.2, 1.0)
+		if water.try_enter(b, b.bounding_radius, WaterService.material_floats(b.material_name), size, b.visual):
+			b.damage_enabled = false
+			tracker.notify_removed(b)
+	if is_instance_valid(projectile) and projectile.global_position.y - Arena.BALL_RADIUS <= wy:
+		water.try_enter(projectile, Arena.BALL_RADIUS, true, 0.4, projectile.get_child(1) as Node3D if projectile.get_child_count() > 1 else null)
+
+
+func _on_water_body_removed(body: RigidBody3D) -> void:
+	if body is ProductBody:
+		bodies.erase(body)
+	elif body == projectile:
 		projectile = null
 
 
