@@ -45,6 +45,9 @@ func _initialize() -> void:
 				g.destruction.shatter(best, pos)
 			else:
 				g.destruction.dent(best, pos + Vector3(0.0, 0.0, best.bounding_radius * 0.6), 4.0)
+				# until DestructionService.dent() calls it itself (docs/requests/cannon-to-gameplay-vfx.md)
+				if g.vfx.has_method("spawn_crack") and not FileAccess.get_file_as_string("res://scripts/gameplay/destruction_service.gd").contains("spawn_crack"):
+					g.vfx.call("spawn_crack", best.material_name, pos + Vector3(0.0, 0.0, best.bounding_radius * 0.6), best.tint)
 				if what[0] == "crackbreak":
 					later = func() -> void:
 						if is_instance_valid(best):

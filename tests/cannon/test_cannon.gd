@@ -13,6 +13,14 @@ func _check(ok: bool, what: String) -> void:
 		_failed += 1
 
 
+func _emitting(pool: Node, prefix: String) -> int:
+	var n := 0
+	for c in pool.get_children():
+		if str(c.name).begins_with(prefix) and (c as CPUParticles3D).emitting:
+			n += 1
+	return n
+
+
 func _load(path: String) -> Node:
 	if not ResourceLoader.exists(path):
 		_check(false, "exists " + path)
@@ -131,7 +139,7 @@ func _initialize() -> void:
 	# ---- VFX pool (real pooled effects)
 	var pool := _load("res://scenes/vfx/VFXPool.tscn")
 	if pool != null:
-		for m: String in ["spawn_impact", "spawn_break", "spawn_muzzle", "spawn_dust", "spawn_trail_attach", "spawn_burst", "spawn_celebration"]:
+		for m: String in ["spawn_impact", "spawn_break", "spawn_muzzle", "spawn_dust", "spawn_trail_attach", "spawn_burst", "spawn_celebration", "spawn_splash", "spawn_crack"]:
 			_check(pool.has_method(m), "VFXPool has " + m)
 		if not pool.is_inside_tree():
 			root.add_child(pool)
@@ -143,6 +151,15 @@ func _initialize() -> void:
 		_check(int(pool.call("get_active_count")) >= 2, "spawn_impact starts a flash and a puff")
 		for mat: String in ["cardboard", "plastic", "glass", "metal", "ice", "wood", "rubber", "special", "unknown"]:
 			pool.call("spawn_break", mat, Vector3(0, 1, 0), Color.RED)
+			pool.call("spawn_crack", mat, Vector3(0, 1, 0), Color.RED)
+		var particles := 0
+		for c in pool.get_children():
+			particles += (c as CPUParticles3D).amount
+		_check(particles <= 360, "VFX pool worst case stays cheap (%d particles <= 360)" % particles)
+		var stars_before := _emitting(pool, "Star")
+		pool.call("spawn_impact", Vector3(5, 0, 0), Vector3.UP, 1.0)
+		pool.call("spawn_impact", Vector3(5.1, 0, 0), Vector3.UP, 1.0)   # ball contact + the crack it causes
+		_check(_emitting(pool, "Star") == stars_before + 1, "two impacts at the same spot and moment share one star")
 		pool.call("spawn_muzzle", Transform3D.IDENTITY)
 		pool.call("spawn_dust", Vector3.ZERO)
 		pool.call("spawn_burst", Vector3.ZERO, 1.0)
