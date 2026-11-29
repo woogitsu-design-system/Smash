@@ -100,6 +100,7 @@ func _probes(g: Node) -> Array:
 
 
 func _initialize() -> void:
+	await process_frame   # nodes added in _initialize only become ready once the tree runs
 	var args := OS.get_cmdline_user_args()
 	var step := int(args[0]) if args.size() > 0 else 4
 	var mcr := int(OS.get_environment("SS_MCR")) if OS.get_environment("SS_MCR") != "" else 0   # override max_contacts_reported in phase 2
@@ -108,6 +109,11 @@ func _initialize() -> void:
 	for id in range(1, 61):
 		if LevelLoader.level_exists(id):
 			ids.append(id)
+
+	if OS.get_environment("SS_OUTCOME") != "":
+		await _outcomes(ls, ids, step, mcr)
+		quit(0)
+		return
 
 	# ---------------- phase 1: settle + rest ----------------
 	var worst := {}
@@ -172,6 +178,10 @@ func _initialize() -> void:
 					continue
 				var g := s.game
 				if not tag["fired"]:
+					tag["wait"] = int(tag.get("wait", 0)) + 1
+					if tag["wait"] > 600:
+						tag["done"] = true
+						continue
 					if g.is_ready_to_shoot():
 						var job: Dictionary = tag["job"]
 						var ok: bool = g.fire_at(job["pos"], "heavy" if job["variant"] == "heavy" else "")
@@ -210,6 +220,80 @@ func _initialize() -> void:
 			print(_line(key))
 	await _bench()
 	quit(0)
+
+
+## SS_OUTCOME=1: what actually happens to the targeted crate with the thresholds in data/products.json:
+## one normal shot, two normal shots (second aimed at where the crate is then), one heavy shot.
+func _outcomes(ls: LevelSim, ids: Array[int], step: int, mcr: int) -> void:
+	await process_frame   # nodes added in _initialize only become ready once the tree runs
+	var jobs: Array = []
+	for k in range(0, ids.size(), step):
+		var probe_sim := ls.create(ids[k])
+		var crates: Array = []
+		for b: ProductBody in probe_sim.game.bodies:
+			if CRATES.has(b.product_id):
+				crates.append([b.item_id, b.global_position, b.product_id])
+		probe_sim.free_sim()
+		crates.sort_custom(func(a: Array, b: Array) -> bool: return a[1].z + a[1].y * 0.3 > b[1].z + b[1].y * 0.3)
+		for c: Array in crates.slice(0, 3):
+			for sc: Array in [["1 normal", 1, ""], ["2 normal", 2, ""], ["1 heavy", 1, "heavy"]]:
+				jobs.append({"level": ids[k], "item": c[0], "pos": c[1], "pid": c[2], "name": sc[0], "shots": sc[1], "booster": sc[2]})
+	var tally := {}
+	var i := 0
+	while i < jobs.size():
+		var sims: Array = []
+		for j in range(i, mini(i + BATCH, jobs.size())):
+			var job: Dictionary = jobs[j]
+			var s := ls.create(job["level"], {}, {"profile": FakeProfile.new(), "bonus_shots": 3})
+			if mcr > 0:
+				for b: ProductBody in s.game.bodies:
+					b.max_contacts_reported = mcr
+			s.tag = {"job": job, "fired": 0, "ticks": 0, "done": false, "body": s.game.bodies_by_id.get(job["item"]), "after1": ""}
+			sims.append(s)
+		var pending := sims.size()
+		while pending > 0:
+			await physics_frame
+			pending = 0
+			for s: LevelSim.Sim in sims:
+				var tag: Dictionary = s.tag
+				if tag["done"]:
+					continue
+				tag["ticks"] += 1
+				var g := s.game
+				var job: Dictionary = tag["job"]
+				if tag["ticks"] > 1500 or g.is_finished():
+					tag["done"] = true
+					continue
+				if g.is_ready_to_shoot():
+					var body: Variant = tag["body"]
+					var alive: bool = is_instance_valid(body) and not (body as ProductBody).is_destroyed
+					if tag["fired"] >= job["shots"] or not alive:
+						tag["done"] = true
+						continue
+					var target: Vector3 = (body as ProductBody).global_position
+					if not g.fire_at(target, job["booster"]):
+						tag["done"] = true
+						continue
+					tag["fired"] += 1
+				pending += 1
+		for s: LevelSim.Sim in sims:
+			var job: Dictionary = s.tag["job"]
+			var body: Variant = s.tag["body"]
+			var state := "destroyed"
+			if is_instance_valid(body) and not (body as ProductBody).is_destroyed:
+				state = "cracked" if (body as ProductBody).is_damaged else "intact"
+			var key := "%-17s %-9s" % [job["pid"], job["name"]]
+			if not tally.has(key):
+				tally[key] = {"intact": 0, "cracked": 0, "destroyed": 0}
+			tally[key][state] += 1
+			s.free_sim()
+		i += BATCH
+		await process_frame
+	print("== outcomes for the targeted crate (max_contacts_reported = %s, %d sims) ==" % ["default" if mcr <= 0 else str(mcr), jobs.size()])
+	var keys := tally.keys()
+	keys.sort()
+	for key: String in keys:
+		print(key, "  ", tally[key])
 
 
 ## Phase 3: controlled bench in a private physics world (same bodies, no level around them).
