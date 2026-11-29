@@ -5,19 +5,21 @@ extends Node3D
 ## textures and unshaded vertex-colour materials: works on Mobile and Compatibility.
 ## Joins the group "vfx_pool" so ToyCannon.fire() can find it.
 
-enum Kind { FLASH, PUFF, DUST, CHIP, SPLINTER, DROP, RING, SPARKLE }
+enum Kind { FLASH, PUFF, DUST, CHIP, SPLINTER, DROP, RING, SPARKLE, STAR }
 
-const POOL_SIZES: Array[int] = [4, 6, 4, 5, 3, 4, 3, 2]   ## indexed by Kind
+const POOL_SIZES: Array[int] = [4, 6, 4, 5, 3, 4, 3, 2, 3]   ## indexed by Kind
 const TRAIL_COUNT := 2
 const TEX := 32
+const TEX_STAR := 64          ## the crisp impact star needs more pixels than the soft blobs
 
-const COL_CREAM := Color(1.0, 0.95, 0.82)
-const COL_SAND := Color(0.86, 0.74, 0.56)
-const COL_CARDBOARD := Color(0.78, 0.6, 0.4)
-const COL_WOOD := Color(0.62, 0.42, 0.24)
-const COL_ICE := Color(0.82, 0.95, 1.0)
-const COL_GLASS := Color(0.9, 0.98, 1.0)
-const COL_METAL := Color(0.8, 0.83, 0.88)
+const COL_CREAM := Color(1.0, 0.93, 0.78)
+const COL_SAND := Color(0.84, 0.7, 0.5)
+const COL_CARDBOARD := Color(0.72, 0.5, 0.28)
+const COL_WOOD := Color(0.55, 0.33, 0.15)
+const COL_ICE := Color(0.5, 0.84, 1.0)
+const COL_GLASS := Color(0.72, 0.94, 1.0)
+const COL_METAL := Color(0.72, 0.78, 0.86)
+const COL_STAR := Color(1.0, 0.98, 0.86)
 
 var _textures: Dictionary = {}            ## name -> ImageTexture (shared by all emitters of this pool)
 var _materials: Dictionary = {}           ## name -> StandardMaterial3D
@@ -61,34 +63,36 @@ func spawn_impact(pos: Vector3, normal: Vector3, strength: float) -> void:
 	var s := clampf(strength, 0.1, 1.0)
 	var n := normal.normalized() if normal.length_squared() > 0.0001 else Vector3.UP
 	if s > 0.3:
-		_emit(Kind.FLASH, pos + n * 0.03, n, Color(1.0, 0.96, 0.78), 0.22 + 0.4 * s, 0.0)
+		_emit(Kind.FLASH, pos + n * 0.03, n, Color(1.0, 0.9, 0.55), 0.3 + 0.45 * s, 0.0)
+	if s >= 0.5:   # ball-strength hits: crisp white star on top of the warm glow (concept look)
+		_emit(Kind.STAR, pos + n * 0.05, n, COL_STAR, 0.26 + 0.34 * s, 0.0)
 	_emit(Kind.PUFF, pos, n, COL_CREAM, 0.55 + 0.6 * s, 0.6 + 0.9 * s)
 
 
 ## Shards / dust / ice chips / juice drops by material
 ## ("cardboard","plastic","glass","metal","ice","wood","rubber","special").
 func spawn_break(material: String, pos: Vector3, tint: Color) -> void:
-	var t := Color(tint.r, tint.g, tint.b, 1.0)
+	var t := _vivid(Color(tint.r, tint.g, tint.b, 1.0))
 	match material:
 		"cardboard":
-			_emit(Kind.PUFF, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.2), 1.3, 1.0)
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.45), 1.1, 0.8)
+			_emit(Kind.PUFF, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.3), 1.2, 1.0)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.8), 1.1, 0.8)
 		"glass":
 			_emit(Kind.FLASH, pos, Vector3.UP, COL_GLASS, 0.5, 0.0)
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_GLASS.lerp(t, 0.15), 1.0, 1.2)
-			_emit(Kind.DROP, pos, Vector3.UP, t.lightened(0.1), 1.0, 1.0)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_GLASS.lerp(t, 0.5), 1.0, 1.2)
+			_emit(Kind.DROP, pos, Vector3.UP, t, 1.0, 1.0)
 		"ice":
 			_emit(Kind.CHIP, pos, Vector3.UP, COL_ICE, 1.3, 1.0)
-			_emit(Kind.PUFF, pos, Vector3.UP, Color(0.95, 0.99, 1.0), 1.0, 0.7)
+			_emit(Kind.PUFF, pos, Vector3.UP, Color(0.8, 0.94, 1.0), 0.9, 0.7)
 		"wood":
-			_emit(Kind.SPLINTER, pos, Vector3.UP, COL_WOOD.lerp(t, 0.25), 1.0, 1.0)
+			_emit(Kind.SPLINTER, pos, Vector3.UP, COL_WOOD.lerp(t, 0.4), 1.0, 1.0)
 			_emit(Kind.PUFF, pos, Vector3.UP, COL_SAND, 1.1, 0.8)
 		"metal":
 			_emit(Kind.FLASH, pos, Vector3.UP, Color(1.0, 0.93, 0.7), 0.55, 0.0)
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_METAL.lerp(t, 0.3), 0.8, 1.1)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_METAL.lerp(t, 0.65), 0.8, 1.1)
 		"plastic":
-			_emit(Kind.CHIP, pos, Vector3.UP, t.lightened(0.15), 1.0, 1.0)
-			_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM.lerp(t, 0.3), 0.9, 0.8)
+			_emit(Kind.CHIP, pos, Vector3.UP, t, 1.0, 1.0)
+			_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM.lerp(t, 0.4), 0.9, 0.8)
 		"rubber":
 			_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM.lerp(t, 0.4), 1.0, 0.9)
 		_:
@@ -250,10 +254,22 @@ func _make(kind: int) -> CPUParticles3D:
 			p.scale_amount_curve = _curve(0.55, 1.0, 0.0)
 			size = 1.0
 			speed = 0.0
+		Kind.STAR:   # crisp alpha-blended star, drawn over everything for one beat
+			p = _base("spark", false)
+			p.amount = 1
+			p.lifetime = 0.2
+			p.gravity = Vector3.ZERO
+			p.spread = 0.0
+			p.angle_min = -18.0
+			p.angle_max = 18.0
+			p.scale_amount_curve = _curve(0.7, 1.0, 0.15)
+			p.color_ramp = _fade(1.0, 0.7)
+			size = 1.0
+			speed = 0.0
 		Kind.PUFF:
 			p = _base("soft", false)
-			p.amount = 6
-			p.lifetime = 0.5
+			p.amount = 5
+			p.lifetime = 0.45
 			p.gravity = Vector3(0.0, 0.5, 0.0)
 			p.spread = 55.0
 			p.damping_min = 2.0
@@ -263,8 +279,8 @@ func _make(kind: int) -> CPUParticles3D:
 			p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 			p.emission_sphere_radius = 0.05
 			p.scale_amount_curve = _curve(0.5, 1.0, 0.75)
-			p.color_ramp = _fade(0.8, 0.35)
-			size = 0.24
+			p.color_ramp = _fade(0.55, 0.25)
+			size = 0.17
 			speed = 1.5
 		Kind.DUST:
 			p = _base("soft", false)
@@ -278,8 +294,8 @@ func _make(kind: int) -> CPUParticles3D:
 			p.angle_min = 0.0
 			p.angle_max = 360.0
 			p.scale_amount_curve = _curve(0.45, 1.0, 0.9)
-			p.color_ramp = _fade(0.6, 0.3)
-			size = 0.3
+			p.color_ramp = _fade(0.45, 0.25)
+			size = 0.23
 			speed = 1.6
 		Kind.CHIP:
 			p = _base("chip", false)
@@ -381,6 +397,13 @@ func _make_trail() -> CPUParticles3D:
 	return p
 
 
+## Product tints are often dark label colours; push them to a saturated, bright debris colour.
+static func _vivid(c: Color) -> Color:
+	if c.s < 0.12:
+		return Color.from_hsv(c.h, c.s, clampf(c.v, 0.75, 0.97))   # white / grey products stay neutral
+	return Color.from_hsv(c.h, clampf(c.s * 1.2, 0.62, 0.95), clampf(c.v * 1.15, 0.72, 0.98))
+
+
 static func _curve(a: float, b: float, c: float) -> Curve:
 	var cv := Curve.new()
 	cv.add_point(Vector2(0.0, a))
@@ -419,6 +442,9 @@ func _material(tex: String, additive: bool) -> StandardMaterial3D:
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	m.disable_receive_shadows = true
 	m.disable_fog = true
+	if tex == "spark":
+		m.no_depth_test = true
+		m.render_priority = 2
 	_materials[key] = m
 	return m
 
@@ -428,12 +454,13 @@ func _build_shared() -> void:
 		return
 	_quad = QuadMesh.new()
 	_quad.size = Vector2.ONE
-	for tex_name: String in ["soft", "dot", "chip", "splinter", "star", "ring"]:
-		var img := Image.create(TEX, TEX, false, Image.FORMAT_RGBA8)
-		for y in TEX:
-			for x in TEX:
-				var u := (float(x) + 0.5) / TEX * 2.0 - 1.0
-				var v := (float(y) + 0.5) / TEX * 2.0 - 1.0
+	for tex_name: String in ["soft", "dot", "chip", "splinter", "star", "ring", "spark"]:
+		var n := TEX_STAR if tex_name == "spark" else TEX
+		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+		for y in n:
+			for x in n:
+				var u := (float(x) + 0.5) / n * 2.0 - 1.0
+				var v := (float(y) + 0.5) / n * 2.0 - 1.0
 				img.set_pixel(x, y, Color(1.0, 1.0, 1.0, _alpha(tex_name, u, v)))
 		_textures[tex_name] = ImageTexture.create_from_image(img)
 
@@ -454,5 +481,11 @@ static func _alpha(tex_name: String, u: float, v: float) -> float:
 			var spike := clampf(1.0 - (absf(u) * absf(v) * 18.0 + r * 0.9), 0.0, 1.0)
 			var core := clampf(1.0 - r * 2.4, 0.0, 1.0)
 			return clampf(spike * spike + core, 0.0, 1.0)
+		"spark":  # crisp 8-point star: 4 long + 4 short spikes, hard edge
+			var u2 := (u + v) * 0.7071
+			var v2 := (u - v) * 0.7071
+			var long_spike := 1.0 - (absf(u) * absf(v) * 14.0 + r * 1.04)
+			var short_spike := 1.0 - (absf(u2) * absf(v2) * 20.0 + r * 1.9)
+			return clampf(maxf(maxf(long_spike, short_spike), (0.24 - r) * 6.0) * 5.0, 0.0, 1.0)
 		_:        # ring
 			return clampf(1.0 - absf(r - 0.78) * 7.0, 0.0, 1.0)
