@@ -151,9 +151,32 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
 
 ## Session 3 log (2026-11-29: tri budget + table overlap) — newest state wins
 - Step 1 DONE — triangle budget. Before: 13 086 (base 3 180 + yaw 6 680 + barrel 3 032 + studs emblem 194; 13 220 with
-  all three emblems). After: **9 414** (base 2 100 + yaw 4 816 + barrel 2 304 + studs 194; **9 548** with all three
-  emblems). Done in the generator only (`tools/cannon/build_props.py`: `BARREL_SEG` 32->28, `BASE_SEG` 32->24,
-  `DECK_SEG` 48->40, `WHEEL_SEG` 28->20, `CANNON_FILLET` 3->2, rim studs 8->6 sides, trunnion drums 20->16).
-  Bounds, `PIVOT_Y`, `MUZZLE_Z`, `Cannon.tscn`, platform and ball are unchanged. `tests/cannon/test_cannon.gd` now
-  asserts the budget in-engine (all MeshInstance3D of `Cannon.tscn`) and the launch geometry (pivot y 0.985, muzzle 0.62).
-- New dev tool `tools/cannon/inspect_shot.gd`: free-camera render of the real Gameplay scene (usage in the file).
+  all three emblems). After: **9 594** (base 2 100 + yaw 4 996 + barrel 2 304 + studs 194; **9 728** with all three
+  emblems, counted in-engine). Generator only (`tools/cannon/build_props.py`: `BARREL_SEG` 32->28, `BASE_SEG` 32->24,
+  `DECK_SEG` 48->40, `WHEEL_SEG` 28->22, `CANNON_FILLET` 3->2, rim studs 8->6 sides, trunnion drums 20->16).
+  Bounds, `PIVOT_Y`, `MUZZLE_Z`, `Cannon.tscn`, platform (7 372, not asked) and ball are unchanged; no logos/text.
+  `tests/cannon/test_cannon.gd` asserts the budget in-engine and the launch geometry (pivot y 0.985, muzzle 0.62).
+  Renders: `docs/screenshots/cannon/after_tris_closeup.png`, `after_tris_side.png` (showcase lighting is a placeholder).
+- Step 2 — placement check, real Gameplay scene, levels 1 / 21 / 41. Physically nothing overlaps: the base stands on
+  the deck (y = 0) in all three worlds and no scenery touches the turntable
+  (`after_placement_topdown_1_21_41_side21.png`). The real problem is on screen: the barrel is between the camera and
+  the table. `tools/cannon/overlap_sweep.py` (mirrors `GameCameraRig.compute_framing`) gives, 9:16: table base bottom
+  78.4 % of the screen height, rim bottom 72.0 %, table top 68.4 %; barrel top 70.7 % at the old 12 deg idle (over the
+  rim), 73.4 % at 0 deg, 67.7 % at 30 deg.
+- Step 3 DONE (in lane, shots unaffected) — `scripts/cannon/toy_cannon.gd`: `rest_pitch_deg` 12 -> 0 (level idle
+  barrel) and `return_to_rest_delay` = 0.75 s: after `fire()` the barrel sinks back to idle at `rest_return_rate`
+  (5/s, no ratchet ticks); `aim_at_direction()` / `aim_rest()` cancel it; <= 0 keeps the last aim. Tested.
+  Result: idle frames show the whole rim, table top and tower in all three worlds
+  (`before_level_{01,21,41}.png` vs `after_level_{01,21,41}.png`).
+- **NOT solved, needs another lane:** the idle barrel still covers the front of the table's pedestal/base (~5 % of the
+  screen height), and while the player aims the barrel is over the rim from ~7 deg and over the first product row
+  from ~25 deg (`*_aim.png`, `after_level_01_pitch30.png`). Clearing it means lowering the pitch pivot (or moving the
+  cannon / camera), which shifts every trajectory behind the level proofs -> `docs/requests/cannon-to-gameplay.md`
+  (options A/B/C with mock renders `mock_pivot-*.png`; recommended A: pivot 0.985 -> 0.785, then re-solve). If A is
+  accepted: change `PIVOT_Y` in `build_props.py` and shorten the pedestal profile in `build_cannon_base()` /
+  the deck heights in `build_cannon_yaw()` by the same 0.20 m, update the launch-geometry assert in the test.
+- Tools: `tools/cannon/inspect_shot.gd` (free or game camera render of the real Gameplay scene, `SS_CANNON_OFFSET`
+  mock), `tools/cannon/overlap_sweep.py [camera_dy] [pivot_dy] [cannon_dz]`.
+- Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (before the last
+  doc-only edits; cannon test re-run after every code change).
+- "Known problems" 1 and 2 in the older text below are superseded by this log.
