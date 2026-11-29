@@ -1,12 +1,15 @@
 shader_type spatial;
 // Additive camera-facing glow sprite for bulbs / lanterns (MultiMesh of quads). Works on Mobile + Compatibility.
+// Optional per-instance custom data: INSTANCE_CUSTOM.xy = (drop, phase) of a swinging lantern (env_sway.gdshaderinc);
+// without custom data the sprite stays put.
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
 uniform float intensity = 0.95;
 uniform float pulse = 0.08;
+#include "env_sway.gdshaderinc"
 varying float v_phase;
 
 void vertex() {
-	vec3 origin = MODEL_MATRIX[3].xyz;
+	vec3 origin = MODEL_MATRIX[3].xyz + sway_offset(INSTANCE_CUSTOM.x, INSTANCE_CUSTOM.y, TIME);
 	float sc = length(MODEL_MATRIX[0].xyz);
 	v_phase = origin.x * 3.1 + origin.z * 1.7;
 	vec3 right = INV_VIEW_MATRIX[0].xyz;
