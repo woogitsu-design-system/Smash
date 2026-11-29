@@ -19,9 +19,9 @@ const COL_ICE := Color(0.82, 0.95, 1.0)
 const COL_GLASS := Color(0.9, 0.98, 1.0)
 const COL_METAL := Color(0.8, 0.83, 0.88)
 
-static var _textures: Dictionary = {}     ## name -> ImageTexture (shared by all pools)
-static var _materials: Dictionary = {}    ## name -> StandardMaterial3D
-static var _quad: QuadMesh = null
+var _textures: Dictionary = {}            ## name -> ImageTexture (shared by all emitters of this pool)
+var _materials: Dictionary = {}           ## name -> StandardMaterial3D
+var _quad: QuadMesh = null
 
 var _pools: Array = []                    ## Kind -> Array[CPUParticles3D]
 var _cursor: PackedInt32Array = PackedInt32Array()
@@ -404,7 +404,7 @@ static func _confetti() -> Gradient:
 	return g
 
 
-static func _material(tex: String, additive: bool) -> StandardMaterial3D:
+func _material(tex: String, additive: bool) -> StandardMaterial3D:
 	var key := tex + ("+" if additive else "")
 	if _materials.has(key):
 		return _materials[key]
@@ -423,7 +423,7 @@ static func _material(tex: String, additive: bool) -> StandardMaterial3D:
 	return m
 
 
-static func _build_shared() -> void:
+func _build_shared() -> void:
 	if _quad != null:
 		return
 	_quad = QuadMesh.new()

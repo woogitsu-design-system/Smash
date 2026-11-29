@@ -141,18 +141,60 @@ func _initialize() -> void:
 		for i in 90:
 			await process_frame
 		_check(int(pool.call("get_active_count")) < 6, "one-shot effects return to the pool (%d still active)" % int(pool.call("get_active_count")))
-	# ---- AudioService (API only - still the stub)
+	# ---- AudioService (real synthesized sounds, voice limiting, settings)
 	var audio := root.get_node_or_null("AudioService")
 	if audio == null:
 		print("SKIP AudioService autoload not present in this run")
 	else:
 		for m: String in ["play_sfx", "play_sfx_3d", "play_impact", "play_break", "play_ui", "play_music", "stop_music"]:
 			_check(audio.has_method(m), "AudioService has " + m)
+		var missing: Array[String] = []
+		var ids: Array[String] = ["click", "back", "buy", "error", "star", "coin", "pause", "whoosh", "cannon_fire",
+			"cannon_aim_tick", "victory", "defeat", "combo", "booster_select", "burst", "boing", "chest_open",
+			"daily_reward", "slowmo", "mega_smash", "music_menu", "music_boardwalk", "music_harbor", "music_alpine",
+			"break_glass", "break_ice", "break_cardboard", "break_wood", "break_plastic", "break_metal"]
+		for mat: String in ["cardboard", "plastic", "glass", "metal", "ice", "wood", "rubber", "deck"]:
+			ids.append("impact_%s_a" % mat)
+			ids.append("impact_%s_b" % mat)
+		for id: String in ids:
+			if not bool(audio.call("has_sound", id)):
+				missing.append(id)
+		_check(missing.is_empty(), "all %d synthesized sounds load (missing: %s)" % [ids.size(), str(missing)])
 		audio.call("play_sfx", "cannon_fire")
-		audio.call("play_impact", "glass", 2.0, Vector3.ZERO)
-		audio.call("play_break", "ice", Vector3.ZERO)
+		audio.call("play_sfx_3d", "cannon_fire", Vector3.ZERO, 0.0)
+		audio.call("play_ui", "click")
+		audio.call("play_sfx", "no_such_sound")
+		for i in 60:
+			for mat: String in ["cardboard", "plastic", "glass", "metal", "ice", "wood", "rubber", "deck", "platform", "special", "???"]:
+				audio.call("play_impact", mat, 0.5 + i * 0.2, Vector3.ZERO)
+		var voices := int(audio.call("get_active_impact_voices"))
+		_check(voices <= 6, "impact voices are limited (%d sounding after 660 requests)" % voices)
+		for mat: String in ["glass", "ice", "cardboard", "wood", "plastic", "metal", "rubber", "special", "???"]:
+			audio.call("play_break", mat, Vector3.ZERO)
+		_check(int(audio.call("get_active_impact_voices")) <= 6, "breaks share the impact voice cap")
+		audio.call("_on_setting_changed", "music_enabled", true)   # saved settings may have music off
 		audio.call("play_music", "boardwalk")
-		audio.call("stop_music")
-		print("SKIP AudioService sounds (stub: no audio assets synthesized yet)")
+		_check(str(audio.call("get_music_id")) == "boardwalk", "play_music remembers the track")
+		_check(bool(audio.call("is_music_playing")), "music plays when music_enabled is true")
+		audio.call("_on_setting_changed", "music_enabled", false)
+		for i in 20:
+			await process_frame
+		_check(not bool(audio.call("is_music_playing")), "music stops when music_enabled goes false")
+		_check(str(audio.call("get_music_id")) == "boardwalk", "track is remembered while music is disabled")
+		audio.call("_on_setting_changed", "music_enabled", true)
+		_check(bool(audio.call("is_music_playing")), "music resumes when music_enabled goes true again")
+		audio.call("_on_setting_changed", "sfx_enabled", false)
+		audio.call("play_impact", "glass", 5.0, Vector3.ZERO)
+		_check(int(audio.call("get_active_impact_voices")) == 0, "no impacts while sfx_enabled is false")
+		audio.call("_on_setting_changed", "sfx_enabled", true)
+		audio.notification(NOTIFICATION_APPLICATION_PAUSED)
+		_check(not bool(audio.call("is_music_playing")), "music pauses on APPLICATION_PAUSED")
+		audio.notification(NOTIFICATION_APPLICATION_RESUMED)
+		audio.call("stop_music", 0.0)
+		_check(str(audio.call("get_music_id")) == "", "stop_music clears the track")
+		var settings := root.get_node_or_null("Settings")
+		if settings != null:                                       # leave the service as the saved settings want it
+			audio.call("_on_setting_changed", "music_enabled", bool(settings.get("music_enabled")))
+			audio.call("_on_setting_changed", "sfx_enabled", bool(settings.get("sfx_enabled")))
 	print("RESULT %s (%d failed)" % ["OK" if _failed == 0 else "FAILED", _failed])
 	quit(1 if _failed > 0 else 0)

@@ -1,8 +1,39 @@
 # cannon agent (props + VFX + audio) — hand-over
 
-## Session 2 progress log (VFX/audio pass — newest state wins over the text below)
-- [written, NOT yet verified in sandbox] Step 1: `scripts/vfx/vfx_pool.gd` real pooled CPUParticles3D effects.
-- NEXT: sandbox import + test; then step 2 `tools/audio/synth.py` -> `assets/audio/*.ogg`; step 3 `audio_service.gd`; step 4 extend `tests/cannon/test_cannon.gd`.
+## Session 2 progress log (VFX/audio pass — newest state wins over the older text below)
+- DONE + tested: `scripts/vfx/vfx_pool.gd` — 31 pre-built one-shot CPUParticles3D (8 kinds: flash, puff, dust, chip,
+  splinter, drop, ring, sparkle) + 2 continuous trail emitters; billboard quads, 6 procedural 32px textures, unshaded
+  vertex-colour materials (Mobile + Compatibility safe); zero allocation after `_ready()`. Extra helpers:
+  `get_active_count()`, `get_pool_size()`, `is_trail_active()`.
+- DONE: `tools/audio/synth.py` (numpy + ffmpeg libvorbis) -> `assets/audio/*.ogg` (46 files, ~790 KB): cannon_fire,
+  cannon_aim_tick, impact_<material>_a/b (cardboard, plastic, glass, metal, ice, wood, rubber, deck),
+  break_<glass|ice|cardboard|wood|plastic|metal>, UI (click, back, pause, buy, error, star, coin, whoosh,
+  booster_select, chest_open, daily_reward), burst, boing, slowmo, mega_smash, combo, victory, defeat,
+  music_<boardwalk|menu|harbor|alpine> (seamless loops). Regenerate: `python3 tools/audio/synth.py [sfx|music]`.
+- DONE + tested: `scripts/autoload/audio_service.gd` — same API as the stub plus `has_sound(id)`, `is_music_playing()`,
+  `get_music_id()`, `get_active_impact_voices()`. 8 round-robin sfx voices, 6 impact/break voices (hard cap), 70 ms
+  per-material + 20 ms global impact cooldown, volume (-16..0 dB) and pitch (1.12..0.9) by impulse/6, material aliases
+  (platform->deck, special->plastic), music loop flag set at runtime (the .import files are not versioned), follows
+  `Settings.changed` (`sfx_enabled`, `music_enabled`; the track is remembered and resumes), stops sfx + pauses music on
+  `NOTIFICATION_APPLICATION_PAUSED` / `FOCUS_OUT`, resumes on `RESUMED` / `FOCUS_IN`. Missing files = silent no-op.
+- DONE: `tests/cannon/test_cannon.gd` extended (pool size constant after 400 spawns, emitters really emitting, trail
+  auto-detach, effects return to the pool; all 46 sounds load, voice cap, settings + lifecycle). Full suite
+  `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 8/8 PASS (session 2).
+- The VFX/audio "Not done" bullets further down are OBSOLETE; the prop/art problems and TODOs there still stand.
+
+### Gaps left by session 2 (in priority order)
+1. **Seen once, never heard.** One render exists: `docs/screenshots/cannon/vfx_all_f2.png` (showcase `SHOWCASE_VIEW=vfx
+   SHOWCASE_FX=all SHOT_CALL=shot_fx SHOT_EXTRA=2,<png>`, Mobile renderer) — puffs, chips, splinters and drops render.
+   NOTE lavapipe frames are ~100+ ms, so capture <= 2-3 frames after spawning or the one-shots are already gone.
+   From that frame: puffs read a bit large/washed-out and splinters/chips too pale (try lower puff `size` 0.24->0.18,
+   alpha 0.8->0.6, darker `COL_WOOD`/`COL_CARDBOARD`). Flash/ring/sparkle/trail and the real in-game look (Gameplay.tscn
+   impact frame) were NOT reviewed. The sounds were synthesized blind: listen on a device, then tune `finish(..., peak)`
+   in `synth.py` and `MUSIC_DB` in the service.
+2. `play_sfx_3d` ignores the position (plain non-positional player); fine for the fixed portrait camera.
+3. The music is a generated pentatonic mallet loop per world (seeded) — pleasant-by-construction, not composed.
+4. (done) `docs/ASSET_LICENSES.md` has the VFX/audio lines.
+5. VFX textures/materials are per-VFXPool instance (not static, to avoid leak warnings at exit) — one pool per scene.
+6. Headless runs print "N resources still in use at exit" (cached audio streams held by the autoload) — harmless.
 
 Status: **stopped early by the lead** (team limited to 2 concurrent agents). Props are modelled, scripted and
 tested; VFX and audio are API-complete **stubs**. Nothing is committed.

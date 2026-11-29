@@ -3,7 +3,8 @@
 ## cannon agent (props, VFX, audio)
 - `assets/cannon/meshes/*.obj`, `assets/cannon/materials/*.tres` — original procedural models and palettes generated
   by `tools/cannon/build_props.py` (own code, numpy only). No external assets, no AI-generated images.
-- VFX and audio: nothing shipped yet (stubs only), so no assets to license.
+- VFX: procedural (textures generated at runtime in `scripts/vfx/vfx_pool.gd`), no external assets.
+- Audio: `assets/audio/*.ogg` are original, synthesized by `tools/audio/synth.py` (numpy, encoded with ffmpeg/libvorbis). No samples, no external assets.
 
 ## ui agent
 
