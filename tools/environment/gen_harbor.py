@@ -25,17 +25,29 @@ W.bucket('far', 'vcol', shadow=False)
 W.bucket('ocean', 'ocean', shadow=False)
 W.bucket('clouds', 'cloud', shadow=False, cull_margin=40.0)
 W.bucket('boat', 'vcol', shadow=False, parent='Scenery/FishingBoat')
-W.bucket('gull_a', 'vcol', shadow=False, parent='Scenery/GullA')
-W.bucket('gull_b', 'vcol', shadow=False, parent='Scenery/GullB')
+W.bucket('gull_a', 'flap', shadow=False, parent='Scenery/GullA', cull_margin=0.6)
+W.bucket('gull_b', 'flap', shadow=False, parent='Scenery/GullB', cull_margin=0.6)
+W.bucket('swing', 'swing', shadow=True, cull_margin=0.3)       # hanging lanterns (vertex-shader pendulum)
+W.bucket('floaters', 'float', shadow=False, cull_margin=8.0)   # sailboats + buoys: bob / roll / drift in the vertex shader
 K.map['s_noshadow'] = 'props_ns'
 HALOS = []
+HALO_SW = []        # per glow sprite: (drop below the hook, phase) for env_sway, (0, 0) = static
 
 
 def put(prop, pos=(0, 0, 0), ry=0.0, s=1.0, mapping=None):
-    """Kit.put + collects 'halos' (additive glow sprites) and drops non-geometry keys"""
+    """Kit.put + collects 'halos' (additive glow sprites), hangs 'hung' lanterns into the swing bucket, drops non-geometry keys"""
     prop = dict(prop)
     for (p, sc, c) in prop.pop('halos', []):
         HALOS.append((P._xf_pt(p, pos, ry, s), sc * s, c))
+        HALO_SW.append((0.0, 0.0))
+    for i, (m, hook, halos) in enumerate(prop.pop('hung', [])):
+        hy = P._xf_pt(hook, pos, ry, s)[1]
+        ph = (0, 8)[i % 2] + (0.13, 0.57, 0.31, 0.82, 0.44)[i % 5]      # along the awning (world X) only: no motion towards the lane; own tempo each
+        W.add('swing', P.hang(m.placed(pos, ry, s), hy, ph))
+        for (q, sc, c) in halos:
+            q = P._xf_pt(q, pos, ry, s)
+            HALOS.append((q, sc * s, c))
+            HALO_SW.append((max(hy - q[1], 0.0), ph))
     prop.pop('dims', None)
     K.put(prop, pos, ry, s, mapping)
 
@@ -61,8 +73,8 @@ W.add('props', H.seagull(0.62, flying=False).move(0, 0.105, 0), (2.75, 0.98, FZ)
 # mooring pilings + buoys in the water behind the fence
 for (x, z, h) in ((4.9, -10.2, 2.3), (6.9, -9.2, 2.2), (-6.4, -9.6, 2.2)):
     W.add('props_ns', H.piling(h, 0.15), (x, SEA_Y - 0.1, z))
-W.add('props_ns', H.buoy(0.42), (1.8, SEA_Y + 0.1, -27.0))
-W.add('props_ns', H.buoy(0.46, '#F4862A'), (-1.7, SEA_Y + 0.1, -36.0))
+W.add('floaters', P.afloat(H.buoy(0.42).placed((1.8, SEA_Y + 0.1, -27.0)), 0.2, 0.25, 30, bob=0.07))
+W.add('floaters', P.afloat(H.buoy(0.46, '#F4862A').placed((-1.7, SEA_Y + 0.1, -36.0)), 0.65, 0.3, 120, bob=0.08))
 
 # ------------------------------------------------------------------ fish-market stall (left)
 seed(111)
@@ -152,14 +164,14 @@ hl, ground = H.headland(rx=31.0, rz=21.0, h=17.5, avoid=(LH[0], LH[2], 3.2))
 W.add('far', hl, HL)
 W.add('far', H.lighthouse(11.0, 1.45), (HL[0] + LH[0], SEA_Y + ground(LH[0], LH[2]) - 0.4, HL[2] + LH[2]), 200)
 W.add('far', P.hills_ring(R=330.0, a0=195, a1=345, h=13.0, y0=SEA_Y - 1, c_top='#7FB7D6', c_bot='#A4D0E8'))
-W.add('far', P.sailboat(4.2), (13.0, SEA_Y, -74.0), -70)
-W.add('far', P.sailboat(3.6, stripe='#2F6FD2'), (3.5, SEA_Y, -58.0), 40)
-W.add('far', P.sailboat(4.6), (-9.0, SEA_Y, -96.0), 70)
-W.add('far', P.sailboat(3.4, stripe='#F2A33A'), (20.5, SEA_Y, -52.0), -110)
+# sailboats: (boat, position, yaw, phase, drift in metres to and fro along the heading)
+for (sb, pos_, ry_, ph_, dr_) in ((P.sailboat(4.2), (13.0, SEA_Y, -74.0), -70, 0.1, 7.0), (P.sailboat(3.6, stripe='#2F6FD2'), (3.5, SEA_Y, -58.0), 40, 0.45, 5.0),
+                                  (P.sailboat(4.6), (-9.0, SEA_Y, -96.0), 70, 0.7, 8.0), (P.sailboat(3.4, stripe='#F2A33A'), (20.5, SEA_Y, -52.0), -110, 0.9, 4.0)):
+    W.add('floaters', P.afloat(sb.placed(pos_, ry_), ph_, dr_, ry_, bob=0.09))
 BOAT = [6.9, SEA_Y + 0.02, -27.5]
 W.add('boat', H.fishing_boat(6.2))
-W.add('gull_a', H.seagull(1.8))
-W.add('gull_b', H.seagull(1.5))
+W.add('gull_a', P.flap(H.seagull(1.8), 1.8, 0.0))
+W.add('gull_b', P.flap(H.seagull(1.5), 1.5, 0.37))
 
 # ------------------------------------------------------------------ ocean
 c1 = [0, 2, 4, 6, 8, 10, 12, 15, 18, 22, 26, 31, 37, 45, 55, 70, 90, 120, 160, 220, 300, 420, 600, 850]
@@ -179,7 +191,8 @@ for (x, y, z, w, h) in [(54, 34, -265, 56, 19), (24, 27, -280, 34, 10), (-10, 21
 K.finish_instances()
 # additive glow sprites: lanterns + neon sign
 quad = Mesh([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]], np.tile([0, 0, 1], (4, 1)), [[0, 1, 2], [0, 2, 3]], uv=[[0, 0], [1, 0], [1, 1], [0, 1]])
-W.add_multimesh('glow', quad, [(p, 0.0, s) for (p, s, c) in HALOS], [c for (p, s, c) in HALOS], material='halo', shadow=False)
+W.add_multimesh('glow', quad, [(p, 0.0, s) for (p, s, c) in HALOS], [c for (p, s, c) in HALOS], material='halo', shadow=False,
+                custom=[[float(d), float(ph), 0.0, 0.0] for (d, ph) in HALO_SW])
 
 # baked vertex AO on the near props (contact darkening, worn edges); AO=0 skips it for quick layout iterations
 if os.environ.get('AO', '1') != '0':
@@ -227,12 +240,16 @@ W.extra = dict(
     sky=dict(zenith_color='#1560DE', mid_color='#3A93F2', horizon_color='#B9E2FB', ground_color='#4C9AD6',
              sun_color='#FFF0C8', energy=1.0),
     sun=dict(dir=[0.52, -0.58, -0.62], color='#FFEFD0', energy=2.05, shadow_distance=18.0, split=0.42),
-    deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
+    # collider = the visible deck rectangle only; beyond it is open sea (gameplay reads the root metadata
+    # `water_y` / `deck_rect` and makes things splash, float or sink there)
+    deck=dict(size=[DX1 - DX0, 2.0, DZ1 - DZ0], center=[(DX0 + DX1) / 2, 0, (DZ0 + DZ1) / 2], friction=0.8, bounce=0.05,
+              water_y=SEA_Y),
     ocean=dict(near_color='#25A0E8', mid_color='#187CE0', far_color='#1062CE', horizon_color='#9FD3F5', foam_amount=0.16,
                sparkle_amount=1.35, sparkle_scale=3.0, sparkle_threshold=0.55, patch_contrast=0.2, swell_height=0.035,
                sun_xz=[-0.75, 0.35],
                shore_a=[HL[0], HL[2], 27.0, 0.7]),
     cloud=dict(sun_dir=[-0.52, 0.58, 0.62]),
+    swing=dict(shader='env_swing'), flap=dict(shader='env_flap'), float=dict(shader='env_float', water_y=SEA_Y),
     preview=dict(table_a='#F2B63A', table_b='#D8342B'),
     nodes=[dict(path='Scenery/FishingBoat', pos=BOAT, rot=[0, -66, 0], script='res://scripts/world/bob.gd',
                 props=dict(bob_height=0.05, bob_speed=0.8, rock_deg=[1.2, 0.0, 2.2])),

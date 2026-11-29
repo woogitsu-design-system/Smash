@@ -4,7 +4,8 @@ extends Node
 ##   * its destruction was confirmed (shattered), or
 ##   * its centre of mass has been outside the platform outline AND at least
 ##     `BELOW_MARGIN` under the table top for `OUTSIDE_TIME` seconds, or
-##   * it fell below the kill plane.
+##   * it fell below the kill plane, or
+##   * it fell into the water around the deck (`notify_removed`, reported by Gameplay / WaterService).
 ## Debris never counts. Protected items that get removed fail the level.
 
 signal progress_changed(current: int, required: int)
@@ -83,6 +84,11 @@ func is_off_platform(pos: Vector3) -> bool:
 ## A body was destroyed (shatter). Counts immediately; idempotent.
 func notify_destroyed(body: ProductBody) -> void:
 	_mark_gone(body, true)
+
+
+## A body left the play area for good without being destroyed (it fell into the water). Idempotent.
+func notify_removed(body: ProductBody) -> void:
+	_mark_gone(body, false)
 
 
 func _physics_process(delta: float) -> void:

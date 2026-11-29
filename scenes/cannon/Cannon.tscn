@@ -25,7 +25,7 @@ mesh = ExtResource("4")
 surface_material_override/0 = ExtResource("2")
 
 [node name="Pitch" type="Node3D" parent="Base/Yaw"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.735, 0)
 
 [node name="Barrel" type="Node3D" parent="Base/Yaw/Pitch"]
 

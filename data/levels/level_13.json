@@ -10,7 +10,7 @@
  },
  "goal": {
   "type": "remove_count",
-  "required": 21
+  "required": 22
  },
  "base_shots": 11,
  "stars": {

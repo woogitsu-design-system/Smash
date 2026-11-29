@@ -64,3 +64,50 @@ playable, products catalogue (2487 passed, 0 failed, 0 skipped). `RUN_SLOW=1` so
 - No harbor / alpine exclusive art beyond tags (crates, kraft boxes, ice variants exist; e.g. fish tins, fruit crates,
   cocoa tins for those worlds are not made).
 - Not done: `.uid` side-files for the new scripts are only generated inside sandboxes (Godot recreates them).
+
+## Crates breakable (session 3 — owner feedback "wooden crates are annoyingly hard to break")
+Step 1 (done): `wood_crate`, `wood_crate_small`, `wood_crate_long` got a hidden `Damaged` node (generator:
+`_crate(..., damaged=True)` / `_crate_face(..., dmg=...)` in `tools/products/gen_products.py`): every board slightly
+skewed, braces snapped into two jagged stubs, one top-frame board snapped short, darker inner panel. Same atlas /
+material, clamped to the collider, 914 / 914 / 1094 tris. New meshes `assets/products/meshes/wood_crate*_damaged.res`.
+Debris scenes unchanged (6 jagged planks, ≤ 32 tris each). Showcase (top = intact, middle = damaged, bottom = debris):
+`docs/screenshots/products/crates_breakable.png`. Note: `build.sh` rewrites `unique_id`s in every generated `.tscn`;
+the unrelated scenes were restored to their committed content to keep the diff small.
+
+Step 2 (done): `damage_mode: "crumble"`, `break_impulse` small **4.5**, standard **5.0**,
+long **6.0** (in `tools/products/catalog.py` → `python3 tools/products/catalog.py`). Measured with
+`tools/products/measure_crate_impulse.gd` (all 60 levels, real Gameplay scene, impulses summed per collider like
+`ProductBody._integrate_forces`; N·s):
+| | small 1.3 kg | standard 2.2 kg | long 3.6 kg |
+|---|---|---|---|
+| resting, damage enabled (max over 60 levels) | 0.21 | 0.36 | 0.59 |
+| direct normal ball (p10 / median / max) | 5.4 / 6.2 / 6.5 | 6.3 / 7.1 / 7.3 | 6.8 / 7.4 / 7.8 |
+| direct heavy ball (p10 / median / max) | 9.1 / 10.7 / 11.4 | 8.1 / 13.8 / 18.6 | 5.7 / 15.9 / 19.7 |
+| landing on deck, drop < 0.9 m (min / median / max) | 3.7 / 6.3 / 7.6 | 5.6 / 8.2 / 12.7 | (bench 0.8 m) 10.7 / 12.0 / 18.4 |
+| landing on deck, drop > 1.6 m (median / max) | 8.8 / 10.3 | 13.9 / 18.1 | 16.0 / 32.1 |
+| break at once (1.6 × threshold) | 7.2 | 8.0 | 9.6 |
+**Blocking gameplay issue found:** `ProductBody.max_contacts_reported = 8` drops the ball contact on crates that carry
+a load (bench: 0.00 N·s reported vs 7.24 with 24 contacts; in-game registered direct hits 6 → 66 for `wood_crate`).
+Request written to `docs/requests/products-to-gameplay.md` §6 — until gameplay raises the cap most direct hits on
+loaded crates still do nothing. Numbers above are from the `SS_MCR=24` run.
+
+Outcome check with the chosen values (`SS_OUTCOME=1 … measure_crate_impulse.gd -- 3`, 20 levels, up to 3 crates
+each, shots aimed at the crate; "intact" = mostly occluded / missed targets). Targeted crate intact / cracked / destroyed:
+| | cap 24: 1 normal | 2 normal | 1 heavy | today (cap 8): 1 normal | 2 normal | 1 heavy |
+|---|---|---|---|---|---|---|
+| wood_crate | 8 / 19 / 2 | 3 / 6 / 20 | 3 / 0 / 26 | 27 / 0 / 2 | 18 / 2 / 9 | 11 / 3 / 15 |
+| wood_crate_long | 6 / 10 / 4 | 2 / 3 / 15 | 0 / 3 / 17 | 14 / 2 / 4 | 8 / 0 / 12 | 2 / 3 / 15 |
+| wood_crate_small | 0 / 3 / 1 | 0 / 0 / 4 | 0 / 0 / 4 | 3 / 0 / 1 | 0 / 3 / 1 | 0 / 1 / 3 |
+So the target feel (hit = crack, second hit = planks, heavy = planks at once) is reached once gameplay raises
+`max_contacts_reported`; with today's cap crates mostly break only when they fall or get an unloaded hit.
+
+Step 3 (done): `tools/sandbox.sh products import && tools/ci/run_tests.sh /tmp/ssbox/products` → 12/12 PASS
+(unit, cannon, environment ×3, gameplay flow / stability 60 levels damaged=0 / water, integration playable, products
+catalogue, ui hud / menus). Slow solver NOT run: crates now count as destroyable, so star thresholds / stored
+solutions in `tests/gameplay/solutions.json` may be loose or stale — the lead re-solves.
+Tool usage: `tools/sandbox.sh products run --fixed-fps 60 -s res://tools/products/measure_crate_impulse.gd -- <level step>`
+(env `SS_MCR=24` overrides the contact cap, `SS_OUTCOME=1` runs the outcome tally instead of the impulse phases).
+Notes: resting row re-checked over all 60 levels (314 crates) — unchanged. A fall from the 0.8 m table often breaks
+a crate outright instead of only cracking it (long: 10.7–18.4 N·s vs 9.6 instant; standard: median 8.2 vs 8.0;
+small: median 6.3 vs 7.2 → usually cracks). Not done: no in-game render of a cracked crate (outcome sims are
+physics-only, the look was checked in the showcase only).

@@ -8,6 +8,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from meshkit import *
 import props as P
+import props_harbor as H
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEA_Y = -1.1
@@ -21,6 +22,22 @@ W.bucket('clouds', 'cloud', shadow=False, cull_margin=40.0)
 W.bucket('wheel', 'vcol', shadow=False, parent='Scenery/FerrisWheel/Wheel')
 W.bucket('wheel_support', 'vcol', shadow=False, parent='Scenery/FerrisWheel')
 K.map['s_noshadow'] = 'props_ns'
+W.bucket('swing', 'swing', shadow=False, cull_margin=0.3)      # string-light wires (vertex-shader sway, bulbs + glow follow)
+W.bucket('floaters', 'float', shadow=False, cull_margin=6.0)   # sailboat: bob / roll / drift in the vertex shader
+W.bucket('gull_a', 'flap', shadow=False, parent='Scenery/GullA', cull_margin=0.6)
+W.bucket('gull_b', 'flap', shadow=False, parent='Scenery/GullB', cull_margin=0.6)
+BULB_SW = []        # per bulb: (drop, phase) for env_sway
+
+
+def hang_lights(p0, p1, sag, n, tempo):
+    """string of lights that sways square to its own line; the bulbs and their glow sprites ride along"""
+    sl = P.string_lights(p0, p1, sag=sag, n=n, bulb_scale=0.14, colors=('#FFC04A',))
+    ph = P.sway_dir_across(p0, p1) + tempo
+    wire, drop = P.hang_string(sl.pop('s_noshadow'), p0, p1, sag, ph)
+    W.add('swing', wire)
+    for (p, sc, c) in sl['bulbs']:
+        BULB_SW.append((float(drop(p)[0]), ph))
+    K.put(sl)
 
 # ------------------------------------------------------------------ deck
 DX0, DX1, DZ0, DZ1 = -9.0, 2.75, -7.1, 8.6
@@ -80,8 +97,8 @@ W.add('shadow_leaves', cr['w'], (-2.1, 0.0, 4.5), 0)
 # pole + lights from top-left towards the stall roof and off to the right
 POLE = (-4.4, 0, -2.2)
 W.add('props', cyl(0.05, 5.4, 8, 0.01, c=col('#F4EFE4', 0.5)), POLE)
-K.put(P.string_lights((POLE[0], 5.3, POLE[2]), (RX, 4.25, RZ), sag=1.0, n=11, bulb_scale=0.14, colors=('#FFC04A',)))
-K.put(P.string_lights((POLE[0], 5.3, POLE[2]), (-7.5, 4.9, -5.5), sag=0.6, n=6, bulb_scale=0.14, colors=('#FFC04A',)))
+hang_lights((POLE[0], 5.3, POLE[2]), (RX, 4.25, RZ), 1.0, 11, 0.2)
+hang_lights((POLE[0], 5.3, POLE[2]), (-7.5, 4.9, -5.5), 0.6, 6, 0.6)
 W.add('props', cyl(0.045, 3.2, 8, 0.01, c=col('#F4EFE4', 0.5)), (RX, 1.1, RZ))
 W.add('props', sphere(0.08, 10, 6, c=col(P.GOLD, 0.35)), (RX, 4.33, RZ))
 
@@ -98,7 +115,10 @@ W.add_multimesh('gondolas', gond, [((WR * math.cos(i * math.tau / 10), WR * math
                 GC, material='vcol', shadow=False, parent='Scenery/FerrisWheel',
                 custom_aabb=[-WR - 1, -WR - 2, -1.2, 2 * WR + 2, 2 * WR + 3, 2.4])
 WHEEL_POS = [9.5, SEA_Y + 2.6 + WR + 1.9, -44.0]
-W.add('far', P.sailboat(3.4), (4.3, SEA_Y, -27.0), -60)
+W.add('floaters', P.afloat(P.sailboat(3.4).placed((4.3, SEA_Y, -27.0), -60), 0.3, 2.2, -60, bob=0.1))
+# two gulls circling over the water on the right (flap bursts: env_flap)
+W.add('gull_a', P.flap(H.seagull(1.7), 1.7, 0.15))
+W.add('gull_b', P.flap(H.seagull(1.4), 1.4, 0.6))
 W.add('far', P.hills_ring(R=310.0, a0=200, a1=340, h=20.0, y0=SEA_Y - 1))
 
 # ------------------------------------------------------------------ ocean
@@ -115,7 +135,7 @@ for (x, y, z, w, h) in [(-70, 34, -240, 60, 15), (60, 58, -260, 70, 17), (130, 2
                         (10, 96, -300, 60, 14), (95, 110, -280, 55, 13), (-40, 150, -260, 70, 16), (40, 20, -290, 36, 8)]:
     W.add('clouds', P.cloud(w, h, h * 1.1, 7), (x, y, z))
 
-K.finish_instances()
+K.finish_instances(bulb_sway=BULB_SW)
 # baked vertex AO on the near props (contact darkening, worn edges); AO=0 skips it for quick layout iterations
 if os.environ.get('AO', '1') != '0':
     props_m = Mesh.merge(W.buckets['props'])
@@ -134,11 +154,19 @@ W.extra = dict(
     sky=dict(zenith_color='#1668E0', mid_color='#3D9BF5', horizon_color='#BFE6FB', ground_color='#5AA6D8',
              sun_color='#FFF2CC', energy=1.0),
     sun=dict(dir=[0.55, -0.70, -0.42], color='#FFF1D6', energy=1.85, shadow_distance=17.0, split=0.42),
-    deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
+    # collider = the visible deck rectangle only; beyond it is open sea (gameplay reads the root metadata
+    # `water_y` / `deck_rect` and makes things splash, float or sink there)
+    deck=dict(size=[DX1 - DX0, 2.0, DZ1 - DZ0], center=[(DX0 + DX1) / 2, 0, (DZ0 + DZ1) / 2], friction=0.8, bounce=0.05,
+              water_y=SEA_Y),
     ocean=dict(near_color='#18B2E2', mid_color='#0F7FDC', far_color='#0B62CC', horizon_color='#9FD6F5'),
     cloud=dict(sun_dir=[-0.55, 0.70, 0.42]),
+    swing=dict(shader='env_swing'), flap=dict(shader='env_flap'), float=dict(shader='env_float', water_y=SEA_Y),
     nodes=[dict(path='Scenery/FerrisWheel', pos=WHEEL_POS, rot=[0, 28, 0], script='res://scripts/world/ferris_wheel.gd',
                 props=dict(speed_deg=5.0, ring_radius=WR, gondola_count=10)),
-           dict(path='Scenery/FerrisWheel/Wheel')],
+           dict(path='Scenery/FerrisWheel/Wheel'),
+           dict(path='Scenery/GullA', pos=[5.6, 9.4, -30.0], script='res://scripts/world/orbit.gd',
+                props=dict(radius=2.8, speed_deg=13.0, height_wobble=0.35, phase_deg=150.0)),
+           dict(path='Scenery/GullB', pos=[-3.0, 13.5, -50.0], script='res://scripts/world/orbit.gd',
+                props=dict(radius=5.0, speed_deg=-10.0, height_wobble=0.5, phase_deg=40.0))],
 )
 W.export(os.path.join(HERE, '_build', 'boardwalk'))

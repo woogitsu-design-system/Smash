@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_swing.gdshader" id="1_5qudv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5qudv")
+shader_parameter/specular_amount = 0.5
+shader_parameter/emission_gain = 1.0

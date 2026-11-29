@@ -877,6 +877,60 @@ def pine_mesh(tiers=4, seg=7):
     return m.fix_winding()
 
 
+def tunnel_hill(L=17.0, half_w=5.2, h=5.8, in_w=1.75, wall_h=2.0, ring_t=0.45, ring_d=1.1, base_y=-1.6,
+                grass=('#539A3A', '#7CB948'), seed_=23):
+    """small grassy hill with a stone tunnel portal: the track runs along +X (rail top y = 0, centred on z = 0), the
+    portal face is the plane x = 0 and the hill covers x = 0.6 .. L.  The opening is a dark panel (not a hole), so a
+    carriage that drives in simply disappears behind it.  Returns one mesh."""
+    rr = np.random.default_rng(seed_)
+    parts = []
+    # hill: flat-topped dome, faceted, cut flat at the retaining wall (x = 0.6)
+    cx, a = L * 0.47, L * 0.53
+    nu, nv = 11, 9
+    Pg = np.zeros((nu, nv, 3))
+    for i in range(nu):
+        x = 0.6 + (L - 0.6) * i / (nu - 1)
+        u = (x - cx) / a
+        sc = math.sqrt(max(1.0 - u ** 4, 0.0)) if i < nu - 1 else 0.02
+        for j in range(nv):
+            ang = math.pi * j / (nv - 1)
+            k = 1.0 + (0.07 * rr.uniform(-1, 1) if 0 < j < nv - 1 and 0 < i < nu - 1 else 0.0)
+            Pg[i, j] = (x, base_y + (h - base_y) * sc * math.sin(ang) * k, half_w * sc * math.cos(ang) * (1.25 - 0.25 * math.sin(ang)))
+    hill = surface(Pg, outward_from=(cx, 0, 0)).flat()
+    fc = hill.v.reshape(-1, 3, 3).mean(axis=1)
+    fn = hill.n.reshape(-1, 3, 3)[:, 0, :]
+    tone = rr.uniform(0, 1, len(fc))
+    g0 = col(grass[0], 0.9); g1 = col(grass[1], 0.9)
+    c = g0[None, :] * (1 - tone)[:, None] + g1[None, :] * tone[:, None]
+    c[:, :3] *= (0.74 + 0.26 * np.clip(fn[:, 1], 0, 1) ** 2)[:, None]
+    c[:, 3] = 0.9
+    hill.c[:] = np.repeat(np.clip(c, 0, 1), 3, axis=0)
+    parts.append(hill)
+    # retaining wall: the hill's cross-section at x = 0.6, stone coloured
+    wall = np.array([Pg[0, j] for j in range(nv)])
+    parts.append(poly(wall, (-1, 0, 0), c=col(STONE[3], 0.9)).flat())
+    # opening: dark panel in front of the wall + a ring of stones around it
+    rin = in_w
+    op = [(0.5, -0.2, -rin), (0.5, wall_h, -rin)] + [(0.5, wall_h + rin * math.sin(t), -rin * math.cos(t)) for t in np.linspace(0, math.pi, 9)[1:-1]] + \
+         [(0.5, wall_h, rin), (0.5, -0.2, rin)]
+    dark = poly(np.array(op), (-1, 0, 0), c=col('#120F0E', 1.0))
+    dark.c[dark.v[:, 1] < 0.4, :3] = col('#2A2420')[:3]               # a little light falls on the ballast at the mouth
+    parts.append(dark)
+    rm = rin + ring_t / 2
+    for sz in (-1, 1):
+        for k in range(4):
+            hh = (wall_h + 0.2) / 4
+            parts.append(rbox(ring_d, hh - 0.03, ring_t, 0.05).paint(jitter(STONE[int(rr.integers(len(STONE)))], 0.04, 0.86)).move(ring_d / 2, -0.2 + k * hh, sz * rm))
+    nst = 9
+    for k in range(nst):
+        t = math.pi * (k + 0.5) / nst
+        st = rbox(ring_d + (0.12 if k == nst // 2 else 0.0), ring_t + (0.14 if k == nst // 2 else 0.0), math.pi * rm / nst - 0.03, 0.05, center_y=True)
+        st.paint(jitter(STONE[int(rr.integers(len(STONE)))], 0.04, 0.86))
+        st.rx(math.degrees(t) - 90.0).move(ring_d / 2, wall_h + rm * math.sin(t), -rm * math.cos(t))
+        parts.append(st)
+    return Mesh.merge(parts).fix_winding()
+
+
 def terrain(hfun, xs, zs, cfun):
     """faceted height-field. hfun(X, Z) -> Y (arrays), cfun(centres (k,3), normals (k,3)) -> (k,4) face colours"""
     X, Z = np.meshgrid(np.asarray(xs, dtype=np.float64), np.asarray(zs, dtype=np.float64), indexing='ij')

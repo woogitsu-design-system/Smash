@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_flap.gdshader" id="1_6f756"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6f756")
+shader_parameter/flap_angle = 0.55
+shader_parameter/flap_speed = 13.0
+shader_parameter/burst_speed = 0.42
+shader_parameter/specular_amount = 0.4

@@ -5,9 +5,9 @@ extends Node3D
 ## textures and unshaded vertex-colour materials: works on Mobile and Compatibility.
 ## Joins the group "vfx_pool" so ToyCannon.fire() can find it.
 
-enum Kind { FLASH, PUFF, DUST, CHIP, SPLINTER, DROP, RING, SPARKLE, STAR }
+enum Kind { FLASH, PUFF, DUST, CHIP, SPLINTER, DROP, RING, SPARKLE, STAR, SPLASH, RIPPLE }
 
-const POOL_SIZES: Array[int] = [4, 6, 4, 5, 3, 4, 3, 2, 3]   ## indexed by Kind
+const POOL_SIZES: Array[int] = [4, 6, 4, 5, 3, 4, 3, 2, 5, 5, 5]   ## indexed by Kind
 const TRAIL_COUNT := 2
 const TEX := 32
 const TEX_STAR := 64          ## the crisp impact star needs more pixels than the soft blobs
@@ -20,10 +20,17 @@ const COL_ICE := Color(0.5, 0.84, 1.0)
 const COL_GLASS := Color(0.72, 0.94, 1.0)
 const COL_METAL := Color(0.72, 0.78, 0.86)
 const COL_STAR := Color(1.0, 0.98, 0.86)
+const COL_WATER := Color(0.82, 0.97, 1.0)
+const COL_FOAM := Color(0.96, 1.0, 1.0)
+const COL_FROST := Color(0.9, 0.98, 1.0)
+const COL_PAPER := Color(0.9, 0.78, 0.6)
+const STAR_MERGE_FRAMES := 6     ## physics frames (0.1 s): two impacts this close in time and space share one flash + star
+const STAR_MERGE_DIST2 := 0.36
 
 var _textures: Dictionary = {}            ## name -> ImageTexture (shared by all emitters of this pool)
 var _materials: Dictionary = {}           ## name -> StandardMaterial3D
 var _quad: QuadMesh = null
+var _flat: PlaneMesh = null               ## horizontal quad for the ripple ring lying on the water
 
 var _pools: Array = []                    ## Kind -> Array[CPUParticles3D]
 var _cursor: PackedInt32Array = PackedInt32Array()
@@ -31,6 +38,8 @@ var _trails: Array[CPUParticles3D] = []
 var _trail_targets: PackedInt64Array = PackedInt64Array()
 var _trail_last: PackedVector3Array = PackedVector3Array()
 var _active := 0
+var _star_frame := -1000
+var _star_pos := Vector3.ZERO
 
 
 func _ready() -> void:
@@ -62,10 +71,15 @@ func _ready() -> void:
 func spawn_impact(pos: Vector3, normal: Vector3, strength: float) -> void:
 	var s := clampf(strength, 0.1, 1.0)
 	var n := normal.normalized() if normal.length_squared() > 0.0001 else Vector3.UP
-	if s > 0.3:
+	# the ball's first contact and the crack / dent it causes report the same hit twice: one flash + star only
+	var now := Engine.get_physics_frames()
+	var twin := now - _star_frame < STAR_MERGE_FRAMES and pos.distance_squared_to(_star_pos) < STAR_MERGE_DIST2
+	if s > 0.3 and not twin:
 		_emit(Kind.FLASH, pos + n * 0.03, n, Color(1.0, 0.9, 0.55), 0.3 + 0.45 * s, 0.0)
-	if s >= 0.5:   # ball-strength hits: crisp white star on top of the warm glow (concept look)
+	if s >= 0.5 and not twin:   # ball-strength hits: crisp white star on top of the warm glow (concept look)
 		_emit(Kind.STAR, pos + n * 0.05, n, COL_STAR, 0.26 + 0.34 * s, 0.0)
+		_star_frame = now
+		_star_pos = pos
 	_emit(Kind.PUFF, pos, n, COL_CREAM, 0.55 + 0.6 * s, 0.6 + 0.9 * s)
 
 
@@ -74,30 +88,46 @@ func spawn_impact(pos: Vector3, normal: Vector3, strength: float) -> void:
 func spawn_break(material: String, pos: Vector3, tint: Color) -> void:
 	var t := _vivid(Color(tint.r, tint.g, tint.b, 1.0))
 	match material:
-		"cardboard":
-			_emit(Kind.PUFF, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.3), 1.2, 1.0)
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.8), 1.1, 0.8)
-		"glass":
-			_emit(Kind.FLASH, pos, Vector3.UP, COL_GLASS, 0.5, 0.0)
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_GLASS.lerp(t, 0.5), 1.0, 1.2)
-			_emit(Kind.DROP, pos, Vector3.UP, t, 1.0, 1.0)
-		"ice":
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_ICE, 1.3, 1.0)
-			_emit(Kind.PUFF, pos, Vector3.UP, Color(0.8, 0.94, 1.0), 0.9, 0.7)
+		"cardboard":   # paper scraps in the pack colour + a light paper-dust puff
+			_emit(Kind.PUFF, pos, Vector3.UP, COL_PAPER.lerp(t, 0.2), 1.1, 1.0)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_CARDBOARD.lerp(t, 0.8), 1.15, 0.8)
+		"glass":       # white glint, pale shards, drops of the contents
+			_emit(Kind.STAR, pos, Vector3.UP, COL_STAR, 0.34, 0.0)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_FROST.lerp(t, 0.25), 1.0, 1.2)
+			_emit(Kind.DROP, pos, Vector3.UP, t, 1.15, 1.0)
+		"ice":         # frosty white chunks (the blue debris pieces carry the colour) + cold mist
+			_emit(Kind.STAR, pos, Vector3.UP, COL_FROST, 0.3, 0.0)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_FROST.lerp(COL_ICE, 0.25), 1.3, 1.0)
+			_emit(Kind.PUFF, pos, Vector3.UP, COL_FROST, 0.9, 0.7)
 		"wood":
-			_emit(Kind.SPLINTER, pos, Vector3.UP, COL_WOOD.lerp(t, 0.4), 1.0, 1.0)
-			_emit(Kind.PUFF, pos, Vector3.UP, COL_SAND, 1.1, 0.8)
-		"metal":
+			_emit(Kind.SPLINTER, pos, Vector3.UP, COL_WOOD.lerp(t, 0.45), 1.0, 1.0)
+			_emit(Kind.PUFF, pos, Vector3.UP, COL_SAND, 1.0, 0.8)
+		"metal":       # can / tin: a clink glint and a few flakes of paint
 			_emit(Kind.FLASH, pos, Vector3.UP, Color(1.0, 0.93, 0.7), 0.55, 0.0)
-			_emit(Kind.CHIP, pos, Vector3.UP, COL_METAL.lerp(t, 0.65), 0.8, 1.1)
-		"plastic":
-			_emit(Kind.CHIP, pos, Vector3.UP, t, 1.0, 1.0)
-			_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM.lerp(t, 0.4), 0.9, 0.8)
+			_emit(Kind.STAR, pos, Vector3.UP, COL_STAR, 0.32, 0.0)
+			_emit(Kind.CHIP, pos, Vector3.UP, COL_METAL.lerp(t, 0.7), 0.85, 1.1)
+		"plastic":     # bottle: bits of plastic and a squirt of the drink
+			_emit(Kind.CHIP, pos, Vector3.UP, t.lightened(0.15), 1.0, 1.0)
+			_emit(Kind.DROP, pos, Vector3.UP, t, 1.2, 0.9)
 		"rubber":
 			_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM.lerp(t, 0.4), 1.0, 0.9)
 		_:
 			_emit(Kind.FLASH, pos, Vector3.UP, t.lightened(0.5), 0.5, 0.0)
 			_emit(Kind.DROP, pos, Vector3.UP, t.lightened(0.2), 1.0, 1.0)
+
+
+## First-hit crack of a 2-stage product (wooden crate): a few small splinters / chips and a little dust at the
+## hit point - no flash (the ball impact already has one). Unknown materials only get the dust.
+func spawn_crack(material: String, pos: Vector3, tint: Color) -> void:
+	var t := _vivid(Color(tint.r, tint.g, tint.b, 1.0))
+	match material:
+		"wood":
+			_emit(Kind.SPLINTER, pos, Vector3.BACK, COL_WOOD.lerp(t, 0.45), 0.62, 0.55)
+		"ice":
+			_emit(Kind.CHIP, pos, Vector3.BACK, COL_FROST.lerp(COL_ICE, 0.25), 0.8, 0.55)
+		"cardboard":
+			_emit(Kind.CHIP, pos, Vector3.BACK, COL_CARDBOARD.lerp(t, 0.8), 0.75, 0.5)
+	_emit(Kind.PUFF, pos, Vector3.BACK, COL_SAND, 0.7, 0.6)
 
 
 ## Muzzle puff ring; xform = muzzle pose with -Z forward.
@@ -144,6 +174,16 @@ func spawn_burst(pos: Vector3, radius: float) -> void:
 	_emit(Kind.RING, pos, Vector3.UP, Color(1.0, 0.86, 0.55, 0.9), r * 2.0, 0.0)
 	_emit(Kind.FLASH, pos, Vector3.UP, Color(1.0, 0.9, 0.6), 0.9, 0.0)
 	_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM, 1.6, 1.8)
+
+
+## Something dropped into the water at `pos` (a point on the surface). size 0..1: 0.15 = a crumb, 0.4 = a can,
+## 1 = a big crate. White/cyan droplets thrown up, a short foam puff and two rings spreading flat on the water.
+func spawn_splash(pos: Vector3, size: float) -> void:
+	var s := clampf(size, 0.1, 1.0)
+	_emit(Kind.RIPPLE, pos + Vector3(0.0, 0.03, 0.0), Vector3.UP, COL_FOAM, 0.8 + 2.1 * s, 0.0)
+	_emit(Kind.SPLASH, pos + Vector3(0.0, 0.04, 0.0), Vector3.UP, COL_WATER, 0.8 + 0.9 * s, 0.65 + 0.6 * s)
+	if s > 0.3:
+		_emit(Kind.PUFF, pos + Vector3(0.0, 0.06, 0.0), Vector3.UP, COL_FOAM, 1.1 + 1.5 * s, 0.6 + 0.6 * s)
 
 
 ## Small victory sparkle (v2).
@@ -311,7 +351,7 @@ func _make(kind: int) -> CPUParticles3D:
 			p.emission_sphere_radius = 0.1
 			p.scale_amount_curve = _curve(1.0, 1.0, 0.25)
 			p.color_ramp = _fade(1.0, 0.8)
-			size = 0.085
+			size = 0.1
 			speed = 3.2
 		Kind.SPLINTER:
 			p = _base("splinter", false)
@@ -349,6 +389,32 @@ func _make(kind: int) -> CPUParticles3D:
 			p.spread = 0.0
 			p.scale_amount_curve = _curve(0.25, 0.8, 1.0)
 			p.color_ramp = _fade(0.9, 0.2)
+			size = 1.0
+			speed = 0.0
+		Kind.SPLASH:   # water droplets thrown up in a crown, falling back
+			p = _base("dot", false)
+			p.amount = 18
+			p.lifetime = 0.9
+			p.explosiveness = 0.92
+			p.gravity = Vector3(0.0, -9.0, 0.0)
+			p.spread = 38.0
+			p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+			p.emission_sphere_radius = 0.07
+			p.scale_amount_curve = _curve(0.8, 1.0, 0.3)
+			p.color_ramp = _fade(0.95, 0.7)
+			size = 0.095
+			speed = 5.0
+		Kind.RIPPLE:   # two rings spreading flat on the water surface
+			p = _base("ring", false)
+			p.mesh = _flat
+			p.material_override = _material("ring", false, true)
+			p.amount = 2
+			p.lifetime = 0.9
+			p.explosiveness = 0.72
+			p.gravity = Vector3.ZERO
+			p.spread = 0.0
+			p.scale_amount_curve = _curve(0.2, 0.62, 1.0)
+			p.color_ramp = _fade(0.85, 0.3)
 			size = 1.0
 			speed = 0.0
 		_:
@@ -427,8 +493,8 @@ static func _confetti() -> Gradient:
 	return g
 
 
-func _material(tex: String, additive: bool) -> StandardMaterial3D:
-	var key := tex + ("+" if additive else "")
+func _material(tex: String, additive: bool, flat: bool = false) -> StandardMaterial3D:
+	var key := tex + ("+" if additive else "") + ("_" if flat else "")
 	if _materials.has(key):
 		return _materials[key]
 	var m := StandardMaterial3D.new()
@@ -436,8 +502,11 @@ func _material(tex: String, additive: bool) -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if additive else BaseMaterial3D.BLEND_MODE_MIX
 	m.vertex_color_use_as_albedo = true
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.billboard_keep_scale = true
+	if flat:   # lies in the emitter's XZ plane (water rings), visible from both sides
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	else:
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		m.billboard_keep_scale = true
 	m.albedo_texture = _textures[tex]
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	m.disable_receive_shadows = true
@@ -454,6 +523,8 @@ func _build_shared() -> void:
 		return
 	_quad = QuadMesh.new()
 	_quad.size = Vector2.ONE
+	_flat = PlaneMesh.new()
+	_flat.size = Vector2.ONE
 	for tex_name: String in ["soft", "dot", "chip", "splinter", "star", "ring", "spark"]:
 		var n := TEX_STAR if tex_name == "spark" else TEX
 		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
@@ -461,8 +532,20 @@ func _build_shared() -> void:
 			for x in n:
 				var u := (float(x) + 0.5) / n * 2.0 - 1.0
 				var v := (float(y) + 0.5) / n * 2.0 - 1.0
-				img.set_pixel(x, y, Color(1.0, 1.0, 1.0, _alpha(tex_name, u, v)))
+				var l := _shade(tex_name, u, v)
+				img.set_pixel(x, y, Color(l, l, l, _alpha(tex_name, u, v)))
 		_textures[tex_name] = ImageTexture.create_from_image(img)
+
+
+## Brightness inside a sprite: shards and splinters get a lit facet and a shaded one (toy look, reads on any
+## background); everything else is plain white and takes the vertex colour as is.
+static func _shade(tex_name: String, u: float, v: float) -> float:
+	match tex_name:
+		"chip":
+			return 1.0 if v < u * 0.35 - 0.02 else 0.8
+		"splinter":
+			return 1.0 if v + u * 0.12 < 0.0 else 0.72
+	return 1.0
 
 
 static func _alpha(tex_name: String, u: float, v: float) -> float:

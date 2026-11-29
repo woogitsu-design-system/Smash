@@ -547,8 +547,8 @@ def fish_stall(W=3.6, D=1.9, ch=1.3, eave=3.1, top=4.95, sign_w=1.15, sign_x=Non
             continue
         ln = lantern(0.5 + 0.04 * (i % 2), 0.135, chains[i % 5])
         p = (x, yf - 0.06, zf - 0.06)
-        S.append(ln['s'].move(*p))
-        out['halos'] += [(tuple(np.asarray(q) + np.asarray(p)), s, c) for (q, s, c) in ln['halos']]
+        # 'hung': (mesh, hook point, halos) - the layout script decides whether they swing (env_swing) or are just merged
+        out.setdefault('hung', []).append((ln['s'].move(*p), p, [(tuple(np.asarray(q) + np.asarray(p)), s, c) for (q, s, c) in ln['halos']]))
     out['s'] = Mesh.merge(S) + out['s']
     out['decals'] = [(0, 0.1, W + 1.2, D + 1.2, 0, 0.8), (0, D / 2 + 0.8, W + 0.6, 1.5, 0, 0.4)]
     out['dims'] = dict(W=W, D=D, ch=ch, eave=eave, top=top, roof_y=top + 0.3, zf=zf, yf=yf, yb=yb, sign_x=sign_x, sign_w=sign_w)

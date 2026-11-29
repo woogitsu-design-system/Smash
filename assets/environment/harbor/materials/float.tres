@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_float.gdshader" id="1_knri7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_knri7")
+shader_parameter/water_y = -1.1
+shader_parameter/bob_speed = 0.9
+shader_parameter/roll_angle = 0.035
+shader_parameter/drift_speed = 0.075
+shader_parameter/specular_amount = 0.5

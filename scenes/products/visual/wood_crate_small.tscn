@@ -1,8 +1,13 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_small.res" id="1_2simc"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_small.res" id="1_lf1us"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/wood_crate_small_damaged.res" id="2_m5jhq"]
 
-[node name="WoodCrateSmall" type="Node3D" unique_id=82201176]
+[node name="WoodCrateSmall" type="Node3D" unique_id=256388405]
 
-[node name="Intact" type="MeshInstance3D" parent="." unique_id=1685826616]
-mesh = ExtResource("1_2simc")
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=80117600]
+mesh = ExtResource("1_lf1us")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=509022489]
+visible = false
+mesh = ExtResource("2_m5jhq")

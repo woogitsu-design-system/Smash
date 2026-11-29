@@ -2,7 +2,8 @@ extends Node
 ## AudioService (cannon agent) - all sound goes through here. Public API is stable:
 ## UI ids: "click", "back", "buy", "error", "star", "coin", "pause", "whoosh", "chest_open", "daily_reward"
 ## Gameplay ids: "cannon_fire", "cannon_aim_tick", "victory", "defeat", "combo", "booster_select", "burst",
-##               "boing", "slowmo", "mega_smash"
+##               "boing", "slowmo", "mega_smash", "splash", "splash_big", "crack_wood"
+##               (water: use play_splash(); first damage stage of a crumbling product: use play_crack())
 ## Materials for impacts/breaks: "cardboard","plastic","glass","metal","ice","wood","rubber","deck","platform","special"
 ## Music ids: "menu" | "boardwalk" | "harbor" | "alpine"
 ##
@@ -15,6 +16,8 @@ const IMPACT_VOICES := 6            ## hard cap of simultaneous impact / break s
 const IMPACT_COOLDOWN := 0.07       ## seconds between two impacts of the same material
 const IMPACT_GLOBAL_COOLDOWN := 0.02
 const MUSIC_DB := -9.0
+const SPLASH_COOLDOWN := 0.09       ## seconds between two splashes (a toppled tower hits the water as one "sploosh")
+const SPLASH_BIG_SIZE := 0.6        ## play_splash(size): at / above this the heavy "splash_big" is used
 const MATERIAL_ALIAS := {"platform": "deck", "special": "plastic"}
 const BREAK_ALIAS := {"rubber": "plastic", "special": "glass", "deck": "wood", "platform": "wood"}
 
@@ -27,6 +30,7 @@ var _music_id := ""                  ## requested track (kept while music is dis
 var _music_tween: Tween
 var _last_impact: Dictionary = {}    ## material -> msec of the last accepted impact
 var _last_any_impact := -100000
+var _last_splash := -100000
 var _variant := 0
 var _sfx_on := true
 var _music_on := true
@@ -111,6 +115,44 @@ func play_break(material: String, _position: Vector3) -> void:
 	if p == null:
 		p = _impact[0]                                      # breaks matter more than taps: steal a voice
 	_start(p, stream, -1.0, randf_range(0.94, 1.06))
+
+
+## Something fell into the water. size 0..1 (0.15 = a crumb, 0.4 = a can, 1 = a heavy crate): picks the light
+## "splash" or the heavy "splash_big" recording, volume and pitch follow the size. Rate-limited.
+func play_splash(size: float, _position: Vector3) -> void:
+	if not _sfx_on or _app_paused:
+		return
+	var now := Time.get_ticks_msec()
+	if now - _last_splash < int(SPLASH_COOLDOWN * 1000.0):
+		return
+	var k := clampf(size, 0.0, 1.0)
+	var stream: AudioStream = null
+	if k >= SPLASH_BIG_SIZE:
+		stream = _stream("splash_big")
+	if stream == null:
+		stream = _stream("splash")
+	if stream == null:
+		return
+	var p := _free_impact_voice()
+	if p == null:
+		return
+	_last_splash = now
+	_start(p, stream, lerpf(-14.0, -1.0, sqrt(k)), lerpf(1.25, 0.94, k) + randf_range(-0.05, 0.05))
+
+
+## First damage stage (crack, no break yet) of a product: "crack_<material>" when recorded (wood),
+## otherwise a firm impact of that material.
+func play_crack(material: String, impulse: float, position: Vector3) -> void:
+	if not _sfx_on or _app_paused:
+		return
+	var stream := _stream("crack_" + material)
+	if stream == null:
+		play_impact(material, impulse * 1.5, position)
+		return
+	var p := _free_impact_voice()
+	if p == null:
+		p = _impact[0]
+	_start(p, stream, -2.0, randf_range(0.95, 1.07))
 
 
 func play_ui(id: String) -> void:

@@ -3,21 +3,21 @@
  "id": 49,
  "world": "alpine",
  "title": "Cookie Express",
- "design": "tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks",
+ "design": "tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks, and two boxes standing behind the rack",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_tagged",
-  "required": 11,
+  "required": 13,
   "tags": [
    "cookies"
   ]
  },
  "base_shots": 13,
  "stars": {
-  "three_star_max_shots": 6,
+  "three_star_max_shots": 7,
   "two_star_max_shots": 9
  },
  "products": [
@@ -128,6 +128,36 @@
   },
   {
    "id": "p08",
+   "product_id": "cookie_box",
+   "position": [
+    -0.5,
+    1.05,
+    -0.72
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "cookie_box",
+   "position": [
+    0.5,
+    1.05,
+    -0.72
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
    "product_id": "ice_slab",
    "position": [
     -0.42,
@@ -142,7 +172,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p09",
+   "id": "p11",
    "product_id": "ice_slab",
    "position": [
     0.42,
@@ -157,7 +187,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p10",
+   "id": "p12",
    "product_id": "cookie_box",
    "position": [
     -0.45,
@@ -172,7 +202,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p11",
+   "id": "p13",
    "product_id": "cookie_box",
    "position": [
     0.0,
@@ -187,7 +217,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p12",
+   "id": "p14",
    "product_id": "cookie_box",
    "position": [
     0.45,
@@ -202,7 +232,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p13",
+   "id": "p15",
    "product_id": "ice_beam",
    "position": [
     0.0,
@@ -217,7 +247,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p14",
+   "id": "p16",
    "product_id": "soda_blue",
    "position": [
     -0.6,
@@ -232,40 +262,10 @@
    "counts_for_goal": true
   },
   {
-   "id": "p15",
-   "product_id": "apple_can",
-   "position": [
-    -0.3,
-    2.3545,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p16",
-   "product_id": "soda_blue",
-   "position": [
-    0.0,
-    2.3545,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
    "id": "p17",
    "product_id": "apple_can",
    "position": [
-    0.3,
+    -0.3,
     2.3545,
     0.0
    ],
@@ -280,7 +280,7 @@
    "id": "p18",
    "product_id": "soda_blue",
    "position": [
-    0.6,
+    0.0,
     2.3545,
     0.0
    ],
@@ -293,6 +293,36 @@
   },
   {
    "id": "p19",
+   "product_id": "apple_can",
+   "position": [
+    0.3,
+    2.3545,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "soda_blue",
+   "position": [
+    0.6,
+    2.3545,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
    "product_id": "ice_beam",
    "position": [
     0.0,
@@ -307,7 +337,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
+   "id": "p22",
    "product_id": "cookie_pack",
    "position": [
     -0.36,
@@ -322,7 +352,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p21",
+   "id": "p23",
    "product_id": "cookie_pack",
    "position": [
     0.36,
@@ -337,7 +367,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p22",
+   "id": "p24",
    "product_id": "cookie_box",
    "position": [
     -0.3,
@@ -352,7 +382,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p23",
+   "id": "p25",
    "product_id": "cookie_box",
    "position": [
     0.3,

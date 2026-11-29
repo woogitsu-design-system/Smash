@@ -1,5 +1,7 @@
 # Gameplay agent — status
 
+**Read the "Breakable-crate + lower-pivot pass" section first: thresholds and solver numbers in this summary are from before it.**
+
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
 Platform / Cannon / HUD / products. **All 60 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
 Alpine Station 41–60), all pass the no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus
@@ -9,6 +11,157 @@ shots, no boosters) wins every one of them with 3★ inside the thresholds — i
 with no shot to spare. Gameplay picks the environment, platform skin and music from `data/worlds.json`
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
+
+## Breakable-crate + lower-pivot pass (2026-11-29, DONE — newest section, supersedes older numbers below)
+Trigger: wooden crates became breakable (`crumble`, break_impulse 4.5 / 5.0 / 6.0: a normal ball cracks, the second hit
+breaks, a heavy ball breaks at once), `max_contacts_reported` 8 → 24, water past the deck edge in the real scenes.
+Owner decision: re-solve all 60, new 3★ thresholds, rebuild levels that became trivial (1–2 solver shots; the opening
+tutorial levels may stay easy). Policy: **3★ = lite solver shots + 1 and ≥ real-scene solver shots**.
+
+Statements further down that are no longer true: "two-deep crate plinth is practically immovable (≈ 3 shots per
+crate)" (crates now break in two hits), "threshold − 1 everywhere", and the old thresholds in the level-set tables.
+
+Work log (steps, each finished step is appended here):
+1. Lite solve of all 60 with the OLD levels, `SOLVE_EXTRA=8` (≈ 17 min, JOBS=3; results `/tmp/gp/lite1`, not merged). Stability 60/60.
+   All solved. `level: old solver shots → new solver shots` (lite): 1:2→2, 2:2→2, 3:2→2, 4:3→3, 5:3→3, 6:3→3, 7:4→4, 8:4→4, 9:4→3, 10:5→5, 11:3→3, 12:3→3, 13:4→4, 14:4→4, 15:4→4, 16:5→5, 17:5→5, 18:5→5, 19:5→5, 20:6→6, 21:5→4, 22:5→6, 23:5→5, 24:5→5, 25:6→5, 26:5→5, 27:4→4, 28:6→5, 29:6→5, 30:7→7, 31:4→4, 32:5→5, 33:5→5, 34:5→5, 35:6→6, 36:6→5, 37:7→7, 38:8→8, 39:8→8, 40:9→8, 41:6→6, 42:6→5, 43:6→6, 44:5→5, 45:6→6, 46:7→7, 47:6→6, 48:8→4, 49:5→5, 50:10→6, 51:8→8, 52:6→6, 53:8→8, 54:8→8, 55:8→7, 56:9→9, 57:7→5, 58:7→7, 59:10→9, 60:11→10.
+   No level fell to 1–2 shots except the tutorial 1–3 (2 shots before and now). Biggest drops: 48 (8 → 4), 50 (9/10 → 6),
+   57 (6 → 5), 9 (4 → 3), 21 (5 → 4), 59/60 (10/11 → 9/10). Candidates for a rebuild (curve dips): 48, 50.
+2. Real-scene solve started, then **stopped after 6 levels** (real: 1–3 = 2 shots, 4 = 2, 5 = 3, 6 = 2): the lead
+   announced that the cannon's launch pivot drops from y 0.985 to **0.735** (option A of
+   `docs/requests/cannon-to-gameplay.md`), which changes every trajectory. Step 1's numbers are therefore only a
+   guide (old pivot).
+3. `data/projectile.json` → `launch.pivot = [0, 0.735, 3.6]` (done). `Gameplay._check_cannon_geometry()` takes the pivot
+   from the real `Cannon.tscn` nodes (lite mode too), so until the cannon agent's change is in the tree the solver
+   would still shoot from 0.985. Provisional runs therefore use `/tmp/gp/run.sh` (scratch copy of `check_levels.sh`
+   with `PATCH=1`: seds the pivot to 0.735 in the *sandbox copy* of `Cannon.tscn` / `toy_cannon.gd`; repo untouched).
+   **Final solve / thresholds / solutions.json only after the cannon change has landed** (lead will say so).
+4. Lite solve, new pivot, all 60 (`/tmp/gp/lite2`; the patched sandbox scene was byte-identical to the cannon change
+   that landed in commit 12f321c). Solver shots: 1–3: 2; 4,5: 3; 6: **2**; 7,8: 5; 9: 3; 10: 5; 11: 3; 12: 4; 13: 3;
+   14,15: 4; 16–19: 5; 20: 6; 21: 5; 22: 6; 23: **3**; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7; 31: 4; 32: 5; 33: 4;
+   34: 5; 35: 5; 36: 8; 37: 8; 38: 7; 39: 8; 40: 8; 41: 6; 42: 6; 43: 7; 44: 5; 45: 7; 46: 6; 47: 8; 48: 5; 49: 4; 50: 9;
+   51: 7; 52: 4; 53: 9; **54: unsolved (18/19 in 17 shots)**; 55: 5; **56: unsolved (34/35 in 18)**; 57: 6; 58: 8; 59: 9; 60: 11.
+5. Why 54 / 56 failed: the greedy search ranks by removed count, and the first hit on a crate only cracks it (removes
+   nothing), so crates were never finished. **Solver fix** (`tests/gameplay/support/solver.gd::_score`): tie-break
+   bonus for a cracked wooden crate (+3) and for a broken non-counting (shield) crate (+6). With it 54 → 9 shots,
+   56 → 9 shots, 23 → 3 shots (unchanged).
+6. Lite solve of all 60 with the fixed solver (`/tmp/gp/lite3`), solver shots: 1–3: 2; 4,5: 3; 6: 2; 7,8: 5; 9: 3; 10: 5;
+   11: 3; 12: 4; 13: 3; 14,15: 4; 16–19: 5; 20: 6; 21: 5; 22: 6; 23: 3; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7;
+   31: 4; 32: 5; 33: 4; 34: 5; 35: 5; 36: 8; 37: 8; 38: 7; 39: 8; 40: 8; 41: 6; 42: 6; 43: 7; 44: 5; 45: 7; 46: 6; 47: 8;
+   48: 6; 49: 4; 50: 6; 51: 7; 52: 4; 53: 10; 54: 9; 55: 6; 56: 9; 57: 4; 58: 10; 59: 9; 60: 11.
+7. **Rebuilds** (recipes edited, JSON rebuilt; lab variants solved first in box `gp_lab`, ids 1xx from `/tmp/gp/lab.py`).
+   Cut-off: levels 1–3 are the tutorial (2 solver shots, kept). Trivial: 6 (2 shots), 23 (3 shots in the harbor);
+   curve dips: 9, 13, 49, 50 (milestone at 6), 52, 57.
+   | L | change | lite before → after |
+   |---|---|---|
+   | 6 | `count(16)` → `count(17)` | 2 → 3 |
+   | 9 | all 6 red jars instead of 5 | 3 → 4 |
+   | 13 | `count(21)` → `count(22)` | 3 → 4 |
+   | 23 | `count(23)` → `count(25)` (full clear) | 3 → 5 |
+   | 49 | + 2 cookie boxes standing behind the rack, `tagged(13)` | 4 → 6 |
+   | 50 | the two milk cartons at the back became small crates, `count(33)` (full clear) | 6 → 9 |
+   | 52 | + 2 ice pillars behind the glacier, `ice(20)` | 4 → 7 |
+   | 57 | + 2 juice cartons behind the car, `tagged(19)` (all drinks) | 4 → 6 |
+   Crates now cost ≈ 1 shot each once the collapse has cracked them (profile of 6, 13, 23: one crate per shot in the tail).
+8. Real-scene results so far (`SOLVE_REAL=1 SOLVE_EXTRA=4`; `/tmp/gp/real3` unchanged levels, `/tmp/gp/real4` rebuilt):
+   1–3: 2; 4,5: 3; 6: 4; 7: 3; 8: 5; 9: 4; 10: 5; 11: 3; 12: 4; 13: 5; 14: 6; 15: 4; 16: 4; 17–19: 5; 20: 6; 21: 4; 22: 5;
+   23: 6; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7; 31: **9** (lite 4); 32: 5; 33: 4; 34: 4; 35: 6; 36: 7; 37: 8;
+   38: 6; 39: 8; 49: 6; 50: 7; 52: 6; 57: 7. The first background job hit its 30-min limit at level 39; the remaining 17
+   (40–48, 51, 53–56, 58–60) were restarted and finished: 40: 8; 41: 7; 42: 5; 43: 5; 44: 4; 45: 7; 46: 6; 47: 6; 48: 5;
+   51: 6; 53: 9; 54: 9; 55: 5; 56: 9; 58: 7; 59: 11; 60: 11.
+9. `DestructionService.dent()` now calls `VFXPool.spawn_crack(material, pos, tint)` on the first crumble stage
+   (request at the bottom of `docs/requests/cannon-to-gameplay.md`; cosmetic only, not active in lite).
+   **Not done, logged only:** the same request notes that products can hang in the air > 1 s when a *sleeping* support is
+   shattered without a ball (review tool); waking the neighbours of a destroyed body would change the physics behind all
+   60 proofs, so it needs its own re-solve pass.
+10. Thresholds written into the recipe `stars` (`/tmp/gp/apply.py`: 3★ = max(lite + 1, real)), JSON rebuilt.
+    Level 31: the beam-3 real-scene search needed 9 shots (lite 4); a beam-5 real search (`SOLVE_BEAM=5`) found 7 →
+    3★ 7 / 2★ 9 (was 5 / 8). 2★ thresholds and base shots are otherwise unchanged.
+11. Final lite run of all 60 without `SOLVE_EXTRA` (`/tmp/gp/final`): **60 PASS**, stability 60/60. Merged into
+    `tests/gameplay/solutions.json` + `docs/agents/gameplay_solutions.md`. `slow_solutions_replay.gd`: **60 levels,
+    0 failures**. `tools/ci/run_tests.sh /tmp/ssbox/gameplay`: all 12 suites PASS (unit, cannon, 3 × environment,
+    flow, stability, water, integration, products, hud, menus).
+
+12. After the `spawn_crack` edit: real-scene re-check of 6, 13, 23, 57 at the final thresholds (no `SOLVE_EXTRA`) — 4 PASS
+    with the same shot counts (4, 5, 6, 7). Level 31's solver output regenerated at the final threshold; replay re-run: 60 / 0.
+    Rebuild kinds: 6, 9, 13, 23 = goal only (`required`); 49, 50, 52, 57 = layout + goal. 21–23 are now three full clears in a row.
+
+**Result (final).** lite = `slow_solvability.gd` shots, real = same search with `SOLVE_REAL=1` (beam 3 unless noted).
+
+| L | old 3★ | new 3★ | lite | real | 2★ / shots | rebuilt |
+|---:|---:|---:|---:|---:|---|---|
+| 1 | 2 | 3 | 2 | 2 | 4 / 6 |  |
+| 2 | 3 | 3 | 2 | 2 | 5 / 7 |  |
+| 3 | 3 | 3 | 2 | 2 | 5 / 7 |  |
+| 4 | 4 | 4 | 3 | 3 | 6 / 8 |  |
+| 5 | 4 | 4 | 3 | 3 | 6 / 8 |  |
+| 6 | 4 | 4 | 3 | 4 | 6 / 9 | yes |
+| 7 | 5 | 6 | 5 | 3 | 7 / 9 |  |
+| 8 | 5 | 6 | 5 | 5 | 8 / 10 |  |
+| 9 | 5 | 5 | 4 | 4 | 8 / 10 | yes |
+| 10 | 6 | 6 | 5 | 5 | 9 / 12 |  |
+| 11 | 4 | 4 | 3 | 3 | 6 / 9 |  |
+| 12 | 4 | 5 | 4 | 4 | 7 / 10 |  |
+| 13 | 5 | 5 | 4 | 5 | 8 / 11 | yes |
+| 14 | 5 | 6 | 4 | 6 | 8 / 11 |  |
+| 15 | 5 | 5 | 4 | 4 | 8 / 12 |  |
+| 16 | 6 | 6 | 5 | 4 | 9 / 12 |  |
+| 17 | 6 | 6 | 5 | 5 | 9 / 12 |  |
+| 18 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 19 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 20 | 7 | 7 | 6 | 6 | 10 / 14 |  |
+| 21 | 6 | 6 | 5 | 4 | 9 / 13 |  |
+| 22 | 6 | 7 | 6 | 5 | 9 / 13 |  |
+| 23 | 6 | 6 | 5 | 6 | 9 / 13 | yes |
+| 24 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 25 | 7 | 7 | 6 | 6 | 10 / 14 |  |
+| 26 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 27 | 5 | 5 | 4 | 4 | 8 / 12 |  |
+| 28 | 7 | 7 | 6 | 6 | 10 / 14 |  |
+| 29 | 7 | 6 | 5 | 5 | 10 / 14 |  |
+| 30 | 8 | 8 | 7 | 7 | 12 / 16 |  |
+| 31 | 5 | 7 | 4 | 7 (beam 5; beam 3: 9) | 9 / 12 |  |
+| 32 | 6 | 6 | 5 | 5 | 9 / 13 |  |
+| 33 | 6 | 5 | 4 | 4 | 9 / 13 |  |
+| 34 | 6 | 6 | 5 | 4 | 9 / 13 |  |
+| 35 | 7 | 6 | 5 | 6 | 10 / 14 |  |
+| 36 | 7 | 9 | 8 | 7 | 10 / 14 |  |
+| 37 | 8 | 9 | 8 | 8 | 12 / 16 |  |
+| 38 | 9 | 8 | 7 | 6 | 13 / 17 |  |
+| 39 | 9 | 9 | 8 | 8 | 13 / 17 |  |
+| 40 | 10 | 9 | 8 | 8 | 14 / 18 |  |
+| 41 | 7 | 7 | 6 | 7 | 10 / 14 |  |
+| 42 | 7 | 7 | 6 | 5 | 10 / 14 |  |
+| 43 | 7 | 8 | 7 | 5 | 10 / 14 |  |
+| 44 | 6 | 6 | 5 | 4 | 9 / 13 |  |
+| 45 | 7 | 8 | 7 | 7 | 10 / 14 |  |
+| 46 | 8 | 7 | 6 | 6 | 12 / 16 |  |
+| 47 | 7 | 9 | 8 | 6 | 10 / 14 |  |
+| 48 | 9 | 7 | 6 | 5 | 13 / 17 |  |
+| 49 | 6 | 7 | 6 | 6 | 9 / 13 | yes |
+| 50 | 11 | 10 | 9 | 7 | 15 / 19 | yes |
+| 51 | 9 | 8 | 7 | 6 | 13 / 17 |  |
+| 52 | 7 | 8 | 7 | 6 | 10 / 14 | yes |
+| 53 | 9 | 11 | 10 | 9 | 13 / 17 |  |
+| 54 | 9 | 10 | 9 | 9 | 13 / 17 |  |
+| 55 | 9 | 7 | 6 | 5 | 13 / 17 |  |
+| 56 | 10 | 10 | 9 | 9 | 14 / 18 |  |
+| 57 | 8 | 7 | 6 | 7 | 12 / 16 | yes |
+| 58 | 8 | 11 | 10 | 7 | 12 / 16 |  |
+| 59 | 11 | 11 | 9 | 11 | 15 / 19 |  |
+| 60 | 12 | 12 | 11 | 11 | 16 / 20 |  |
+
+Notes / gaps of this pass:
+- Zero real-scene margin (real = 3★): 6, 13, 14, 23, 35, 41, 57, 59 (and 31 with beam 5). Level 14, 31 and 59 are where
+  the real-scene search needed 2+ more shots than lite; 7, 43, 47, 50, 58 are the opposite (real 2–3 fewer).
+- Level 1 now follows the uniform rule (3★ 3, was 2 = solver).
+- Easy spots left on purpose: 1–3 (tutorial, 2 shots), 11 (first ice goal, 3), 27 / 33 (4). 31 has a loose 3★ (lite 4,
+  3★ 7) because of the real-scene result.
+- The solver's `_score` now rewards cracked / broken crates (see step 5) — keep it when adding levels.
+- Lower pivot (0.735, below the table top 0.80): shots at pieces lying flat on the table arrive on a rising arc and can
+  clip the rim; `aim.min_y` (0.35) was left as is. Not play-tested by a human.
+- Old sections below still describe the pre-crate thresholds and "immovable plinths"; this section wins.
+- Scratch tools used (`/tmp/gp/run.sh`, `apply.py`, `lab.py`) are not in the repo; `check_levels.sh` does the same
+  without the sandbox pivot patch (no longer needed).
 
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,
@@ -256,11 +409,48 @@ Removed objects after each shot of the recorded solutions (exact lite replays): 
 | `product_body.gd` (`ProductBody`) | RigidBody3D per product, contact-impulse damage in `_integrate_forces`: `shatter`, `dent`, `crumble` (ice: crack first, break on the next solid hit or at ≥ 1.6× threshold). |
 | `destruction_service.gd` | Shatter/dent handling, 40 pooled debris bodies (never affect the puzzle), VFX + audio hooks. |
 | `goal_tracker.gd` | Unique ids; removed = destroyed, or centre of mass ≥ 0.15 below the top and (outside the radius or under the slab) for ≥ 0.25 s, or below `KILL_Y`; protected items → `protect_failed`. |
+| `water_service.gd` (`WaterService`) | Sea around the deck (boardwalk, harbor). Reads `water_y` / `deck_rect` metadata from the environment root; a body outside the deck rectangle that reaches the surface splashes once and is then driven by the service (float + bob + shrink away, or sink). 24 fixed slots, no per-frame allocation. See "Water". |
 | `star_evaluator.gd`, `combo_tracker.gd` | Stars from shots used; removal chains → `HUD.show_combo`, ≥ 5 → `MEGA_SMASH`. |
 | `ballistics.gd`, `aim_controller.gd`, `trajectory_guide.gd` | Fixed-speed ballistic solve, reach clamp, camera raycast, touch-first `_unhandled_input`, cancel rules, dotted guide from the same math. |
 | `projectile.gd`, `projectile_factory.gd` | Ball RigidBody3D (0.45 kg, CCD, 15 m/s), variants `heavy`/`burst`/`bounce` from `data/projectile.json`. |
 | `camera_rig.gd` | Concept framing per aspect and tower height (pure `compute_framing()` / `project_point()`), recoil, shake, win nudge. |
 | `fallback_world.gd`, `fallback_cannon.gd`, `fallback_hud.gd` | Primitive stand-ins with the same APIs. |
+
+## Water (products that fall into the sea)
+
+Phone playtest: "when products fall off the back into the sea they roll instead of sinking or floating". Cause: the
+world's deck collider was a 60 x 60 m box, i.e. an invisible floor over the sea. The environment now ships a collider
+that is exactly the visible deck and declares the sea on its root (`water_y = -1.1`, `deck_rect` = Rect2 in x/z; see
+`docs/agents/environment.md` "Water contract"). Alpine declares nothing (solid ground all round) and is unchanged.
+
+- `Gameplay` creates a `WaterService` only when the instanced environment has the metadata and the game is **not lite**.
+  `Gameplay.water` is `null` otherwise. Lite sims (solver, replay, stability, `tools/gameplay/*`) still use
+  `FallbackWorld`'s big floor and never see water, so `solutions.json` and all level tooling are unaffected; the verdict
+  cannot depend on it either way, because anything at the water (y <= -1.1) is far below the "off the platform" line
+  (table top - 0.30 = 0.50) and was already counted.
+- Each physics tick `Gameplay._scan_water()` offers products (cheap y pre-check) and the ball to `WaterService.try_enter()`.
+  On entry: one splash (`VFXPool.spawn_splash(pos, size)` + `AudioService.play_splash(size, pos)`, both `has_method`-guarded;
+  size = 0.2 + 0.3·mass + 0.4·bounding radius, clamped to 1, so heavy crates get `splash_big`), `damage_enabled = false`,
+  and `GoalTracker.notify_removed(body)` (counts at once; idempotent - it would have counted <= 0.25 s later anyway).
+- **Floaters** (every material except glass / metal, plus the ball): gravity off, linear damp 2.6, spring to the surface
+  (34 s^-2) with a 3 cm bob, 30 % of the entry velocity kept so they drift a little; after 3.1 s the visual shrinks for
+  0.6 s and the body is freed. **Sinkers** (glass, metal): 12 % of the entry velocity, 1.25 m/s^2 down with damp 3.2
+  (~0.4 m/s), freed once fully under the (opaque) surface, 3.5 s at the latest. Float/sink is by material, not by
+  mass / volume: the catalogue masses are toy values (every product comes out at 2-28 kg/m^3).
+- Debris (`DestructionService._water_step`): a pooled piece that lands in the sea makes a small splash (rate-limited by
+  the service), then bobs (light materials) or sinks (glass / metal) and is released within 1.5 s; gravity / damping are
+  restored when the pool slot is reused.
+- Freed products are erased from `Gameplay.bodies` through `WaterService.body_removed`; the ball clears
+  `Gameplay.projectile`. Pause stops `WaterService` and `DestructionService` ticking (the physics server is stopped,
+  so float timers must not run on a frozen screen).
+- Also wired here for the lead: the first (crack) stage of a product calls `AudioService.play_crack(material, ...)`
+  (wood -> `crack_wood.ogg`, others fall back to an impact); the full break keeps `break_<material>`.
+- Dev render: `tests/gameplay/support/water_demo.gd` throws N products over the back / right edge of the real scene and saves a
+  frame sequence, optionally from a close camera at the deck edge (`back` / `side`); usage in the file header.
+  Frames: `docs/screenshots/water/`.
+- Test: `tests/gameplay/test_water.gd` (CI, 25 s under `run_tests.sh`, 30 checks, real scene without HUD): floater bobs at the surface and is freed
+  within 5 s, sinker goes under, product on the deck rests at y = 0, pause keeps a floater alive, debris splashes and the
+  pool is restored, the ball floats and is forgotten.
 
 ## Tools (`tools/gameplay/`)
 - `level_recipes.py` — the hand-written recipes (one `level(...)` per level, reusable base/tier blocks at the top).
@@ -297,6 +487,7 @@ Removed objects after each shot of the recorded solutions (exact lite replays): 
   test runs in lite mode).
 - `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 40 s for 60 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
   every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
+- `test_water.gd` (CI, ≈ 25 s): see "Water".
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then
   `godot --headless --path /tmp/ssbox/gameplay --fixed-fps 60 -s res://tests/gameplay/test_stability.gd`.

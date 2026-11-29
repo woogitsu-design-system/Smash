@@ -17,7 +17,7 @@
     "required": 9
    },
    "base_shots": 6,
-   "three_star_max_shots": 2,
+   "three_star_max_shots": 3,
    "two_star_max_shots": 4,
    "design": "12 objects, easy support: a squat three-box base (the wooden crate stays put), cans and bottles on ice above",
    "file": "res://data/levels/level_01.json"
@@ -89,7 +89,7 @@
    "objects": 20,
    "goal": {
     "type": "remove_count",
-    "required": 16
+    "required": 17
    },
    "base_shots": 9,
    "three_star_max_shots": 4,
@@ -107,7 +107,7 @@
     "required": 18
    },
    "base_shots": 9,
-   "three_star_max_shots": 5,
+   "three_star_max_shots": 6,
    "two_star_max_shots": 7,
    "design": "23 objects, weight shift: the whole tower balances on a single ice cube on a wooden plinth; loose crates on both sides",
    "file": "res://data/levels/level_07.json"
@@ -122,7 +122,7 @@
     "required": 20
    },
    "base_shots": 10,
-   "three_star_max_shots": 5,
+   "three_star_max_shots": 6,
    "two_star_max_shots": 8,
    "design": "24 objects, two linked segments: twin crate towers joined by ice beams at two heights",
    "file": "res://data/levels/level_08.json"
@@ -134,7 +134,7 @@
    "objects": 25,
    "goal": {
     "type": "remove_tagged",
-    "required": 5,
+    "required": 6,
     "product_ids": [
      "jam_red"
     ]
@@ -142,7 +142,7 @@
    "base_shots": 10,
    "three_star_max_shots": 5,
    "two_star_max_shots": 8,
-   "design": "25 objects, tagged goal: 5 of the 6 red jam jars - two ride the tower, four hide in niches between crate columns",
+   "design": "25 objects, tagged goal: all 6 red jam jars - two ride the tower, four hide in niches between crate columns",
    "file": "res://data/levels/level_09.json"
   },
   {
@@ -185,7 +185,7 @@
     "required": 18
    },
    "base_shots": 10,
-   "three_star_max_shots": 4,
+   "three_star_max_shots": 5,
    "two_star_max_shots": 7,
    "design": "32 objects, ice goal: an ice bridge between crate columns, ice pillars as legs, loose ice all around - clear all 18",
    "file": "res://data/levels/level_12.json"
@@ -197,7 +197,7 @@
    "objects": 24,
    "goal": {
     "type": "remove_count",
-    "required": 21
+    "required": 22
    },
    "base_shots": 11,
    "three_star_max_shots": 5,
@@ -215,7 +215,7 @@
     "required": 20
    },
    "base_shots": 11,
-   "three_star_max_shots": 5,
+   "three_star_max_shots": 6,
    "two_star_max_shots": 8,
    "design": "24 objects, two roller decks (lying cans) over a plinth with loose flank crates",
    "file": "res://data/levels/level_14.json"
@@ -343,7 +343,7 @@
     "required": 27
    },
    "base_shots": 13,
-   "three_star_max_shots": 6,
+   "three_star_max_shots": 7,
    "two_star_max_shots": 9,
    "design": "rolling tins: a heavy long crate rides on peanut tins lying on their side, between two side stacks; loose tins in front",
    "file": "res://data/levels/level_22.json"
@@ -355,7 +355,7 @@
    "objects": 25,
    "goal": {
     "type": "remove_count",
-    "required": 23
+    "required": 25
    },
    "base_shots": 13,
    "three_star_max_shots": 6,
@@ -456,7 +456,7 @@
     "required": 22
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 6,
    "two_star_max_shots": 10,
    "design": "percent goal (95 %): a tall slim stack with crate decks next to a low crate pile, like a lighthouse on the quay",
    "file": "res://data/levels/level_29.json"
@@ -489,8 +489,8 @@
     ]
    },
    "base_shots": 12,
-   "three_star_max_shots": 5,
-   "two_star_max_shots": 8,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 9,
    "design": "tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice",
    "file": "res://data/levels/level_31.json"
   },
@@ -526,7 +526,7 @@
     ]
    },
    "base_shots": 13,
-   "three_star_max_shots": 6,
+   "three_star_max_shots": 5,
    "two_star_max_shots": 9,
    "design": "tagged goal: the fairground classic - a pyramid of tins and jars on a wooden counter, more tins under and around it",
    "file": "res://data/levels/level_33.json"
@@ -559,7 +559,7 @@
     ]
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 6,
    "two_star_max_shots": 10,
    "design": "tagged goal: fragile glass - bottles stowed in the tall rack niches, jam caged between small crates, jars on the decks and the quay",
    "file": "res://data/levels/level_35.json"
@@ -574,7 +574,7 @@
     "required": 27
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 9,
    "two_star_max_shots": 10,
    "design": "two-deep hold: crate plinth, two double decks of long crates and two-deep tiers of tins, cans and jars",
    "file": "res://data/levels/level_36.json"
@@ -590,7 +590,7 @@
     "required": 26
    },
    "base_shots": 16,
-   "three_star_max_shots": 8,
+   "three_star_max_shots": 9,
    "two_star_max_shots": 12,
    "design": "percent goal (90 %): twin towers on a shared crate rack, each with its own heavy deck, bridged by ice at the top",
    "file": "res://data/levels/level_37.json"
@@ -605,7 +605,7 @@
     "required": 27
    },
    "base_shots": 17,
-   "three_star_max_shots": 9,
+   "three_star_max_shots": 8,
    "two_star_max_shots": 13,
    "design": "three separate masts of cargo, eight storeys each and nothing between them",
    "file": "res://data/levels/level_38.json"
@@ -636,7 +636,7 @@
     "required": 34
    },
    "base_shots": 18,
-   "three_star_max_shots": 10,
+   "three_star_max_shots": 9,
    "two_star_max_shots": 14,
    "design": "world finale: a two-storey crate rack with stowed goods, heavy decks on rolling tins and a split ice deck on top",
    "file": "res://data/levels/level_40.json"
@@ -681,7 +681,7 @@
     "required": 25
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 8,
    "two_star_max_shots": 10,
    "design": "the kiosk: a long counter in the middle of the table with goods on and behind it, luggage crates at both ends and ice shelves on two crates at the back",
    "file": "res://data/levels/level_43.json"
@@ -711,7 +711,7 @@
     "required": 27
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 8,
    "two_star_max_shots": 10,
    "design": "railway sleepers: two long crates lying lengthwise carry a two-row ice tower; three jars stand in the channel between them, a crate closes it at the back",
    "file": "res://data/levels/level_45.json"
@@ -727,7 +727,7 @@
     "required": 27
    },
    "base_shots": 16,
-   "three_star_max_shots": 8,
+   "three_star_max_shots": 7,
    "two_star_max_shots": 12,
    "design": "percent goal (90 %): two separate ice summits, each on a two-deep pair of crates, and a little stack between them",
    "file": "res://data/levels/level_46.json"
@@ -745,7 +745,7 @@
     ]
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 9,
    "two_star_max_shots": 10,
    "design": "tagged goal: everything red - cola, strawberry jam, apple cans; two bottles and two half-hidden jars sit behind the bench",
    "file": "res://data/levels/level_47.json"
@@ -760,7 +760,7 @@
     "required": 25
    },
    "base_shots": 17,
-   "three_star_max_shots": 9,
+   "three_star_max_shots": 7,
    "two_star_max_shots": 13,
    "design": "top heavy: five stacks with a heavy crate riding high on slippery ice legs - knock the ice away and the crates come down; clear everything",
    "file": "res://data/levels/level_48.json"
@@ -769,18 +769,18 @@
    "id": 49,
    "world": "alpine",
    "title": "Cookie Express",
-   "objects": 23,
+   "objects": 25,
    "goal": {
     "type": "remove_tagged",
-    "required": 11,
+    "required": 13,
     "tags": [
      "cookies"
     ]
    },
    "base_shots": 13,
-   "three_star_max_shots": 6,
+   "three_star_max_shots": 7,
    "two_star_max_shots": 9,
-   "design": "tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks",
+   "design": "tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks, and two boxes standing behind the rack",
    "file": "res://data/levels/level_49.json"
   },
   {
@@ -790,12 +790,12 @@
    "objects": 33,
    "goal": {
     "type": "remove_count",
-    "required": 32
+    "required": 33
    },
    "base_shots": 19,
-   "three_star_max_shots": 11,
+   "three_star_max_shots": 10,
    "two_star_max_shots": 15,
-   "design": "milestone: the bench with ice behind it, a tall ice tower on two crate legs with two more crates half-way up",
+   "design": "milestone: the bench with ice behind it, a tall ice tower on two crate legs with two more crates half-way up, two small crates behind it",
    "file": "res://data/levels/level_50.json"
   },
   {
@@ -808,7 +808,7 @@
     "required": 29
    },
    "base_shots": 17,
-   "three_star_max_shots": 9,
+   "three_star_max_shots": 8,
    "two_star_max_shots": 13,
    "design": "five separate masts like pines on a slope - three in front on crates, two behind on small crates, nothing links them",
    "file": "res://data/levels/level_51.json"
@@ -817,15 +817,15 @@
    "id": 52,
    "world": "alpine",
    "title": "Glacier",
-   "objects": 27,
+   "objects": 29,
    "goal": {
     "type": "break_ice",
-    "required": 18
+    "required": 20
    },
    "base_shots": 14,
-   "three_star_max_shots": 7,
+   "three_star_max_shots": 8,
    "two_star_max_shots": 10,
-   "design": "ice goal: a glacier of pillars, cubes and slabs - and three cubes sitting safe behind the bench",
+   "design": "ice goal: a glacier of pillars, cubes and slabs - three cubes sitting safe behind the bench and two pillars standing behind the glacier",
    "file": "res://data/levels/level_52.json"
   },
   {
@@ -838,7 +838,7 @@
     "required": 35
    },
    "base_shots": 17,
-   "three_star_max_shots": 9,
+   "three_star_max_shots": 11,
    "two_star_max_shots": 13,
    "design": "ski slope: nine separate stacks in three rising rows, like a grandstand - the front rows shelter the feet of the ones behind",
    "file": "res://data/levels/level_53.json"
@@ -856,7 +856,7 @@
     ]
    },
    "base_shots": 17,
-   "three_star_max_shots": 9,
+   "three_star_max_shots": 10,
    "two_star_max_shots": 13,
    "design": "tagged goal: fragile glass - bottles lined up behind two barriers with only their necks showing, jars beside them, jars and bottles on the counter",
    "file": "res://data/levels/level_54.json"
@@ -872,7 +872,7 @@
     "required": 32
    },
    "base_shots": 17,
-   "three_star_max_shots": 9,
+   "three_star_max_shots": 7,
    "two_star_max_shots": 13,
    "design": "percent goal (95 %): a two-deep pyramid of ice cubes, cans and jars behind the bench - start the avalanche",
    "file": "res://data/levels/level_55.json"
@@ -896,18 +896,18 @@
    "id": 57,
    "world": "alpine",
    "title": "Refreshment Car",
-   "objects": 24,
+   "objects": 26,
    "goal": {
     "type": "remove_tagged",
-    "required": 16,
+    "required": 19,
     "tags": [
      "drink"
     ]
    },
    "base_shots": 16,
-   "three_star_max_shots": 8,
+   "three_star_max_shots": 7,
    "two_star_max_shots": 12,
-   "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks",
+   "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks, two cartons standing behind the car",
    "file": "res://data/levels/level_57.json"
   },
   {
@@ -920,7 +920,7 @@
     "required": 13
    },
    "base_shots": 16,
-   "three_star_max_shots": 8,
+   "three_star_max_shots": 11,
    "two_star_max_shots": 12,
    "design": "ice goal: cubes locked in a crate rack with a back wall - they cannot be pushed out, only crushed; a heavy deck on cracked pillars above",
    "file": "res://data/levels/level_58.json"

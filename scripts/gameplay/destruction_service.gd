@@ -14,15 +14,22 @@ const DEBRIS_LIFETIME := 3.4
 const DEBRIS_FADE := 0.6
 const MAX_SPILL_PIECES := 4
 const PARK_POS := Vector3(0.0, -60.0, 0.0)
+const WET_LIFETIME := 1.5        ## s a debris piece stays visible once it is in the water
+const DRY := 0
+const WET_FLOAT := 1
+const WET_SINK := 2
 
 var vfx: Node = null             ## VFXPool (optional)
 var audio: Node = null           ## AudioService (optional)
+var water: WaterService = null   ## optional: debris that lands in the sea splashes, then floats or sinks
 var cosmetic_enabled: bool = true  ## false in headless sims: no debris / vfx / audio
 
 var _pool: Array[RigidBody3D] = []
 var _life: PackedFloat32Array = PackedFloat32Array()
 var _visuals: Array[Node3D] = []
 var _base_scale: PackedVector3Array = PackedVector3Array()
+var _sinks: PackedByteArray = PackedByteArray()   ## 1 = glass / metal piece
+var _wet: PackedByteArray = PackedByteArray()     ## DRY | WET_FLOAT | WET_SINK
 var _cursor: int = 0
 var _scene_cache: Dictionary = {}
 var _fallback_mats: Dictionary = {}
@@ -61,6 +68,8 @@ func _build_pool() -> void:
 		_life.append(0.0)
 		_visuals.append(null)
 		_base_scale.append(Vector3.ONE)
+		_sinks.append(0)
+		_wet.append(DRY)
 
 
 ## Preload a product's debris scene so breaking it later does not hitch.
@@ -110,7 +119,13 @@ func dent(body: ProductBody, hit_position: Vector3, impulse: float) -> void:
 			_spawn_debris(body.profile, body.global_transform, body.linear_velocity, MAX_SPILL_PIECES, 0.6)
 		if vfx != null and vfx.has_method("spawn_impact"):
 			vfx.call("spawn_impact", hit_position, Vector3.UP, clampf(impulse / 6.0, 0.3, 1.0))
-		if audio != null and audio.has_method("play_impact"):
+		# first crumble stage (cracked crate / ice): splinters + dust so it does not read as a plain ball impact
+		if body.damage_mode == "crumble" and vfx != null and vfx.has_method("spawn_crack"):
+			vfx.call("spawn_crack", body.material_name, hit_position, body.tint)
+		# first (crack) stage: wood has its own "crack_wood" recording; the full break keeps "break_wood"
+		if audio != null and audio.has_method("play_crack"):
+			audio.call("play_crack", body.material_name, impulse, hit_position)
+		elif audio != null and audio.has_method("play_impact"):
 			audio.call("play_impact", body.material_name, impulse * 1.5, hit_position)
 
 
@@ -136,6 +151,7 @@ func _spawn_debris(profile: Dictionary, xform: Transform3D, inherit_velocity: Ve
 			return   # no spill art for this product: nothing to show for a dent
 		pieces = _fallback_pieces(profile)
 	var n := mini(pieces.size(), max_pieces)
+	var sinks := not WaterService.material_floats(str(profile.get("material", "")))
 	for i in n:
 		var mi := pieces[i]
 		var local := mi.transform
@@ -144,7 +160,7 @@ func _spawn_debris(profile: Dictionary, xform: Transform3D, inherit_velocity: Ve
 		# instanced children keep `owner = <debris scene root>`; re-parenting them under a pooled
 		# body would log "will make owner ... inconsistent" for every piece.
 		mi.owner = null
-		_activate(mi, xform * local, xform.origin, inherit_velocity, energy)
+		_activate(mi, xform * local, xform.origin, inherit_velocity, energy, sinks)
 	for i in range(n, pieces.size()):
 		if pieces[i].get_parent() == null:
 			pieces[i].free()
@@ -173,7 +189,8 @@ func _fallback_pieces(profile: Dictionary) -> Array[MeshInstance3D]:
 	return out
 
 
-func _activate(mi: MeshInstance3D, world_xform: Transform3D, centre: Vector3, inherit_velocity: Vector3, energy: float) -> void:
+func _activate(mi: MeshInstance3D, world_xform: Transform3D, centre: Vector3, inherit_velocity: Vector3, energy: float,
+		sinks: bool = false) -> void:
 	var idx := _cursor
 	_cursor = (_cursor + 1) % POOL_SIZE
 	var rb := _pool[idx]
@@ -192,6 +209,7 @@ func _activate(mi: MeshInstance3D, world_xform: Transform3D, centre: Vector3, in
 	rb.add_child(mi)
 	_visuals[idx] = mi
 	_base_scale[idx] = scale_v
+	_sinks[idx] = 1 if sinks else 0
 	_life[idx] = DEBRIS_LIFETIME + _rng.randf_range(-0.4, 0.4)
 	rb.visible = true
 	rb.collision_layer = ProductBody.LAYER_DEBRIS
@@ -212,6 +230,10 @@ func _release(idx: int) -> void:
 		v.queue_free()
 	_visuals[idx] = null
 	_life[idx] = 0.0
+	if _wet[idx] != DRY:
+		_wet[idx] = DRY
+		rb.gravity_scale = 1.0
+		rb.linear_damp = 0.2
 	if not rb.freeze:
 		rb.freeze = true
 	rb.collision_layer = 0
@@ -230,11 +252,43 @@ func _physics_process(delta: float) -> void:
 		if t <= 0.0 or _pool[i].global_position.y < Arena.KILL_Y:
 			_release(i)
 			continue
+		if water != null:
+			t = _water_step(i, t)
+			if t <= 0.0:
+				_release(i)
+				continue
 		_life[i] = t
 		if t < DEBRIS_FADE:
 			var v := _visuals[i]
 			if v != null:
 				v.scale = _base_scale[i] * maxf(t / DEBRIS_FADE, 0.02)
+
+
+## Debris in the sea: one small splash on entry, then light pieces bob on the surface and glass / metal
+## pieces sink; either way the piece is gone within WET_LIFETIME. Returns the (possibly shortened) lifetime.
+func _water_step(i: int, t: float) -> float:
+	var rb := _pool[i]
+	var state := _wet[i]
+	if state == DRY:
+		var pos := rb.global_position
+		if not water.is_in_water(pos):
+			return t
+		state = WET_SINK if _sinks[i] == 1 else WET_FLOAT
+		_wet[i] = state
+		rb.gravity_scale = 0.0
+		rb.linear_damp = 3.0
+		rb.linear_velocity *= 0.3
+		rb.sleeping = false
+		water.splash(Vector3(pos.x, water.water_y, pos.z), 0.15)
+		t = minf(t, WET_LIFETIME)
+	var y := rb.global_position.y
+	if state == WET_FLOAT:
+		rb.apply_central_force(Vector3(0.0, clampf(water.water_y - y, -0.5, 0.5) * 34.0 * rb.mass, 0.0))
+	else:
+		rb.apply_central_force(Vector3(0.0, -1.9 * rb.mass, 0.0))
+		if y < water.water_y - 0.3:
+			return 0.0
+	return t
 
 
 func active_debris_count() -> int:

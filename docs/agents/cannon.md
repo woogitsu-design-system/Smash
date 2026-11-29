@@ -1,5 +1,18 @@
 # cannon agent (props + VFX + audio) — hand-over
 
+## Water pass (splash VFX + audio) — newest
+- `VFXPool.spawn_splash(pos: Vector3, size: float)` — `pos` is a point on the water surface, `size` 0..1 (0.15 crumb,
+  0.4 can, 1 crate). Two new pooled kinds (5 emitters each, pool is now 41 one-shots + 2 trails): `SPLASH` = 18 white/cyan
+  "dot" droplets thrown up in a 38 deg crown, `RIPPLE` = two "ring" quads lying flat on the water (PlaneMesh +
+  non-billboard, double-sided variant of the shared ring material) that spread and fade in 0.9 s; plus a foam `PUFF`
+  for size > 0.3. Same style / constraints as the rest (unshaded, vertex colour, nothing allocated after `_ready()`).
+- `AudioService.play_splash(size, position)` — `splash.ogg` (light) or `splash_big.ogg` (size >= 0.6), volume -14..-1 dB
+  and pitch 1.25..0.94 by size, 90 ms cooldown, uses the impact voices. `AudioService.play_crack(material, impulse,
+  position)` — `crack_<material>.ogg` when it exists (`crack_wood`), else a firm `play_impact`. The three recordings were
+  made by the lead with ElevenLabs (not `tools/audio/synth.py`) and are loaded by id like every other sound
+  (`ResourceLoader.exists`, missing = silent).
+- Callers: `scripts/gameplay/water_service.gd` (splash), `destruction_service.gd` (crack on the first damage stage).
+
 ## Session 2 progress log (VFX/audio pass — newest state wins over the older text below)
 - DONE + tested: `scripts/vfx/vfx_pool.gd` — 31 pre-built one-shot CPUParticles3D (8 kinds: flash, puff, dust, chip,
   splinter, drop, ring, sparkle) + 2 continuous trail emitters; billboard quads, 6 procedural 32px textures, unshaded
@@ -135,3 +148,111 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
    pause/duck on `NOTIFICATION_APPLICATION_PAUSED`, fallback to non-positional playback when there is no Camera3D.
 7. Final screenshots at 1080×1920 into `docs/screenshots/cannon/` (game view, close-ups, all skins, VFX frames),
    update `docs/ASSET_LICENSES.md` and this file.
+
+## Session 3 log (2026-11-29: tri budget + table overlap) — newest state wins
+- Step 1 DONE — triangle budget. Before: 13 086 (base 3 180 + yaw 6 680 + barrel 3 032 + studs emblem 194; 13 220 with
+  all three emblems). After: **9 594** (base 2 100 + yaw 4 996 + barrel 2 304 + studs 194; **9 728** with all three
+  emblems, counted in-engine). Generator only (`tools/cannon/build_props.py`: `BARREL_SEG` 32->28, `BASE_SEG` 32->24,
+  `DECK_SEG` 48->40, `WHEEL_SEG` 28->22, `CANNON_FILLET` 3->2, rim studs 8->6 sides, trunnion drums 20->16).
+  Bounds, `PIVOT_Y`, `MUZZLE_Z`, `Cannon.tscn`, platform (7 372, not asked) and ball are unchanged; no logos/text.
+  `tests/cannon/test_cannon.gd` asserts the budget in-engine and the launch geometry (pivot y 0.985, muzzle 0.62).
+  Renders: `docs/screenshots/cannon/after_tris_closeup.png`, `after_tris_side.png` (showcase lighting is a placeholder).
+- Step 2 — placement check, real Gameplay scene, levels 1 / 21 / 41. Physically nothing overlaps: the base stands on
+  the deck (y = 0) in all three worlds and no scenery touches the turntable
+  (`after_placement_topdown_1_21_41_side21.png`). The real problem is on screen: the barrel is between the camera and
+  the table. `tools/cannon/overlap_sweep.py` (mirrors `GameCameraRig.compute_framing`) gives, 9:16: table base bottom
+  78.4 % of the screen height, rim bottom 72.0 %, table top 68.4 %; barrel top 70.7 % at the old 12 deg idle (over the
+  rim), 73.4 % at 0 deg, 67.7 % at 30 deg.
+- Step 3 DONE (in lane, shots unaffected) — `scripts/cannon/toy_cannon.gd`: `rest_pitch_deg` 12 -> 0 (level idle
+  barrel) and `return_to_rest_delay` = 0.75 s: after `fire()` the barrel sinks back to idle at `rest_return_rate`
+  (5/s, no ratchet ticks); `aim_at_direction()` / `aim_rest()` cancel it; <= 0 keeps the last aim. Tested.
+  Result: idle frames show the whole rim, table top and tower in all three worlds
+  (`before_level_{01,21,41}.png` vs `after_level_{01,21,41}.png`).
+- **NOT solved, needs another lane:** the idle barrel still covers the front of the table's pedestal/base (~5 % of the
+  screen height), and while the player aims the barrel is over the rim from ~7 deg and over the first product row
+  from ~25 deg (`*_aim.png`, `after_level_01_pitch30.png`). Clearing it means lowering the pitch pivot (or moving the
+  cannon / camera), which shifts every trajectory behind the level proofs -> `docs/requests/cannon-to-gameplay.md`
+  (options A/B/C with mock renders `mock_pivot-*.png`; recommended A: pivot 0.985 -> 0.735 (-0.25; -0.20 has no
+  margin), then re-solve). If A is accepted: change `PIVOT_Y` in `build_props.py` and shorten the pedestal profile in
+  `build_cannon_base()` / the deck heights in `build_cannon_yaw()` by the same amount, update the launch-geometry assert in the test.
+- Seen in the real scene: `after_level_01_fire.png` (shot) and `after_level_01_after_shot.png` (130 frames later: barrel
+  level again, table uncovered). The auto-return is NEW behaviour nobody asked for: `return_to_rest_delay = 0` turns it
+  off. The level idle barrel also shows in the workshop (`scripts/ui/workshop_stage.gd` uses `Cannon.tscn`); not rendered.
+- For the lead: HANDOVER.md "Next steps" item 4 and the CONTRACTS.md line "muzzle roughly at y = 1.0-1.2" are out of
+  date (idle muzzle is now at y = 0.985).
+- Tools: `tools/cannon/inspect_shot.gd` (free or game camera render of the real Gameplay scene, `SS_CANNON_OFFSET`
+  mock), `tools/cannon/overlap_sweep.py [camera_dy] [pivot_dy] [cannon_dz]`.
+- Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (before the last
+  doc-only edits; cannon test re-run after every code change).
+- "Known problems" 1 and 2 in the older text below are superseded by this log.
+
+## Session 5 log (2026-11-29: break / splash VFX review in the real scene) — newest state wins
+- Tool: `tools/cannon/vfx_review.sh <level> <what> <out.png> [frames] [crop]` (+ `vfx_review.gd`, `vfx_sheet.py`): loads
+  the real `Gameplay.tscn`, calls `DestructionService.shatter()` / `dent()` on the topmost product of a material (real
+  debris + VFX + audio path) or `VFXPool.spawn_splash`, renders at 540x960 `--fixed-fps 60` and builds a contact sheet of
+  2x crops (default frames 2,6,12,20,30,45,62). `RENDER=gl` = OpenGL Compatibility, `SS_CAM=close` = close water camera,
+  `SYNC=0` = reuse `/tmp/ssbox/vfx`. `<what>`: `break:<material>[:<product_id>]`, `crack`, `crackbreak`, `splash:<size>[:<x>]`,
+  `fx:<material>:<#tint>`. One sheet takes ~1 min on lavapipe.
+- Sheets: `docs/screenshots/vfx/before_*.png`, `after_*.png` (+ `after_*_full.jpg` = whole phone frame at 0.1 s),
+  `gl_*.png` (Compatibility renderer, taken just before the last two small tweaks: chip shade 0.74 -> 0.8, splash height).
+- Seen before: nothing was too big / long / noisy - the opposite. The debris meshes (products lane) carry the break; the
+  particles were close to invisible: pale glass / ice chips on sky and ice, additive glass flash invisible on a bright
+  background, metal break = nothing readable, plastic bottle = a few chips + two grey blobs, milk carton = brown smoke.
+  All effects are gone by 0.75 s (splash rings 0.9 s).
+- Changed in `scripts/vfx/vfx_pool.gd` (public API unchanged, `Kind` order unchanged):
+  - chip / splinter textures are two-tone (lit facet 1.0, shaded 0.8 / 0.72 in the texture RGB) - toy shards that read on
+    any background; chip base size 0.085 -> 0.1.
+  - glass: additive flash -> small crisp white STAR (0.34), chips near-white (`COL_FROST` + 25 % tint), drops x1.15.
+  - ice: small STAR (0.3) + frosty white chips + white mist (was ice-blue on blue).
+  - metal (cans, tins): warm flash + small STAR (0.32) + paint flakes with more tint.
+  - plastic bottle: chips + 12 drops of the drink (tint) instead of the puff.
+  - cardboard: light paper-dust puff (`COL_PAPER`) instead of brown.
+  - `spawn_impact`: two calls within 6 physics frames (0.1 s) and 0.6 m share one flash + star (ball first contact + crack/dent reported
+    the same hit twice).
+  - NEW `spawn_crack(material, pos, tint)`: small splinters / chips + a little dust, no flash. NOT called by the game yet
+    (`docs/requests/cannon-to-gameplay.md`, bottom); the crack currently shows the impact star + the crate's `Damaged` look.
+  - splash: droplets 0.085 -> 0.095, speed 4.4 -> 5.0 with a flatter size curve (0.65 + 0.6 s), lifetime 0.75 -> 0.9.
+    Close up it reads well. From the game camera a splash right behind the deck was NOT visible in any frame (hidden by
+    deck / fence / scenery) - `after_splash_10.png`; not fixable in the VFX.
+  - STAR pool 3 -> 5 (breaks use it now). Pool = **46 one-shots + 2 trails** (`get_pool_size()` 48; was 44 + 2 - the older "41" / "36" figures in this file are stale), worst case all
+    emitters live = **347 particles** (was 345); the test asserts <= 360.
+- Particles per effect: glass 23 (1 star + 10 chips + 12 drops), ice 16, cardboard 15, plastic 22 (was 15), metal 12
+  (was 11), wood 14, crack 14 (wood), impact <= 7, splash 20 (25 with foam puff for size > 0.3). No new textures (7
+  procedural, 32 px, star 64 px), no shaders, unshaded vertex colour.
+- Compatibility renderer: verified from the log line `OpenGL API 4.5 ... - Compatibility`; star (`no_depth_test`),
+  additive flash, flat ripple rings, chips and drops all render like on Mobile (`gl_*.png`). llvmpipe only, no real GLES3 phone.
+- Not VFX, for other lanes: products above a shattered *sleeping* support hang in the air in the review tool (request
+  file, item 2); the cola bottle label has a round badge with a digit-like glyph (`after_glass_cola.png`) - products lane
+  should check it against the "no logos or text" rule.
+- Real shots after the change (`tools/polish/shot_seq.gd`, `debug_fire`): `after_real_shot_level08_crate.png` (ball at
+  a crate: ONE star, crate cracks) and `after_real_shot_level19.png` (glass-heavy level: one bottle breaks, star + drops,
+  no pile-up). A multi-break collapse was not captured.
+- Tests: `tools/sandbox.sh vfx import && tools/ci/run_tests.sh /tmp/ssbox/vfx` = 12/12 PASS (`test_cannon.gd` now also
+  checks `spawn_splash` / `spawn_crack`, the particle budget and the merged star).
+
+## Session 4 log (2026-11-29: pivot lowered to 0.735, option A) — newest state wins
+- Lead picked option A of `docs/requests/cannon-to-gameplay.md`: **pitch pivot y 0.985 -> 0.735** (z 3.6 and the
+  0.62 m muzzle unchanged). Gameplay set `data/projectile.json` launch.pivot to [0, 0.735, 3.6] and re-solves the
+  levels in parallel.
+- `tools/cannon/build_props.py`: `PIVOT_Y = 0.735`; new `WHEEL_R`, `DECK_Y = PIVOT_Y - WHEEL_R` (turntable top 0.485)
+  and `BASE_TOP = DECK_Y - 0.095` (0.39). Everything on the turntable (deck, studs, sled, bumper, cheeks, drums, wheels)
+  is now derived from `DECK_Y` / `PIVOT_Y`, so it moved down 0.25 as one piece. The pedestal (`build_cannon_base`) is a
+  re-proportioned short version, not a squashed one: same foot and bolt ring, one collar, a shallow waist
+  (0.178..0.296) and the flare + gear under the turntable; height 0.64 -> 0.39, sole still at y = 0 on the deck.
+  Barrel, emblems, platform, ball, materials and palettes are byte-identical.
+- Regenerated: `assets/cannon/meshes/cannon_base.obj`, `cannon_yaw.obj`, `scenes/cannon/Cannon.tscn` (Pitch y 0.735).
+  Triangles: base 2196 + yaw 4996 + barrel 2304 + emblems 194/90/44 = **9 824** (test counts all three emblems; <= 10 000).
+- `scripts/cannon/toy_cannon.gd` `_pitch_rest` default 0.735; `tests/cannon/test_cannon.gd` asserts pivot y 0.735,
+  muzzle 0.62.
+- `tools/cannon/overlap_sweep.py`: baseline pivot is now 0.735 and the header prints the absolute pivot, so
+  **`overlap_sweep.py` with no arguments = the old `0 -0.25 0`** (identical output, checked). Result: idle barrel top
+  at 79.7-80.1 % (9:16) / 73.8-74.2 % (9:20) vs. table base bottom 78.4 % / 72.7 % = clear by 1.1-1.7 % of the screen;
+  touches the base bottom from 6 deg (boardwalk) / 12 deg (harbor, alpine); at 30 deg 74.4-75.0 % (9:16) = only the
+  base/pedestal front, never the rim (72.0 %) at any pitch up to 50 deg (73.2 %).
+- Renders (real Gameplay scene, game camera, 540x960): `docs/screenshots/cannon/pivot735_level_{01,21,41}_idle.png`,
+  `pivot735_level_{01,21,41}_aim30.png`; pedestal look: `pivot735_side.png`, `pivot735_closeup.png` (free camera).
+  Idle: whole table incl. its base visible in all three worlds. 30 deg: the muzzle overlaps the lower front of the
+  table's base only. On 9:16 the turntable is mostly below the frame (barrel, wheels and the disc's far edge remain).
+- For the lead (not cannon lane): CONTRACTS.md line 51 "muzzle roughly at y = 1.0-1.2" is stale (idle muzzle y 0.735);
+  the workshop (`scripts/ui/workshop_stage.gd`) shows `Cannon.tscn`, now 0.25 m shorter - not re-rendered.
+- Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (slow solution-replay tests not run: RUN_SLOW unset; they need the re-solved levels).

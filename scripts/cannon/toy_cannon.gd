@@ -19,7 +19,14 @@ const SKINS: PackedStringArray = ["default", "sunset", "mint", "ocean", "festiva
 @export_range(10.0, 89.0) var pitch_max_deg: float = 78.0
 ## Exponential smoothing rate of the aim (1/s). ~63 % of the remaining angle is covered every 1/rate seconds.
 @export var aim_rate: float = 16.0
-@export var rest_pitch_deg: float = 12.0
+## Idle pose. Level: with the gameplay camera a raised barrel covers the rim of the toy table (the old 12 deg
+## did); at 0 deg only the table's pedestal is behind the barrel (see tools/cannon/overlap_sweep.py).
+@export var rest_pitch_deg: float = 0.0
+## Seconds after fire() until the barrel sinks back to the idle pose, so the table and the falling tower are
+## not covered while the shot resolves. Any aim_at_direction() call cancels it. <= 0 keeps the last aim.
+@export var return_to_rest_delay: float = 0.75
+## Smoothing rate (1/s) of that return - slower than the aim.
+@export var rest_return_rate: float = 5.0
 @export_group("Recoil")
 @export var recoil_distance: float = 0.12
 @export var recoil_kick_deg: float = 5.0
@@ -38,13 +45,15 @@ var _yaw_cur: float = 0.0
 var _pitch_cur: float = 0.0
 var _muzzle_rest: Vector3 = Vector3(0.0, 0.0, -0.62)
 var _yaw_rest: Vector3 = Vector3.ZERO
-var _pitch_rest: Vector3 = Vector3(0.0, 0.985, 0.0)
+var _pitch_rest: Vector3 = Vector3(0.0, 0.735, 0.0)
 var _template: Material
 var _emblems: Dictionary = {}
 var _tick_accum: float = 0.0
 var _tick_cooldown: float = 0.0
 # recoil state (driven analytically in _process: no tweens, no allocations)
 var _recoil_t: float = -1.0
+var _rest_timer: float = -1.0      # > 0: counting down to the automatic return to the idle pose
+var _returning: bool = false       # the idle pose is being approached at rest_return_rate
 const _RECOIL_TIME := 0.62
 
 
@@ -71,6 +80,8 @@ func _ready() -> void:
 func aim_at_direction(world_dir: Vector3, instant: bool = false) -> void:
 	if world_dir.length_squared() < 1e-10:
 		return
+	_rest_timer = -1.0
+	_returning = false
 	var local := global_transform.basis.orthonormalized().inverse() * world_dir.normalized()
 	var yaw := atan2(-local.x, -local.z)
 	var pitch := asin(clampf(local.y, -1.0, 1.0))
@@ -83,8 +94,10 @@ func aim_at_direction(world_dir: Vector3, instant: bool = false) -> void:
 		_apply_pose()
 
 
-## Returns to the idle pose (straight ahead, slightly raised).
+## Returns to the idle pose (straight ahead, level barrel).
 func aim_rest(instant: bool = false) -> void:
+	_rest_timer = -1.0
+	_returning = false
 	_yaw_target = 0.0
 	_pitch_target = deg_to_rad(rest_pitch_deg)
 	if instant:
@@ -136,6 +149,8 @@ func fire() -> void:
 	_pitch_cur = _pitch_target
 	_apply_pose()
 	_recoil_t = 0.0
+	_returning = false
+	_rest_timer = return_to_rest_delay if return_to_rest_delay > 0.0 else -1.0
 	set_process(true)
 	var pool := get_tree().get_first_node_in_group(&"vfx_pool") if is_inside_tree() else null
 	if pool != null and pool.has_method(&"spawn_muzzle"):
@@ -171,7 +186,14 @@ func get_skin() -> String:
 # ------------------------------------------------------------------ internals
 
 func _process(delta: float) -> void:
-	var k := 1.0 - exp(-aim_rate * delta)
+	if _rest_timer > 0.0:
+		_rest_timer -= delta
+		if _rest_timer <= 0.0:
+			_rest_timer = -1.0
+			_returning = true
+			_yaw_target = 0.0
+			_pitch_target = deg_to_rad(rest_pitch_deg)
+	var k := 1.0 - exp(-(rest_return_rate if _returning else aim_rate) * delta)
 	var prev_yaw := _yaw_cur
 	var prev_pitch := _pitch_cur
 	_yaw_cur = lerp_angle(_yaw_cur, _yaw_target, k)
@@ -181,7 +203,10 @@ func _process(delta: float) -> void:
 	if absf(_pitch_cur - _pitch_target) < 1e-4:
 		_pitch_cur = _pitch_target
 	_apply_pose()
-	_update_tick(absf(_yaw_cur - prev_yaw) + absf(_pitch_cur - prev_pitch), delta)
+	if _returning:
+		_returning = not is_aim_settled(0.05)      # no ratchet ticks while sinking back
+	else:
+		_update_tick(absf(_yaw_cur - prev_yaw) + absf(_pitch_cur - prev_pitch), delta)
 	if _recoil_t >= 0.0:
 		_recoil_t += delta
 		_apply_recoil(_recoil_t / _RECOIL_TIME)

@@ -117,15 +117,14 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
 ## 5. Known gaps and prioritized TODO
 
 1. **Solver lite vs real scene**: recorded solutions are exact only in the solver's lite mode; in the full scene the same shots can end differently (extra bodies reorder Jolt contacts). 41–60 were checked in the real scene; levels 1–40 were not (≈1.5 h run: `RUN_SLOW=1 SOLVE_REAL=1`). Six alpine levels have zero margin in the real scene (41, 44, 49, 50, 53, 57). See `docs/agents/gameplay.md` gaps.
-   Also: a street lamp in `Alpine.tscn` overlaps wide towers on screen (level 42) — move it in `tools/environment/gen_alpine.py`.
+   (Alpine street lamp overlap fixed 2026-11-29.)
 2. **Test the APK on real phones** (mid-range Android 2022+): touch feel, framing on tall phones, FPS/thermal,
    audio balance (music vs SFX: `AudioService.MUSIC_DB`), back button, app pause/resume. Then fix what comes up.
-3. **Compatibility renderer check** (older phones): nothing was rendered with it except one products shot.
-4. **Cannon art pass**: 13k triangles (budget ≤10k), muzzle overlaps the table rim in some framings
-   (`tools/cannon/build_props.py`, `docs/agents/cannon.md`).
+3. **Compatibility renderer**: OpenGL3 fallback on + `CompatTuning` autoload (2026-11-29); products/table still a bit paler than Mobile. Verify on a real old phone.
+4. **Cannon**: done 2026-11-29 (9.8k tris, pivot lowered to 0.735 so the barrel no longer hides the table).
 5. **Harbor towers are brown** (many crates for stability) — rebalance toward colourful products.
 6. **Break VFX** tuned but only the ball impact was reviewed in-game; review jar/ice/carton breaks.
-7. **Motion polish**: train/boats static, lanterns don't swing, gulls glide only; deck gloss is satin, not wet/mirror.
+7. **Motion polish**: train loop, boat bob/drift, lantern sway, gull flaps done 2026-11-29; deck gloss is satin, not wet/mirror.
 8. **Human playtest** of difficulty (thresholds are solver+1 upper bounds); levels 21–22 require a full clear.
 9. **Release prep**: package name, release keystore, AAB, store listing, privacy policy, trademark check of the
    working title "Snack Smash", ElevenLabs commercial licence check.
