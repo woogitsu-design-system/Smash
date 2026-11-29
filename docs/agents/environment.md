@@ -1,5 +1,13 @@
 # Environment agent — status
 
+**IN PROGRESS (Harbor, concept 02):** `scenes/world/harbor/Harbor.tscn` + `HarborPreview.tscn` are built by
+`tools/environment/build.sh harbor` (`gen_harbor.py` layout + `props_harbor.py` props), the contract test
+`tests/environment/test_harbor.gd` passes, 16 draw calls / 108 k triangles, and the real game renders levels 21/24 on it.
+Still polishing (deck sheen, prop details) and the final screenshots/doc section below are not written yet.
+If you take over: run `tools/environment/build.sh harbor`, then `tools/sandbox.sh environment run -s res://tests/environment/test_harbor.gd`,
+then `SS_BOX=environment FRAMES=20 tools/gameplay/render_level.sh 21 /abs/out.png 540x960` and compare with the concept.
+
+
 **Status: Boardwalk world is built, rendered, contract-tested and shows up in the real game.**
 Last update: step 4 "light AO bake, final placement, final screenshots" (see log at the bottom). Nothing is in progress.
 

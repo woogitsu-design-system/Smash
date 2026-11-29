@@ -7,6 +7,16 @@ products. **Levels 1–20 (Sunny Boardwalk) are authored**, all pass the no-shot
 checked on real renders at 540x960, 540x1170 and 768x1024. Levels 21–60 (harbor, alpine) are **not** authored.
 Real output of the last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
+## IN PROGRESS — harbor pass (levels 21–40), interim notes
+- `tools/gameplay/level_recipes.py`: recipes for 21–40 ("Harbor Festival") are in; every one builds without layout
+  warnings and passes `test_stability.gd`. `required` / thresholds are still being calibrated with the solver.
+- New: `tests/gameplay/test_flow.gd` (CI) — cancel, pause/resume, last shot wins/loses, reward once, retry, world
+  selection (environment + fallback, platform skin, music). Passing.
+- New: `tools/gameplay/contact_sheet.sh`; `check_levels.sh` takes `SS_BOX` / `SS_OUT` / `JOBS`.
+- Findings so far (harbor): ice decks = whole tower in one shot; `wood_crate_long` decks (friction 0.65, 3.6 kg) and
+  crate racks with niches give gradual removal curves; the b2/o3 profile over-estimates the real solver by 1–2 shots —
+  calibrate with `SOLVE_BEAM=3 SOLVE_OFFSETS=5` profiles.
+
 ## What changed in this pass (levels agent)
 1. **Debris warning** (`products-to-gameplay.md` #1): `destruction_service.gd::_spawn_debris` clears `mi.owner` before
    re-parenting a piece → no more "will make owner … inconsistent" lines.

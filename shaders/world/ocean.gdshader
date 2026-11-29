@@ -19,6 +19,9 @@ uniform float haze_end = 420.0;
 uniform float wave_scale = 0.045;
 uniform float foam_amount : hint_range(0.0, 1.0) = 0.55;
 uniform float sparkle_amount : hint_range(0.0, 2.0) = 1.0;
+uniform float sparkle_scale = 1.0;                 // > 1 = smaller, denser glints
+uniform float sparkle_threshold : hint_range(0.3, 0.9) = 0.5;   // higher = fewer glints
+uniform float patch_contrast : hint_range(0.0, 1.0) = 0.26;      // light / dark swell patches
 uniform float swell_height = 0.05;
 uniform vec2 sun_xz = vec2(-0.6, 0.3);          // direction (on the water plane) towards the sun glitter path
 uniform vec4 shore_a = vec4(0.0, 0.0, 0.0, 0.0); // xz centre, radius, strength : foam ring around an island
@@ -53,7 +56,7 @@ void fragment() {
 	vec3 c = mix(near_color, mid_color, smoothstep(near_dist, mid_dist, dist));
 	c = mix(c, far_color, smoothstep(mid_dist, far_dist, dist));
 	// broad swell patches: lighter / darker water
-	c *= 0.88 + 0.26 * n3;
+	c *= 1.0 - patch_contrast * 0.46 + patch_contrast * n3;
 	c += (n - 0.5) * 0.10;
 
 	// thin foam squiggles where the two noise layers cross (fade out with distance)
@@ -64,10 +67,10 @@ void fragment() {
 	c = mix(c, foam_color, clamp(foam, 0.0, 1.0) * 0.85);
 
 	// sparkles: tiny cells that light up briefly, denser along the sun path
-	vec2 suv = p * (0.9 + 0.0 * dist);
+	vec2 suv = p * 0.9 * sparkle_scale;
 	float s1 = texture(noise_tex, suv * 0.21 + vec2(t * 0.05, 0.0)).r;
 	float s2 = texture(noise_tex, suv * 0.17 - vec2(0.0, t * 0.06)).g;
-	float sp = smoothstep(0.50, 0.56, s1 * s2 * 2.0);
+	float sp = smoothstep(sparkle_threshold, sparkle_threshold + 0.06, s1 * s2 * 2.0);
 	vec2 to_cam = normalize(p - cam.xz + vec2(0.0001));
 	float path = pow(max(dot(to_cam, normalize(-sun_xz)), 0.0), 6.0);
 	sp *= (0.35 + 1.6 * path) * sparkle_amount * smoothstep(6.0, 20.0, dist) * (1.0 - smoothstep(150.0, 300.0, dist));

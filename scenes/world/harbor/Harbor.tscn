@@ -1,0 +1,156 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://assets/environment/harbor/harbor_environment.tres" id="1_staxg"]
+[ext_resource type="Script" path="res://scripts/world/bob.gd" id="2_lawfx"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/boat.res" id="3_7sco1"]
+[ext_resource type="Script" path="res://scripts/world/orbit.gd" id="4_yau2b"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/gull_a.res" id="5_i6ihj"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/gull_b.res" id="6_i4ynl"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/deck.res" id="7_qba1b"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/props.res" id="8_8b7fn"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/foliage.res" id="9_evvpy"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/glass.res" id="10_wj32g"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/decals.res" id="11_lcvu3"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/props_ns.res" id="12_kvbcj"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/far.res" id="13_hhnkr"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/ocean.res" id="14_bofil"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/clouds.res" id="15_u8c18"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/glow.res" id="16_ckvny"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_07uqc"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5lls1"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="MultiMesh" id="MultiMesh_tnxoc"]
+transform_format = 1
+use_colors = true
+instance_count = 14
+mesh = ExtResource("16_ckvny")
+buffer = PackedFloat32Array(0.28366667, 0, 0, -2.280055, 0, 0.28366667, 0, 4.125, 0, 0, 0.28366667, -3.6601868, 0.2909804, 0.78588235, 1, 0.7, 0.30257776, 0, 0, -2.0740573, 0, 0.30257776, 0, 4.125, 0, 0, 0.30257776, -3.6891377, 0.2909804, 0.78588235, 1, 0.7, 0.24584444, 0, 0, -1.8118783, 0, 0.24584444, 0, 4.125, 0, 0, 0.24584444, -3.7259846, 0.2909804, 0.78588235, 1, 0.7, 0.18911111, 0, 0, -1.5817281, 0, 0.18911111, 0, 4.235465, 0, 0, 0.18911111, -3.75833, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.0642762, 0, 0.18911111, 0, 4.4086666, 0, 0, 0.18911111, -3.6905124, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.549359, 0, 0.18911111, 0, 4.2332644, 0, 0, 0.18911111, -3.6223385, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.5349162, 0, 0.18911111, 0, 3.9994717, 0, 0, 0.18911111, -3.6243684, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.0659463, 0, 0.18911111, 0, 3.841334, 0, 0, 0.18911111, -3.6902778, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -1.5783631, 0, 0.18911111, 0, 4.018944, 0, 0, 0.18911111, -3.7588031, 0.6, 0.22352941, 0.47058824, 0.7, 0.8, 0, 0, -1.5509427, 0, 0.8, 0, 2.3766, 0, 0, 0.8, -2.669294, 1, 0.6447059, 0.2164706, 0.70000005, 0.864, 0, 0, -2.1946168, 0, 0.864, 0, 2.1534, 0, 0, 0.864, -2.5788314, 1, 0.6447059, 0.2164706, 0.70000005, 0.8, 0, 0, -2.8878045, 0, 0.8, 0, 2.4366, 0, 0, 0.8, -2.4814103, 1, 0.6447059, 0.2164706, 0.70000005, 0.864, 0, 0, -3.6305056, 0, 0.864, 0, 2.2134, 0, 0, 0.864, -2.3770306, 1, 0.6447059, 0.2164706, 0.70000005, 0.8, 0, 0, -4.3732066, 0, 0.8, 0, 2.3366, 0, 0, 0.8, -2.2726507, 1, 0.6447059, 0.2164706, 0.70000005)
+
+[node name="Harbor" type="Node3D" unique_id=1999144047]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=507507940]
+environment = ExtResource("1_staxg")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=924312558]
+transform = Transform3D(0.7661916, 0.37436596, -0.5223032, 0, 0.81278133, 0.58256894, 0.6426123, -0.44635943, 0.62274617, 0, 10, 0)
+light_color = Color(1, 0.9372549, 0.8156863, 1)
+light_energy = 2.05
+light_specular = 0.6
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_opacity = 0.9
+shadow_blur = 1.4
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.42
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 18.0
+
+[node name="Deck" type="StaticBody3D" parent="." unique_id=122307505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_07uqc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck" unique_id=1539677844]
+shape = SubResource("BoxShape3D_5lls1")
+
+[node name="Scenery" type="Node3D" parent="." unique_id=1142077044]
+
+[node name="FishingBoat" type="Node3D" parent="Scenery" unique_id=1465519286]
+physics_interpolation_mode = 2
+transform = Transform3D(0.4067366, 0, -0.9135455, 0, 1, 0, 0.9135455, 0, 0.4067366, 6.9, -1.08, -27.5)
+script = ExtResource("2_lawfx")
+bob_height = 0.05
+bob_speed = 0.8
+rock_deg = Vector3(1.2, 0, 2.2)
+
+[node name="Boat" type="MeshInstance3D" parent="Scenery/FishingBoat" unique_id=1456628624]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("3_7sco1")
+
+[node name="GullA" type="Node3D" parent="Scenery" unique_id=1950946180]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 10.6, -33)
+script = ExtResource("4_yau2b")
+radius = 2.6
+speed_deg = 14.0
+height_wobble = 0.35
+phase_deg = 200.0
+
+[node name="GullA" type="MeshInstance3D" parent="Scenery/GullA" unique_id=660691711]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("5_i6ihj")
+
+[node name="GullB" type="Node3D" parent="Scenery" unique_id=1899389218]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 14.5, -52)
+script = ExtResource("4_yau2b")
+radius = 5.0
+speed_deg = -10.0
+height_wobble = 0.5
+phase_deg = 40.0
+
+[node name="GullB" type="MeshInstance3D" parent="Scenery/GullB" unique_id=387188367]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("6_i4ynl")
+
+[node name="Deck" type="MeshInstance3D" parent="Scenery" unique_id=1447304398]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("7_qba1b")
+
+[node name="Props" type="MeshInstance3D" parent="Scenery" unique_id=574939221]
+gi_mode = 0
+mesh = ExtResource("8_8b7fn")
+
+[node name="Foliage" type="MeshInstance3D" parent="Scenery" unique_id=1944926980]
+extra_cull_margin = 0.5
+gi_mode = 0
+mesh = ExtResource("9_evvpy")
+
+[node name="Glass" type="MeshInstance3D" parent="Scenery" unique_id=1595762642]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("10_wj32g")
+
+[node name="Decals" type="MeshInstance3D" parent="Scenery" unique_id=703553685]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("11_lcvu3")
+
+[node name="PropsNs" type="MeshInstance3D" parent="Scenery" unique_id=1992110497]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("12_kvbcj")
+
+[node name="Far" type="MeshInstance3D" parent="Scenery" unique_id=177561718]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("13_hhnkr")
+
+[node name="Ocean" type="MeshInstance3D" parent="Scenery" unique_id=1246650640]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("14_bofil")
+
+[node name="Clouds" type="MeshInstance3D" parent="Scenery" unique_id=1992987524]
+cast_shadow = 0
+extra_cull_margin = 40.0
+gi_mode = 0
+mesh = ExtResource("15_u8c18")
+
+[node name="Glow" type="MultiMeshInstance3D" parent="Scenery" unique_id=1663832921]
+cast_shadow = 0
+gi_mode = 0
+multimesh = SubResource("MultiMesh_tnxoc")
+metadata/instance_transforms = Array[Transform3D]([Transform3D(0.28366667, 0, 0, 0, 0.28366667, 0, 0, 0, 0.28366667, -2.280055, 4.125, -3.6601868), Transform3D(0.30257776, 0, 0, 0, 0.30257776, 0, 0, 0, 0.30257776, -2.0740573, 4.125, -3.6891377), Transform3D(0.24584444, 0, 0, 0, 0.24584444, 0, 0, 0, 0.24584444, -1.8118783, 4.125, -3.7259846), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -1.5817281, 4.235465, -3.75833), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.0642762, 4.4086666, -3.6905124), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.549359, 4.2332644, -3.6223385), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.5349162, 3.9994717, -3.6243684), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.0659463, 3.841334, -3.6902778), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -1.5783631, 4.018944, -3.7588031), Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.5509427, 2.3766, -2.669294), Transform3D(0.864, 0, 0, 0, 0.864, 0, 0, 0, 0.864, -2.1946168, 2.1534, -2.5788314), Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.8878045, 2.4366, -2.4814103), Transform3D(0.864, 0, 0, 0, 0.864, 0, 0, 0, 0.864, -3.6305056, 2.2134, -2.3770306), Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -4.3732066, 2.3366, -2.2726507)])

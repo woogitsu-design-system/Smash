@@ -1,9 +1,10 @@
 {
  "schema_version": 2,
  "worlds": [
-  "boardwalk"
+  "boardwalk",
+  "harbor"
  ],
- "level_count": 20,
+ "level_count": 40,
  "levels": [
   {
    "id": 1,
@@ -315,6 +316,329 @@
    "two_star_max_shots": 10,
    "design": "36 objects, world finale: three storeys of crates under a two-deep tower of everything the boardwalk sells",
    "file": "res://data/levels/level_20.json"
+  },
+  {
+   "id": 21,
+   "world": "harbor",
+   "title": "Harbor Welcome",
+   "objects": 23,
+   "goal": {
+    "type": "remove_count",
+    "required": 23
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "harbour goods: big cardboard boxes and two heavy long crates as decks, a peanut tin stowed under the first one",
+   "file": "res://data/levels/level_21.json"
+  },
+  {
+   "id": 22,
+   "world": "harbor",
+   "title": "Peanut Rollers",
+   "objects": 27,
+   "goal": {
+    "type": "remove_count",
+    "required": 25
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "rolling tins: a heavy long crate rides on peanut tins lying on their side, between two side stacks; loose tins in front",
+   "file": "res://data/levels/level_22.json"
+  },
+  {
+   "id": 23,
+   "world": "harbor",
+   "title": "Split Cargo",
+   "objects": 25,
+   "goal": {
+    "type": "remove_count",
+    "required": 24
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "split tower: two separate cargo stacks side by side with crates as decks, nothing links them; goods in the gap",
+   "file": "res://data/levels/level_23.json"
+  },
+  {
+   "id": 24,
+   "world": "harbor",
+   "title": "Tin Hunt",
+   "objects": 28,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 13,
+    "product_ids": [
+     "peanut_tin"
+    ]
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "tagged goal: peanut tins - sheltered in the niches of the crate rack, caged on the deck above, loose on the quay and on top",
+   "file": "res://data/levels/level_24.json"
+  },
+  {
+   "id": 25,
+   "world": "harbor",
+   "title": "Heavy Lift",
+   "objects": 22,
+   "goal": {
+    "type": "remove_count",
+    "required": 19
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "heavy decks: three long wooden crates as storeys - they do not slide like ice, the goods have to be picked off",
+   "file": "res://data/levels/level_25.json"
+  },
+  {
+   "id": 26,
+   "world": "harbor",
+   "title": "Marmalade Run",
+   "objects": 25,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 14,
+    "product_ids": [
+     "orange_jar",
+     "jam_red"
+    ]
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "tagged goal: orange and strawberry jars - stacked under the gateway, between two heavy crates, on top and in front",
+   "file": "res://data/levels/level_26.json"
+  },
+  {
+   "id": 27,
+   "world": "harbor",
+   "title": "Cold Storage",
+   "objects": 27,
+   "goal": {
+    "type": "break_ice",
+    "required": 12
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "ice goal: ice cubes sheltered in the niches of a crate rack, four more carrying the next heavy deck, ice decks above",
+   "file": "res://data/levels/level_27.json"
+  },
+  {
+   "id": 28,
+   "world": "harbor",
+   "title": "The Gate",
+   "objects": 25,
+   "goal": {
+    "type": "remove_count",
+    "required": 24
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "gateway: two crate legs and a heavy lintel with a tower on top; a little stack hides inside the gate",
+   "file": "res://data/levels/level_28.json"
+  },
+  {
+   "id": 29,
+   "world": "harbor",
+   "title": "Dockside Mix",
+   "objects": 23,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 90,
+    "required": 21
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "percent goal (90 %): a tall slim stack with crate decks next to a low crate pile, like a lighthouse on the quay",
+   "file": "res://data/levels/level_29.json"
+  },
+  {
+   "id": 30,
+   "world": "harbor",
+   "title": "Harbor Master",
+   "objects": 34,
+   "goal": {
+    "type": "remove_count",
+    "required": 33
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 12,
+   "design": "milestone: a two-storey crate rack with goods stowed in its niches, two heavy decks and a tower on top",
+   "file": "res://data/levels/level_30.json"
+  },
+  {
+   "id": 31,
+   "world": "harbor",
+   "title": "Tin Parade",
+   "objects": 30,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 20,
+    "tags": [
+     "metal"
+    ]
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "tagged goal: everything made of metal - cans and tins stowed in the tall rack, on the deck, rolling under the ice",
+   "file": "res://data/levels/level_31.json"
+  },
+  {
+   "id": 32,
+   "world": "harbor",
+   "title": "Three Masts",
+   "objects": 28,
+   "goal": {
+    "type": "remove_count",
+    "required": 27
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 12,
+   "design": "three separate masts of cargo, eight storeys each and nothing between them",
+   "file": "res://data/levels/level_32.json"
+  },
+  {
+   "id": 33,
+   "world": "harbor",
+   "title": "Glass Cargo",
+   "objects": 29,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 13,
+    "tags": [
+     "glass"
+    ]
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "tagged goal: fragile glass - bottles stowed in the tall rack niches, jam caged between small crates, jars on the decks and the quay",
+   "file": "res://data/levels/level_33.json"
+  },
+  {
+   "id": 34,
+   "world": "harbor",
+   "title": "Ice Dock",
+   "objects": 27,
+   "goal": {
+    "type": "break_ice",
+    "required": 13
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "ice goal: a two-level rack with an ice cube in every niche, loose ice on the quay and an ice deck on top",
+   "file": "res://data/levels/level_34.json"
+  },
+  {
+   "id": 35,
+   "world": "harbor",
+   "title": "Cookie Stowaways",
+   "objects": 26,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 14,
+    "tags": [
+     "cookies"
+    ]
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "tagged goal: every pack and box of cookies - most of them stowed two-deep in the niches of a tall crate rack",
+   "file": "res://data/levels/level_35.json"
+  },
+  {
+   "id": 36,
+   "world": "harbor",
+   "title": "Twin Cranes",
+   "objects": 28,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 90,
+    "required": 26
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "percent goal (90 %): twin towers on a shared crate rack, each with its own heavy deck, bridged by ice at the top",
+   "file": "res://data/levels/level_36.json"
+  },
+  {
+   "id": 37,
+   "world": "harbor",
+   "title": "Deep Hold",
+   "objects": 33,
+   "goal": {
+    "type": "remove_count",
+    "required": 26
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 12,
+   "design": "two-deep hold: crate plinth, two double decks of long crates and two-deep tiers of tins, cans and jars",
+   "file": "res://data/levels/level_37.json"
+  },
+  {
+   "id": 38,
+   "world": "harbor",
+   "title": "Carnival Pyramid",
+   "objects": 31,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 25,
+    "product_ids": [
+     "peanut_tin",
+     "orange_jar"
+    ]
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "tagged goal: the fairground classic - a pyramid of tins and jars on a wooden counter, more tins under and around it",
+   "file": "res://data/levels/level_38.json"
+  },
+  {
+   "id": 39,
+   "world": "harbor",
+   "title": "High Tide",
+   "objects": 31,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 90,
+    "required": 28
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 12,
+   "design": "percent goal (90 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a crate rack",
+   "file": "res://data/levels/level_39.json"
+  },
+  {
+   "id": 40,
+   "world": "harbor",
+   "title": "Harbor Finale",
+   "objects": 37,
+   "goal": {
+    "type": "remove_count",
+    "required": 34
+   },
+   "base_shots": 18,
+   "three_star_max_shots": 10,
+   "two_star_max_shots": 14,
+   "design": "world finale: a two-storey crate rack with stowed goods, heavy decks on rolling tins and a split ice deck on top",
+   "file": "res://data/levels/level_40.json"
   }
  ]
 }
