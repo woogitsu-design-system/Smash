@@ -59,6 +59,19 @@ func _initialize() -> void:
 		for m: String in ["aim_at_direction", "get_muzzle_position", "get_muzzle_forward", "fire", "set_skin"]:
 			_check(cannon.has_method(m), "cannon has " + m)
 		_check(cannon.has_signal("fired"), "cannon has signal fired")
+		# triangle budget (owner decision 2026-11-29): the whole cannon, all three emblems included, <= 10 000
+		var tris := 0
+		for mi: Node in cannon.find_children("*", "MeshInstance3D", true, false):
+			var mesh := (mi as MeshInstance3D).mesh
+			for si in mesh.get_surface_count():
+				var arrays := mesh.surface_get_arrays(si)
+				var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+				tris += (idx.size() if idx.size() > 0 else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+		_check(tris > 3000 and tris <= 10000, "cannon triangle budget <= 10000 (got %d)" % tris)
+		var pitch_node := cannon.get_node("Base/Yaw/Pitch") as Node3D
+		var muzzle_node := cannon.get_node("Base/Yaw/Pitch/Barrel/Muzzle") as Node3D
+		_check(pitch_node.position.is_equal_approx(Vector3(0.0, 0.985, 0.0)) and muzzle_node.position.is_equal_approx(Vector3(0.0, 0.0, -0.62)),
+			"launch geometry unchanged (pivot y 0.985, muzzle 0.62): the level proofs depend on it")
 		var worst := 0.0
 		for yaw_deg: float in [-40.0, -15.0, 0.0, 20.0, 45.0]:
 			for pitch_deg: float in [0.0, 15.0, 40.0, 70.0]:
@@ -91,6 +104,21 @@ func _initialize() -> void:
 		var pos_after: Vector3 = cannon.call("get_muzzle_position")
 		_check(count[0] == 1, "fire() emits fired once")
 		_check(pos_before.distance_to(pos_after) < 1e-4, "muzzle pose is independent of the recoil animation")
+		# after the shot the barrel sinks back to the level idle pose (keeps the table uncovered) ...
+		cannon.set("return_to_rest_delay", 0.05)
+		cannon.call("aim_at_direction", target, true)
+		cannon.call("fire")
+		for i in 150:
+			await process_frame
+		_check(absf(float(cannon.call("get_aim_pitch_deg")) - float(cannon.get("rest_pitch_deg"))) < 0.5 and absf(float(cannon.call("get_aim_yaw_deg"))) < 0.5,
+			"barrel returns to the idle pose after a shot (pitch %.2f deg)" % float(cannon.call("get_aim_pitch_deg")))
+		_check(float(cannon.get("rest_pitch_deg")) <= 2.0, "idle barrel is level (rest pitch %.1f deg): a raised idle barrel covers the table rim" % float(cannon.get("rest_pitch_deg")))
+		# ... unless the player aims again first
+		cannon.call("fire")
+		cannon.call("aim_at_direction", target, true)
+		for i in 60:
+			await process_frame
+		_check(absf(float(cannon.call("get_aim_pitch_deg")) - 35.0) < 0.5, "a new aim cancels the return to idle")
 		var skins := {}
 		var base_mesh := cannon.get_node("Base/BaseMesh") as MeshInstance3D
 		for id: String in ["default", "sunset", "mint", "ocean", "festival", "midnight", "harbor", "alpine"]:

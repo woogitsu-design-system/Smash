@@ -148,3 +148,12 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
    pause/duck on `NOTIFICATION_APPLICATION_PAUSED`, fallback to non-positional playback when there is no Camera3D.
 7. Final screenshots at 1080×1920 into `docs/screenshots/cannon/` (game view, close-ups, all skins, VFX frames),
    update `docs/ASSET_LICENSES.md` and this file.
+
+## Session 3 log (2026-11-29: tri budget + table overlap) — newest state wins
+- Step 1 DONE — triangle budget. Before: 13 086 (base 3 180 + yaw 6 680 + barrel 3 032 + studs emblem 194; 13 220 with
+  all three emblems). After: **9 414** (base 2 100 + yaw 4 816 + barrel 2 304 + studs 194; **9 548** with all three
+  emblems). Done in the generator only (`tools/cannon/build_props.py`: `BARREL_SEG` 32->28, `BASE_SEG` 32->24,
+  `DECK_SEG` 48->40, `WHEEL_SEG` 28->20, `CANNON_FILLET` 3->2, rim studs 8->6 sides, trunnion drums 20->16).
+  Bounds, `PIVOT_Y`, `MUZZLE_Z`, `Cannon.tscn`, platform and ball are unchanged. `tests/cannon/test_cannon.gd` now
+  asserts the budget in-engine (all MeshInstance3D of `Cannon.tscn`) and the launch geometry (pivot y 0.985, muzzle 0.62).
+- New dev tool `tools/cannon/inspect_shot.gd`: free-camera render of the real Gameplay scene (usage in the file).
