@@ -194,7 +194,7 @@ for k in (5.5, 6.5, 7.5, 8.5, 10.5):
     seed(int(bxl * 10))
     put(A.flower_box(1.15, 0.28, 0.22, n=30), tl(bxl, 0.63, RZ - 0.2), TRY + 180)
     mark('flower box xl=%.1f' % bxl, tl(bxl, 1.0, RZ - 0.2))
-# one street lamp, standing on the railing line (it replaces the post there): on a phone its whole head stays right of the
+# one street lamp, standing on the railing line (against the post there): on a phone its whole head stays right of the
 # strip a full-width tower can cover (|ndc x| < 0.61 -> 80.5 %), see `SCREEN=1`. The second lamp further down the platform
 # was removed: it stood at 61 % of the width, i.e. always behind the tower.
 for (k, hh) in ((7.0, 4.2),):

@@ -366,7 +366,7 @@ leaf crown is excluded on purpose (it is invisible and has no collider).
 |---|---|---|---|
 | boardwalk | 19 -> 22 (swing, floaters, 2 gulls; `far` lost nothing) | 113 k -> 113.2 k | 1 -> 3 (wheel + 2 gull orbits) |
 | harbor | 16 -> 19 (swing, floaters; props_ns emptied into them) | 112 k -> 112.2 k | 3 (unchanged) |
-| alpine | 15 -> 19 (swing, tunnel, carriages MultiMesh, ...) | 163.3 k -> 166.2 k | 0 -> 1 (train) |
+| alpine | 15 -> 19 (swing, tunnel, carriages MultiMesh; the 4th was not identified) | 163.3 k -> 166.2 k | 0 -> 1 (train) |
 Budget: <= 150 draw calls, <= 200 k triangles (tests). No new textures; new materials per world: `swing`, `flap`, `float` (`.tres`).
 
 ### Motion: screenshots (`docs/screenshots/environment/`)
@@ -384,3 +384,11 @@ python3 tools/environment/contact_sheet.py out.png "label" 0.5 --crop 0,310,130,
   tunnel is a plain red wall with a dark door panel; there is no locomotive. Wheels do not turn, no steam.
 - Hanging baskets (alpine) and bunting keep their leaf/flag sway only. The street lamp and the near alpine lantern are rigid.
 - Motion sheets were rendered on the bare worlds; the real game was rendered as stills only (levels 21, 42, 47, 55).
+- The older Alpine sections above are stale in these points: there is **one** street lamp (at 91 % of a phone's width, not two /
+  82 %), the scene has one script (`train.gd`), 19 draw calls, 166 k triangles, and a tunnel hill at the end of the track. The older
+  stills (`alpine_world*`, `alpine_vs_concept*`, `alpine_game_41/52`, `alpine_preview*`, `alpine_closeup_*`, and the harbor /
+  boardwalk stills) predate the lamp, tunnel, gull and lantern changes.
+- Level scan (read-only): all alpine levels 41-60 use platform radius 1.08 and product centres within |x| <= 0.95, so the table rim
+  is the widest thing on screen in every one of them; 42 / 47 / 55 (phone) and 42 (3:4 tablet) were rendered, the lamp is clear.
+- Long sequences `motion_harbor_drift.png`, `motion_boardwalk_drift.png` (8 frames 10 s apart): no boat runs into the headland,
+  the island, the fishing boat or another boat over a full drift cycle.
