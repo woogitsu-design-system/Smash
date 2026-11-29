@@ -6,7 +6,7 @@ extends SceneTree
 ## <what>:  break:<material>[:<product_id>]   shatter the topmost product of that material
 ##          crack                             first-hit stage of the topmost wooden crate (dent)
 ##          crackbreak                        crack at frame 0, break 24 frames later (the 2-hit crate)
-##          splash:<size 0..1>[:back|right]   VFXPool.spawn_splash on the water next to the deck
+##          splash:<size 0..1>[:<x>]          VFXPool.spawn_splash on the water behind the deck (SS_CAM=close: close camera)
 ##          fx:<material>:<#rrggbb>           bare VFXPool.spawn_break above the tower (no debris pieces)
 ## Prints "VFXPOS <x> <y>" (screen pixels of the effect) for the cropper.
 func _initialize() -> void:
@@ -52,10 +52,18 @@ func _initialize() -> void:
 		"splash":
 			var rect: Rect2 = g.water.deck_rect if g.water != null else Rect2(-9, -7, 12, 15)
 			var wy: float = g.water.water_y if g.water != null else 0.0
-			if what.size() > 2 and what[2] == "back":
-				pos = Vector3(0.6, wy, rect.position.y - 1.2)
-			else:
-				pos = Vector3(rect.end.x + 0.9, wy, -1.0)
+			var sx := float(what[2]) if what.size() > 2 else 2.0
+			pos = Vector3(sx, wy, rect.position.y - 2.0)   # behind the deck: the only water the game camera sees
+			if OS.get_environment("SS_CAM") == "close":     # close camera at the back edge (as water_demo.gd "back")
+				for c in g.get_children():
+					if c is CanvasLayer:
+						(c as CanvasLayer).visible = false
+				cam = Camera3D.new()
+				cam.fov = 50.0
+				root.add_child(cam)
+				cam.look_at_from_position(Vector3(sx + 2.0, 4.2, rect.position.y + 3.4), pos + Vector3(0.0, 0.3, 0.0))
+				cam.make_current()
+				await process_frame
 			g.vfx.call("spawn_splash", pos, float(what[1]))
 		"fx":
 			pos = Vector3(0.0, g.level.tower_top_y + 0.45, 0.0)
