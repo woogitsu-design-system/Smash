@@ -1,7 +1,7 @@
 # Environment agent — status
 
-**Status: Boardwalk (concept 01) and Harbor (concept 02) are built, rendered, contract-tested and show up in the real game.
-Alpine (concept 03) is IN PROGRESS** — see "Alpine world" below and the Alpine log at the bottom for the last finished step.
+**Status: Boardwalk (concept 01), Harbor (concept 02) and Alpine (concept 03) are built, rendered, contract-tested and show up
+in the real game.** Last update: Alpine step 6 "final screenshots, tests, docs" (see the logs at the bottom). Nothing is in progress.
 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
@@ -137,7 +137,7 @@ lane, below y = 1.3) two flower planters on the right, suitcases + a milk churn 
 - Contract camera, `Alpine.tscn` alone: **15 draw calls, 15 objects** (`measure.gd`); scene total **163 k triangles** (props 50 k,
   pines 36 k, foliage 17 k, props_ns 14 k (train, track, kerb), flowers 13 k, clouds 13 k, far 9 k, deck 7 k, shadow-only
   dapple 4 k). 7 distinct materials, no new textures (the shared 512 grain + 256 noise).
-- Test output: 32 checks PASS (`RESULT PASS (0 failed)`), runs in ~6 s.
+- Test output: 40 checks PASS (`RESULT PASS (0 failed)`), 11 visible mesh instances, 159 539 visible triangles (the shadow-only branch is not counted), runs in ~6 s.
 
 ### Alpine layout rules that matter
 - The phone lens is narrow: a wall parallel to the view axis 4 m to the side is outside the frustum until 16 m away. So the
@@ -298,3 +298,9 @@ leaf crown is excluded on purpose (it is invisible and has no collider).
    the camera at z = -8.6), track/railing 6 deg to the view axis on the right, viaduct raised so its arches clear the train roof.
 3. Colour pass (deeper deck, richer wood/red, baked sun shading on the peaks, warm windows), `tests/environment/test_alpine.gd`
    written and passing (lane check caught an oversized lantern glow sprite).
+4. Real game rendered on levels 41 / 44 / 47 / 52 (the gameplay agent's alpine levels exist): oversized lamp halos read as haze ->
+   shrunk; train body less glossy + a little emission so it stays red; sun moved behind the camera so the deck behind the
+   table is sunlit; darker, browner deck with broad sheen streaks; shadow-only branch for the dappled corners; second bench.
+5. Triangle trim (single-sided daisies, lighter clouds / dapple): 183 k -> 163 k. 15 draw calls measured.
+6. Final screenshots (540x960, 540x1170, 768x1024, comparisons, closeups), camera-envelope spot check on two extreme corners
+   (looked fine), full CI run, this document.
