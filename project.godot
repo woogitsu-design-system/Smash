@@ -14,6 +14,7 @@ config/auto_accept_quit=true
 
 [autoload]
 
+CompatTuning="*res://scripts/core/compat_tuning.gd"
 Settings="*res://scripts/autoload/settings.gd"
 Profile="*res://scripts/autoload/profile.gd"
 AudioService="*res://scripts/autoload/audio_service.gd"
