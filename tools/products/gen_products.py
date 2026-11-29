@@ -1805,6 +1805,9 @@ PAINTERS = [_paint_cola, _paint_orange_bottle, _paint_soda_blue, _paint_soda_lim
             lambda: _paint_kraft("cardboard_box_large", True), _paint_milk, _paint_juice, _paint_ice, _paint_wood]
 
 
+import candy  # noqa: E402  (Candy Works products; registers builders in PRODUCTS and appends its painters)
+
+
 def main():
     only = None
     for a in sys.argv[1:]:
