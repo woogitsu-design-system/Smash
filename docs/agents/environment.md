@@ -170,8 +170,8 @@ lane, below y = 1.3) two flower planters on the right, suitcases + a milk churn 
 - On phones the station details are small and partly behind the two canopy posts; the big foreground lantern and the wing's
   wall, bench and door are tablet-only (they are left of the phone frustum). The clock hangs on the house wall, not on a
   bracket as in the concept (the bracket prop exists but is unused).
-- Products that fly over the railing rest on the invisible deck collider above the track bed / inside the train (same
-  compromise as the sea in the other worlds).
+- Products that fly over the railing rest on the invisible deck collider above the track bed / inside the train (alpine
+  only: boardwalk and harbor no longer have a floor over the sea, see "Water contract").
 - The train does not move, the lanterns and baskets do not swing (only their leaves sway), no steam, no people.
 - Pines are simple 4-tier cones; the forest on the hills is ~120 instances + a dark green ground tone, not a closed canopy.
 - Compatibility renderer and 1080x1920 not rendered. Camera envelope (+-0.5 m, +-3 deg) checked on two extreme corners only.

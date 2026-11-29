@@ -292,10 +292,10 @@ that is exactly the visible deck and declares the sea on its root (`water_y = -1
   so float timers must not run on a frozen screen).
 - Also wired here for the lead: the first (crack) stage of a product calls `AudioService.play_crack(material, ...)`
   (wood -> `crack_wood.ogg`, others fall back to an impact); the full break keeps `break_<material>`.
-- Dev render: `tools/gameplay/water_demo.gd` throws N products over the back / right edge of the real scene and saves a
+- Dev render: `tests/gameplay/support/water_demo.gd` throws N products over the back / right edge of the real scene and saves a
   frame sequence, optionally from a close camera at the deck edge (`back` / `side`); usage in the file header.
   Frames: `docs/screenshots/water/`.
-- Test: `tests/gameplay/test_water.gd` (CI, ~10 s, real scene without HUD): floater bobs at the surface and is freed
+- Test: `tests/gameplay/test_water.gd` (CI, 25 s under `run_tests.sh`, 30 checks, real scene without HUD): floater bobs at the surface and is freed
   within 5 s, sinker goes under, product on the deck rests at y = 0, pause keeps a floater alive, debris splashes and the
   pool is restored, the ball floats and is forgotten.
 
@@ -334,7 +334,7 @@ that is exactly the visible deck and declares the sea on its root (`water_y = -1
   test runs in lite mode).
 - `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 40 s for 60 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
   every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
-- `test_water.gd` (CI, ≈ 10 s): see "Water".
+- `test_water.gd` (CI, ≈ 25 s): see "Water".
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then
   `godot --headless --path /tmp/ssbox/gameplay --fixed-fps 60 -s res://tests/gameplay/test_stability.gd`.

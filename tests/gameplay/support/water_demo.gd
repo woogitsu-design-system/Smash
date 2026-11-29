@@ -2,7 +2,7 @@ extends SceneTree
 ## Dev render of the water behaviour (real Gameplay scene, Mobile renderer). After the level is READY it throws
 ## the first N products off the deck (alternating over the back edge and over the right edge - the same thing a
 ## strong shot does, but repeatable) and saves a frame sequence.
-##   SS_LEVEL=10 tools/sandbox.sh water render --fixed-fps 60 --resolution 360x640 -s res://tools/gameplay/water_demo.gd -- \
+##   SS_LEVEL=10 tools/sandbox.sh water render --fixed-fps 60 --resolution 360x640 -s res://tests/gameplay/support/water_demo.gd -- \
 ##       <out_prefix> <f1,f2,...> [count=6] [cam: "game" | "back" | "side"]
 ## cam "back"/"side" add a close camera at the back / right deck edge (the game camera sees the sea from far away).
 func _initialize() -> void:

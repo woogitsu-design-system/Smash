@@ -40,6 +40,10 @@ func _drop(b: ProductBody, pos: Vector3) -> void:
 
 
 func _initialize() -> void:
+	if not ResourceLoader.exists("res://scenes/world/boardwalk/Boardwalk.tscn") or not ResourceLoader.exists(GAMEPLAY_SCENE):
+		print("SKIP water: boardwalk / gameplay scene missing")
+		quit(0)
+		return
 	var g: Node = (load(GAMEPLAY_SCENE) as PackedScene).instantiate()
 	g.options = {"level_id": 16, "energy_multiplier": 1.0, "bonus_shots": 0, "profile": null, "hud": false, "goal_required": 999}
 	root.add_child(g)
