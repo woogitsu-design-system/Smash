@@ -185,3 +185,29 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
 - Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (before the last
   doc-only edits; cannon test re-run after every code change).
 - "Known problems" 1 and 2 in the older text below are superseded by this log.
+
+## Session 4 log (2026-11-29: pivot lowered to 0.735, option A) — newest state wins
+- Lead picked option A of `docs/requests/cannon-to-gameplay.md`: **pitch pivot y 0.985 -> 0.735** (z 3.6 and the
+  0.62 m muzzle unchanged). Gameplay set `data/projectile.json` launch.pivot to [0, 0.735, 3.6] and re-solves the
+  levels in parallel.
+- `tools/cannon/build_props.py`: `PIVOT_Y = 0.735`; new `WHEEL_R`, `DECK_Y = PIVOT_Y - WHEEL_R` (turntable top 0.485)
+  and `BASE_TOP = DECK_Y - 0.095` (0.39). Everything on the turntable (deck, studs, sled, bumper, cheeks, drums, wheels)
+  is now derived from `DECK_Y` / `PIVOT_Y`, so it moved down 0.25 as one piece. The pedestal (`build_cannon_base`) is a
+  re-proportioned short version, not a squashed one: same foot and bolt ring, one collar, a shallow waist
+  (0.178..0.296) and the flare + gear under the turntable; height 0.64 -> 0.39, sole still at y = 0 on the deck.
+  Barrel, emblems, platform, ball, materials and palettes are byte-identical.
+- Regenerated: `assets/cannon/meshes/cannon_base.obj`, `cannon_yaw.obj`, `scenes/cannon/Cannon.tscn` (Pitch y 0.735).
+  Triangles: base 2196 + yaw 4996 + barrel 2304 + emblems 194/90/44 = **9 824** (test counts all three emblems; <= 10 000).
+- `scripts/cannon/toy_cannon.gd` `_pitch_rest` default 0.735; `tests/cannon/test_cannon.gd` asserts pivot y 0.735,
+  muzzle 0.62.
+- `tools/cannon/overlap_sweep.py`: baseline pivot is now 0.735 and the header prints the absolute pivot, so
+  **`overlap_sweep.py` with no arguments = the old `0 -0.25 0`** (identical output, checked). Result: idle barrel top
+  at 79.7-80.1 % (9:16) / 73.8-74.2 % (9:20) vs. table base bottom 78.4 % / 72.7 % = clear by 1.1-1.7 % of the screen;
+  touches the base bottom from 6 deg (boardwalk) / 12 deg (harbor, alpine); at 30 deg 74.4-75.0 % (9:16) = only the
+  base/pedestal front, never the rim (72.0 %) at any pitch up to 50 deg (73.2 %).
+- Renders (real Gameplay scene, game camera, 540x960): `docs/screenshots/cannon/pivot735_level_{01,21,41}_idle.png`,
+  `pivot735_level_{01,21,41}_aim30.png`; pedestal look: `pivot735_side.png`, `pivot735_closeup.png` (free camera).
+  Idle: whole table incl. its base visible in all three worlds. 30 deg: the muzzle overlaps the lower front of the
+  table's base only. On 9:16 the turntable is mostly below the frame (barrel, wheels and the disc's far edge remain).
+- For the lead (not cannon lane): CONTRACTS.md line 51 "muzzle roughly at y = 1.0-1.2" is stale (idle muzzle y 0.735);
+  the workshop (`scripts/ui/workshop_stage.gd`) shows `Cannon.tscn`, now 0.25 m shorter - not re-rendered.

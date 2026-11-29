@@ -1,5 +1,13 @@
 # cannon → gameplay (and lead): the barrel still covers the table's pedestal — needs a launch-geometry or camera change
 
+> **STATUS 2026-11-29 — DONE on the cannon side.** Lead chose **option A, pivot y 0.985 → 0.735** (−0.25, z 3.6 and
+> muzzle 0.62 unchanged). Cannon: `PIVOT_Y = 0.735` in `tools/cannon/build_props.py`, shorter pedestal, meshes +
+> `scenes/cannon/Cannon.tscn` regenerated (9 824 tris), `toy_cannon.gd` + `tests/cannon/test_cannon.gd` updated.
+> Gameplay: `data/projectile.json` launch.pivot = [0, 0.735, 3.6] (set) and the level re-solve (in progress).
+> After-renders: `docs/screenshots/cannon/pivot735_*.png`. Note: `overlap_sweep.py` now has 0.735 as its baseline, so
+> the "−0.25" figures below are what it prints with no arguments. The text below is the original request, kept for
+> the record.
+
 Owner decision 2026-11-29: "cannon ≤10k tris + no table overlap". The triangle part is done (9 728). The overlap is
 only **partly** fixable inside the cannon lane, because it is a property of the camera + the launch geometry:
 
