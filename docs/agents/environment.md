@@ -1,7 +1,8 @@
 # Environment agent — status
 
 **Status: Boardwalk (concept 01), Harbor (concept 02) and Alpine (concept 03) are built, rendered, contract-tested and show up
-in the real game.** Last update: Alpine step 6 "final screenshots, tests, docs" (see the logs at the bottom). Nothing is in progress.
+in the real game.** Last update: "Motion + lamp" (alpine lamp moved, train / boats / lanterns / string lights / gulls animated; see the
+section at the bottom, which supersedes the older "does not move / does not sway / glide only" remarks above). Nothing is in progress.
 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
@@ -329,3 +330,57 @@ leaf crown is excluded on purpose (it is invisible and has no collider).
    pulling out along +X (away from the camera, never towards the lane) into a new tunnel portal in a small pine hill at the end of
    the track (`props_alpine.tunnel_hill`, bucket `tunnel`), 6 s away, 20 s rolling back in. A carriage is hidden once it is entirely
    behind the portal wall. `train.gd.offset_at()` is a pure function (tests sample the loop).
+3. **Sway** (`shaders/world/env_sway.gdshaderinc`, shared by `env_swing.gdshader` and `halo.gdshader`): a hanging thing is tagged with
+   `drop` (metres below its hook) and `phase` (integer part = swing direction in 22.5 deg steps, fraction = tempo / time offset); the
+   vertex shader shears it by <= 0.075 rad (about 4 deg). Meshes carry it in UV (`props.hang`, `props.hang_string`), MultiMesh instances
+   (bulbs, glow sprites) in `INSTANCE_CUSTOM` (`build_world.gd`: multimesh key `custom`), so lantern, bulb and glow move as one.
+   Harbor: the 5 awning lanterns (`fish_stall` now returns them under `'hung'`; they swing along the awning = world X only).
+   Alpine: the far canopy lantern (the near one hangs at x = -2.2, beside the play volume, and stays still). Boardwalk: both strings of
+   lights swing square to their own line, bulbs + halos ride along. New bucket `swing` per world (+1 draw call).
+4. **Boats** (`shaders/world/env_float.gdshader`, bucket `floaters`, `props.afloat`): harbor's 4 sailboats + 2 buoys and boardwalk's
+   sailboat bob, roll (mast tip leans 2 deg) and drift to and fro along their heading (4-8 m, one way in ~40 s; buoys 0.3 m) in the
+   vertex shader: no script, one draw call per world. The harbor fishing boat keeps `bob.gd` and stays moored (stacking rule).
+5. **Gulls** (`shaders/world/env_flap.gdshader`, `props.flap`): wings flap in ~3 s bursts about every 15 s and glide in between; the
+   orbit stays `orbit.gd`. Boardwalk got two gulls too (`Scenery/GullA`, `GullB`).
+6. Tools: `tools/environment/seq_shot.gd` (N frames in one Godot run; `--fixed-fps 10` = 0.1 s of scene/shader time per frame) and
+   `tools/environment/contact_sheet.py` (frames + zoomed crops + difference row). Tests: every `test_<world>.gd` got a "background
+   motion" block (animated nodes exist, use the right shader, stay out of |x| < 2.3, z in [-2.5, 5.5] incl. their travel; the train
+   loop is sampled through `offset_at`).
+
+### Motion: rules that matter
+- **Gameplay / solver**: lite mode never instantiates the environment scene (`gameplay.gd`), so none of this exists in the solver. In
+  the full scene the motion is vertex shaders (`TIME`) and three kinds of `_process` scripts on plain `Node3D`s (train, orbit, bob,
+  wheel); no physics nodes, no colliders, no `_physics_process`. Scripted nodes stop with the tree when the game pauses; shader motion
+  keeps running (cosmetic).
+- **Play volume**: nothing animated comes inside |x| < 2.3, z in [-2.5, 5.5]. The train only moves away from the camera (local +X of
+  `Scenery/Train`). Pre-existing: the harbor lantern at x = -2.2 statically reaches z = -2.45 (5 cm inside that box, outside the
+  contract lane z < -2.2); it swings along X only, so the motion adds nothing towards the lane.
+- **Compatibility renderer**: only `TIME`, sines and `INSTANCE_CUSTOM` in vertex shaders; no instance uniforms, no screen/depth
+  textures. Rendered with `--rendering-driver opengl3 --rendering-method gl_compatibility` for all three worlds: no shader errors,
+  same motion (`motion_compat.png`).
+- New animated mesh under `env_swing`: UV is (drop, phase), so there is **no wood grain** on it (fine for iron / glass / wire).
+- The alpine `deck` collider still covers the track bed: a product that lands on the track is passed through by the train (cosmetic).
+
+### Motion: measurements (540x960, Mobile renderer, lavapipe, contract camera, world scene alone)
+| world | draw calls before -> after | triangles before -> after | scripted nodes |
+|---|---|---|---|
+| boardwalk | 19 -> 22 (swing, floaters, 2 gulls; `far` lost nothing) | 113 k -> 113.2 k | 1 -> 3 (wheel + 2 gull orbits) |
+| harbor | 16 -> 19 (swing, floaters; props_ns emptied into them) | 112 k -> 112.2 k | 3 (unchanged) |
+| alpine | 15 -> 19 (swing, tunnel, carriages MultiMesh, ...) | 163.3 k -> 166.2 k | 0 -> 1 (train) |
+Budget: <= 150 draw calls, <= 200 k triangles (tests). No new textures; new materials per world: `swing`, `flap`, `float` (`.tres`).
+
+### Motion: screenshots (`docs/screenshots/environment/`)
+- `alpine_game_42_before.png` / `alpine_game_42_after.png` (level 42), `alpine_game_47_lamp.png`, `alpine_game_55_lamp.png`.
+- `motion_boardwalk.png`, `motion_harbor.png`, `motion_alpine.png`: 6 frames 0.5 s apart + zoomed crops + difference row.
+- `motion_alpine_train_loop.png`: the 60 s train loop, 8 frames 7.5 s apart. `motion_compat.png`: Compatibility renderer.
+```
+SHOT_WORLD=harbor SHOT_HIDE=Dummies tools/sandbox.sh env render --fixed-fps 10 --resolution 540x960 \
+    -s res://tools/environment/seq_shot.gd -- res://scenes/world/harbor/HarborPreview.tscn /abs/prefix 10 6 5 game 3.6
+python3 tools/environment/contact_sheet.py out.png "label" 0.5 --crop 0,310,130,430@2 --diff /abs/prefix_[0-5].png
+```
+
+### Motion: known gaps
+- Sailboats drift to and fro (they sail backwards half the time; not noticeable at 50-100 m). The carriage end that leads into the
+  tunnel is a plain red wall with a dark door panel; there is no locomotive. Wheels do not turn, no steam.
+- Hanging baskets (alpine) and bunting keep their leaf/flag sway only. The street lamp and the near alpine lantern are rigid.
+- Motion sheets were rendered on the bare worlds; the real game was rendered as stills only (levels 21, 42, 47, 55).
