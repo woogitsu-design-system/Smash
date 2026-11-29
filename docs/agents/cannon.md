@@ -186,6 +186,47 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
   doc-only edits; cannon test re-run after every code change).
 - "Known problems" 1 and 2 in the older text below are superseded by this log.
 
+## Session 5 log (2026-11-29: break / splash VFX review in the real scene) — newest state wins
+- Tool: `tools/cannon/vfx_review.sh <level> <what> <out.png> [frames] [crop]` (+ `vfx_review.gd`, `vfx_sheet.py`): loads
+  the real `Gameplay.tscn`, calls `DestructionService.shatter()` / `dent()` on the topmost product of a material (real
+  debris + VFX + audio path) or `VFXPool.spawn_splash`, renders at 540x960 `--fixed-fps 60` and builds a contact sheet of
+  2x crops (default frames 2,6,12,20,30,45,62). `RENDER=gl` = OpenGL Compatibility, `SS_CAM=close` = close water camera,
+  `SYNC=0` = reuse `/tmp/ssbox/vfx`. `<what>`: `break:<material>[:<product_id>]`, `crack`, `crackbreak`, `splash:<size>[:<x>]`,
+  `fx:<material>:<#tint>`. One sheet takes ~1 min on lavapipe.
+- Sheets: `docs/screenshots/vfx/before_*.png`, `after_*.png` (+ `after_*_full.jpg` = whole phone frame at 0.1 s),
+  `gl_*.png` (Compatibility renderer, taken just before the last two small tweaks: chip shade 0.74 -> 0.8, splash height).
+- Seen before: nothing was too big / long / noisy - the opposite. The debris meshes (products lane) carry the break; the
+  particles were close to invisible: pale glass / ice chips on sky and ice, additive glass flash invisible on a bright
+  background, metal break = nothing readable, plastic bottle = a few chips + two grey blobs, milk carton = brown smoke.
+  All effects are gone by 0.75 s (splash rings 0.9 s).
+- Changed in `scripts/vfx/vfx_pool.gd` (public API unchanged, `Kind` order unchanged):
+  - chip / splinter textures are two-tone (lit facet 1.0, shaded 0.8 / 0.72 in the texture RGB) - toy shards that read on
+    any background; chip base size 0.085 -> 0.1.
+  - glass: additive flash -> small crisp white STAR (0.34), chips near-white (`COL_FROST` + 25 % tint), drops x1.15.
+  - ice: small STAR (0.3) + frosty white chips + white mist (was ice-blue on blue).
+  - metal (cans, tins): warm flash + small STAR (0.32) + paint flakes with more tint.
+  - plastic bottle: chips + 12 drops of the drink (tint) instead of the puff.
+  - cardboard: light paper-dust puff (`COL_PAPER`) instead of brown.
+  - `spawn_impact`: two calls within 90 ms and 0.6 m share one flash + star (ball first contact + crack/dent reported
+    the same hit twice).
+  - NEW `spawn_crack(material, pos, tint)`: small splinters / chips + a little dust, no flash. NOT called by the game yet
+    (`docs/requests/cannon-to-gameplay.md`, bottom); the crack currently shows the impact star + the crate's `Damaged` look.
+  - splash: droplets 0.085 -> 0.095, speed 4.4 -> 5.0 with a flatter size curve (0.65 + 0.6 s), lifetime 0.75 -> 0.9.
+    Close up it reads well. From the game camera a splash right behind the deck was NOT visible in any frame (hidden by
+    deck / fence / scenery) - `after_splash_10.png`; not fixable in the VFX.
+  - STAR pool 3 -> 5 (breaks use it now). Pool = **43 one-shots + 2 trails** (`get_pool_size()` 45), worst case all
+    emitters live = **347 particles** (was 345); the test asserts <= 360.
+- Particles per effect: glass 23 (1 star + 10 chips + 12 drops), ice 16, cardboard 15, plastic 22 (was 15), metal 12
+  (was 11), wood 14, crack 14 (wood), impact <= 7, splash 20 (25 with foam puff for size > 0.3). No new textures (7
+  procedural, 32 px, star 64 px), no shaders, unshaded vertex colour.
+- Compatibility renderer: verified from the log line `OpenGL API 4.5 ... - Compatibility`; star (`no_depth_test`),
+  additive flash, flat ripple rings, chips and drops all render like on Mobile (`gl_*.png`). llvmpipe only, no real GLES3 phone.
+- Not VFX, for other lanes: products above a shattered *sleeping* support hang in the air in the review tool (request
+  file, item 2); the cola bottle label has a round badge with a digit-like glyph (`after_glass_cola.png`) - products lane
+  should check it against the "no logos or text" rule.
+- Tests: `tools/sandbox.sh vfx import && tools/ci/run_tests.sh /tmp/ssbox/vfx` = 12/12 PASS (`test_cannon.gd` now also
+  checks `spawn_splash` / `spawn_crack`, the particle budget and the merged star).
+
 ## Session 4 log (2026-11-29: pivot lowered to 0.735, option A) — newest state wins
 - Lead picked option A of `docs/requests/cannon-to-gameplay.md`: **pitch pivot y 0.985 -> 0.735** (z 3.6 and the
   0.62 m muzzle unchanged). Gameplay set `data/projectile.json` launch.pivot to [0, 0.735, 3.6] and re-solves the
