@@ -19,7 +19,7 @@ original, brand-free snack products standing on a toy table, in a colourful toy-
 | Products | 26 original products (cola bottles, lightning cans, gingham jam jars, chips tubes, cookie packs, cereal, milk, juice, crates, boxes, ice beams/cubes/slabs/pillars…), shared atlas + one shader, damaged variants and debris (`tools/products/build.sh`) |
 | Cannon / table / ball | Articulated toy cannon (8 cosmetic skins), table with per-world skins, ball with 4 variants (normal / heavy / burst / bounce) — `tools/cannon/build_props.py` |
 | Gameplay | State machine, drag-aim with ballistic guide, contact-impulse damage, debris, goal tracking, stars, combo + single growing combo label, slow-mo finish, boosters, pause, Android back button, auto-pause on app pause |
-| Meta / UI | Bootstrap → world map (3 swipeable world pages, 20-node paths) → gameplay; workshop with live 3D cannon (upgrades, boosters, skins); settings; daily reward (7-day); star chests; PL/EN; Baloo 2 (OFL); 38 hand-made SVG icons; app icon |
+| Meta / UI | Bootstrap → world map (3 swipeable world pages, 20-node paths) → gameplay; workshop with live 3D cannon (upgrades, boosters, skins); settings; daily reward (7-day); star chests; PL/EN; Baloo 2 (OFL); 40 hand-made SVG icons; app icon |
 | Save / economy | Versioned atomic JSON save with backup and corrupt-file recovery; GDD economy (base reward, star bonuses, milestones), upgrades, boosters, skins, chests, daily reward |
 | VFX | Pooled CPUParticles3D (flash, star flash, puffs, chips, splinters, tinted drops, rings, sparkles, trail) |
 | Audio | 42 SFX + 4 music loops generated with **ElevenLabs** (prompts in `tools/audio/ELEVENLABS.md`), listening page: https://claude.ai/artifact/JU1tFPccxaQMYiUnGprfj9 |
