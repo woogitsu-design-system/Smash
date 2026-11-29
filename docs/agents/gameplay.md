@@ -61,11 +61,17 @@ Work log (each finished step is appended here):
    in the real `CandyWorks.tscn` after shot 1 — the ammo pill shows the heavy ball granted for shot 2) and
    `map_page4_candy_works_preview.png` (`UI_WORLDS=all UI_SAVE=sixty UI_LEVELS=70 UI_NO3D=1`: page 4 of 5, five dots,
    level 61 current; drawn backdrop borrowed from the boardwalk because Candy Works has no drawn one).
-9. **Final verification** (sandbox `gp`, after the last edit): forced full replay `slow_solutions_replay.gd` →
-   **60 replayed, 0 skipped, 0 stale, 0 failures**; `tools/ci/run_tests.sh /tmp/ssbox/gp` → 13 of 14 suites PASS
-   (unit, cannon, alpine, boardwalk, harbor, flow, level_hashes, stability, water, integration, products, hud, menus);
-   the 14th, `tests/environment/test_candy_works.gd`, is the environment agent's new test for the scene it is still
-   building (`FAIL has Scenery/Foliage` at the time of the run) — not touched. `layout_tool.py build` leaves
+9. Review fixes: (a) **a save that finished level 60 must get level 61 when it ships** — the stored
+   `highest_unlocked_level` is clamped to the last level (60), so `ProgressionService.highest_unlocked()` now treats a
+   completed "highest unlocked" level as unlocking its successor (`apply_win` reads the old value before marking the
+   level completed); new unit test `test_save_that_finished_the_old_last_level_gets_the_new_world`. (b) The rewritten
+   merge path of `merge_solutions.py` was run on a sandbox copy with freshly solved levels 1 and 2: 60 entries, header
+   intact, `solutions.json` byte-identical to the repo's (the solver found the same lines).
+10. **Final verification** (sandbox `gp`, after the last edit): `tools/ci/run_tests.sh /tmp/ssbox/gp` → **all 14 suites
+   PASS** (unit, cannon, alpine, boardwalk, candy_works, harbor, flow, level_hashes, stability, water, integration,
+   products, hud, menus); forced full replay `slow_solutions_replay.gd` → **60 replayed, 0 skipped, 0 stale,
+   0 failures**. (One earlier run had `tests/environment/test_candy_works.gd` red on `has Scenery/Foliage` while the
+   environment agent was still writing its scene; it passed in the runs before and after.) `layout_tool.py build` leaves
    `data/levels/level_*.json` and `data/level_plan.json` byte-identical; `solutions.json` diff = 132 insertions, 0 deletions.
    `check_levels.sh` modes exercised: `status`, `replay` (forced and incremental), `solve` (incremental: "0 of 60
    need a new proof"), `solve 0 9001` (fixture: 3★ in 3 shots). `profile` / `both` were not re-run after the rewrite.
@@ -78,7 +84,18 @@ UI-lane files touched (authorized by the lead for this task): `scripts/ui/map_pa
 `scripts/meta/progression_service.gd`, `data/worlds.json`, `i18n/strings.csv`, `tests/ui/test_hud.gd`,
 `tests/ui/test_menus.gd`, `tests/unit/test_data.gd`, `tests/unit/test_progression.gd`.
 
+New files of this pass (all already in the lead's WIP checkpoint c266053; only this log changed after it): `data/levels/index.json`,
+`tests/gameplay/levels/` (`level_9001.json`, `level_9002.json`, `fixture_recipes.py`),
+`tests/gameplay/support/level_hash.gd`, `tests/gameplay/test_level_hashes.gd`, `tools/gameplay/level_hashes.gd`,
+`docs/screenshots/gameplay/granted_ball_fixture9001_candy_works.png`, `…/map_page4_candy_works_preview.png`.
+
 Gaps / follow-ups of this pass:
+- **Worlds 4–5 are declared but hidden** until their first level exists: today `Profile.get_world_of_level(61)` is `""`
+  and `get_max_level()` is 60. When `level_61.json` lands, `tests/unit/test_progression.gd` (`max_level == 60`,
+  `L61 → ""`) and `tests/ui/test_menus.gd` case A/D expectations about the last page flip and need updating.
+- **The hash guard is live in CI now, before the physics freeze**: another lane that edits a product's physics keys,
+  `data/projectile.json`, the cannon pivot / platform collider or one of the nine hashed scripts turns CI red until
+  `tools/gameplay/check_levels.sh replay` is run (and `solve` + merge for levels that no longer win).
 - M0 items **not** done here (outside the task): determinism experiment on a GitHub runner, lite / real parity
   experiment, generator v0, novelty thresholds, level packs. The physics-freeze note in `DECISIONS.md` waits for the phone test.
 - `test_level_hashes.gd` is strict on purpose. It has only run in this container; the hash contains nothing
@@ -155,7 +172,7 @@ Gaps / follow-ups of this pass:
   `Platform.tscn`; the Godot version; the text of nine gameplay scripts (`product_body`, `projectile`,
   `projectile_factory`, `tower_builder`, `ballistics`, `aim_controller`, `goal_tracker`, `game_flow`, `destruction_service`).
 - **Not covered**: `gameplay.gd` (changes for flow / HUD reasons; a forced replay covers it), `water_service.gd`
-  (not in lite), `level_loader.gd`, the Jolt build beyond the engine version string, the CPU family.
+  (not in lite), `level_loader.gd`, `star_evaluator.gd`, `scripts/core/arena.gd` (lead; table radius / kill height), the Jolt build beyond the engine version string, the CPU family.
 - **This is the physics-freeze guard**: `tests/gameplay/test_level_hashes.gd` runs in CI (≈ 1 s) and fails when any
   campaign level has no solution or a stale hash, naming the levels and the physics parts that moved. Even a comment
   edit in one of the nine scripts trips it — the fix is one command (`check_levels.sh replay`, ≈ 40 s for 60 levels).
