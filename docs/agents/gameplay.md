@@ -1,6 +1,6 @@
 # Gameplay agent — status
 
-**Read the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
+**Read "Harbor colour pass" and the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
 "Breakable-crate + lower-pivot pass": thresholds and solver numbers in this summary are from before it.**
 
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
@@ -13,7 +13,49 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## M0 foundations + level-granted balls (2026-11-29 evening, DONE — newest section)
+## Harbor colour pass (2026-11-29 night, IN PROGRESS — newest section)
+Task (owner-approved, HANDOVER §5 item 5): harbor towers 21–40 read too brown; rebalance toward colourful products,
+keep each level's identity and difficulty slot, no physics change, only existing products.
+
+**Brownness proxy** — new tool `tools/gameplay/brown_share.py`: orthographic front view of the tower (the camera looks
+down −Z), 1 cm cells, every product paints its axis-aligned front silhouette, the piece nearest to the camera wins the
+cell. Families: **brown** = `wood_crate`, `wood_crate_small`, `wood_crate_long`, `shipping_box`, `cardboard_box_large`;
+**ice** = `ice_*`; **colour** = everything else. Brown share = brown cells / painted cells. Target ≤ 25–30 % per level.
+The proxy ignores perspective, top faces and the HUD; the contact sheet is the acceptance test.
+
+Work mode: everything is iterated in a private copy of the tree (`/tmp/hc/work`, sandboxes `hc_*`), and a batch of
+levels lands in the repo only complete (recipes + rebuilt JSON + re-recorded `solutions.json`), so the tree never holds
+a stale level.
+
+Work log (each finished step is appended here):
+1. Baseline (before any edit), `python3 tools/gameplay/brown_share.py`:
+```
+level  brown%  ice%  colour%   pieces brown/ice/colour
+   21   32.1    7.4   60.6     4/1/18  Harbor Welcome
+   22   31.7    6.5   61.8     6/1/20  Peanut Rollers
+   23   49.0    0.0   51.0     8/0/17  Split Cargo
+   24   61.3    5.6   33.1     12/1/15  Tin Hunt
+   25   45.6    0.0   54.4     7/0/15  Heavy Lift
+   26   40.9    7.2   51.9     6/1/18  Marmalade Run
+   27   48.9   34.6   16.6     9/12/6  Cold Storage
+   28   34.9   13.7   51.4     7/2/16  The Gate
+   29   48.4    0.0   51.6     8/0/15  Dockside Mix
+   30   54.0    4.8   41.2     12/1/21  Harbor Master
+   31   46.0   11.0   43.0     10/2/19  Tin Parade
+   32   51.6    0.0   48.4     9/0/17  Cookie Stowaways
+   33   25.6    0.0   74.4     5/0/26  Carnival Pyramid
+   34   57.0   36.8    6.1     12/13/2  Ice Dock
+   35   64.1    5.1   30.8     15/1/13  Glass Cargo
+   36   32.9    4.7   62.3     10/1/22  Deep Hold
+   37   53.0   11.1   35.9     9/3/16  Twin Cranes
+   38   30.8    0.0   69.2     6/0/22  Three Masts
+   39   48.0    9.9   42.1     9/2/20  High Tide
+   40   44.6    5.4   49.9     10/2/25  Harbor Finale
+```
+   Before renders of 21–40 (405x720, frozen sandbox `hc_before`) kept in `/tmp/hc/before`; backups of the old level
+   files, recipes and `solutions.json` in `/tmp/hc/`. Level 33 (25.6 %) is already inside the target and stays as is.
+
+## M0 foundations + level-granted balls (2026-11-29 evening, DONE)
 Task: milestone M0 of `docs/research/levels_1000.md` (no new levels, no physics change) plus the owner-approved
 mechanic "level-granted special balls". Baseline before any edit (sandbox `gp`): CI suite all PASS, replay 60 / 0.
 
