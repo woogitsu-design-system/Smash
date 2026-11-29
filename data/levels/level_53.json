@@ -10,20 +10,20 @@
  },
  "goal": {
   "type": "remove_count",
-  "required": 32
+  "required": 35
  },
- "base_shots": 16,
+ "base_shots": 17,
  "stars": {
   "three_star_max_shots": 9,
-  "two_star_max_shots": 12
+  "two_star_max_shots": 13
  },
  "products": [
   {
    "id": "p01",
-   "product_id": "ice_cube",
+   "product_id": "wood_crate_small",
    "position": [
     -0.62,
-    1.0,
+    0.98,
     0.52
    ],
    "rotation_degrees": [
@@ -50,10 +50,10 @@
   },
   {
    "id": "p03",
-   "product_id": "ice_cube",
+   "product_id": "wood_crate_small",
    "position": [
     0.62,
-    1.0,
+    0.98,
     0.52
    ],
    "rotation_degrees": [
@@ -158,7 +158,7 @@
    "product_id": "apple_can",
    "position": [
     -0.62,
-    1.4345,
+    1.3945,
     0.52
    ],
    "rotation_degrees": [
@@ -188,7 +188,7 @@
    "product_id": "apple_can",
    "position": [
     0.62,
-    1.4345,
+    1.3945,
     0.52
    ],
    "rotation_degrees": [
@@ -293,7 +293,7 @@
    "product_id": "jam_red",
    "position": [
     -0.62,
-    1.839,
+    1.799,
     0.52
    ],
    "rotation_degrees": [
@@ -323,7 +323,7 @@
    "product_id": "jam_red",
    "position": [
     0.62,
-    1.839,
+    1.799,
     0.52
    ],
    "rotation_degrees": [

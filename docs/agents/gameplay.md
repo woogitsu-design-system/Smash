@@ -8,6 +8,14 @@ Gameplay picks the environment, platform skin and music from `data/worlds.json` 
 real `Harbor.tscn`). Levels 41–60 (alpine) are **not** authored. Real output of the last runs is at the bottom and in
 `docs/agents/gameplay_solutions.md`.
 
+## Alpine pass (levels 41–60) — IN PROGRESS (working notes, replaced by the final section when done)
+- Recipes for 41–60 exist in `tools/gameplay/level_recipes.py` (section "ALPINE 41-60"), all 20 pass the stability test.
+- `required` / thresholds are still being calibrated with `removal_profile.gd` (solver settings); the numbers in the
+  level files are placeholders until the solver run is recorded in `docs/agents/gameplay_solutions.md`.
+- Measured so far: single crates riding on ice are cheap (they tumble off with the avalanche); a long crate across the
+  front ("bench") shelters low goods; long crates lying lengthwise ("sleepers") cost 2–3 shots each; goods against a
+  back wall must be shattered / crushed; masts on single crates give the smoothest one-per-shot tail.
+
 ## What changed in the harbor pass (levels 21–40)
 1. **Levels 21–40** (`tools/gameplay/level_recipes.py` → `data/levels/level_21..40.json`, `data/level_plan.json` with
    40 levels / worlds `boardwalk`, `harbor`). New reusable blocks: `LEGS3` + `LINTELS` (wide crate rack with two

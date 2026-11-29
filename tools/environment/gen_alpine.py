@@ -29,6 +29,7 @@ W.bucket('far', 'vcol', shadow=False)
 W.bucket('clouds', 'cloud', shadow=False, cull_margin=40.0)
 W.bucket('glowpools', 'glow_decal', shadow=False)
 K.map['s_noshadow'] = 'props_ns'
+SUN = np.array([0.24, -0.62, -0.75])      # direction the sunlight travels: from behind the camera, a little from the left
 HALOS = []
 FLOWERS = []
 LAMPS = []          # (world pos, radius, strength): warm light baked into the vertex emission of nearby props
@@ -134,15 +135,15 @@ mark('window centre', hl(WIN[0], WIN[1] + WIN[3] / 2, 0)); mark('window sill', h
 for (lx, ch) in ((8.85, 0.3), (2.2, 0.26)):
     ln = H.lantern(0.72, 0.2, ch, glass='#FFAA3A', emit=1.6)
     p = sl(lx, PY, PZ)
-    hsz = 1.0 if p[2] < -3.4 else min(1.0, -1.64 - p[0])      # glow sprites are geometry too: keep them out of the table lane
-    ln['halos'] = [(q, hsz, np.asarray(c) * 1.5) for (q, sz, c) in ln['halos']]
+    hsz = 1.05 if p[2] < -3.9 else min(1.05, -1.64 - p[0])      # glow sprites are geometry too: keep them out of the table lane
+    ln['halos'] = [(q, hsz, np.asarray(c) * 1.25) for (q, sz, c) in ln['halos']]
     put(ln, p, 0.0)
     yl = PY - ch - 0.17 - 0.72 * 0.55
     LAMPS.append((np.array([p[0], yl, p[2]]), 2.4, 0.8))
     mark('lantern xl=%.1f' % lx, (p[0], yl, p[2]))
 # hanging flower baskets (on long chains from the canopy rafters)
 seed(313)
-for (bx, bz, yr, r) in ((8.7, 0.92, 3.36, 0.4), (5.7, 0.95, 3.3, 0.36), (1.9, 0.95, 3.3, 0.36)):
+for (bx, bz, yr, r) in ((8.7, 0.9, 3.38, 0.46), (5.7, 0.95, 3.3, 0.38), (1.9, 0.95, 3.3, 0.38)):
     yh = SD['wall_h'] - bz * SD['slope'] - 0.2
     p = sl(bx, yh, bz)
     put(A.hanging_basket(r, yh - yr), p, rnd(0, 360))
@@ -163,7 +164,9 @@ put(H.flower_barrel(0.36, 0.48, n=0), hl(HD['Wd'] + 0.25, 0, 0.55), 30)
 put({'flowers': A._flower_dome((0, 0.58, 0), 0.36, 0.3, 0.36, 26, (0.07, 0.1))}, hl(HD['Wd'] + 0.25, 0, 0.55), 30)
 put(A.milk_churn(0.7, 0.19), hl(1.0, 0, 0.5), 20)
 put(A.milk_churn(0.62, 0.17), hl(0.55, 0, 0.42), 80)
-put(A.suitcase(0.7, 0.46, 0.24), sl(5.7, 0, 0.45), 100)
+put(A.bench(1.7), sl(5.9, 0, 0.6), SRY)
+put(A.suitcase(0.7, 0.46, 0.24), sl(4.55, 0, 0.42), 100)
+put(A.suitcase(0.5, 0.36, 0.2, '#6E8B4A', '#3F5228'), sl(4.5, 0.47, 0.42), 80)
 
 # ------------------------------------------------------------------ platform edge (right): kerb, railing, flower boxes, lamps
 seed(321)
@@ -206,9 +209,9 @@ for i, xl in enumerate((16.5, 26.9, 37.3, 47.7)):
 
 # ------------------------------------------------------------------ deck: polished planks, clipped to the wedge
 DX0, DX1, DZ0, DZ1 = -8.0, 4.2, -12.5, 8.6
-DECK_COLS = ['#A2541D', '#B06024', '#94481A', '#BC6C2C', '#9A4E1C', '#AA5A22', '#8C4216', '#B66628', '#C47532']
+DECK_COLS = ['#7C4119', '#86491C', '#753C17', '#8D4F1F', '#81461B', '#783F18', '#915221', '#6F3815']
 seed(341)
-dk = P.plank_deck(DX0, DX1, DZ0, DZ1, plank_w=0.245, seg_len=1.7, colors=DECK_COLS, rough=0.3, len_range=(2.2, 4.4))
+dk = P.plank_deck(DX0, DX1, DZ0, DZ1, plank_w=0.245, seg_len=1.7, colors=DECK_COLS, rough=0.44, len_range=(2.2, 4.4))
 
 
 def _left_x(z):
@@ -275,7 +278,7 @@ def ground_col(fc, fn):
     tone = rr.uniform(0, 1, len(fc))
     g0 = col('#539A3A', 0.9); g1 = col('#7CB948', 0.9); gd = col('#2C7340', 0.9)
     c = g0[None, :] * (1 - tone)[:, None] + g1[None, :] * tone[:, None]
-    forest = (np.sin(fc[:, 0] * 0.043 + 1.3) * np.sin(fc[:, 2] * 0.05 + 0.4) + 0.35 * np.sin(fc[:, 0] * 0.11 + fc[:, 2] * 0.09) > 0.22) & (fc[:, 2] < -105)
+    forest = (np.sin(fc[:, 0] * 0.043 + 1.3) * np.sin(fc[:, 2] * 0.05 + 0.4) + 0.35 * np.sin(fc[:, 0] * 0.11 + fc[:, 2] * 0.09) > -0.05) & (fc[:, 2] < -105)
     c = np.where(forest[:, None], gd[None, :] * (0.85 + 0.3 * tone)[:, None], c)
     c[:, :3] *= (0.78 + 0.22 * np.clip(fn[:, 1], 0, 1) ** 3)[:, None]
     c[:, 3] = 0.9
@@ -296,7 +299,7 @@ for (x, z, s, ry) in ((-30.0, -152.0, 1.0, 20), (24.0, -168.0, 1.1, -15), (62.0,
                       (16.0, -131.0, 0.9, -5)):
     W.add('far', A.chalet(), (x, float(ground(x, z)) - 0.3, z), ry, s)
     mark('chalet %d' % x, (x, float(ground(x, z)) + 3.0, z))
-for (x, z, R, h, sd, sn) in ((50.0, -296.0, 88.0, 48.0, 3, 0.6), (-36.0, -302.0, 82.0, 48.0, 5, 0.62), (-122.0, -286.0, 92.0, 44.0, 7, 0.64),
+for (x, z, R, h, sd, sn) in ((50.0, -296.0, 92.0, 56.0, 3, 0.56), (-36.0, -302.0, 86.0, 52.0, 5, 0.6), (-122.0, -286.0, 92.0, 44.0, 7, 0.64),
                              (132.0, -282.0, 96.0, 46.0, 9, 0.62), (6.0, -322.0, 74.0, 39.0, 11, 0.66), (-80.0, -316.0, 72.0, 37.0, 13, 0.66),
                              (92.0, -318.0, 74.0, 41.0, 15, 0.64)):
     W.add('far', A.peak(R, h, sd, snow=sn), (x, 11.0, z))
@@ -305,7 +308,7 @@ for (x, z, R, h, sd, sn) in ((50.0, -296.0, 88.0, 48.0, 3, 0.6), (-36.0, -302.0,
 # ------------------------------------------------------------------ pines (MultiMesh)
 seed(371)
 PINES = []
-PCOL = ['#2E7A46', '#3C8F4E', '#27693F', '#4A9A55', '#34834A']
+PCOL = ['#1F6A3C', '#2A7B45', '#1B5E38', '#34884B', '#246F40']
 
 
 def pine(x, z, h, y=None):
@@ -326,7 +329,7 @@ for i in range(34):                                       # the valley in front 
 for i in range(150):                                      # forests on the hills beyond
     x = rnd(-150, 150); z = rnd(-225, -118)
     k = math.sin(x * 0.043 + 1.3) * math.sin(z * 0.05 + 0.4)
-    if k < 0.05 and rnd() < 0.62:
+    if k < -0.2 and rnd() < 0.6:
         continue
     pine(x, z, rnd(7.0, 11.0))
 for i in range(22):                                       # side slopes framing the view
@@ -334,12 +337,21 @@ for i in range(22):                                       # side slopes framing 
     x = sgn * rnd(22, 70); z = rnd(-60, -8)
     pine(x, z, rnd(6.0, 9.0))
 
+# ------------------------------------------------------------------ invisible branch that dapples the foreground deck (bottom right)
+seed(376)
+W.bucket('dapple', 'wind', shadow=True, shadow_only=True, cull_margin=1.0)
+SUNV = SUN
+for (sx_, sz_, hh, r) in ((1.95, 1.9, 6.0, 0.5), (2.7, 1.1, 6.6, 0.62), (1.55, 2.7, 5.6, 0.45), (3.0, 2.3, 6.2, 0.55), (2.3, 0.2, 7.0, 0.5), (2.45, 2.9, 6.4, 0.4),
+                          (-1.95, 2.2, 6.0, 0.5), (-2.7, 1.3, 6.5, 0.6), (-1.5, 2.9, 5.6, 0.42), (-3.1, 2.5, 6.2, 0.5)):
+    cpos = np.array([sx_, 0.0, sz_]) - SUNV * (hh / -SUNV[1])              # the crown that shadows the deck point (sx_, sz_)
+    W.add('dapple', P.leaf_clump(r, 13, squash=0.6), (float(cpos[0]), hh, float(cpos[2])))
+
 # ------------------------------------------------------------------ clouds (soft, behind and above the peaks)
 seed(381)
 for (x, y, z, w, h) in [(70, 62, -330, 70, 20), (-20, 74, -340, 56, 16), (-96, 58, -320, 60, 16), (10, 104, -330, 50, 13), (118, 92, -318, 54, 14),
                         (-56, 112, -330, 46, 12), (40, 132, -320, 60, 15), (-130, 96, -300, 50, 13), (24, 50, -352, 64, 17),
                         (-70, 46, -348, 52, 14), (96, 44, -340, 46, 12), (150, 60, -300, 44, 12)]:
-    W.add('clouds', P.cloud(w, h, h * 1.1, 7), (x, y, z))
+    W.add('clouds', P.cloud(w, h, h * 1.1, 5), (x, y, z))
 
 # ------------------------------------------------------------------ instances + glow
 K.finish_instances()
@@ -418,17 +430,16 @@ if os.environ.get('SCREEN'):
         a = scr(p); b = scr(p, 0.75)
         print('  %-34s %6.1f %5.1f %6.1f   %4.0f%% %4.0f%%   %4.0f%% %4.0f%%' % (name, p[0], p[1], p[2], a[0] * 100, a[1] * 100, b[0] * 100, b[1] * 100))
 
-SUN = np.array([0.46, -0.6, -0.65])
 W.extra = dict(
-    env=dict(exposure=1.0, white=5.0, sky_contribution=0.32, ambient_energy=0.76, ambient_color='#F4E9DC',
-             fog=True, fog_color='#CFE5F8', fog_density=0.62, fog_begin=55.0, fog_end=620.0, fog_curve=1.0,
-             saturation=1.25, contrast=1.08, brightness=1.0, glow=False),
+    env=dict(exposure=1.0, white=5.0, sky_contribution=0.3, ambient_energy=0.68, ambient_color='#F6E6D2',
+             fog=True, fog_color='#C6DFF8', fog_density=0.5, fog_begin=60.0, fog_end=640.0, fog_curve=1.0,
+             saturation=1.25, contrast=1.1, brightness=1.0, glow=False),
     sky=dict(zenith_color='#1156D6', mid_color='#3690F0', horizon_color='#BFE3FB', ground_color='#7FB7DA',
              sun_color='#FFF4D8', energy=1.0),
     sun=dict(dir=[float(v) for v in SUN], color='#FFF1D6', energy=2.3, shadow_distance=19.0, split=0.42),
     deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
-    deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.42, sheen_color='#FFD9A6', sheen_amount=0.22, sheen_power=3.0,
-                    streak_scale=1.0, streak_amount=0.7),
+    deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.3, sheen_color='#FFD29A', sheen_amount=0.34, sheen_power=2.4,
+                    streak_scale=1.0, streak_amount=0.85),
     glow_decal=dict(shader='glow_decal', intensity=0.55),
     cloud=dict(sun_dir=[float(-v) for v in SUN], lit_color=[1.45, 1.44, 1.42], shade_color=[0.9, 0.98, 1.12], haze_color='#C9E4F9'),
     preview=dict(table_a='#F5C63C', table_b='#D83A2E'),

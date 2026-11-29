@@ -11,8 +11,8 @@ from meshkit import *
 import props as P
 import props_harbor as H
 
-WOOD = '#B26E30'          # honey timber
-WOOD_L = '#D2954E'
+WOOD = '#A9631F'          # honey timber
+WOOD_L = '#CF8E45'
 WOOD_D = '#8E5428'
 WOOD_DD = '#5F3619'
 RED = '#B8271F'
@@ -33,7 +33,8 @@ def _unit(a):
 # ------------------------------------------------------------------ flowers (MultiMesh instances)
 def daisy_mesh(petals=5):
     """five rounded petals in the XZ plane facing +Y (radius 1), slightly cupped, + a raised centre. White vertex
-    colour: the MultiMesh instance colour tints it (the centre stays yellowish)."""
+    colour: the MultiMesh instance colour tints it (the centre stays yellowish). Single sided (26 triangles): the
+    instances always face outward from their bush."""
     pts = []
     for i in range(petals):
         a = i * 2 * math.pi / petals
@@ -45,7 +46,6 @@ def daisy_mesh(petals=5):
     m.paint('#FFFFFF', 0.55)
     rad = np.linalg.norm(m.v[:, [0, 2]], axis=1)
     m.c[:, :3] *= (0.8 + 0.2 * np.clip(rad, 0, 1))[:, None]
-    m = m.double_sided(0.72)
     k = 6
     cp = [[0.3 * math.cos(i * 2 * math.pi / k), 0.14, 0.3 * math.sin(i * 2 * math.pi / k)] for i in range(k)]
     c = poly(np.array(cp), (0, 1, 0))
@@ -289,7 +289,7 @@ def station(L=8.4, D=3.4, base_h=1.25, wall_h=5.2, eave_y=4.15, canopy=2.4, post
     S.append(rbox(L + 0.12, 0.09, 0.44, 0.02).paint(col('#D4CCBD', 0.8)).move(L / 2, base_h, -0.12))
     # ---- timber wall above the stone
     y0 = base_h + 0.09
-    wall = planks(L, wall_h - y0, ['#BE7C3C', '#B37034', '#C98A48', '#B9763A'], horizontal=True, plank=0.25, t=0.08, rough=0.62, grain=0.8)
+    wall = planks(L, wall_h - y0, ['#B8702F', '#AD652A', '#C27C3A', '#B36B2E'], horizontal=True, plank=0.25, t=0.08, rough=0.62, grain=0.8)
     wall.grad_y(0.92, 0.7, win_sill + 1.4, wall_h)        # darker up under the roof
     S.append(wall.move(L / 2, y0, -0.05))
     fx = sorted(set([0.1, L - 0.1] + [x for wx in windows for x in (wx - 1.42, wx + 1.42)] + [x for dx in doors for x in (dx - 0.86, dx + 0.86)]))
@@ -426,7 +426,7 @@ def station_house(Wd=5.5, D=5.2, base_h=1.25, eave_y=4.9, apex_y=7.75, over_x=0.
     S.append(rbox(0.44, 0.09, D + 0.1, 0.02).paint(col('#D4CCBD', 0.8)).move(Wd - 0.12, base_h, -D / 2))
     # timber walls
     y0 = base_h + 0.09
-    cols_ = ['#BE7C3C', '#B37034', '#C98A48', '#B9763A']
+    cols_ = ['#B8702F', '#AD652A', '#C27C3A', '#B36B2E']
     wall = planks(Wd, eave_y - y0, cols_, horizontal=True, plank=0.25, t=0.08, rough=0.62, grain=0.8)
     S.append(wall.move(cx, y0, -0.05))
     side = planks(D, eave_y - y0, cols_, horizontal=True, plank=0.25, t=0.08, rough=0.62, grain=0.8).ry(90)
@@ -615,7 +615,7 @@ def street_lamp(h=4.0, c=IRON, glass='#FFAE3C', emit=1.5):
     parts.append(lathe([(0.25, yc - 0.01), (0.255, yc + 0.02), (0.13, yc + 0.13), (0.07, yc + 0.17), (0.07, yc + 0.21), (0.03, yc + 0.25), (0.0, yc + 0.26)], 6, c=fc).flat())
     parts.append(sphere(0.04, 8, 5, c=fc).move(0, yc + 0.29, 0))
     parts.append(lathe([(0.012, yc + 0.31), (0.0, yc + 0.4)], 5, c=fc))
-    return {'s': Mesh.merge(parts), 'halos': [((0, y0 + 0.09 + gh * 0.45, 0), 0.75, mixc(glass, '#FF9A2E', 0.3) * 1.5)],
+    return {'s': Mesh.merge(parts), 'halos': [((0, y0 + 0.09 + gh * 0.45, 0), 0.6, mixc(glass, '#FF9A2E', 0.3) * 0.9)],
             'decals': [(0, 0, 0.9, 0.9, 0, 0.6)], 'dims': dict(lamp_y=y0 + 0.09 + gh * 0.45)}
 
 
@@ -666,13 +666,14 @@ def track(L, gauge=1.44, sleeper_step=0.64, y_rail=0.0, sleepers_to=None, ballas
     return Mesh.merge(parts)
 
 
-def carriage(L=8.6, W=2.5, body='#C0261E', band=CREAM, roof_c='#5C5552', n_win=7, emit=0.85, lit_side=1):
+def carriage(L=8.6, W=2.5, body='#B5221B', band=CREAM, roof_c='#5C5552', n_win=7, emit=0.85, lit_side=1):
     """passenger carriage: length along X (centred), rail top at y = 0, sides at z = +-W/2.
     lit_side: +1 / -1 = which side gets the detailed lit windows (the other side gets plain dark panes)."""
     parts = []
     y0, y1 = 0.62, 2.62
-    b = rbox(L, y1 - y0, W, 0.09).paint(col(body, 0.3)).move(0, y0, 0)
-    b.shade(lambda v: 0.84 + 0.16 * np.clip((v[:, 1] - y0) / (y1 - y0) * 1.6, 0, 1))
+    b = rbox(L, y1 - y0, W, 0.09).paint(col(body, 0.52)).move(0, y0, 0)
+    b.shade(lambda v: 0.86 + 0.14 * np.clip((v[:, 1] - y0) / (y1 - y0) * 1.6, 0, 1))
+    b.emit(0.16)                                         # keeps the red vivid when the side is only grazed by the sun
     parts.append(b)
     parts.append(rbox(L + 0.012, 0.3, W + 0.012, 0.03).paint(col(mixc(body, '#000000', 0.28), 0.4)).move(0, y0 - 0.04, 0))     # dark skirt
     for yy, hh, cc in ((y0 + 0.74, 0.07, band), (y1 - 0.2, 0.05, '#E8B84A')):
@@ -700,7 +701,7 @@ def carriage(L=8.6, W=2.5, body='#C0261E', band=CREAM, roof_c='#5C5552', n_win=7
                 parts.append(rbox(ww, wh, 0.02, 0.0).paint(col('#2B3A4A', 0.2)).move(x, wy0, zz + sz * 0.008))
         for sx in (-1, 1):                                # doors near both ends
             x = sx * (L / 2 - 0.62)
-            parts.append(rbox(0.62, y1 - y0 - 0.36, 0.02, 0.0).paint(col(mixc(body, '#000000', 0.16), 0.3)).move(x, y0 + 0.1, zz))
+            parts.append(rbox(0.62, y1 - y0 - 0.36, 0.02, 0.0).paint(col(mixc(body, '#000000', 0.16), 0.5)).emit(0.12).move(x, y0 + 0.1, zz))
             dw = rbox(0.34, 0.5, 0.02, 0.0).move(x, wy0 + 0.2, zz + sz * 0.008)
             if sz == lit_side:
                 dw.paint(col('#FFD98E', 0.2)).emit(emit * 0.9)
@@ -791,7 +792,7 @@ def viaduct(n=12, span=9.4, pier_w=2.0, y_top=16.0, y_spring=9.0, depth=4.2, c='
     return m.fix_winding()
 
 
-def peak(R=70.0, h=60.0, seed_=1, snow=0.5, na=34, nr=11, sharp=1.25, rock=('#5D6E8C', '#8794AB'), base=('#3F7F50', '#6FA85A'),
+def peak(R=70.0, h=60.0, seed_=1, snow=0.5, na=34, nr=11, sharp=1.25, rock=('#4C6490', '#6F84A8'), base=('#3F7F50', '#6FA85A'),
          light=(-0.82, 0.5, 0.28)):
     """faceted alpine peak: radial ridges, a shoulder, snow cap with a ragged snowline, blue-grey rock, green foot.
     The sun shading is baked into the colours as well (crisp lit / blue shadow facets). Base y = 0."""
@@ -832,7 +833,7 @@ def peak(R=70.0, h=60.0, seed_=1, snow=0.5, na=34, nr=11, sharp=1.25, rock=('#5D
     # baked light: sunlit facets stay bright, the others fall to a blue shadow tone
     ndl = np.clip(fn @ _unit(light) * 1.25 + 0.12, 0, 1)
     lit = (0.5 + 0.5 * ndl)[:, None]
-    shadow = np.where(snowy[:, None], col('#86A5DC')[None, :3], fcol[:, :3] * np.array([0.55, 0.64, 0.86]))
+    shadow = np.where(snowy[:, None], col('#7C9FE0')[None, :3], fcol[:, :3] * np.array([0.5, 0.6, 0.86]))
     fcol[:, :3] = shadow * (1 - ndl)[:, None] + fcol[:, :3] * lit * ndl[:, None] / np.maximum(lit, 1e-6) * lit
     m.c[:] = np.repeat(np.clip(fcol, 0, 1), 3, axis=0)
     return m.fix_winding()

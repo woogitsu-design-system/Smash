@@ -3,14 +3,14 @@
  "id": 41,
  "world": "alpine",
  "title": "Alpine Welcome",
- "design": "alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table",
+ "design": "alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table; clear everything",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 19
+  "required": 22
  },
  "base_shots": 14,
  "stars": {

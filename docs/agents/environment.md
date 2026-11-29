@@ -91,6 +91,92 @@ lighthouse, a hazy hill ring, two circling gulls (`orbit.gd`), 10 mesh clouds.
 - `shot_cam.gd` quirk: a camera created at runtime in a bare world scene renders with a wrong aspect under Xvfb — always
   shoot the *Preview* scene (`SHOT_HIDE=Dummies` hides the dummies).
 
+## Alpine world (concept 03) — what exists
+- `scenes/world/alpine/Alpine.tscn` — generated. Root `Node3D` `Alpine` with `WorldEnvironment` (same procedural sky / filmic
+  tonemap setup, deep blue zenith, crisp sun, light blue haze from 60 m, saturation 1.25), `Sun` (the only light, 2-split
+  shadows, 19 m, elevation ~38 deg from behind the camera and a little from the left), `Deck` (`StaticBody3D`, box 60 x 2 x 60,
+  top y = 0, layer 1 — the only physics body) and `Scenery/*` (12 mesh instances + 3 MultiMeshes). No camera/platform/cannon,
+  no scripts.
+- `scenes/world/alpine/AlpinePreview.tscn` — Alpine + contract camera + dummy table (yellow/red) / tower / cannon.
+- `tools/environment/gen_alpine.py` — **the layout** (edit positions here, never in the `.tscn`). Prints `lane check: OK`
+  (same triangle test as the Godot test, plus flower instances and glow sprites). `SCREEN=1 python3 tools/environment/gen_alpine.py`
+  prints where every key prop lands on a 9:16 phone and a 3:4 tablet for the gameplay rig (% from the left / top) — the
+  whole layout was found with that table before the first render, use it for any change.
+- `tools/environment/props_alpine.py` — alpine props, usable from other worlds: `station` (long wing with a canopy on posts:
+  rafters with carved tails, red fascia + scalloped trim, purlin, arched braces, tie beams), `station_house` (gable front, stone
+  base, timber walls, red panels, bargeboard with scallops, open carved truss, purlin ends on brackets, finial), `window` (lit,
+  lattice, shutters), `door`, `stone_wall` / `stone_block`, `planks`, `arc_brace`, `bench`, `station_clock` (ticks + hands, no
+  numerals), `scroll_bracket`, `street_lamp`, `hanging_basket`, `flower_box`, `daisy_mesh` + `flower_xf` (flowers are MultiMesh
+  instances), `suitcase`, `milk_churn`, `track`, `carriage`, `viaduct`, `peak` (faceted, baked sun shading), `chalet`,
+  `pine_mesh` (MultiMesh source), `terrain`. Props may return `'halos'` and `'flowers'`; `gen_alpine.put()` collects them.
+- `shaders/world/deck_gloss.gdshader` — polished plank deck (env_vcol conventions + grain-modulated roughness + a warm
+  view-dependent sheen broken into broad streaks; no screen/depth textures). `shaders/world/glow_decal.gdshader` — additive
+  pools of lamp light on the deck.
+- `tools/environment/build_world.gd` got a generic branch: `W.extra[<material name>] = dict(shader='<file in shaders/world>',
+  use_grain=True, <uniforms>)` creates `assets/environment/<world>/materials/<name>.tres` (used for `deck_gloss`, `glow_decal`).
+- `tests/environment/test_alpine.gd` — same contract checks as `test_harbor.gd` + alpine content (MultiMesh pines / flowers,
+  deck shader, <= 10 shared materials, textures <= 1024, Preview camera, `data/worlds.json -> environment_scene`).
+- `tools/environment/shot_cam.gd`: `SHOT_WORLD=alpine` selects that world's rig tweak for the `game` camera.
+
+Content (priority order of the brief): polished warm plank deck (planks along X, glossy sheen band in the mid distance, dappled
+leaf shadows at the bottom corners from an invisible shadow-only branch); **left** the L-shaped station: a long wing whose
+canopy runs along the platform (posts on stone plinths, arched braces, carved pendants, rafters, red fascia with a cream
+scalloped trim) and, at its far end, the gable-fronted station house facing the camera (stone base with quoins, honey timber,
+red panels, red bargeboard descending to the right exactly like the concept's roof edge, open carved truss); under the canopy
+two warm lit lattice windows with red shutters and flower boxes, a hanging lantern (glow sprite + light baked into the vertex
+emission of the wall around it), three hanging baskets of pink flowers, the round station clock, two benches, milk churns,
+suitcases, a flower barrel; **right** the platform edge runs 6 deg to the view axis: stone kerb, wooden railing with five
+flower boxes (pink / red / white daisies), two ornate street lamps with warm glass, the red train (four carriages, cream
+window frames, lit windows, gold lines, grey roofs) on a ballasted track with sleepers; **foreground** (beside the cannon
+lane, below y = 1.3) two flower planters on the right, suitcases + a milk churn + a flower barrel on the left;
+**background** faceted meadows and hills, the stone arch viaduct (16 arches) across the valley, six chalets with lit windows,
+201 pines (one MultiMesh: near the station, in the valley, forests on the hills), seven snowy peaks with blue shadow facets,
+12 mesh clouds.
+
+### Alpine measurements (540x960, Mobile renderer, lavapipe)
+- Contract camera, `Alpine.tscn` alone: **15 draw calls, 15 objects** (`measure.gd`); scene total **163 k triangles** (props 50 k,
+  pines 36 k, foliage 17 k, props_ns 14 k (train, track, kerb), flowers 13 k, clouds 13 k, far 9 k, deck 7 k, shadow-only
+  dapple 4 k). 7 distinct materials, no new textures (the shared 512 grain + 256 noise).
+- Test output: 32 checks PASS (`RESULT PASS (0 failed)`), runs in ~6 s.
+
+### Alpine layout rules that matter
+- The phone lens is narrow: a wall parallel to the view axis 4 m to the side is outside the frustum until 16 m away. So the
+  station is L-shaped: the house front (z = -8.6) faces the camera and carries everything that must read on a phone (window,
+  flower box, bench, basket, lantern, clock all sit between 5 % and 25 % of the screen width, see the `SCREEN=1` table), the
+  wing only contributes its canopy posts (5 % and 16 %) and the eave line that runs from the top-left corner to (24 %, 22 %).
+- The house roof's right eave ends at (37 %, 15 %): that is the concept's red roof edge. Do not move the house right of
+  x = -1.5 or the roof covers the tower.
+- Everything long near the lane must be split: the lane test uses triangle bounding boxes (railing = pieces of two spans,
+  the wing's long beams are legal only because their whole bounding box stays left of x = -1.6). Glow sprites count too:
+  the near lantern's halo is clamped so it stays out of the table lane.
+- Right strip, top to bottom on a phone: sky + clouds, peak, forest hills + chalets (20-24 %), viaduct (23-31 %, raised until
+  its arches cleared the train roof), train (30-48 %), railing + flower boxes (45-57 %); the street lamp crosses all of it at
+  82 %. The train runs away 6 deg to the view axis and passes behind the tower.
+- Sun: travel direction (0.24, -0.62, -0.75). More from the left puts the whole deck behind the table into the station's
+  shadow; more frontal leaves the train side unlit (it already carries a little emission to stay red).
+- Camera far plane in the game is 400 m: peaks sit at z = -280..-322, clouds no further than z = -352.
+
+### Alpine screenshots (`docs/screenshots/environment/`)
+- `alpine_game_41.png`, `alpine_game_52.png` — the real `Gameplay.tscn` on alpine levels (540x960).
+- `alpine_game_41_tall_540x1170.png`, `alpine_game_41_tablet_768x1024.png` — same on 19.5:9 and 3:4.
+- `alpine_vs_concept.png` (concept | tablet game), `alpine_vs_concept_phone.png` (concept centre crop | phone game).
+- `alpine_preview.png`, `alpine_preview_tall_540x1170.png`, `alpine_preview_tablet_768x1024.png` — contract camera + dummies.
+- `alpine_world.png`, `alpine_world_tablet_768x1024.png` — the bare world from the gameplay rig's camera;
+  `alpine_closeup_{station,canopy,train,valley}.png`.
+
+### Alpine known gaps
+- The deck is satin, not mirror-glossy: no real reflections of the table / lamps (no SSR on Mobile); the sheen is a fresnel
+  term with streaks. Shadowed planks far away go slightly lilac (sky ambient).
+- On phones the station details are small and partly behind the two canopy posts; the big foreground lantern and the wing's
+  wall, bench and door are tablet-only (they are left of the phone frustum). The clock hangs on the house wall, not on a
+  bracket as in the concept (the bracket prop exists but is unused).
+- Products that fly over the railing rest on the invisible deck collider above the track bed / inside the train (same
+  compromise as the sea in the other worlds).
+- The train does not move, the lanterns and baskets do not swing (only their leaves sway), no steam, no people.
+- Pines are simple 4-tier cones; the forest on the hills is ~120 instances + a dark green ground tone, not a closed canopy.
+- Compatibility renderer and 1080x1920 not rendered. Camera envelope (+-0.5 m, +-3 deg) checked on two extreme corners only.
+- The menu's alpine page loads the scene through `data/worlds.json`; I did not render the menu itself.
+
 ## How to rebuild / check
 ```
 tools/environment/build.sh boardwalk     # gen_textures + gen_boardwalk + Godot builder (render mode) + copy back (~15 s)
@@ -99,6 +185,15 @@ tools/sandbox.sh environment shot res://scenes/world/boardwalk/BoardwalkPreview.
 tools/sandbox.sh environment run -s res://tests/environment/test_boardwalk.gd
 tools/sandbox.sh environment render --resolution 540x960 --quit-after 400 -s res://tools/environment/measure.gd -- \
     res://scenes/world/boardwalk/Boardwalk.tscn
+```
+Alpine:
+```
+tools/environment/build.sh alpine        # AO=0 tools/environment/build.sh alpine  for quick layout iterations
+SCREEN=1 python3 tools/environment/gen_alpine.py      # where the props land on a phone / tablet (no Godot needed)
+tools/sandbox.sh environment run -s res://tests/environment/test_alpine.gd
+SS_BOX=environment FRAMES=30 tools/gameplay/render_level.sh 41 /abs/out.png 540x960
+SHOT_WORLD=alpine SHOT_HIDE=Dummies tools/sandbox.sh environment render --resolution 540x960 -s res://tools/environment/shot_cam.gd -- \
+    res://scenes/world/alpine/AlpinePreview.tscn /abs/world.png 6 game 3.6 /abs/closeup.png -0.4 2.3 -2.6 -3.3 2.5 -8.6 52
 ```
 Harbor:
 ```
@@ -161,13 +256,11 @@ leaf crown is excluded on purpose (it is invisible and has no collider).
 - Concept details still missing: second (yellow/teal) stall, more clouds near the horizon, sea sparkle tuning, hills are
   barely visible, no seagulls; the stall's left half is off-screen on phones by design.
 - Textures are uncompressed `ImageTexture` `.res` (grain 512 L8, noise 256 RGB) rather than VRAM-compressed imports.
-- Alpine world: not started.
+- Alpine world: done, see its own section.
 
 **Harbor (concept 02)** — done, see the Harbor sections above.
 
-**Alpine (concept 03)** — new `gen_alpine.py`. New props needed: station building with carved beams and a stone
-wall, hanging flower baskets, wall clock (no numerals), bench, red train on rails, stone viaduct, snowy peaks,
-meadows. Reuse `pine`, `lamp_post`, `railing` + `flower_planter`, `plank_deck`, `cloud`. No ocean bucket.
+**Alpine (concept 03)** — done, see the Alpine sections above.
 
 **Each world also needs** its own Preview scene, test, screenshots and a section in this file. Alpine can reuse from
 `props_harbor.py`: `lantern` (street lamps / station lamps), `ivy`, `flower_barrel`, `house`, `rope_fence`, `light_crate`.

@@ -609,7 +609,7 @@ COOKIES3 = "cookie_box@-0.45 cookie_box@0 cookie_box@0.45"
 BENCH = "wood_crate_long@0,0.78"
 SLEEPERS = "wood_crate_long@-0.5/90 wood_crate_long@0.5/90"
 
-level(41, "alpine", "Alpine Welcome", count(19), 14, (7, 10), [
+level(41, "alpine", "Alpine Welcome", count(22), 14, (7, 10), [
     "juice_carton@-0.4,0.82 juice_carton@0.4,0.82",
 ] + rows(0.2, [
     "wood_crate@-0.55 jam_red@0 wood_crate@0.55",
@@ -621,7 +621,7 @@ level(41, "alpine", "Alpine Welcome", count(19), 14, (7, 10), [
     "ice_beam",
     "wood_crate@0 jam_red@-0.5 jam_orange@0.5",
     "juice_carton@-0.15 juice_carton@0.15",
-]), design="alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table")
+]), design="alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table; clear everything")
 
 level(42, "alpine", "Station Bench", count(23), 14, (7, 10), [
     BENCH + " cola_glass@-0.32,0.38 cola_glass@0.32,0.38",
@@ -636,22 +636,22 @@ level(42, "alpine", "Station Bench", count(23), 14, (7, 10), [
     "jam_red@-0.3 jam_orange@0.3",
 ]), design="the station bench: a long crate across the front shelters everything low behind it; bottle necks can be shot over it")
 
-level(43, "alpine", "Juice Stop", tagged(10, product_ids=["juice_carton"]), 14, (7, 10), [
-    "wood_crate_long@0,0.3 juice_carton@-0.36,-0.1 juice_carton@0,-0.1 juice_carton@0.36,-0.1",
-    "juice_carton@-0.36,0.3 apple_can@0,0.3 juice_carton@0.36,0.3",
-] + rows(-0.55, [
-    TALL5,
+level(43, "alpine", "Station Kiosk", count(25), 14, (7, 10), [
+    "wood_crate_long@0,0.3 juice_carton@-0.36,-0.1 jam_red@0,-0.1 juice_carton@0.36,-0.1 wood_crate_small@-0.86,0.2 wood_crate_small@0.86,0.2",
+    "soda_blue@-0.36,0.3 jam_orange@0,0.3 apple_can@0.36,0.3 apple_can@-0.86,0.2 soda_blue@0.86,0.2",
+] + rows(-0.6, [
+    "wood_crate@-0.55 jam_red@0 wood_crate@0.55",
+    SLAB_DECK,
+    CANS5,
     "ice_beam",
-    "juice_carton@-0.6 apple_can@-0.3 juice_carton@0 apple_can@0.3 juice_carton@0.6",
+    CARTONS4,
     "ice_beam",
-    "juice_carton@-0.5 jam_orange@0 juice_carton@0.5",
-    "ice_beam",
-    "apple_can@-0.3 juice_carton@0 apple_can@0.3",
-]), design="tagged goal: orange juice cartons - on the kiosk counter, safe behind it, and up on the ice shelves at the back")
+    COOKIES3,
+]), design="the kiosk: a long counter in the middle of the table with goods on and behind it, luggage crates at both ends and ice shelves on two crates at the back")
 
-level(44, "alpine", "Icicle Works", ice(12), 13, (6, 9), [
-    "wood_crate@-0.42/90 wood_crate@0.42/90 wood_crate@0,-0.47 ice_cube@0,0.05 ice_pillar@-0.9 ice_pillar@0.9 "
-    "ice_cube@-0.35,0.66 ice_cube@0.35,0.66",
+level(44, "alpine", "Icicle Works", ice(14), 13, (6, 9), [
+    "wood_crate@-0.42/90 wood_crate@0.42/90 wood_crate@0,-0.47 ice_cube@0,0.05 ice_cube@0,0.47 ice_pillar@-0.9 ice_pillar@0.9 "
+    "ice_cube@-0.62,0.5 ice_cube@0.62,0.5",
     "ice_beam=",
     TALL4,
     "ice_beam",
@@ -660,10 +660,10 @@ level(44, "alpine", "Icicle Works", ice(12), 13, (6, 9), [
     "ice_cube@-0.5 jam_red@0 ice_cube@0.5",
     "ice_slab@0",
     "jam_orange@-0.2 jam_red@0.2",
-], design="ice goal: break the ice - pillars, decks and cubes, and one cube walled in by three crates that has to be crushed")
+], design="ice goal: break the ice - pillars, decks and cubes on the tower, and cubes walled in by three crates that have to be crushed")
 
-level(45, "alpine", "Railway Sleepers", count(26), 15, (8, 11), [
-    SLEEPERS + " jam_red@0,0.3 jam_orange@0,-0.3 apple_can@0,0.74",
+level(45, "alpine", "Railway Sleepers", count(27), 14, (7, 10), [
+    SLEEPERS + " wood_crate@0,-0.74 jam_red@0,0.36 jam_orange@0,0 jam_red@0,-0.36 apple_can@0,0.8",
     "ice_slab@-0.4,0.22 ice_slab@0.4,0.22 ice_slab@-0.4,-0.38 ice_slab@0.4,-0.38",
     zs(CANS5, 0.22) + " " + zs("apple_can@-0.5 soda_blue@0 apple_can@0.5", -0.38),
     "ice_beam@0,0.22 ice_beam@0,-0.38",
@@ -671,8 +671,7 @@ level(45, "alpine", "Railway Sleepers", count(26), 15, (8, 11), [
     zs("wood_crate@0 jam_red@-0.5 jam_orange@0.5", -0.08),
     zs("ice_slab@0", -0.08),
     zs("cola_glass@-0.2 cola_glass@0.2", -0.08),
-], design="railway sleepers: two long crates lying lengthwise carry a two-row ice tower; jars hide in the channel between them")
-
+], design="railway sleepers: two long crates lying lengthwise carry a two-row ice tower; three jars stand in the channel between them, a crate closes it at the back")
 
 def _summit(x, flip):
     a, b = round(x - 0.15, 2), round(x + 0.15, 2)
@@ -695,11 +694,11 @@ _twin = [_a[i] + " " + _b[i] for i in range(len(_a))]
 _twin[0] += " ice_cube@0"
 _twin[2] += " cookie_box@0"
 _twin[4] += " jam_red@0"
-level(46, "alpine", "Two Summits", percent(90), 15, (8, 11), _twin,
+level(46, "alpine", "Two Summits", percent(90), 16, (8, 12), _twin,
       design="percent goal (90 %): two separate ice summits, each on a two-deep pair of crates, and a little stack between them")
 
-level(47, "alpine", "Red Signal", tagged(12, tags=["red"]), 14, (7, 10), [
-    BENCH + " cola_glass@-0.36,0.37 jam_red@0,0.37 cola_glass@0.36,0.37",
+level(47, "alpine", "Red Signal", tagged(13, tags=["red"]), 14, (7, 10), [
+    BENCH + " jam_red@-0.6,0.38 cola_glass@-0.2,0.38 cola_glass@0.2,0.38 jam_red@0.6,0.38",
 ] + rows(-0.3, [
     TALL5,
     "ice_beam",
@@ -709,20 +708,17 @@ level(47, "alpine", "Red Signal", tagged(12, tags=["red"]), 14, (7, 10), [
     "ice_beam",
     COOKIES3,
     "cola_glass@-0.3 cola_glass@0.3",
-]), design="tagged goal: everything red - cola, strawberry jam, apple cans; a jar and two bottles sit behind the bench")
+]), design="tagged goal: everything red - cola, strawberry jam, apple cans; two bottles and two half-hidden jars sit behind the bench")
 
-level(48, "alpine", "Top Heavy", count(22), 15, (8, 11), [
-    "ice_pillar@-0.4 cola_glass@0 ice_pillar@0.4 ice_cube@-0.84 ice_cube@0.84 apple_can@-0.3,0.7 apple_can@0.3,0.7 "
-    "milk_carton@-0.3,-0.7 milk_carton@0.3,-0.7",
-    "wood_crate_long@0 juice_carton@-0.84 juice_carton@0.84",
-    "ice_pillar@-0.37 cola_glass@0 ice_pillar@0.37 jam_red@-0.84 jam_red@0.84",
-    "wood_crate_long@0",
-    "soda_blue@-0.36 apple_can@0 soda_blue@0.36",
-    "ice_slab@0",
-    "cookie_box@-0.21 cookie_box@0.21",
-], design="top heavy: two long crates ride high on ice pillars - knock the ice away and they come down hard")
+level(48, "alpine", "Top Heavy", count(25), 17, (9, 13), masts([
+    (-0.75, -0.1, ["ice_cube", "wood_crate", "soda_blue", "jam_red", "juice_carton"]),
+    (-0.3, 0.3, ["ice_cube", "ice_cube", "wood_crate", "apple_can", "jam_orange"]),
+    (0.3, 0.3, ["ice_cube", "ice_cube", "wood_crate", "soda_blue", "jam_red"]),
+    (0.75, -0.1, ["ice_cube", "wood_crate", "apple_can", "jam_orange", "juice_carton"]),
+    (0.0, -0.55, ["ice_cube", "ice_cube", "ice_cube", "wood_crate", "cola_glass"]),
+]), design="top heavy: five stacks with a heavy crate riding high on slippery ice legs - knock the ice away and the crates come down; clear everything")
 
-level(49, "alpine", "Cookie Express", tagged(11, tags=["cookies"]), 14, (7, 10), [
+level(49, "alpine", "Cookie Express", tagged(11, tags=["cookies"]), 13, (6, 9), [
     LEGS3 + " cookie_box:sz@-0.42 cookie_box:sz@0.42 cookie_pack@-0.3,0.74 cookie_pack@0.3,0.74",
     "ice_slab@-0.42 ice_slab@0.42",
     COOKIES3,
@@ -733,7 +729,7 @@ level(49, "alpine", "Cookie Express", tagged(11, tags=["cookies"]), 14, (7, 10),
     "cookie_box@-0.3 cookie_box@0.3",
 ], design="tagged goal: every box and pack of cookies - lying in the rack niches, on the platform, on two ice decks")
 
-level(50, "alpine", "Station Master", count(30), 18, (10, 14), [
+level(50, "alpine", "Station Master", count(32), 19, (11, 15), [
     BENCH + " ice_cube@-0.42,0.34 ice_cube@0,0.34 ice_cube@0.42,0.34 juice_carton@-0.85,0.3 juice_carton@0.85,0.3 "
     "milk_carton@-0.3,-0.82 milk_carton@0.3,-0.82",
 ] + rows(-0.3, [
@@ -748,7 +744,7 @@ level(50, "alpine", "Station Master", count(30), 18, (10, 14), [
     COOKIES3,
 ]), design="milestone: the bench with ice behind it, a tall ice tower on two crate legs with two more crates half-way up")
 
-level(51, "alpine", "Five Pines", count(29), 15, (8, 11), masts([
+level(51, "alpine", "Five Pines", count(29), 17, (9, 13), masts([
     (-0.66, 0.25, ["wood_crate", "ice_cube", "apple_can", "jam_red", "juice_carton", "jam_orange"]),
     (0.0, 0.25, ["wood_crate", "ice_cube", "soda_blue", "jam_orange", "juice_carton", "jam_red"]),
     (0.66, 0.25, ["wood_crate", "ice_cube", "apple_can", "jam_red", "juice_carton", "jam_orange"]),
@@ -770,10 +766,10 @@ level(52, "alpine", "Glacier", ice(18), 14, (7, 10), [
     "jam_red@-0.2 jam_orange@0.2",
 ]), design="ice goal: a glacier of pillars, cubes and slabs - and three cubes sitting safe behind the bench")
 
-level(53, "alpine", "Ski Slope", count(32), 16, (9, 12), masts([
-    (-0.62, 0.52, ["ice_cube", "apple_can", "jam_red"]),
+level(53, "alpine", "Ski Slope", count(35), 17, (9, 13), masts([
+    (-0.62, 0.52, ["wood_crate_small", "apple_can", "jam_red"]),
     (0.0, 0.52, ["ice_cube", "soda_blue", "jam_orange"]),
-    (0.62, 0.52, ["ice_cube", "apple_can", "jam_red"]),
+    (0.62, 0.52, ["wood_crate_small", "apple_can", "jam_red"]),
     (-0.62, 0.0, ["wood_crate", "ice_cube", "juice_carton", "jam_orange"]),
     (0.0, 0.0, ["wood_crate", "ice_cube", "cola_glass", "jam_red"]),
     (0.62, 0.0, ["wood_crate", "ice_cube", "juice_carton", "jam_orange"]),
@@ -782,18 +778,15 @@ level(53, "alpine", "Ski Slope", count(32), 16, (9, 12), masts([
     (0.62, -0.52, ["ice_cube", "ice_cube", "cookie_box", "soda_blue", "juice_carton"]),
 ]), design="ski slope: nine separate stacks in three rising rows, like a grandstand - the front rows shelter the feet of the ones behind")
 
-level(54, "alpine", "Glass Pass", tagged(13, tags=["glass"]), 15, (8, 11), [
-    BENCH + " cola_glass@-0.4,0.4 cola_glass@0,0.4 cola_glass@0.4,0.4 cola_glass@-0.92,0.2 cola_glass@0.92,0.2",
-] + rows(-0.2, [
-    "wood_crate@-0.62 jam_red@-0.18 jam_orange@0.18 wood_crate@0.62",
+level(54, "alpine", "Glass Pass", tagged(19, tags=["glass"]), 17, (9, 13), [
+    BENCH + " cola_glass@-0.4,0.4 cola_glass@0,0.4 cola_glass@0.4,0.4 wood_crate_long@0,0 "
+    "cola_glass@-0.4,-0.38 cola_glass@0,-0.38 cola_glass@0.4,-0.38 jam_red@-0.85,0 jam_orange@0.85,0 jam_orange@-0.75,0.38 jam_red@0.75,0.38",
+    "jam_red@-0.36 jam_orange@0 jam_red@0.36",
     "ice_beam",
-    TALL4,
-    SLAB_DECK,
+    "cola_glass@-0.36 cola_glass@0 cola_glass@0.36",
+    "ice_beam",
     JARS4,
-    "ice_beam",
-    "cola_glass@-0.45 juice_carton@-0.15 juice_carton@0.15 cola_glass@0.45",
-]), design="tagged goal: fragile glass - bottle necks peek over the bench, two jars hide between the crates behind it, the rest rides the ice")
-
+], design="tagged goal: fragile glass - bottles lined up behind two barriers with only their necks showing, jars beside them, jars and bottles on the counter")
 
 def _pyramid(z, flip):
     c1, c2 = ("apple_can", "soda_blue") if flip else ("soda_blue", "apple_can")
@@ -809,31 +802,33 @@ def _pyramid(z, flip):
 
 
 _pf, _pb = _pyramid(0.12, True), _pyramid(-0.3, False)
-level(55, "alpine", "Avalanche", percent(95), 16, (9, 12), [BENCH] + [_pf[i] + " " + _pb[i] for i in range(6)],
+level(55, "alpine", "Avalanche", percent(95), 17, (9, 13), [BENCH] + [_pf[i] + " " + _pb[i] for i in range(6)],
       design="percent goal (95 %): a two-deep pyramid of ice cubes, cans and jars behind the bench - start the avalanche")
 
 
 def _tower3(x, flip, tall):
     a, b = round(x - 0.15, 2), round(x + 0.15, 2)
     c1, c2 = ("soda_blue", "apple_can") if flip else ("apple_can", "soda_blue")
-    return [
-        ("wood_crate_long@%s/90" if tall else "wood_crate@%s/90") % x,
+    t = [
+        "wood_crate@%s/90" % x,
         "ice_slab@%s/90" % x,
         "%s@%s %s@%s" % (c1, a, c2, b),
         "ice_slab@%s/90" % x,
         "jam_red@%s,0.2 jam_orange@%s,-0.2" % (x, x),
         "ice_slab@%s/90" % x,
-        "juice_carton@%s juice_carton@%s" % (a, b),
-        "ice_slab@%s/90" % x if tall else "",
-        "cola_glass@%s" % x if tall else "",
     ]
+    if tall:
+        t += ["juice_carton@%s juice_carton@%s" % (a, b), "ice_slab@%s/90" % x]
+    return t + ["cola_glass@%s" % x]
 
 
-_t1, _t2, _t3 = _tower3(-0.7, False, False), _tower3(0.0, True, True), _tower3(0.7, False, False)
-level(56, "alpine", "Triple Summit", count(31), 17, (10, 13), [(_t1[i] + " " + _t2[i] + " " + _t3[i]).strip() for i in range(9)],
-      design="three ice summits side by side: the tall one in the middle stands on a sleeper, its neighbours on single crates")
+level(56, "alpine", "Triple Summit", count(35), 18, (10, 14),
+      _tower3(-0.7, False, False) + _tower3(0.0, True, True) + _tower3(0.7, False, False) + masts([
+          (-0.35, 0.64, ["wood_crate_small", "ice_cube", "apple_can"]),
+          (0.35, 0.64, ["wood_crate_small", "ice_cube", "soda_blue"]),
+      ]), design="three ice summits side by side, each on its own crate, and two foothills on small crates in front of them")
 
-level(57, "alpine", "Refreshment Car", tagged(17, tags=["drink"]), 15, (9, 12), [
+level(57, "alpine", "Refreshment Car", tagged(17, tags=["drink"]), 17, (9, 13), [
     BENCH + " soda_blue@-0.45,0.38 apple_can@-0.15,0.38 soda_blue@0.15,0.38 apple_can@0.45,0.38",
 ] + rows(-0.25, [
     "wood_crate@-0.55 apple_can:sx@0 wood_crate@0.55",
@@ -845,7 +840,7 @@ level(57, "alpine", "Refreshment Car", tagged(17, tags=["drink"]), 15, (9, 12), 
     "cola_glass@-0.45 cola_glass@-0.15 cola_glass@0.15 cola_glass@0.45",
 ]), design="tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks")
 
-level(58, "alpine", "Frozen Vault", ice(13), 15, (8, 11), [
+level(58, "alpine", "Frozen Vault", ice(13), 16, (8, 12), [
     LEGS3 + " wood_crate_long@0,-0.47 ice_cube@-0.42,0.05 ice_cube@0.42,0.05 ice_cube@-0.5,0.72 ice_pillar@0,0.78 ice_cube@0.5,0.72",
     "ice_slab@-0.42= ice_slab@0.42=",
     "ice_pillar@-0.62~ cola_glass@-0.31 ice_pillar@0~ cola_glass@0.31 ice_pillar@0.62~",
@@ -855,7 +850,7 @@ level(58, "alpine", "Frozen Vault", ice(13), 15, (8, 11), [
     "jam_red@-0.2 jam_orange@0.2",
 ], design="ice goal: cubes locked in a crate rack with a back wall - they cannot be pushed out, only crushed; a heavy deck on cracked pillars above")
 
-level(59, "alpine", "The Viaduct", count(31), 18, (11, 15), [
+level(59, "alpine", "The Viaduct", count(35), 19, (11, 15), [
     "wood_crate@-0.82/90 wood_crate@0/90 wood_crate@0.82/90 wood_crate_long@0,-0.74 "
     "jam_red@-0.41,0.1 jam_red@0.41,0.1 ice_cube@-0.41,-0.32 ice_cube@0.41,-0.32 juice_carton@-0.4,0.72 juice_carton@0.4,0.72",
     "ice_cube@-0.82 ice_cube@0 ice_cube@0.82 jam_orange@-0.41,0.1 jam_orange@0.41,0.1 ice_cube@-0.41,-0.32 ice_cube@0.41,-0.32",
@@ -867,10 +862,10 @@ level(59, "alpine", "The Viaduct", count(31), 18, (11, 15), [
     "cola_glass@-0.45 cola_glass@-0.15 cola_glass@0.15 cola_glass@0.45",
 ], design="the viaduct: wooden piers topped with ice, jars and ice stowed under the arches against a back wall, a train of crates crossing on top")
 
-level(60, "alpine", "Summit Express", count(36), 20, (12, 16), [
+level(60, "alpine", "Summit Express", count(38), 20, (12, 16), [
     "wood_crate_long@-0.56,0.08/90 wood_crate_long@0.56,0.08/90 wood_crate_long@0,-0.78 "
     "jam_red@-0.18,0.4 jam_orange@0.18,0.4 jam_orange@-0.18,0.03 jam_red@0.18,0.03 ice_cube@0,-0.37 "
-    "juice_carton@-0.95,0.1 juice_carton@0.95,0.1 apple_can@-0.2,0.84 soda_blue@0.2,0.84",
+    "juice_carton@-0.95,0.1 juice_carton@0.95,0.1 jam_red@-0.4,0.8 apple_can@0,0.84 jam_orange@0.4,0.8",
     "ice_slab@-0.4,0.3 ice_slab@0.4,0.3 ice_slab@-0.4,-0.3= ice_slab@0.4,-0.3=",
     zs(TALL5, 0.3) + " " + zs("cola_glass@-0.5 ice_pillar@0 cola_glass@0.5", -0.3),
     "ice_slab@-0.36,0/90 ice_slab@0.36,0/90",
