@@ -25,6 +25,63 @@ func _collect(n: Node, out: Array) -> void:
 	for c in n.get_children():
 		_collect(c, out)
 
+## Background motion must stay clear of the play volume (|x| < 2.3, z in [-2.5, 5.5]) even at the end of its travel.
+## Counts the vertices (instance origins for a MultiMesh) of `gi` that come within `margin` metres of that box.
+func _in_play_volume(gi: GeometryInstance3D, margin: float) -> int:
+	var pts := PackedVector3Array()
+	if gi is MeshInstance3D and (gi as MeshInstance3D).mesh != null:
+		var m := (gi as MeshInstance3D).mesh
+		for s in m.get_surface_count():
+			for v: Vector3 in m.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+				pts.append(gi.global_transform * v)
+	elif gi is MultiMeshInstance3D:
+		var mm_mesh := (gi as MultiMeshInstance3D).multimesh.mesh
+		var mv: PackedVector3Array = mm_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for it: Transform3D in gi.get_meta("instance_transforms", []):
+			for v in mv:
+				pts.append(gi.global_transform * (it * v))
+	var hits := 0
+	for p in pts:
+		if absf(p.x) < 2.3 + margin and p.z > -2.5 - margin and p.z < 5.5 + margin:
+			hits += 1
+	return hits
+
+## env_swing meshes: UV.x = drop below the hook, UV.y = phase (integer part = direction index). Counts the vertices
+## that the widest swing (0.08 rad) carries into the play volume or into the contract lane boxes.
+func _swing_into_lane(gi: MeshInstance3D) -> int:
+	var arr := gi.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	var hits := 0
+	for i in verts.size():
+		var v := gi.global_transform * verts[i]
+		var h := floorf(uv[i].y) * 0.3927
+		var inside0 := absf(v.x) < 2.3 and v.z > -2.5 and v.z < 5.5
+		for sgn: float in [-1.0, 1.0]:
+			var p := v + Vector3(cos(h), 0.0, sin(h)) * (sgn * 0.08 * uv[i].x)
+			if (absf(p.x) < 2.3 and p.z > -2.5 and p.z < 5.5 and not inside0) or (absf(p.x) < 1.6 and p.z > -2.2 and p.z < 2.2) \
+					or (absf(p.x) < 0.85 and p.z >= 2.2 and p.z < 7.5):
+				hits += 1
+	return hits
+
+func _check_motion(scene: Node, specs: Array) -> void:
+	for spec: Array in specs:   # [node path, shader file ("" = scripted parent), margin in metres]
+		var gi := scene.get_node_or_null(NodePath(String(spec[0]))) as GeometryInstance3D
+		_check(gi != null, "animated scenery %s exists" % spec[0])
+		if gi == null:
+			continue
+		if String(spec[1]) != "":
+			var mesh: Mesh = (gi as MeshInstance3D).mesh if gi is MeshInstance3D else (gi as MultiMeshInstance3D).multimesh.mesh
+			var mat := mesh.surface_get_material(0) as ShaderMaterial
+			_check(mat != null and mat.shader != null and mat.shader.resource_path.ends_with(String(spec[1])),
+					"%s is animated by %s (vertex shader, no script)" % [spec[0], spec[1]])
+		if String(spec[1]) == "env_swing.gdshader" and gi is MeshInstance3D:
+			var sh := _swing_into_lane(gi as MeshInstance3D)
+			_check(sh == 0, "%s: the widest swing carries nothing into the play volume / lane (%d vertices)" % [spec[0], sh])
+			continue
+		var hits := _in_play_volume(gi, float(spec[2]))
+		_check(hits == 0, "%s stays out of the play volume incl. %.1f m of motion (%d points inside)" % [spec[0], float(spec[2]), hits])
+
 func _initialize() -> void:
 	if not ResourceLoader.exists(SCENE):
 		print("SKIP harbor scene missing: " + SCENE)
@@ -150,6 +207,13 @@ func _initialize() -> void:
 	_check(instances <= 150, "environment mesh instances within budget (%d <= 150)" % instances)
 	_check(tri_total <= 200000, "environment triangles within budget (%d <= 200000)" % tri_total)
 	print("INFO visible mesh instances=%d triangles=%d" % [instances, tri_total])
+
+	# --- background motion: lanterns sway, sailboats / buoys float, gulls flap (all vertex shaders)
+	_check_motion(scene, [["Scenery/Swing", "env_swing.gdshader", 0.2], ["Scenery/Floaters", "env_float.gdshader", 9.0],
+			["Scenery/GullA/GullA", "env_flap.gdshader", 4.5], ["Scenery/GullB/GullB", "env_flap.gdshader", 7.0],
+			["Scenery/FishingBoat/Boat", "", 0.5]])
+	var glow_m := scene.get_node_or_null(^"Scenery/Glow") as MultiMeshInstance3D
+	_check(glow_m != null and glow_m.multimesh.use_custom_data, "glow sprites carry sway data (they follow their lantern)")
 
 	# --- harbor content (concept 02): the pieces the layout promises must be in the scene
 	for path: String in ["Scenery/Deck", "Scenery/Props", "Scenery/Foliage", "Scenery/Ocean", "Scenery/Far", "Scenery/Clouds",

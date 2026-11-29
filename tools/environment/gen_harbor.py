@@ -42,7 +42,7 @@ def put(prop, pos=(0, 0, 0), ry=0.0, s=1.0, mapping=None):
         HALO_SW.append((0.0, 0.0))
     for i, (m, hook, halos) in enumerate(prop.pop('hung', [])):
         hy = P._xf_pt(hook, pos, ry, s)[1]
-        ph = (3, 5, 2, 6, 4)[i % 5] + (0.13, 0.57, 0.31, 0.82, 0.44)[i % 5]      # mostly along the awning, each at its own tempo
+        ph = (0, 8)[i % 2] + (0.13, 0.57, 0.31, 0.82, 0.44)[i % 5]      # along the awning (world X) only: no motion towards the lane; own tempo each
         W.add('swing', P.hang(m.placed(pos, ry, s), hy, ph))
         for (q, sc, c) in halos:
             q = P._xf_pt(q, pos, ry, s)

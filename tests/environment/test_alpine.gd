@@ -25,6 +25,63 @@ func _collect(n: Node, out: Array) -> void:
 	for c in n.get_children():
 		_collect(c, out)
 
+## Background motion must stay clear of the play volume (|x| < 2.3, z in [-2.5, 5.5]) even at the end of its travel.
+## Counts the vertices (instance origins for a MultiMesh) of `gi` that come within `margin` metres of that box.
+func _in_play_volume(gi: GeometryInstance3D, margin: float) -> int:
+	var pts := PackedVector3Array()
+	if gi is MeshInstance3D and (gi as MeshInstance3D).mesh != null:
+		var m := (gi as MeshInstance3D).mesh
+		for s in m.get_surface_count():
+			for v: Vector3 in m.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+				pts.append(gi.global_transform * v)
+	elif gi is MultiMeshInstance3D:
+		var mm_mesh := (gi as MultiMeshInstance3D).multimesh.mesh
+		var mv: PackedVector3Array = mm_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for it: Transform3D in gi.get_meta("instance_transforms", []):
+			for v in mv:
+				pts.append(gi.global_transform * (it * v))
+	var hits := 0
+	for p in pts:
+		if absf(p.x) < 2.3 + margin and p.z > -2.5 - margin and p.z < 5.5 + margin:
+			hits += 1
+	return hits
+
+## env_swing meshes: UV.x = drop below the hook, UV.y = phase (integer part = direction index). Counts the vertices
+## that the widest swing (0.08 rad) carries into the play volume or into the contract lane boxes.
+func _swing_into_lane(gi: MeshInstance3D) -> int:
+	var arr := gi.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
+	var hits := 0
+	for i in verts.size():
+		var v := gi.global_transform * verts[i]
+		var h := floorf(uv[i].y) * 0.3927
+		var inside0 := absf(v.x) < 2.3 and v.z > -2.5 and v.z < 5.5
+		for sgn: float in [-1.0, 1.0]:
+			var p := v + Vector3(cos(h), 0.0, sin(h)) * (sgn * 0.08 * uv[i].x)
+			if (absf(p.x) < 2.3 and p.z > -2.5 and p.z < 5.5 and not inside0) or (absf(p.x) < 1.6 and p.z > -2.2 and p.z < 2.2) \
+					or (absf(p.x) < 0.85 and p.z >= 2.2 and p.z < 7.5):
+				hits += 1
+	return hits
+
+func _check_motion(scene: Node, specs: Array) -> void:
+	for spec: Array in specs:   # [node path, shader file ("" = scripted parent), margin in metres]
+		var gi := scene.get_node_or_null(NodePath(String(spec[0]))) as GeometryInstance3D
+		_check(gi != null, "animated scenery %s exists" % spec[0])
+		if gi == null:
+			continue
+		if String(spec[1]) != "":
+			var mesh: Mesh = (gi as MeshInstance3D).mesh if gi is MeshInstance3D else (gi as MultiMeshInstance3D).multimesh.mesh
+			var mat := mesh.surface_get_material(0) as ShaderMaterial
+			_check(mat != null and mat.shader != null and mat.shader.resource_path.ends_with(String(spec[1])),
+					"%s is animated by %s (vertex shader, no script)" % [spec[0], spec[1]])
+		if String(spec[1]) == "env_swing.gdshader" and gi is MeshInstance3D:
+			var sh := _swing_into_lane(gi as MeshInstance3D)
+			_check(sh == 0, "%s: the widest swing carries nothing into the play volume / lane (%d vertices)" % [spec[0], sh])
+			continue
+		var hits := _in_play_volume(gi, float(spec[2]))
+		_check(hits == 0, "%s stays out of the play volume incl. %.1f m of motion (%d points inside)" % [spec[0], float(spec[2]), hits])
+
 func _initialize() -> void:
 	if not ResourceLoader.exists(SCENE):
 		print("SKIP alpine scene missing: " + SCENE)
@@ -140,6 +197,33 @@ func _initialize() -> void:
 	_check(instances <= 150, "environment mesh instances within budget (%d <= 150)" % instances)
 	_check(tri_total <= 200000, "environment triangles within budget (%d <= 200000)" % tri_total)
 	print("INFO visible mesh instances=%d triangles=%d" % [instances, tri_total])
+
+	# --- background motion: the train (script) and the far canopy lantern (shader)
+	_check_motion(scene, [["Scenery/Swing", "env_swing.gdshader", 0.2], ["Scenery/Train/Carriages", "", 0.1]])
+	var train := scene.get_node_or_null(^"Scenery/Train") as Node3D
+	_check(train != null and train.get_script() != null and train.has_method("offset_now"), "the train is driven by scripts/world/train.gd")
+	if train != null and train.get_script() != null:
+		# local +X = along the track; it must point away from the camera so the train never comes towards the lane
+		_check(train.global_transform.basis.x.z < -0.9, "the train's travel axis points away from the camera")
+		var travel: float = train.get("travel")
+		var cyc: float = float(train.get("dwell")) + float(train.get("depart")) + float(train.get("away")) + float(train.get("arrive"))
+		var sc: GDScript = train.get_script()
+		var lo := 1e9; var hi := -1e9; var jump := 0.0; var prev := 0.0
+		for i in 1201:
+			var o: float = sc.call("offset_at", cyc * i / 1200.0, travel, train.get("dwell"), train.get("depart"), train.get("away"), train.get("arrive"))
+			lo = minf(lo, o); hi = maxf(hi, o)
+			if i > 0:
+				jump = maxf(jump, absf(o - prev))
+			prev = o
+		_check(lo >= 0.0 and hi <= travel + 0.001 and hi > travel - 0.01, "train loop stays between the platform and the tunnel (%.2f .. %.2f of %.2f m)" % [lo, hi, travel])
+		_check(jump < 0.6, "train loop has no jumps (largest step %.2f m per 1/1200 loop)" % jump)
+		_check(is_zero_approx(sc.call("offset_at", 0.0, travel, train.get("dwell"), train.get("depart"), train.get("away"), train.get("arrive"))),
+				"the train is parked at the platform when a level starts")
+		_check(float(train.get("hide_beyond")) < float(train.get_child(0).get_meta("instance_transforms")[0].origin.x) + travel,
+				"every carriage is hidden inside the tunnel at the far end")
+	_check(scene.get_node_or_null(^"Scenery/Tunnel") is MeshInstance3D, "tunnel portal at the end of the track")
+	var glow_m := scene.get_node_or_null(^"Scenery/Glow") as MultiMeshInstance3D
+	_check(glow_m != null and glow_m.multimesh.use_custom_data, "glow sprites carry sway data (they follow their lantern)")
 
 	# --- alpine content (concept 03): the pieces the layout promises must be in the scene
 	for path: String in ["Scenery/Deck", "Scenery/Props", "Scenery/PropsNs", "Scenery/Foliage", "Scenery/Far", "Scenery/Clouds",

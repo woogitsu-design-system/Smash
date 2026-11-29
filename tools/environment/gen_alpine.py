@@ -142,8 +142,9 @@ mark('window centre', hl(WIN[0], WIN[1] + WIN[3] / 2, 0)); mark('window sill', h
 # lanterns under the canopy (hung from the purlin) + their light
 for (lx, ch, swp) in ((8.85, 0.3, 3.3), (2.2, 0.26, 5.7)):
     ln = H.lantern(0.72, 0.2, ch, glass='#FFAA3A', emit=1.6)
-    ln['swing'] = swp
     p = sl(lx, PY, PZ)
+    if p[2] < -2.7:                          # only the far lantern sways: the near one hangs beside the play volume (|x| < 2.3)
+        ln['swing'] = swp
     hsz = 1.05 if p[2] < -3.9 else min(1.05, -1.64 - p[0])      # glow sprites are geometry too: keep them out of the table lane
     ln['halos'] = [(q, hsz, np.asarray(c) * 1.25) for (q, sz, c) in ln['halos']]
     put(ln, p, 0.0)
