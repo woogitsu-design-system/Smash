@@ -100,18 +100,47 @@ func _initialize() -> void:
 		_check((cannon.get_node("Base/Yaw/Pitch/Barrel/EmblemZigzag") as Node3D).visible, "alpine skin shows the zig-zag medallion")
 		cannon.call("set_skin", "nope")
 		_check(cannon.call("get_skin") == "default", "unknown skin falls back to default")
-	# ---- VFX pool (API only - effects are still stubs)
+	# ---- VFX pool (real pooled effects)
 	var pool := _load("res://scenes/vfx/VFXPool.tscn")
 	if pool != null:
 		for m: String in ["spawn_impact", "spawn_break", "spawn_muzzle", "spawn_dust", "spawn_trail_attach", "spawn_burst", "spawn_celebration"]:
 			_check(pool.has_method(m), "VFXPool has " + m)
+		if not pool.is_inside_tree():
+			root.add_child(pool)
+		_check(pool.is_in_group("vfx_pool"), "VFXPool joins group vfx_pool")
+		var nodes_before := pool.get_child_count()
+		_check(nodes_before == int(pool.call("get_pool_size")) and nodes_before > 10, "VFXPool pre-builds its emitters (%d)" % nodes_before)
+		_check(int(pool.call("get_active_count")) == 0, "VFXPool starts idle")
 		pool.call("spawn_impact", Vector3.ZERO, Vector3.UP, 0.5)
-		pool.call("spawn_break", "glass", Vector3.ZERO, Color.RED)
+		_check(int(pool.call("get_active_count")) >= 2, "spawn_impact starts a flash and a puff")
+		for mat: String in ["cardboard", "plastic", "glass", "metal", "ice", "wood", "rubber", "special", "unknown"]:
+			pool.call("spawn_break", mat, Vector3(0, 1, 0), Color.RED)
 		pool.call("spawn_muzzle", Transform3D.IDENTITY)
 		pool.call("spawn_dust", Vector3.ZERO)
 		pool.call("spawn_burst", Vector3.ZERO, 1.0)
 		pool.call("spawn_celebration", Vector3.ZERO)
-		print("SKIP VFXPool effects (stub: calls are no-ops, pooling not implemented yet)")
+		for i in 200:
+			pool.call("spawn_impact", Vector3(i * 0.01, 0, 0), Vector3.ZERO, 1.0)
+			pool.call("spawn_break", "glass", Vector3.ZERO, Color.BLUE)
+		_check(pool.get_child_count() == nodes_before, "VFXPool never grows (pooled, %d nodes)" % pool.get_child_count())
+		_check(int(pool.call("get_active_count")) <= nodes_before, "active effects are capped by the pool")
+		var emitting := 0
+		for c in pool.get_children():
+			if c is CPUParticles3D and (c as CPUParticles3D).emitting:
+				emitting += 1
+		_check(emitting >= 6, "effects are really emitting (%d emitters)" % emitting)
+		var dummy := Node3D.new()
+		root.add_child(dummy)
+		pool.call("spawn_trail_attach", dummy)
+		_check(bool(pool.call("is_trail_active")), "trail attaches to a target")
+		dummy.free()
+		for i in 3:
+			await process_frame
+		_check(not bool(pool.call("is_trail_active")), "trail auto-detaches when the target is freed")
+		pool.call("spawn_trail_attach", null)
+		for i in 90:
+			await process_frame
+		_check(int(pool.call("get_active_count")) < 6, "one-shot effects return to the pool (%d still active)" % int(pool.call("get_active_count")))
 	# ---- AudioService (API only - still the stub)
 	var audio := root.get_node_or_null("AudioService")
 	if audio == null:

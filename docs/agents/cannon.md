@@ -1,5 +1,9 @@
 # cannon agent (props + VFX + audio) — hand-over
 
+## Session 2 progress log (VFX/audio pass — newest state wins over the text below)
+- [written, NOT yet verified in sandbox] Step 1: `scripts/vfx/vfx_pool.gd` real pooled CPUParticles3D effects.
+- NEXT: sandbox import + test; then step 2 `tools/audio/synth.py` -> `assets/audio/*.ogg`; step 3 `audio_service.gd`; step 4 extend `tests/cannon/test_cannon.gd`.
+
 Status: **stopped early by the lead** (team limited to 2 concurrent agents). Props are modelled, scripted and
 tested; VFX and audio are API-complete **stubs**. Nothing is committed.
 
