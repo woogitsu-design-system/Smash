@@ -24,7 +24,16 @@ Work log (steps, each finished step is appended here):
    All solved. `level: old solver shots → new solver shots` (lite): 1:2→2, 2:2→2, 3:2→2, 4:3→3, 5:3→3, 6:3→3, 7:4→4, 8:4→4, 9:4→3, 10:5→5, 11:3→3, 12:3→3, 13:4→4, 14:4→4, 15:4→4, 16:5→5, 17:5→5, 18:5→5, 19:5→5, 20:6→6, 21:5→4, 22:5→6, 23:5→5, 24:5→5, 25:6→5, 26:5→5, 27:4→4, 28:6→5, 29:6→5, 30:7→7, 31:4→4, 32:5→5, 33:5→5, 34:5→5, 35:6→6, 36:6→5, 37:7→7, 38:8→8, 39:8→8, 40:9→8, 41:6→6, 42:6→5, 43:6→6, 44:5→5, 45:6→6, 46:7→7, 47:6→6, 48:8→4, 49:5→5, 50:10→6, 51:8→8, 52:6→6, 53:8→8, 54:8→8, 55:8→7, 56:9→9, 57:7→5, 58:7→7, 59:10→9, 60:11→10.
    No level fell to 1–2 shots except the tutorial 1–3 (2 shots before and now). Biggest drops: 48 (8 → 4), 50 (9/10 → 6),
    57 (6 → 5), 9 (4 → 3), 21 (5 → 4), 59/60 (10/11 → 9/10). Candidates for a rebuild (curve dips): 48, 50.
-2. Real-scene solve of all 60 (`SOLVE_REAL=1 SOLVE_EXTRA=4`, box `gp_real`, `/tmp/gp/real1`) — running.
+2. Real-scene solve started, then **stopped after 6 levels** (real: 1–3 = 2 shots, 4 = 2, 5 = 3, 6 = 2): the lead
+   announced that the cannon's launch pivot drops from y 0.985 to **0.735** (option A of
+   `docs/requests/cannon-to-gameplay.md`), which changes every trajectory. Step 1's numbers are therefore only a
+   guide (old pivot).
+3. `data/projectile.json` → `launch.pivot = [0, 0.735, 3.6]` (done). `Gameplay._check_cannon_geometry()` takes the pivot
+   from the real `Cannon.tscn` nodes (lite mode too), so until the cannon agent's change is in the tree the solver
+   would still shoot from 0.985. Provisional runs therefore use `/tmp/gp/run.sh` (scratch copy of `check_levels.sh`
+   with `PATCH=1`: seds the pivot to 0.735 in the *sandbox copy* of `Cannon.tscn` / `toy_cannon.gd`; repo untouched).
+   **Final solve / thresholds / solutions.json only after the cannon change has landed** (lead will say so).
+4. Provisional lite solve, new pivot, all 60 (`/tmp/gp/lite2`) — running.
 
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,

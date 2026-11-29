@@ -7,6 +7,7 @@ Mirrors GameCameraRig.compute_framing (scripts/gameplay/camera_rig.gd) and the b
 build_props.py. Prints, per barrel pitch, the screen height (0 = top, 1 = bottom) of the highest barrel
 point and which part of the table it covers. Optional arguments mock a higher camera, a lower pitch
 pivot or a cannon moved towards the camera, to size a cross-lane request (nothing is written).
+pivot_dy is relative to the CURRENT pivot y 0.735 (it was 0.985 until 2026-11-29: the old "0 -0.25 0" is now "0 0 0").
 """
 import math
 import sys
@@ -14,7 +15,7 @@ import sys
 CAM_DY = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
 PIVOT_DY = float(sys.argv[2]) if len(sys.argv) > 2 else 0.0
 CANNON_DZ = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
-PIVOT = (0.985 + PIVOT_DY, 3.6 + CANNON_DZ)            # y, z
+PIVOT = (0.735 + PIVOT_DY, 3.6 + CANNON_DZ)            # y, z (0.735 = PIVOT_Y of build_props.py since 2026-11-29)
 # barrel silhouette (radius, distance along the axis; + = towards the muzzle), from build_cannon_barrel()
 BARREL = [(0.149, -0.300), (0.205, -0.12), (0.219, 0.06), (0.219, 0.175), (0.193, 0.18), (0.168, 0.455),
           (0.210, 0.48), (0.210, 0.612), (0.166, 0.62)]
@@ -55,7 +56,7 @@ def barrel_top(f, pitch_deg: float) -> float:
 
 
 def main():
-    print(f"camera dy {CAM_DY:+.2f}  pivot dy {PIVOT_DY:+.2f}  cannon dz {CANNON_DZ:+.2f}")
+    print(f"camera dy {CAM_DY:+.2f}  pivot dy {PIVOT_DY:+.2f}  cannon dz {CANNON_DZ:+.2f}   (pivot y {PIVOT[0]:.3f}, z {PIVOT[1]:.2f})")
     for aspect, name in ((9 / 16, "9:16"), (9 / 20, "9:20")):
         for world in ("boardwalk", "harbor", "alpine"):
             f = framing(aspect, 3.2, world)

@@ -131,7 +131,12 @@ def hex_rgb(h: str):
 
 
 # ============================================================================ geometry
-PIVOT_Y = 0.985      # launch geometry: gameplay reads the Pitch / Muzzle nodes, the level proofs depend on them
+PIVOT_Y = 0.735      # launch geometry (= data/projectile.json launch.pivot y): gameplay reads the Pitch / Muzzle
+                     # nodes and the level proofs depend on them. Lowered from 0.985 (owner decision 2026-11-29) so
+                     # the barrel no longer covers the toy table; the pedestal below is the short version.
+WHEEL_R = 0.25
+DECK_Y = PIVOT_Y - WHEEL_R   # turntable top: the wheels (radius WHEEL_R, axle on the pivot) stand on it
+BASE_TOP = DECK_Y - 0.095    # where the pedestal's flare meets the turntable rim
 MUZZLE_Z = -0.62
 # Tessellation of the cannon (budget: <= 10 000 triangles with all three emblems, see docs/agents/cannon.md).
 # Silhouettes stay round through smooth normals; the fillets are 2-step arcs.
@@ -197,18 +202,20 @@ def build_platform() -> Model:
 
 def build_cannon_base() -> Model:
     m = Model("cannon_base")
+    # short, stout pedestal: foot, one collar, a shallow waist and the flare under the turntable (0 .. BASE_TOP)
+    t = BASE_TOP
     body = lathe([
         "accent", (0.0, 0.0), (0.50, 0.0, 0.012), (0.50, 0.030, 0.008), (0.485, 0.034),
-        "joint", (0.485, 0.100, 0.03), (0.40, 0.112),
-        "base_b", (0.40, 0.118), (0.432, 0.132, 0.018), (0.432, 0.190, 0.025), (0.35, 0.208),
-        "base_a", (0.31, 0.215), (0.235, 0.37, 0.22), (0.30, 0.51, 0.06),
-        "base_b", (0.372, 0.525, 0.01), (0.372, 0.562, 0.01),
-        "accent", (0.40, 0.566), (0.63, 0.598), (0.66, 0.640),
+        "joint", (0.485, 0.086, 0.028), (0.40, 0.098),
+        "base_b", (0.40, 0.104), (0.432, 0.116, 0.014), (0.432, 0.156, 0.02), (0.36, 0.172),
+        "base_a", (0.335, 0.178), (0.29, 0.236, 0.09), (0.325, t - 0.094, 0.035),
+        "base_b", (0.372, t - 0.086, 0.008), (0.372, t - 0.066, 0.008),
+        "accent", (0.40, t - 0.062), (0.63, t - 0.042), (0.66, t),
     ], seg=BASE_SEG, fillet_n=CANNON_FILLET)
     m.add(body, 38)
-    gear = extrude(gear_poly(0.635, 0.69, 28, duty=0.5, slope=0.2), 0.034, mat="accent").xf(rot_x(-90), translate(0, 0.618, 0))
+    gear = extrude(gear_poly(0.635, 0.69, 28, duty=0.5, slope=0.2), 0.034, mat="accent").xf(rot_x(-90), translate(0, t - 0.022, 0))
     m.add(gear, 30)
-    bolts = ring_of(lambda k: dome(0.02, 0.012, seg=8, rings=2, mat="metal").xf(translate(0.445, 0.106, 0)), 6, 30)
+    bolts = ring_of(lambda k: dome(0.02, 0.012, seg=8, rings=2, mat="metal").xf(translate(0.445, 0.0915, 0)), 6, 30)
     m.add(bolts, 60)
     return m
 
@@ -229,27 +236,28 @@ def wheel_part() -> Part:
 
 def build_cannon_yaw() -> Model:
     m = Model("cannon_yaw")
+    d = DECK_Y
     deck = lathe([
-        "deck_a", (0.66, 0.640), (0.70, 0.640), (0.78, 0.660, 0.015), (0.78, 0.750, 0.03), (0.63, 0.750, 0.012),
-        (0.62, 0.735),
-        "deck_b", (0.47, 0.735),
-        "deck_c", (0.425, 0.735),
-        "deck_b", (0.0, 0.735),
+        "deck_a", (0.66, BASE_TOP), (0.70, BASE_TOP), (0.78, d - 0.075, 0.015), (0.78, d + 0.015, 0.03), (0.63, d + 0.015, 0.012),
+        (0.62, d),
+        "deck_b", (0.47, d),
+        "deck_c", (0.425, d),
+        "deck_b", (0.0, d),
     ], seg=DECK_SEG, fillet_n=CANNON_FILLET)
     m.add(deck, 38)
-    studs = ring_of(lambda k: dome(0.016, 0.009, seg=6, rings=2, mat="accent").xf(rot_z(-90), translate(0.78, 0.702, 0)), 16, 11.25)
+    studs = ring_of(lambda k: dome(0.016, 0.009, seg=6, rings=2, mat="accent").xf(rot_z(-90), translate(0.78, d - 0.033, 0)), 16, 11.25)
     m.add(studs, 60)
 
-    sled = rounded_box(0.37, 0.09, 0.62, 0.035, k=2, mat="body2").xf(translate(0, 0.735 + 0.045, 0.02))
+    sled = rounded_box(0.37, 0.09, 0.62, 0.035, k=2, mat="body2").xf(translate(0, d + 0.045, 0.02))
     m.add(sled, 50)
-    bumper = rounded_box(0.22, 0.07, 0.075, 0.03, k=2, mat="joint").xf(translate(0, 0.80, 0.335))
+    bumper = rounded_box(0.22, 0.07, 0.075, 0.03, k=2, mat="joint").xf(translate(0, d + 0.065, 0.335))
     m.add(bumper, 50)
     for sx in (-1, 1):
-        m.add(dome(0.016, 0.009, seg=8, rings=2, mat="metal").xf(rot_x(90), translate(sx * 0.065, 0.80, 0.3725)), 60)
+        m.add(dome(0.016, 0.009, seg=8, rings=2, mat="metal").xf(rot_x(90), translate(sx * 0.065, d + 0.065, 0.3725)), 60)
 
     # cheeks (side brackets holding the trunnions)
     arc = [(0.105 * math.cos(math.radians(a)), PIVOT_Y + 0.105 * math.sin(math.radians(a))) for a in np.linspace(-25, 205, 15)]
-    outline = [(0.20, 0.772, 0.03)] + arc + [(-0.21, 0.772, 0.03)]
+    outline = [(0.20, d + 0.037, 0.03)] + arc + [(-0.21, d + 0.037, 0.03)]
     from meshkit import fillet
     pts, _ = fillet(outline, closed=True, n=3)
     poly = [(-z, y) for (z, y) in pts]

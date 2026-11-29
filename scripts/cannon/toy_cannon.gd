@@ -45,7 +45,7 @@ var _yaw_cur: float = 0.0
 var _pitch_cur: float = 0.0
 var _muzzle_rest: Vector3 = Vector3(0.0, 0.0, -0.62)
 var _yaw_rest: Vector3 = Vector3.ZERO
-var _pitch_rest: Vector3 = Vector3(0.0, 0.985, 0.0)
+var _pitch_rest: Vector3 = Vector3(0.0, 0.735, 0.0)
 var _template: Material
 var _emblems: Dictionary = {}
 var _tick_accum: float = 0.0

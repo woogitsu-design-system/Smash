@@ -70,8 +70,8 @@ func _initialize() -> void:
 		_check(tris > 3000 and tris <= 10000, "cannon triangle budget <= 10000 (got %d)" % tris)
 		var pitch_node := cannon.get_node("Base/Yaw/Pitch") as Node3D
 		var muzzle_node := cannon.get_node("Base/Yaw/Pitch/Barrel/Muzzle") as Node3D
-		_check(pitch_node.position.is_equal_approx(Vector3(0.0, 0.985, 0.0)) and muzzle_node.position.is_equal_approx(Vector3(0.0, 0.0, -0.62)),
-			"launch geometry unchanged (pivot y 0.985, muzzle 0.62): the level proofs depend on it")
+		_check(pitch_node.position.is_equal_approx(Vector3(0.0, 0.735, 0.0)) and muzzle_node.position.is_equal_approx(Vector3(0.0, 0.0, -0.62)),
+			"launch geometry (pivot y 0.735, muzzle 0.62) = data/projectile.json launch: the level proofs depend on it")
 		var worst := 0.0
 		for yaw_deg: float in [-40.0, -15.0, 0.0, 20.0, 45.0]:
 			for pitch_deg: float in [0.0, 15.0, 40.0, 70.0]:
