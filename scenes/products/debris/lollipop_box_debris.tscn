@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box_debris_0.res" id="1_n5y0q"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box_debris_1.res" id="2_y76qv"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box_debris_2.res" id="3_qbwpd"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box_debris_3.res" id="4_743m1"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box_debris_4.res" id="5_xqdlj"]
+
+[node name="LollipopBoxDebris" type="Node3D" unique_id=601208914]
+
+[node name="Flap" type="MeshInstance3D" parent="." unique_id=409657020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2978172e-05, 0.2314385, 0.023544021)
+mesh = ExtResource("1_n5y0q")
+
+[node name="Lollipop1" type="MeshInstance3D" parent="." unique_id=932462685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.07437779, 0.04)
+mesh = ExtResource("2_y76qv")
+
+[node name="Lollipop2" type="MeshInstance3D" parent="." unique_id=1482719493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.109942734, 0.060291383, 0.06297403)
+mesh = ExtResource("3_qbwpd")
+
+[node name="Lollipop3" type="MeshInstance3D" parent="." unique_id=276481697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030287463, -0.02, -0.06689995)
+mesh = ExtResource("4_743m1")
+
+[node name="Lollipop4" type="MeshInstance3D" parent="." unique_id=1946508011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.069930665, -0.12, 0.063818164)
+mesh = ExtResource("5_xqdlj")

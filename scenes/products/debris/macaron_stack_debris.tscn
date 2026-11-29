@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/macaron_stack_debris_0.res" id="1_gdbru"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/macaron_stack_debris_1.res" id="2_0d8l5"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/macaron_stack_debris_2.res" id="3_4c7ap"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/macaron_stack_debris_3.res" id="4_6vnmf"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/macaron_stack_debris_4.res" id="5_u8rk5"]
+
+[node name="MacaronStackDebris" type="Node3D" unique_id=429887184]
+
+[node name="Macaron1" type="MeshInstance3D" parent="." unique_id=2076783051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = ExtResource("1_gdbru")
+
+[node name="Macaron2" type="MeshInstance3D" parent="." unique_id=1038130966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3877788e-17, -0.1, -1.3877788e-17)
+mesh = ExtResource("2_0d8l5")
+
+[node name="Macaron3" type="MeshInstance3D" parent="." unique_id=255330954]
+mesh = ExtResource("3_4c7ap")
+
+[node name="Macaron4" type="MeshInstance3D" parent="." unique_id=1241366079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = ExtResource("4_6vnmf")
+
+[node name="Macaron5" type="MeshInstance3D" parent="." unique_id=275911436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = ExtResource("5_u8rk5")

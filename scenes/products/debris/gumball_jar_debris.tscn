@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_0.res" id="1_ypj86"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_1.res" id="2_qki32"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_2.res" id="3_hajwp"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_3.res" id="4_74if5"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_4.res" id="5_26fmj"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_5.res" id="6_m4hbk"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_6.res" id="7_qgise"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar_debris_7.res" id="8_3xwsl"]
+
+[node name="GumballJarDebris" type="Node3D" unique_id=2029087324]
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=900741680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.181, 0)
+mesh = ExtResource("1_ypj86")
+
+[node name="Shard1" type="MeshInstance3D" parent="." unique_id=850341896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.070073, -0.0175, -0.09)
+mesh = ExtResource("2_qki32")
+
+[node name="Shard2" type="MeshInstance3D" parent="." unique_id=1501650186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06886034, -0.0175, 0.032755397)
+mesh = ExtResource("3_hajwp")
+
+[node name="Shard3" type="MeshInstance3D" parent="." unique_id=1501177481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018725168, -0.042916667, 0.10873993)
+mesh = ExtResource("4_74if5")
+
+[node name="Shard4" type="MeshInstance3D" parent="." unique_id=1864393753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, -0.0175, 0.028865308)
+mesh = ExtResource("5_26fmj")
+
+[node name="Shard5" type="MeshInstance3D" parent="." unique_id=687119353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08633116, -0.0175, -0.07008079)
+mesh = ExtResource("6_m4hbk")
+
+[node name="Gumballs1" type="MeshInstance3D" parent="." unique_id=1914527890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.078025915, -0.061, 0.004484256)
+mesh = ExtResource("7_qgise")
+
+[node name="Gumballs2" type="MeshInstance3D" parent="." unique_id=1682180180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023992289, 0.009, -0.035584785)
+mesh = ExtResource("8_3xwsl")

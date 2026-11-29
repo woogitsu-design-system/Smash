@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/macaron_stack.res" id="1_cb3ms"]
+
+[node name="MacaronStack" type="Node3D" unique_id=381773552]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=987484423]
+mesh = ExtResource("1_cb3ms")

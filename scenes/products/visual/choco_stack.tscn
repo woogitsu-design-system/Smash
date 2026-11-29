@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack.res" id="1_hn0gh"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_damaged.res" id="2_h4at0"]
+
+[node name="ChocoStack" type="Node3D" unique_id=2038820020]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=714396399]
+mesh = ExtResource("1_hn0gh")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1875547783]
+visible = false
+mesh = ExtResource("2_h4at0")

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/iron_weight.res" id="1_4oyql"]
+
+[node name="IronWeight" type="Node3D" unique_id=620933823]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1458706531]
+mesh = ExtResource("1_4oyql")

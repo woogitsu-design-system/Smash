@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_debris_0.res" id="1_7ic7o"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_debris_1.res" id="2_i5s4l"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_debris_2.res" id="3_3xgbp"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_debris_3.res" id="4_r6v5d"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_debris_4.res" id="5_abtjg"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_debris_5.res" id="6_fsl57"]
+
+[node name="GummyTubDebris" type="Node3D" unique_id=486313051]
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=1307446557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14192893, 0.07217279)
+mesh = ExtResource("1_7ic7o")
+
+[node name="Bear1" type="MeshInstance3D" parent="." unique_id=95785722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.079211056, 0.0306256, 0.05)
+mesh = ExtResource("2_i5s4l")
+
+[node name="Bear2" type="MeshInstance3D" parent="." unique_id=1063981869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.066793434, 0.0006948296, 0.025459338)
+mesh = ExtResource("3_3xgbp")
+
+[node name="Bear3" type="MeshInstance3D" parent="." unique_id=1932773663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008732473, -0.05930517, -0.059979606)
+mesh = ExtResource("4_r6v5d")
+
+[node name="Bear4" type="MeshInstance3D" parent="." unique_id=62262399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06385078, -0.0893744, -0.01173978)
+mesh = ExtResource("5_abtjg")
+
+[node name="Bear5" type="MeshInstance3D" parent="." unique_id=199190777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043940064, 0.046874333, -0.070441)
+mesh = ExtResource("6_fsl57")
