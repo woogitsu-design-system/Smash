@@ -60,7 +60,11 @@ Work log (steps, each finished step is appended here):
    | 52 | + 2 ice pillars behind the glacier, `ice(20)` | 4 → 7 |
    | 57 | + 2 juice cartons behind the car, `tagged(19)` (all drinks) | 4 → 6 |
    Crates now cost ≈ 1 shot each once the collapse has cracked them (profile of 6, 13, 23: one crate per shot in the tail).
-8. Real-scene runs: `/tmp/gp/real3` (52 unchanged levels, JOBS=2) and `/tmp/gp/real4` (the 8 rebuilt) — running.
+8. Real-scene results so far (`SOLVE_REAL=1 SOLVE_EXTRA=4`; `/tmp/gp/real3` unchanged levels, `/tmp/gp/real4` rebuilt):
+   1–3: 2; 4,5: 3; 6: 4; 7: 3; 8: 5; 9: 4; 10: 5; 11: 3; 12: 4; 13: 5; 14: 6; 15: 4; 16: 4; 17–19: 5; 20: 6; 21: 4; 22: 5;
+   23: 6; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7; 31: **9** (lite 4); 32: 5; 33: 4; 34: 4; 35: 6; 36: 7; 37: 8;
+   38: 6; 39: 8; 49: 6; 50: 7; 52: 6; 57: 7. The first background job hit its 30-min limit at level 39; the remaining 17
+   (40–48, 51, 53–56, 58–60) were restarted (`/tmp/gp/real3b.log`) — running.
    Next: thresholds into the recipe `stars`, final lite run without SOLVE_EXTRA → merge → replay → CI suite.
 
 ## What changed in the alpine pass (levels 41–60)
