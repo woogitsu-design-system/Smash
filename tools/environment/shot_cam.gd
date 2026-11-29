@@ -4,7 +4,8 @@ extends SceneTree
 ##       <scene.tscn> <out.png> <frames> <px> <py> <pz> <tx> <ty> <tz> <fov> [more: out2 px py pz tx ty tz fov ...]
 ## Use the *Preview* scene (a camera created at runtime in a bare world scene renders with a wrong aspect under Xvfb);
 ## SHOT_HIDE=Dummies hides the dummy table/tower/cannon. SHOT_DEBUG=1 prints the camera state.
-## Special camera name "game": the gameplay rig's framing (scripts/gameplay/camera_rig.gd) for the current aspect.
+## Special camera name "game": the gameplay rig's framing (scripts/gameplay/camera_rig.gd) for the current aspect
+## (SHOT_WORLD=alpine picks that world's camera tweak, default harbor).
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	var scene: Node = (load(a[0]) as PackedScene).instantiate()
@@ -33,7 +34,8 @@ func _initialize() -> void:
 		if a[i + off] == "game":
 			var vp := root.get_viewport().get_visible_rect().size
 			var top_y := float(a[i + off + 1])
-			var f: Dictionary = GameCameraRig.compute_framing(vp.x / vp.y, top_y, "harbor")
+			var world_id := OS.get_environment("SHOT_WORLD") if OS.get_environment("SHOT_WORLD") != "" else "harbor"
+			var f: Dictionary = GameCameraRig.compute_framing(vp.x / vp.y, top_y, world_id)
 			cam.fov = f["fov"]
 			cam.look_at_from_position(f["position"], f["target"], Vector3.UP)
 			i += off + 2

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/deck_gloss.gdshader" id="1_rys7y"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/textures/grain.res" id="2_bs68j"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_rys7y")
+shader_parameter/grain_tex = ExtResource("2_bs68j")
+shader_parameter/grain_amount = 1.0
+shader_parameter/specular_amount = 0.65
+shader_parameter/emission_gain = 1.0
+shader_parameter/sheen_color = Color(1, 0.9137255, 0.8117647, 1)
+shader_parameter/sheen_amount = 0.42
+shader_parameter/sheen_power = 3.2
+shader_parameter/streak_scale = 1.0
+shader_parameter/streak_amount = 0.7

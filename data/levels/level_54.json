@@ -1,0 +1,386 @@
+{
+ "schema_version": 2,
+ "id": 54,
+ "world": "alpine",
+ "title": "Glass Pass",
+ "design": "tagged goal: fragile glass - bottle necks peek over the bench, two jars hide between the crates behind it, the rest rides the ice",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_tagged",
+  "required": 13,
+  "tags": [
+   "glass"
+  ]
+ },
+ "base_shots": 14,
+ "stars": {
+  "three_star_max_shots": 7,
+  "two_star_max_shots": 10
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "wood_crate_long",
+   "position": [
+    0.0,
+    1.01,
+    0.78
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "cola_glass",
+   "position": [
+    -0.4,
+    1.11,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "cola_glass",
+   "position": [
+    0.0,
+    1.11,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "cola_glass",
+   "position": [
+    0.4,
+    1.11,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "wood_crate",
+   "position": [
+    -0.62,
+    1.01,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "jam_red",
+   "position": [
+    -0.18,
+    0.97,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "jam_orange",
+   "position": [
+    0.18,
+    0.97,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "wood_crate",
+   "position": [
+    0.62,
+    1.01,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "ice_beam",
+   "position": [
+    0.0,
+    1.32,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "ice_pillar",
+   "position": [
+    -0.6,
+    1.73,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "cola_glass",
+   "position": [
+    -0.2,
+    1.73,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "cola_glass",
+   "position": [
+    0.2,
+    1.73,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "ice_pillar",
+   "position": [
+    0.6,
+    1.73,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "ice_slab",
+   "position": [
+    -0.4,
+    2.14,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "ice_slab",
+   "position": [
+    0.4,
+    2.14,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "jam_red",
+   "position": [
+    -0.54,
+    2.41,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "jam_orange",
+   "position": [
+    -0.18,
+    2.41,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "jam_orange",
+   "position": [
+    0.18,
+    2.41,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "jam_red",
+   "position": [
+    0.54,
+    2.41,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "ice_beam",
+   "position": [
+    0.0,
+    2.68,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "cola_glass",
+   "position": [
+    -0.45,
+    3.09,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "juice_carton",
+   "position": [
+    -0.15,
+    3.08,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "juice_carton",
+   "position": [
+    0.15,
+    3.08,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "cola_glass",
+   "position": [
+    0.45,
+    3.09,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

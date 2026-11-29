@@ -278,7 +278,7 @@ func _world_entry(world_id: String) -> Dictionary:
 
 func _test_world_selection() -> void:
 	var catalog := ProductCatalog.load_default()
-	for level_id: int in [1, 21]:
+	for level_id: int in [1, 21, 41]:
 		if not LevelLoader.level_exists(level_id):
 			print("SKIP world selection: level %d missing" % level_id)
 			continue
@@ -288,7 +288,7 @@ func _test_world_selection() -> void:
 		if entry.is_empty():
 			print("SKIP world selection: world '%s' not in %s" % [world_id, WORLDS_PATH])
 			continue
-		_check(world_id == ("boardwalk" if level_id <= 20 else "harbor"), "level %d belongs to world '%s'" % [level_id, world_id])
+		_check(world_id == ("boardwalk" if level_id <= 20 else ("harbor" if level_id <= 40 else "alpine")), "level %d belongs to world '%s'" % [level_id, world_id])
 		# real scenery, no HUD: the scene the player gets
 		var profile := FakeProfile.new()
 		var g: Gameplay = _packed.instantiate()
