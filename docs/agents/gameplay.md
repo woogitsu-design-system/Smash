@@ -10,6 +10,18 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
+## Breakable-crate pass (2026-11-29, IN PROGRESS — newest section, supersedes older numbers below)
+Trigger: wooden crates became breakable (`crumble`, break_impulse 4.5 / 5.0 / 6.0: a normal ball cracks, the second hit
+breaks, a heavy ball breaks at once), `max_contacts_reported` 8 → 24, water past the deck edge in the real scenes.
+Owner decision: re-solve all 60, new 3★ thresholds, rebuild levels that became trivial (1–2 solver shots; the opening
+tutorial levels may stay easy). Policy: **3★ = lite solver shots + 1 and ≥ real-scene solver shots**.
+
+Statements further down that are no longer true: "two-deep crate plinth is practically immovable (≈ 3 shots per
+crate)" (crates now break in two hits), "threshold − 1 everywhere", and the old thresholds in the level-set tables.
+
+Work log (steps, each finished step is appended here):
+1. Lite solve of all 60 with the OLD levels, `SOLVE_EXTRA=8` (results `/tmp/gp/lite1`, not merged) — running.
+
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,
    `data/level_plan.json` with 60 levels / worlds `boardwalk`, `harbor`, `alpine`). Levels 1–40 and their recorded

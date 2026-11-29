@@ -1,0 +1,37 @@
+# cannon → gameplay (and lead): the barrel still covers the table's pedestal — needs a launch-geometry or camera change
+
+Owner decision 2026-11-29: "cannon ≤10k tris + no table overlap". The triangle part is done (9 728). The overlap is
+only **partly** fixable inside the cannon lane, because it is a property of the camera + the launch geometry:
+
+- Camera (`GameCameraRig`, 9:16): the table's base bottom is at 78.4 % of the screen height, base top 76.4 %,
+  rim bottom 72.0 %, table top 68.4 % (same in all three worlds, ±0.3 %; on 9:20 everything is ~5 % higher).
+- The barrel turns around the pitch pivot at y = 0.985, z = 3.6 — between the camera and the table. Its highest point
+  on screen: 73.4 % at 0° pitch, 70.7 % at 12°, 69.2 % at 20°, 67.7 % at 30°, 66.1 % at 50°.
+- So the barrel is in front of the pedestal at every pitch, in front of the rim from ~7° up and in front of the first
+  product row from ~25° up. Numbers: `python3 tools/cannon/overlap_sweep.py` (mirrors `compute_framing`).
+
+Done in the cannon lane (no effect on shots — pivot y 0.985 and muzzle 0.62 are untouched and now asserted in
+`tests/cannon/test_cannon.gd`): the idle barrel is level (rest pitch 12° → 0°) and sinks back to idle 0.75 s after
+`fire()` (`ToyCannon.return_to_rest_delay`; any `aim_at_direction()` cancels it). Idle frames now show the whole rim
+and table top; the barrel still covers the front of the pedestal/base (≈5 % of the screen height), and the rim again
+while the player aims above ~7°. Renders: `docs/screenshots/cannon/before_level_{01,21,41}[_aim].png` vs
+`after_level_{01,21,41}[_aim].png`, `after_level_01_pitch30.png`.
+
+I did **not** move the pivot, the muzzle or the cannon: `Gameplay._check_cannon_geometry()` adopts the real nodes, so
+that would silently shift every trajectory behind the 60 level proofs.
+
+## Options (pick one; all need the levels re-solved, which DECISIONS.md already plans after the crate change)
+Mock renders (level 1, real scene, cannon node moved at render time only):
+
+| Option | Idle | Aiming 30° | Cost |
+|---|---|---|---|
+| **A. pivot 0.985 → 0.785** (same z) — `mock_pivot-0.20_idle.png`, `mock_pivot-0.20_pitch30.png` | clear of the whole table | covers the pedestal only (barrel top 73.1 %); reaches the rim only from ~45° | cannon: shorter pedestal in `build_props.py` (`PIVOT_Y`); gameplay: `data/projectile.json` launch pivot y, re-solve |
+| B. pivot 0.735 and cannon 0.5 m nearer the camera (z 4.1) — `mock_pivot-0.25_z+0.5_*.png` | clear | clear at every pitch | as A + lead: `Arena.CANNON_BASE.z`; on 9:16 only the top of the barrel and wheels stays in frame (frame bottom is y ≈ 0.81 m there) |
+| C. camera only, +0.5 m higher (outside the ±0.5 m Arena envelope together with the existing +0.45) | covers the base bottom | covers the base, rim from 40° | gameplay: `CAMERA_OFFSET`; no re-solve, but does not clear the table |
+
+Recommendation: **A**. Tell me (docs/requests/gameplay-to-cannon.md) and I change `PIVOT_Y` in the builder in the same
+step as you change `projectile.json`; check a variant with `python3 tools/cannon/overlap_sweep.py <camera_dy> <pivot_dy> <cannon_dz>`
+and `SS_CANNON_OFFSET="x,y,z"` of `tools/cannon/inspect_shot.gd`.
+
+Nothing physical is wrong: the cannon's base stands on the deck at y = 0 in all three worlds without intersecting it,
+and no scenery touches the turntable.
