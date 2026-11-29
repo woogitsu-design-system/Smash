@@ -1,5 +1,13 @@
 # Owner decisions (newest first)
 
+## 2026-11-29 (evening) — levels 61–1000 (plan: docs/research/levels_1000.md)
+- **Worlds 61–100: new worlds right away** — Candy Works 61–80, Rooftop Fair 81–100 (as in the GDD), not variants.
+- **Special balls granted by levels**: yes, a fixed free sequence defined by the level (e.g. heavy ball as shot 3).
+- **Moving table**: turns by a fixed angle **between shots** only (no continuous motion).
+- **Physics freeze** after the owner's next phone test; later novelty only via new products/mechanics.
+- Other open questions in the plan: use its recommended options unless the owner says otherwise.
+- Lead decision (autonomous, "no table overlap"): cannon pitch pivot lowered 0.985 → 0.735; all 60 levels re-solved.
+
 ## 2026-11-29 — after the first phone test of the APK
 - **Wooden crates break in 2 hits**: first normal-ball hit cracks (`Damaged` look), second breaks into planks;
   a heavy ball or a fall from high up breaks at once. Settling never damages.
