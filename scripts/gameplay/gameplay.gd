@@ -824,6 +824,10 @@ func set_paused(p: bool) -> void:
 	flow.set_paused(p)
 	PhysicsServer3D.set_active(not p)
 	_physics_was_paused = p
+	# the physics server is stopped: the water / debris timers (float time, fade-out) must stop with it
+	destruction.set_physics_process(not p)
+	if water != null:
+		water.set_physics_process(not p)
 	aim.input_enabled = not p
 	_hud_call("show_pause", [p])
 	if _audio != null and _audio.has_method("set_paused"):

@@ -15,7 +15,9 @@ const DEBRIS_FADE := 0.6
 const MAX_SPILL_PIECES := 4
 const PARK_POS := Vector3(0.0, -60.0, 0.0)
 const WET_LIFETIME := 1.5        ## s a debris piece stays visible once it is in the water
-const DRY, WET_FLOAT, WET_SINK := 0, 1, 2
+const DRY := 0
+const WET_FLOAT := 1
+const WET_SINK := 2
 
 var vfx: Node = null             ## VFXPool (optional)
 var audio: Node = null           ## AudioService (optional)

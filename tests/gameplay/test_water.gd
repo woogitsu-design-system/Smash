@@ -114,18 +114,58 @@ func _initialize() -> void:
 		_check(y > d_half - 0.03 and y < on_deck.bounding_radius + 0.03, "product on the deck rests on y = 0 (centre y=%.3f, half=%.3f)" % [y, d_half])
 		_check(on_deck.linear_velocity.length() < 0.2, "product on the deck is at rest")
 
-	# the ball: shot far over the back railing -> splashes, floats, is cleaned up
-	if g.is_ready_to_shoot():
-		_check(g.fire_at(Vector3(0.0, 4.4, 0.0)), "shot over the tower fired")
-		var wet_ball := false
-		for i in 400:
+	# pause: a floater in the water must not age / vanish while the game is paused
+	var paused_b := _pick(g, true, [on_deck])
+	if paused_b != null:
+		_drop(paused_b, Vector3(0.0, 0.4, back_z))
+		await _ticks(60)
+		_check(water.is_wet(paused_b), "second floater is in the water")
+		g.set_paused(true)
+		await _ticks(360)
+		_check(is_instance_valid(paused_b) and water.is_wet(paused_b), "floater survives a 6 s pause")
+		g.set_paused(false)
+		await _ticks(260)
+		_check(not is_instance_valid(paused_b), "floater removed after resume")
+
+	# debris: a glass product shattered just above the sea -> pieces splash, sink and go back to the pool clean
+	var glass := _pick(g, false, [])
+	if glass != null:
+		_drop(glass, Vector3(0.5, wy + 0.5, back_z))
+		await _ticks(2)
+		g.destruction.shatter(glass, glass.global_position)
+		_check(g.destruction.active_debris_count() > 0, "shatter spawned debris (%d)" % g.destruction.active_debris_count())
+		var wet_seen := 0
+		for i in 150:
 			await physics_frame
-			if is_instance_valid(g.projectile) and water.is_wet(g.projectile):
-				wet_ball = true
-			if g.is_ready_to_shoot() or g.is_finished():
-				break
-		print("INFO ball reached the water: %s" % wet_ball)
-		_check(g.is_ready_to_shoot() or g.is_finished(), "shot resolves with the ball in / over the sea")
+			var w := 0
+			for k in g.destruction._wet.size():
+				if g.destruction._wet[k] != 0:
+					w += 1
+			wet_seen = maxi(wet_seen, w)
+		_check(wet_seen > 0, "debris pieces entered the water (max %d wet at once)" % wet_seen)
+		_check(g.destruction.active_debris_count() == 0, "all wet debris released within 2.5 s (%d left)" % g.destruction.active_debris_count())
+		var clean := true
+		for rb: RigidBody3D in g.destruction._pool:
+			if not is_equal_approx(rb.gravity_scale, 1.0) or not is_equal_approx(rb.linear_damp, 0.2):
+				clean = false
+		_check(clean, "pooled debris bodies have gravity / damping restored")
+
+	# the ball over the sea: splashes, floats, is freed and Gameplay forgets it
+	if g.is_ready_to_shoot():
+		_check(g.fire_at(Vector3(0.0, 2.0, 0.0)), "shot fired")
+		await _ticks(2)
+		var ball: RigidBody3D = g.projectile
+		_check(is_instance_valid(ball), "ball exists")
+		if is_instance_valid(ball):
+			ball.global_position = Vector3(-0.5, 0.2, back_z)
+			ball.linear_velocity = Vector3(0.0, -2.0, -1.0)
+			await _ticks(40)
+			_check(is_instance_valid(ball) and water.is_wet(ball), "ball entered the water")
+			if is_instance_valid(ball):
+				_check(absf(ball.global_position.y - wy) < 0.3, "ball floats at the surface (y=%.2f)" % ball.global_position.y)
+			await _ticks(300)
+			_check(not is_instance_valid(ball) and not is_instance_valid(g.projectile), "ball freed and forgotten by Gameplay")
+			_check(g.is_ready_to_shoot() or g.is_finished(), "shot resolved (state %d)" % g.flow.state)
 	else:
 		print("INFO level not READY for the ball shot (state %d)" % g.flow.state)
 

@@ -24,8 +24,9 @@ const BOB_HEIGHT := 0.03          ## m
 const BOB_SPEED := 3.4            ## rad/s
 const FLOAT_DAMP := 2.6
 const SINK_DAMP := 3.2
-const SINK_ACCEL := 1.9           ## m/s^2 (terminal speed = SINK_ACCEL / SINK_DAMP ~ 0.6 m/s)
+const SINK_ACCEL := 1.25          ## m/s^2 (terminal speed = SINK_ACCEL / SINK_DAMP ~ 0.4 m/s)
 const ENTRY_SPEED_KEEP := 0.3     ## fraction of the velocity that survives hitting the water
+const SINK_ENTRY_KEEP := 0.12     ## sinkers: the splash eats nearly all of it, then they go down slowly
 const SPLASH_VFX_COOLDOWN := 0.05
 
 var enabled: bool = false
@@ -126,7 +127,7 @@ func try_enter(body: RigidBody3D, radius: float, floats: bool, size: float, visu
 	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 	body.linear_damp = FLOAT_DAMP if floats else SINK_DAMP
 	body.angular_damp = 2.2
-	body.linear_velocity *= ENTRY_SPEED_KEEP
+	body.linear_velocity *= ENTRY_SPEED_KEEP if floats else SINK_ENTRY_KEEP
 	body.angular_velocity *= 0.5
 	splash(Vector3(pos.x, water_y, pos.z), size)
 	return true

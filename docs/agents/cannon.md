@@ -1,5 +1,18 @@
 # cannon agent (props + VFX + audio) — hand-over
 
+## Water pass (splash VFX + audio) — newest
+- `VFXPool.spawn_splash(pos: Vector3, size: float)` — `pos` is a point on the water surface, `size` 0..1 (0.15 crumb,
+  0.4 can, 1 crate). Two new pooled kinds (5 emitters each, pool is now 41 one-shots + 2 trails): `SPLASH` = 18 white/cyan
+  "dot" droplets thrown up in a 38 deg crown, `RIPPLE` = two "ring" quads lying flat on the water (PlaneMesh +
+  non-billboard, double-sided variant of the shared ring material) that spread and fade in 0.9 s; plus a foam `PUFF`
+  for size > 0.3. Same style / constraints as the rest (unshaded, vertex colour, nothing allocated after `_ready()`).
+- `AudioService.play_splash(size, position)` — `splash.ogg` (light) or `splash_big.ogg` (size >= 0.6), volume -14..-1 dB
+  and pitch 1.25..0.94 by size, 90 ms cooldown, uses the impact voices. `AudioService.play_crack(material, impulse,
+  position)` — `crack_<material>.ogg` when it exists (`crack_wood`), else a firm `play_impact`. The three recordings were
+  made by the lead with ElevenLabs (not `tools/audio/synth.py`) and are loaded by id like every other sound
+  (`ResourceLoader.exists`, missing = silent).
+- Callers: `scripts/gameplay/water_service.gd` (splash), `destruction_service.gd` (crack on the first damage stage).
+
 ## Session 2 progress log (VFX/audio pass — newest state wins over the older text below)
 - DONE + tested: `scripts/vfx/vfx_pool.gd` — 31 pre-built one-shot CPUParticles3D (8 kinds: flash, puff, dust, chip,
   splinter, drop, ring, sparkle) + 2 continuous trail emitters; billboard quads, 6 procedural 32px textures, unshaded

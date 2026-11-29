@@ -256,11 +256,48 @@ Removed objects after each shot of the recorded solutions (exact lite replays): 
 | `product_body.gd` (`ProductBody`) | RigidBody3D per product, contact-impulse damage in `_integrate_forces`: `shatter`, `dent`, `crumble` (ice: crack first, break on the next solid hit or at ≥ 1.6× threshold). |
 | `destruction_service.gd` | Shatter/dent handling, 40 pooled debris bodies (never affect the puzzle), VFX + audio hooks. |
 | `goal_tracker.gd` | Unique ids; removed = destroyed, or centre of mass ≥ 0.15 below the top and (outside the radius or under the slab) for ≥ 0.25 s, or below `KILL_Y`; protected items → `protect_failed`. |
+| `water_service.gd` (`WaterService`) | Sea around the deck (boardwalk, harbor). Reads `water_y` / `deck_rect` metadata from the environment root; a body outside the deck rectangle that reaches the surface splashes once and is then driven by the service (float + bob + shrink away, or sink). 24 fixed slots, no per-frame allocation. See "Water". |
 | `star_evaluator.gd`, `combo_tracker.gd` | Stars from shots used; removal chains → `HUD.show_combo`, ≥ 5 → `MEGA_SMASH`. |
 | `ballistics.gd`, `aim_controller.gd`, `trajectory_guide.gd` | Fixed-speed ballistic solve, reach clamp, camera raycast, touch-first `_unhandled_input`, cancel rules, dotted guide from the same math. |
 | `projectile.gd`, `projectile_factory.gd` | Ball RigidBody3D (0.45 kg, CCD, 15 m/s), variants `heavy`/`burst`/`bounce` from `data/projectile.json`. |
 | `camera_rig.gd` | Concept framing per aspect and tower height (pure `compute_framing()` / `project_point()`), recoil, shake, win nudge. |
 | `fallback_world.gd`, `fallback_cannon.gd`, `fallback_hud.gd` | Primitive stand-ins with the same APIs. |
+
+## Water (products that fall into the sea)
+
+Phone playtest: "when products fall off the back into the sea they roll instead of sinking or floating". Cause: the
+world's deck collider was a 60 x 60 m box, i.e. an invisible floor over the sea. The environment now ships a collider
+that is exactly the visible deck and declares the sea on its root (`water_y = -1.1`, `deck_rect` = Rect2 in x/z; see
+`docs/agents/environment.md` "Water contract"). Alpine declares nothing (solid ground all round) and is unchanged.
+
+- `Gameplay` creates a `WaterService` only when the instanced environment has the metadata and the game is **not lite**.
+  `Gameplay.water` is `null` otherwise. Lite sims (solver, replay, stability, `tools/gameplay/*`) still use
+  `FallbackWorld`'s big floor and never see water, so `solutions.json` and all level tooling are unaffected; the verdict
+  cannot depend on it either way, because anything at the water (y <= -1.1) is far below the "off the platform" line
+  (table top - 0.30 = 0.50) and was already counted.
+- Each physics tick `Gameplay._scan_water()` offers products (cheap y pre-check) and the ball to `WaterService.try_enter()`.
+  On entry: one splash (`VFXPool.spawn_splash(pos, size)` + `AudioService.play_splash(size, pos)`, both `has_method`-guarded;
+  size = 0.2 + 0.3·mass + 0.4·bounding radius, clamped to 1, so heavy crates get `splash_big`), `damage_enabled = false`,
+  and `GoalTracker.notify_removed(body)` (counts at once; idempotent - it would have counted <= 0.25 s later anyway).
+- **Floaters** (every material except glass / metal, plus the ball): gravity off, linear damp 2.6, spring to the surface
+  (34 s^-2) with a 3 cm bob, 30 % of the entry velocity kept so they drift a little; after 3.1 s the visual shrinks for
+  0.6 s and the body is freed. **Sinkers** (glass, metal): 12 % of the entry velocity, 1.25 m/s^2 down with damp 3.2
+  (~0.4 m/s), freed once fully under the (opaque) surface, 3.5 s at the latest. Float/sink is by material, not by
+  mass / volume: the catalogue masses are toy values (every product comes out at 2-28 kg/m^3).
+- Debris (`DestructionService._water_step`): a pooled piece that lands in the sea makes a small splash (rate-limited by
+  the service), then bobs (light materials) or sinks (glass / metal) and is released within 1.5 s; gravity / damping are
+  restored when the pool slot is reused.
+- Freed products are erased from `Gameplay.bodies` through `WaterService.body_removed`; the ball clears
+  `Gameplay.projectile`. Pause stops `WaterService` and `DestructionService` ticking (the physics server is stopped,
+  so float timers must not run on a frozen screen).
+- Also wired here for the lead: the first (crack) stage of a product calls `AudioService.play_crack(material, ...)`
+  (wood -> `crack_wood.ogg`, others fall back to an impact); the full break keeps `break_<material>`.
+- Dev render: `tools/gameplay/water_demo.gd` throws N products over the back / right edge of the real scene and saves a
+  frame sequence, optionally from a close camera at the deck edge (`back` / `side`); usage in the file header.
+  Frames: `docs/screenshots/water/`.
+- Test: `tests/gameplay/test_water.gd` (CI, ~10 s, real scene without HUD): floater bobs at the surface and is freed
+  within 5 s, sinker goes under, product on the deck rests at y = 0, pause keeps a floater alive, debris splashes and the
+  pool is restored, the ball floats and is forgotten.
 
 ## Tools (`tools/gameplay/`)
 - `level_recipes.py` — the hand-written recipes (one `level(...)` per level, reusable base/tier blocks at the top).
@@ -297,6 +334,7 @@ Removed objects after each shot of the recorded solutions (exact lite replays): 
   test runs in lite mode).
 - `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 40 s for 60 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
   every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
+- `test_water.gd` (CI, ≈ 10 s): see "Water".
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then
   `godot --headless --path /tmp/ssbox/gameplay --fixed-fps 60 -s res://tests/gameplay/test_stability.gd`.

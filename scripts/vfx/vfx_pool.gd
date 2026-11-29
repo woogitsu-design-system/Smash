@@ -153,10 +153,10 @@ func spawn_burst(pos: Vector3, radius: float) -> void:
 ## 1 = a big crate. White/cyan droplets thrown up, a short foam puff and two rings spreading flat on the water.
 func spawn_splash(pos: Vector3, size: float) -> void:
 	var s := clampf(size, 0.1, 1.0)
-	_emit(Kind.RIPPLE, pos + Vector3(0.0, 0.03, 0.0), Vector3.UP, COL_FOAM, 0.55 + 1.5 * s, 0.0)
-	_emit(Kind.SPLASH, pos + Vector3(0.0, 0.04, 0.0), Vector3.UP, COL_WATER, 0.6 + 0.9 * s, 0.55 + 0.75 * s)
+	_emit(Kind.RIPPLE, pos + Vector3(0.0, 0.03, 0.0), Vector3.UP, COL_FOAM, 0.8 + 2.1 * s, 0.0)
+	_emit(Kind.SPLASH, pos + Vector3(0.0, 0.04, 0.0), Vector3.UP, COL_WATER, 0.7 + 1.0 * s, 0.6 + 0.8 * s)
 	if s > 0.3:
-		_emit(Kind.PUFF, pos + Vector3(0.0, 0.06, 0.0), Vector3.UP, COL_FOAM, 0.9 + 1.3 * s, 0.6 + 0.6 * s)
+		_emit(Kind.PUFF, pos + Vector3(0.0, 0.06, 0.0), Vector3.UP, COL_FOAM, 1.1 + 1.5 * s, 0.6 + 0.6 * s)
 
 
 ## Small victory sparkle (v2).
@@ -366,8 +366,8 @@ func _make(kind: int) -> CPUParticles3D:
 			speed = 0.0
 		Kind.SPLASH:   # water droplets thrown up in a crown, falling back
 			p = _base("dot", false)
-			p.amount = 14
-			p.lifetime = 0.7
+			p.amount = 18
+			p.lifetime = 0.75
 			p.explosiveness = 0.92
 			p.gravity = Vector3(0.0, -9.0, 0.0)
 			p.spread = 38.0
@@ -375,8 +375,8 @@ func _make(kind: int) -> CPUParticles3D:
 			p.emission_sphere_radius = 0.07
 			p.scale_amount_curve = _curve(0.8, 1.0, 0.3)
 			p.color_ramp = _fade(0.95, 0.7)
-			size = 0.07
-			speed = 4.2
+			size = 0.085
+			speed = 4.4
 		Kind.RIPPLE:   # two rings spreading flat on the water surface
 			p = _base("ring", false)
 			p.mesh = _flat
