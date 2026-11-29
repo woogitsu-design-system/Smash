@@ -24,7 +24,7 @@ const COL_WATER := Color(0.82, 0.97, 1.0)
 const COL_FOAM := Color(0.96, 1.0, 1.0)
 const COL_FROST := Color(0.9, 0.98, 1.0)
 const COL_PAPER := Color(0.9, 0.78, 0.6)
-const STAR_MERGE_MSEC := 90      ## two impacts this close in time and space share one flash + star
+const STAR_MERGE_FRAMES := 6     ## physics frames (0.1 s): two impacts this close in time and space share one flash + star
 const STAR_MERGE_DIST2 := 0.36
 
 var _textures: Dictionary = {}            ## name -> ImageTexture (shared by all emitters of this pool)
@@ -38,7 +38,7 @@ var _trails: Array[CPUParticles3D] = []
 var _trail_targets: PackedInt64Array = PackedInt64Array()
 var _trail_last: PackedVector3Array = PackedVector3Array()
 var _active := 0
-var _star_msec := -1000
+var _star_frame := -1000
 var _star_pos := Vector3.ZERO
 
 
@@ -72,13 +72,13 @@ func spawn_impact(pos: Vector3, normal: Vector3, strength: float) -> void:
 	var s := clampf(strength, 0.1, 1.0)
 	var n := normal.normalized() if normal.length_squared() > 0.0001 else Vector3.UP
 	# the ball's first contact and the crack / dent it causes report the same hit twice: one flash + star only
-	var now := Time.get_ticks_msec()
-	var twin := now - _star_msec < STAR_MERGE_MSEC and pos.distance_squared_to(_star_pos) < STAR_MERGE_DIST2
+	var now := Engine.get_physics_frames()
+	var twin := now - _star_frame < STAR_MERGE_FRAMES and pos.distance_squared_to(_star_pos) < STAR_MERGE_DIST2
 	if s > 0.3 and not twin:
 		_emit(Kind.FLASH, pos + n * 0.03, n, Color(1.0, 0.9, 0.55), 0.3 + 0.45 * s, 0.0)
 	if s >= 0.5 and not twin:   # ball-strength hits: crisp white star on top of the warm glow (concept look)
 		_emit(Kind.STAR, pos + n * 0.05, n, COL_STAR, 0.26 + 0.34 * s, 0.0)
-		_star_msec = now
+		_star_frame = now
 		_star_pos = pos
 	_emit(Kind.PUFF, pos, n, COL_CREAM, 0.55 + 0.6 * s, 0.6 + 0.9 * s)
 

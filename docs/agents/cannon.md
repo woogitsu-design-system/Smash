@@ -207,14 +207,14 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
   - metal (cans, tins): warm flash + small STAR (0.32) + paint flakes with more tint.
   - plastic bottle: chips + 12 drops of the drink (tint) instead of the puff.
   - cardboard: light paper-dust puff (`COL_PAPER`) instead of brown.
-  - `spawn_impact`: two calls within 90 ms and 0.6 m share one flash + star (ball first contact + crack/dent reported
+  - `spawn_impact`: two calls within 6 physics frames (0.1 s) and 0.6 m share one flash + star (ball first contact + crack/dent reported
     the same hit twice).
   - NEW `spawn_crack(material, pos, tint)`: small splinters / chips + a little dust, no flash. NOT called by the game yet
     (`docs/requests/cannon-to-gameplay.md`, bottom); the crack currently shows the impact star + the crate's `Damaged` look.
   - splash: droplets 0.085 -> 0.095, speed 4.4 -> 5.0 with a flatter size curve (0.65 + 0.6 s), lifetime 0.75 -> 0.9.
     Close up it reads well. From the game camera a splash right behind the deck was NOT visible in any frame (hidden by
     deck / fence / scenery) - `after_splash_10.png`; not fixable in the VFX.
-  - STAR pool 3 -> 5 (breaks use it now). Pool = **43 one-shots + 2 trails** (`get_pool_size()` 45), worst case all
+  - STAR pool 3 -> 5 (breaks use it now). Pool = **46 one-shots + 2 trails** (`get_pool_size()` 48; was 44 + 2 - the older "41" / "36" figures in this file are stale), worst case all
     emitters live = **347 particles** (was 345); the test asserts <= 360.
 - Particles per effect: glass 23 (1 star + 10 chips + 12 drops), ice 16, cardboard 15, plastic 22 (was 15), metal 12
   (was 11), wood 14, crack 14 (wood), impact <= 7, splash 20 (25 with foam puff for size > 0.3). No new textures (7
@@ -224,6 +224,9 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
 - Not VFX, for other lanes: products above a shattered *sleeping* support hang in the air in the review tool (request
   file, item 2); the cola bottle label has a round badge with a digit-like glyph (`after_glass_cola.png`) - products lane
   should check it against the "no logos or text" rule.
+- Real shots after the change (`tools/polish/shot_seq.gd`, `debug_fire`): `after_real_shot_level08_crate.png` (ball at
+  a crate: ONE star, crate cracks) and `after_real_shot_level19.png` (glass-heavy level: one bottle breaks, star + drops,
+  no pile-up). A multi-break collapse was not captured.
 - Tests: `tools/sandbox.sh vfx import && tools/ci/run_tests.sh /tmp/ssbox/vfx` = 12/12 PASS (`test_cannon.gd` now also
   checks `spawn_splash` / `spawn_crack`, the particle budget and the merged star).
 

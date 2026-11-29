@@ -49,12 +49,12 @@ and `SS_CANNON_OFFSET="x,y,z"` of `tools/cannon/inspect_shot.gd`.
 Nothing physical is wrong: the cannon's base stands on the deck at y = 0 in all three worlds without intersecting it,
 and no scenery touches the turntable.
 
-## 2026-11-29 — VFX review: two small asks (not blocking)
+## 2026-11-29 — VFX review: three notes (not blocking)
 1. **Crack cue for the 2-hit crate.** `VFXPool.spawn_crack(material: String, pos: Vector3, tint: Color)` now exists
    (a few small splinters + a little dust, no flash). `DestructionService.dent()` only calls `spawn_impact`, so the first
    hit on a crate looks like any other ball impact. Suggested, inside `dent()` next to the `spawn_impact` call:
    `if vfx.has_method("spawn_crack"): vfx.call("spawn_crack", body.material_name, hit_position, body.tint)`.
-   (`spawn_impact` now merges two calls within 90 ms / 0.6 m into one flash + star, so the ball's first-contact impact and
+   (`spawn_impact` now merges two calls within 0.1 s / 0.6 m into one flash + star, so the ball's first-contact impact and
    the dent impact no longer double up.) `tools/cannon/vfx_review.gd` calls it itself until `destruction_service.gd` does.
 2. **Seen while reviewing, not VFX:** when `shatter()` is called on a product under a *sleeping* stack (review tool, no
    ball involved), the products above stay hanging in the air for > 1 s (`docs/screenshots/vfx/after_ice.png`: the two
