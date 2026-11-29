@@ -172,9 +172,14 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
   screen height), and while the player aims the barrel is over the rim from ~7 deg and over the first product row
   from ~25 deg (`*_aim.png`, `after_level_01_pitch30.png`). Clearing it means lowering the pitch pivot (or moving the
   cannon / camera), which shifts every trajectory behind the level proofs -> `docs/requests/cannon-to-gameplay.md`
-  (options A/B/C with mock renders `mock_pivot-*.png`; recommended A: pivot 0.985 -> 0.785, then re-solve). If A is
-  accepted: change `PIVOT_Y` in `build_props.py` and shorten the pedestal profile in `build_cannon_base()` /
-  the deck heights in `build_cannon_yaw()` by the same 0.20 m, update the launch-geometry assert in the test.
+  (options A/B/C with mock renders `mock_pivot-*.png`; recommended A: pivot 0.985 -> 0.735 (-0.25; -0.20 has no
+  margin), then re-solve). If A is accepted: change `PIVOT_Y` in `build_props.py` and shorten the pedestal profile in
+  `build_cannon_base()` / the deck heights in `build_cannon_yaw()` by the same amount, update the launch-geometry assert in the test.
+- Seen in the real scene: `after_level_01_fire.png` (shot) and `after_level_01_after_shot.png` (130 frames later: barrel
+  level again, table uncovered). The auto-return is NEW behaviour nobody asked for: `return_to_rest_delay = 0` turns it
+  off. The level idle barrel also shows in the workshop (`scripts/ui/workshop_stage.gd` uses `Cannon.tscn`); not rendered.
+- For the lead: HANDOVER.md "Next steps" item 4 and the CONTRACTS.md line "muzzle roughly at y = 1.0-1.2" are out of
+  date (idle muzzle is now at y = 0.985).
 - Tools: `tools/cannon/inspect_shot.gd` (free or game camera render of the real Gameplay scene, `SS_CANNON_OFFSET`
   mock), `tools/cannon/overlap_sweep.py [camera_dy] [pivot_dy] [cannon_dz]`.
 - Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (before the last

@@ -29,7 +29,12 @@ Mock renders (level 1, real scene, cannon node moved at render time only):
 | B. pivot 0.735 and cannon 0.5 m nearer the camera (z 4.1) — `mock_pivot-0.25_z+0.5_*.png` | clear | clear at every pitch | as A + lead: `Arena.CANNON_BASE.z`; on 9:16 only the top of the barrel and wheels stays in frame (frame bottom is y ≈ 0.81 m there) |
 | C. camera only, +0.5 m higher (outside the ±0.5 m Arena envelope together with the existing +0.45) | covers the base bottom | covers the base, rim from 40° | gameplay: `CAMERA_OFFSET`; no re-solve, but does not clear the table |
 
-Recommendation: **A**. Tell me (docs/requests/gameplay-to-cannon.md) and I change `PIVOT_Y` in the builder in the same
+Margins for A (barrel top at idle vs. base bottom, all worlds, 9:16 and 9:20): pivot −0.20 = **0.0–0.5 %** of the
+screen (no margin: recoil or camera shake crosses it), −0.25 = 1.1–1.7 %, −0.30 = 2.2–2.9 % (and clear up to 12°).
+Price: on 9:16 the frame bottom at the cannon is y ≈ 0.50 m, so the turntable disc (top at 0.735 now) is at 0.485 with
+−0.25 and leaves the 9:16 frame (still visible on tall phones); only barrel and wheels remain in view.
+
+Recommendation: **A with pivot y = 0.735 (−0.25)**. Tell me (docs/requests/gameplay-to-cannon.md) and I change `PIVOT_Y` in the builder in the same
 step as you change `projectile.json`; check a variant with `python3 tools/cannon/overlap_sweep.py <camera_dy> <pivot_dy> <cannon_dz>`
 and `SS_CANNON_OFFSET="x,y,z"` of `tools/cannon/inspect_shot.gd`.
 
