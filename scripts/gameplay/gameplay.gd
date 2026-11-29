@@ -340,6 +340,7 @@ func _configure() -> void:
 	aim.speed = factory.launch_speed(energy_multiplier)
 	camera_rig.configure(level.world, level.tower_top_y)
 	_hud_call("setup", [level.id, level.goal_type, level.goal_required, shots_left])
+	_hud_call("set_goal_hint", [level.goal_tags, level.goal_product_ids])
 	_hud_call("set_goal_progress", [0, level.goal_required])
 	_hud_call("set_shots", [shots_left])
 	_refresh_boosters()
@@ -555,6 +556,10 @@ func _on_projectile_first_contact(p: Projectile, pos: Vector3, _collider: Object
 			_play_sfx("boing")
 		"heavy":
 			camera_rig.add_trauma(0.35)
+	# The ball's first hit always gets the star flash: light products (cans) report contact impulses far
+	# below the `_on_impact` threshold, so without this most shots landed with no impact VFX at all.
+	if vfx != null and p.variant != "burst" and vfx.has_method("spawn_impact"):
+		vfx.call("spawn_impact", pos, Vector3.BACK, 1.0)
 	if not lite and _audio != null and _audio.has_method("play_impact"):
 		_audio.call("play_impact", "rubber", p.mass * p.linear_velocity.length(), pos)
 

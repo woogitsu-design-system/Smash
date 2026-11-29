@@ -8,11 +8,22 @@ func _ready() -> void:
 	var hud: GameHUD = $HUD
 	hud.setup(7, "remove_count", 12, 8)
 	hud.set_goal_progress(3, 12)
+	var goal := OS.get_environment("UI_GOAL")       # e.g. "break_ice" | "remove_tagged:peanut_tin" | "remove_tagged:#glass"
+	if goal != "":
+		var parts := goal.split(":")
+		hud.setup(7, parts[0], 12, 8)
+		if parts.size() > 1:
+			if parts[1].begins_with("#"):
+				hud.set_goal_hint([parts[1].substr(1)], [])
+			else:
+				hud.set_goal_hint([], [parts[1]])
+		hud.set_goal_progress(3, 12)
 	match OS.get_environment("UI_STATE"):
 		"aiming":
 			hud.set_aiming(true)
 		"combo":
-			hud.show_combo(3, Vector2(540, 800))
+			for i in 7:      # a big collapse: only the latest label may be visible
+				hud.show_combo(2 + i, Vector2(500 + 12 * i, 800 - 8 * i))
 			hud.show_message("MEGA_SMASH")
 		"pause":
 			hud.show_pause(true)
