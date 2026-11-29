@@ -645,15 +645,15 @@
    "id": 41,
    "world": "alpine",
    "title": "Alpine Welcome",
-   "objects": 22,
+   "objects": 26,
    "goal": {
     "type": "remove_count",
-    "required": 22
+    "required": 24
    },
    "base_shots": 14,
    "three_star_max_shots": 7,
    "two_star_max_shots": 10,
-   "design": "alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table; clear everything",
+   "design": "alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table; luggage crates with cans at the front corners",
    "file": "res://data/levels/level_41.json"
   },
   {
@@ -899,14 +899,14 @@
    "objects": 24,
    "goal": {
     "type": "remove_tagged",
-    "required": 17,
+    "required": 16,
     "tags": [
      "drink"
     ]
    },
-   "base_shots": 17,
-   "three_star_max_shots": 9,
-   "two_star_max_shots": 13,
+   "base_shots": 16,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 12,
    "design": "tagged goal: every drink - cans lined up behind the bench, juice, milk and cola on the ice decks",
    "file": "res://data/levels/level_57.json"
   },

@@ -609,9 +609,9 @@ COOKIES3 = "cookie_box@-0.45 cookie_box@0 cookie_box@0.45"
 BENCH = "wood_crate_long@0,0.78"
 SLEEPERS = "wood_crate_long@-0.5/90 wood_crate_long@0.5/90"
 
-level(41, "alpine", "Alpine Welcome", count(22), 14, (7, 10), [
-    "juice_carton@-0.4,0.82 juice_carton@0.4,0.82",
-] + rows(0.2, [
+level(41, "alpine", "Alpine Welcome", count(24), 14, (7, 10), [
+    "juice_carton@-0.25,0.72 juice_carton@0.25,0.72 wood_crate_small@-0.7,0.55 wood_crate_small@0.7,0.55",
+    "apple_can@-0.7,0.55 soda_blue@0.7,0.55",
     "wood_crate@-0.55 jam_red@0 wood_crate@0.55",
     SLAB_DECK,
     "wood_crate@0 cola_glass@-0.6 cola_glass@0.6",
@@ -621,7 +621,7 @@ level(41, "alpine", "Alpine Welcome", count(22), 14, (7, 10), [
     "ice_beam",
     "wood_crate@0 jam_red@-0.5 jam_orange@0.5",
     "juice_carton@-0.15 juice_carton@0.15",
-]), design="alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table; clear everything")
+], design="alpine goods: heavy crates riding on slippery ice decks all the way up - when the ice goes they drop onto the table; luggage crates with cans at the front corners")
 
 level(42, "alpine", "Station Bench", count(23), 14, (7, 10), [
     BENCH + " cola_glass@-0.32,0.38 cola_glass@0.32,0.38",
@@ -828,7 +828,7 @@ level(56, "alpine", "Triple Summit", count(35), 18, (10, 14),
           (0.35, 0.64, ["wood_crate_small", "ice_cube", "soda_blue"]),
       ]), design="three ice summits side by side, each on its own crate, and two foothills on small crates in front of them")
 
-level(57, "alpine", "Refreshment Car", tagged(17, tags=["drink"]), 17, (9, 13), [
+level(57, "alpine", "Refreshment Car", tagged(16, tags=["drink"]), 16, (8, 12), [
     BENCH + " soda_blue@-0.45,0.38 apple_can@-0.15,0.38 soda_blue@0.15,0.38 apple_can@0.45,0.38",
 ] + rows(-0.25, [
     "wood_crate@-0.55 apple_can:sx@0 wood_crate@0.55",
