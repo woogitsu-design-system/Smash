@@ -981,7 +981,7 @@
       "material": "rubber",
       "mass": 0.5,
       "friction": 0.6,
-      "bounce": 0.75,
+      "bounce": 0.55,
       "break_impulse": null,
       "damage_mode": "none",
       "debris_scene": null,

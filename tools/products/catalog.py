@@ -130,7 +130,7 @@ CATALOG = [
       ["grey", "weight", "metal", "heavy", "unbreakable", "structural", "candy"], debris=False,
       friction=0.60, bounce=0.02),
     P("jelly_block", (0.40, 0.32, 0.40), "box", "rubber", 0.50, "none", None, "#7ed321",
-      ["green", "jelly", "bouncy", "unbreakable", "sweet", "candy"], debris=False, friction=0.60, bounce=0.75),
+      ["green", "jelly", "bouncy", "unbreakable", "sweet", "candy"], debris=False, friction=0.60, bounce=0.55),   # Godot adds the two bounces: ball (0.25) + jelly = 0.8
     P("golden_candy", (0.48, 0.24, 0.24), "box", "special", 0.50, "none", None, "#ffcf3a",
       ["gold", "golden", "bonus", "unbreakable", "sweet", "candy"], debris=False),
 ]

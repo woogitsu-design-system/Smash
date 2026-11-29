@@ -25,7 +25,8 @@ ST = {}                 # sheets / wraps by name (filled by the painters)
 SW2 = None              # candy swatch sheet
 SOFT = (0.0, 0.9, 0.0)
 SUGAR = (0.25, 0.3, 0.0)
-IRON = (0.0, 0.42, 0.55)
+IRON = (0.0, 0.45, 0.3)
+GOLD2 = (0.3, 0.26, 0.3)     # toy gold: mostly its own colour (full metal mirrors the blue sky and turns green)
 CHOC = (0.1, 0.36, 0.0)
 GUM = ["#e8323c", "#ffcf2e", "#2f8fe8", "#4cc44a", "#ff8a1e", "#ff6fb0", "#9a5be0"]
 BEARS = ["#e8323c", "#ff9a1e", "#ffd02e", "#4cc44a"]
@@ -116,18 +117,14 @@ def toffee(s, cx, cy, w, wrap="#ff9a2e", stripe="#ffd86a", rot=0.0, pbr=None):
     def P(pts, c, a=1.0):
         s.poly(xf(pts, cx, cy, u, rot), c, pbr, a)
     for sx in (-1, 1):
-        P([(sx * 0.46, 0), (sx * 1.0, -0.36), (sx * 0.9, -0.12), (sx * 1.0, 0.0), (sx * 0.9, 0.14), (sx * 1.0, 0.36)],
-          darken(wrap, 0.12))
-        P([(sx * 0.46, 0), (sx * 1.0, -0.36), (sx * 0.9, -0.12)], lighten(wrap, 0.25))
-        P([(sx * 0.46, 0), (sx * 0.9, 0.14), (sx * 1.0, 0.36)], darken(wrap, 0.25))
-    px, py = cx, cy
-    s.ell(px, py, u * 0.56, u * 0.36, wrap, pbr, rot=rot)
-    for k in (-0.26, 0.0, 0.26):
-        P([(k - 0.06, -0.36), (k + 0.06, -0.36), (k + 0.06, 0.36), (k - 0.06, 0.36)], stripe)
-    P([(-0.6, -0.4), (-0.52, -0.4), (-0.52, 0.4), (-0.6, 0.4)], "#00000000")
-    s.ring(px, py, 1, 1, wrap, a=0.0)
+        P([(sx * 0.4, 0), (sx * 1.0, -0.42), (sx * 0.86, 0.0), (sx * 1.0, 0.42)], stripe)
+        P([(sx * 0.4, 0), (sx * 0.86, 0.0), (sx * 1.0, 0.42)], darken(stripe, 0.2))
+    s.ell(cx + u * 0.03, cy + u * 0.04, u * 0.6, u * 0.42, darken(wrap, 0.3), pbr, rot=rot)
+    s.ell(cx, cy, u * 0.58, u * 0.4, wrap, pbr, rot=rot)
+    ex, ey = xf([(0.12, 0.12)], cx, cy, u, rot)[0]
+    s.ell(ex, ey, u * 0.4, u * 0.22, darken(wrap, 0.13), a=0.6, rot=rot)
     ex, ey = xf([(-0.2, -0.16)], cx, cy, u, rot)[0]
-    s.soft(lambda m: m.ell(ex, ey, u * 0.26, u * 0.08, rot=rot), u * 0.06, "#ffffff", 0.8)
+    s.ell(ex, ey, u * 0.2, u * 0.08, "#ffffff", a=0.85, rot=rot)
 
 
 def choc_squares(s, x0, y0, w, h, nx, ny, col="#6b3a1e"):
@@ -312,23 +309,23 @@ def _paint_toffee():
 
     def trims(r):
         x0, y0, w, h = r
-        s.grad_v(x0, y0, x0 + w, y0 + h * 0.2, gold_l, gold_d, pbr=GOLD)      # lid skirt
+        s.grad_v(x0, y0, x0 + w, y0 + h * 0.2, gold_l, gold_d, pbr=GOLD2)      # lid skirt
         s.rect_(x0, y0 + h * 0.2, x0 + w, y0 + h * 0.2 + 2.5, darken(gr_d, 0.35))
         s.rect_(x0, y0 + h * 0.2 + 2.5, x0 + w, y0 + h * 0.2 + 4, lighten(gr_l, 0.3), a=0.8)
-        s.grad_v(x0, y0 + h * 0.9, x0 + w, y0 + h, gold_d, gold_l, pbr=GOLD)
+        s.grad_v(x0, y0 + h * 0.9, x0 + w, y0 + h, gold_d, gold_l, pbr=GOLD2)
         for k in range(int(w / 12)):
-            s.ell(x0 + 6 + k * 12, y0 + h * 0.1, 2.2, col="#fff6c8", pbr=GOLD)
+            s.ell(x0 + 6 + k * 12, y0 + h * 0.1, 2.2, col="#fff6c8", pbr=GOLD2)
 
     def medallion(r, n):
         x0, y0, w, h = r
         cx, cy = x0 + w / 2, y0 + h * 0.56
         ry = h * 0.29
         rx = min(w * 0.42, ry * (1.9 if n > 1 else 1.25))
-        s.ell(cx, cy, rx + 4, ry + 4, gold_l, GOLD)
+        s.ell(cx, cy, rx + 4, ry + 4, gold_l, GOLD2)
         s.ell(cx, cy, rx, ry, cream, PAPER)
         if n > 1:
-            toffee(s, cx - rx * 0.4, cy - ry * 0.18, rx * 0.95, "#ff9a2e", "#ffd86a", -16, PAPER)
-            toffee(s, cx + rx * 0.36, cy + ry * 0.22, rx * 0.95, "#e8323c", "#ffb0a0", 14, PAPER)
+            toffee(s, cx - rx * 0.42, cy - ry * 0.12, rx * 0.9, "#ff8a1e", "#ffc23a", -14, PAPER)
+            toffee(s, cx + rx * 0.42, cy + ry * 0.16, rx * 0.9, "#e8323c", "#ff8f9a", 12, PAPER)
         else:
             toffee(s, cx, cy, rx * 1.6, "#ff9a2e", "#ffd86a", -20, PAPER)
     trims(bs.F)
@@ -339,8 +336,8 @@ def _paint_toffee():
     g._edge_shade(s, bs.S, 0.12)
     # lid: gold frame, three sweets
     x0, y0, w, h = bs.T
-    s.rect_(x0, y0, x0 + w, y0 + h, gold_d, GOLD)
-    s.rrect(x0 + 5, y0 + 5, x0 + w - 5, y0 + h - 5, 16, gold_l, GOLD)
+    s.rect_(x0, y0, x0 + w, y0 + h, gold_d, GOLD2)
+    s.rrect(x0 + 5, y0 + 5, x0 + w - 5, y0 + h - 5, 16, gold_l, GOLD2)
     s.rrect(x0 + 11, y0 + 11, x0 + w - 11, y0 + h - 11, 12, gr_l)
     s.rrect(x0 + 15, y0 + 15, x0 + w - 15, y0 + h - 15, 9, gr_d, a=0.5)
     toffee(s, x0 + w * 0.28, y0 + h * 0.36, w * 0.34, "#ff9a2e", "#ffd86a", -20)
@@ -742,7 +739,7 @@ def marshmallow_block():
 def iron_weight():
     w, h, d = dims("iron_weight")
     bh = 0.28                                               # body height; the handle arch fills the rest
-    iron = sw("iron", "#4f6286", IRON)
+    iron = sw("iron", "#3f4a60", IRON)
     body = rbox((w, bh, d), 0.036, swn(), bev=3, grid=(2, 2, 2), flat_uv=iron).translate(0, -h / 2 + bh / 2, 0)
 
     def taper(p):
@@ -755,14 +752,14 @@ def iron_weight():
     ring = torus(R, r, 0, 16, 7, swn(), flat_uv=iron).rotate("x", 90).translate(0, h / 2 - R - r, 0)
     ring = ring.select(ring.P[:, :, 1].mean(axis=1) > top - 0.03)
     ring.tint(lambda p, c: c * 1.12)
-    gold = sw("star_gold", "#ffcf3a", GOLD)
+    gold = sw("star_gold", "#ffcf3a", GOLD2)
     ymid = -h / 2 + bh * 0.5
     zf = d / 2 * (1 - 0.15 * (bh * 0.5 - 0.04) / (bh - 0.04))       # front face at mid height
     tilt = math.degrees(math.atan(0.15 * d / 2 / (bh - 0.04)))
     star = ml.extrude_poly(star_pts(0, 0, 0.066, 0.03, 5, 180)[::-1], 0.008, swn(), flat_uv=gold)
     orient_out(star, lambda c: np.zeros_like(c) + np.array([0, 0, 0.0]) + c * np.array([0.6, 0.6, 0.0]))
-    star_f = star.copy().rotate("x", -tilt).translate(0, ymid, zf + 0.005)
-    star_b = star.copy().rotate("x", tilt).translate(0, ymid, -zf - 0.005)
+    star_f = star.copy().rotate("x", -tilt).translate(0, ymid, zf + 0.002)
+    star_b = star.copy().rotate("x", tilt).translate(0, ymid, -zf - 0.002)
     return {"intact": merge([body, ring, star_f, star_b])}
 
 
@@ -784,9 +781,9 @@ def jelly_block():
 
 @g.product("golden_candy")
 def golden_candy():
-    gold = sw("gold", "#ffcf3a", GOLD)
-    m = wrapped_candy(1.0, gold, sw("gold_foil", "#ffe27a", GOLD), 20, fine=True)
+    gold = sw("gold", "#ffb61a", GOLD2)
+    m = wrapped_candy(1.0, gold, sw("gold_foil", "#ffd03a", GOLD2), 20, fine=True)
     tri_tint(m, lambda c: np.where(((np.abs(c[:, 0]) > 0.045) & (np.abs(c[:, 0]) < 0.075))[:, None], rgb("#fff3b8"), np.ones(3)))
-    star = ml.extrude_poly(star_pts(0, 0, 0.05, 0.023, 5, 180)[::-1], 0.008, swn(), flat_uv=sw("gold_star", "#fff6d0", GOLD))
+    star = ml.extrude_poly(star_pts(0, 0, 0.05, 0.023, 5, 180)[::-1], 0.008, swn(), flat_uv=sw("gold_star", "#fff6d0", GOLD2))
     orient_out(star, lambda c: c * np.array([0.6, 0.6, 0.0]))
     return {"intact": merge([m, star.copy().translate(0, 0, 0.115), star.copy().rotate("y", 180).translate(0, 0, -0.115)])}
