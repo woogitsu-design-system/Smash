@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/ocean.gdshader" id="1_p3xwm"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/textures/noise.res" id="2_xpe5u"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_p3xwm")
+shader_parameter/noise_tex = ExtResource("2_xpe5u")
+shader_parameter/near_color = Color(0.14509805, 0.627451, 0.9098039, 1)
+shader_parameter/mid_color = Color(0.09411765, 0.4862745, 0.8784314, 1)
+shader_parameter/far_color = Color(0.0627451, 0.38431373, 0.80784315, 1)
+shader_parameter/horizon_color = Color(0.62352943, 0.827451, 0.9607843, 1)
+shader_parameter/foam_color = Color(1, 1, 1, 1)
+shader_parameter/sparkle_color = Color(1, 0.98, 0.9, 1)
+shader_parameter/near_dist = 14.0
+shader_parameter/mid_dist = 45.0
+shader_parameter/far_dist = 160.0
+shader_parameter/haze_start = 120.0
+shader_parameter/haze_end = 420.0
+shader_parameter/wave_scale = 0.045
+shader_parameter/foam_amount = 0.16
+shader_parameter/sparkle_amount = 1.35
+shader_parameter/sparkle_scale = 3.0
+shader_parameter/sparkle_threshold = 0.55
+shader_parameter/patch_contrast = 0.2
+shader_parameter/swell_height = 0.035
+shader_parameter/sun_xz = Vector2(-0.75, 0.35)
+shader_parameter/shore_a = Vector4(40, -116, 27, 0.7)
+shader_parameter/shore_b = Vector4(0, 0, 0, 0)

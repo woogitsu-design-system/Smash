@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/cloud.gdshader" id="1_vp8vj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vp8vj")
+shader_parameter/lit_color = Color(1, 1, 1, 1)
+shader_parameter/shade_color = Color(0.72, 0.84, 0.97, 1)
+shader_parameter/haze_color = Color(0.66, 0.87, 0.98, 1)
+shader_parameter/sun_dir = Vector3(-0.52, 0.58, 0.62)
+shader_parameter/drift_speed = 0.15

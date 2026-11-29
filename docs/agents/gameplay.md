@@ -1,13 +1,30 @@
 # Gameplay agent — status
 
-**Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Platform / Cannon / HUD /
-products. **Levels 1–20 (Sunny Boardwalk) are authored**, all pass the no-shot stability test, and the automated solver
-(base cannon, energy 1.0, no bonus shots, no boosters) wins every one of them with 3★ inside the thresholds — in
-`threshold − 1` shots everywhere (level 1: exactly the threshold). Camera framing was re-tuned to the concept and
-checked on real renders at 540x960, 540x1170 and 768x1024. Levels 21–60 (harbor, alpine) are **not** authored.
-Real output of the last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
+**Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Platform /
+Cannon / HUD / products. **Levels 1–40 are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40), all pass the
+no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus shots, no boosters) wins every one
+of them with 3★ inside the thresholds — in exactly `threshold − 1` shots everywhere (level 1: exactly the threshold).
+Gameplay picks the environment, platform skin and music from `data/worlds.json` (verified by `test_flow.gd` with the
+real `Harbor.tscn`). Levels 41–60 (alpine) are **not** authored. Real output of the last runs is at the bottom and in
+`docs/agents/gameplay_solutions.md`.
 
-## What changed in this pass (levels agent)
+## What changed in the harbor pass (levels 21–40)
+1. **Levels 21–40** (`tools/gameplay/level_recipes.py` → `data/levels/level_21..40.json`, `data/level_plan.json` with
+   40 levels / worlds `boardwalk`, `harbor`). New reusable blocks: `LEGS3` + `LINTELS` (wide crate rack with two
+   niches), `SMALL3` (cage row), `ROLLERS_3/6` (tins lying on their side), `WIDE_JARS_BOXES`, `JARS_COOKIE`, …
+2. **World selection** was already wired in `gameplay.gd` (`world_info` from `data/worlds.json` → `environment_scene`
+   with fallback to `res://scenes/world/<world>/<World>.tscn`, then Boardwalk; `Platform.set_skin(platform_skin)`;
+   `AudioService.play_music(music)`). Nothing had to change; it is now *tested* (`test_flow.gd`, levels 1 and 21,
+   non-lite, real `Harbor.tscn`: environment path, deck collider, platform skin `harbor`, requested music `harbor`).
+3. **`tests/gameplay/test_flow.gd`** (CI, ≈ 15 s): cancel keeps ammo; pause freezes ball, state clock and ammo, blocks
+   shooting, resume continues the same flight; the last shot wins (victory is judged before "out of ammo"); the last
+   shot loses without a commit; reward committed exactly once (also when the verdict code is re-run); retry calls the
+   Router once, re-enables physics after a paused retry and the reloaded level starts from scratch; world selection.
+4. **Tooling**: `check_levels.sh` takes `SS_BOX` / `SS_OUT` / `JOBS` (long searches run in their own sandbox, so a
+   later sync cannot swap level files under a running search); `contact_sheet.sh`; `merge_solutions.py` drops Godot's
+   "resources still in use at exit" line from the raw log.
+
+## What changed in the boardwalk pass (levels 1–20)
 1. **Debris warning** (`products-to-gameplay.md` #1): `destruction_service.gd::_spawn_debris` clears `mi.owner` before
    re-parenting a piece → no more "will make owner … inconsistent" lines.
 2. **Framing** (`camera_rig.gd::compute_framing`): camera at `Arena.CAMERA_POS + (0, 0.45, 0.5)` (inside the ±0.5 m
@@ -69,6 +86,64 @@ Level 3's "sloped base" is realised as cans lying on their side (rollers) — se
   `slow_solvability.gd` before fixing `required`.
 - Tower top limit is y = 4.10 (`MAX_TOWER_TOP_Y`, matches `GameCameraRig.FRAME_TOP_Y`).
 
+## Level set (harbor 21–40, "Harbor Festival")
+`objects / goal / shots / 3★ / 2★ / solver shots` — aim points: `docs/agents/gameplay_solutions.md`.
+
+| L | Title | Mechanic | Obj | Goal | Shots | 3★/2★ | Solver |
+|---:|---|---|---:|---|---:|---:|---:|
+| 21 | Harbor Welcome | two heavy long-crate decks on big cardboard boxes, tin stowed under the first | 23 | remove 23 | 13 | 6/9 | 5 |
+| 22 | Peanut Rollers | long crate riding on tins lying on their side, two side stacks, loose rolling tins | 27 | remove 27 | 13 | 6/9 | 5 |
+| 23 | Split Cargo | split tower: two separate stacks with crate decks, goods in the gap | 25 | remove 23 | 13 | 6/9 | 5 |
+| 24 | Tin Hunt | `remove_tagged` peanut_tin — rack niches, cage row, quay, top | 28 | 13 tagged | 13 | 6/9 | 5 |
+| 25 | Heavy Lift | three long-crate storeys, side stacks on shipping boxes | 22 | remove 20 | 14 | 7/10 | 6 |
+| 26 | Marmalade Run | `remove_tagged` orange_jar + jam_red — jars stacked inside a gate, between heavy decks | 25 | 14 tagged | 13 | 6/9 | 5 |
+| 27 | Cold Storage | `break_ice` — cubes in rack niches, four cubes carrying the next heavy deck | 27 | clear 12 ice | 12 | 5/8 | 4 |
+| 28 | The Gate | gate: three-crate legs, heavy lintel, stack hidden inside | 25 | remove 24 | 14 | 7/10 | 6 |
+| 29 | Dockside Mix | `remove_percent` 95 % — tall slim stack beside a low crate pile | 23 | remove 22 (95 %) | 14 | 7/10 | 6 |
+| 30 | Harbor Master | milestone: two-storey crate rack with stowed goods, two heavy decks, tower on top | 34 | remove 28 | 16 | 8/12 | 7 |
+| 31 | Tin Parade | `remove_tagged` tag `metal` — tins in niches, cans lying in cages, tins rolling under ice | 31 | 19 tagged | 12 | 5/8 | 4 |
+| 32 | Cookie Stowaways | `remove_tagged` tag `cookies` — boxes stowed two-deep in a tall rack | 26 | 14 tagged | 13 | 6/9 | 5 |
+| 33 | Carnival Pyramid | `remove_tagged` peanut_tin + orange_jar — fairground pyramid on a crate counter | 31 | 25 tagged | 13 | 6/9 | 5 |
+| 34 | Ice Dock | `break_ice` — two-level rack, an ice cube in every niche | 27 | clear 12 ice | 13 | 6/9 | 5 |
+| 35 | Glass Cargo | `remove_tagged` tag `glass` — bottles in tall niches, jam caged between small crates | 29 | 13 tagged | 14 | 7/10 | 6 |
+| 36 | Deep Hold | two-deep: 2×2 plinth, two double long-crate decks, two-deep tiers | 33 | remove 27 | 14 | 7/10 | 6 |
+| 37 | Twin Cranes | `remove_percent` 90 % — twin towers on a shared rack, bridged by ice at the top | 28 | remove 26 (90 %) | 16 | 8/12 | 7 |
+| 38 | Three Masts | three separate eight-storey masts | 28 | remove 27 | 17 | 9/13 | 8 |
+| 39 | High Tide | `remove_percent` 95 % — two heavy crates riding on six rolling tins above a rack | 31 | remove 30 (95 %) | 17 | 9/13 | 8 |
+| 40 | Harbor Finale | finale: two-storey rack, heavy decks on rolling tins, split ice deck | 37 | remove 34 | 18 | 10/14 | 9 |
+
+3★ thresholds run 6,6,6,6,7,6,5,7,7,**8** | 5,6,6,6,7,7,8,9,9,**10** (level 20: 7): the world opens one notch below the
+boardwalk finale, the two ice levels and the first level after the milestone are breathers, the finale is the hardest
+level of the game so far. Shot limits 12–18 (level 20: 14). Goal types: 9 × `remove_count`, 6 × `remove_tagged`
+(3 by product id, 3 by tag), 2 × `break_ice`, 3 × `remove_percent`.
+Levels 21 and 22 ask for **everything** on the table (23/23, 27/27): with anything less the solver needs only 3–4 shots;
+both are built so that every piece is light or loosely supported (profile: all removed after 5 shots).
+
+## Level design findings — harbor (measured, keep in mind for 41–60)
+- **Ice decks = one-shot towers** (as in the boardwalk): the first drafts of 21–40 with `ice_beam` / `ice_slab` decks
+  lost 60–80 % of their objects to the first ball (e.g. draft 30: 25 of 35), then only crates were left.
+- **`wood_crate_long` decks** (3.6 kg, friction 0.65) do not slide: a tower of long-crate storeys loses one deck's worth
+  of goods per shot (level 25: 10 → 13 → 15 → 17 → 19 → 20). Ice is now only used above the wooden part.
+- **Crate rack** (`LEGS3` + `LINTELS`): three crates turned 90° leave two 0.44 m niches under two long crates. Goods in
+  a niche are sheltered from the collapse and need a shot into the niche. With **wooden** upper legs a two-storey rack
+  stays up (level 30: 12 → 17 → 20 → 22 → 24 → 26 → 28); with `shipping_box` upper legs it is knocked apart 1–2 shots
+  sooner (level 32 uses that on purpose, level 40 mixes both).
+- **Rollers** (tins on their side under a long crate) always dump the deck with the first hit; `:sx` rolls away from
+  the cannon, `:sz` sideways. They make a level *easier* — pair them with a light base (22) or sturdy racks (39, 40).
+- **Jars stacked in a gate / caged between small crates** (26, 35) come out about one per shot
+  (level 26: 8 → 10 → 12 → 13 → 14; level 35: 6 → 8 → 10 → 11 → 12 → 13).
+- Light boxes under heavy loads (`shipping_box` / `cookie_pack` under long crates, tall single-item masts) sink a few
+  millimetres and lean (Jolt tolerates ≈ 2 cm penetration): top pieces settle up to 9–14 mm in the first 0.5 s
+  (levels 21, 23, 38: 9.0 / 8.1 / 13.8 mm; test limit 20 mm) and then stand still (checked for 20 s). A `cookie_pack` under two long crates gave 18 mm —
+  avoid it (level 26 was rebuilt for that reason).
+- **Calibrating `required`**: the quick profile (beam 2, 3 aim points) over-estimates the real solver by 1–2 shots.
+  `SOLVE_BEAM=3 SOLVE_OFFSETS=5 tools/gameplay/check_levels.sh profile 10 <ids>` runs the profile with the solver's
+  own settings; `required = profile[n]` then makes the solver need exactly `n` shots (held for all 20 levels).
+  ≈ 1–4 min per level, 4 in parallel.
+- Solver strength on tagged / ice goals: it clears 2–3 separated targets with one low shot more often than expected;
+  such levels end up at 4–6 shots however many niches they have. Count / percent goals that include heavy crates
+  reach 7–9.
+
 ## Architecture (`scripts/gameplay/`, all statically typed, no `@tool`)
 | File | Role |
 |---|---|
@@ -93,18 +168,24 @@ Level 3's "sloped base" is realised as cans lying on their side (rollers) — se
   repo data (ids ≥ 100 written straight into `/tmp/ssbox/gameplay/data/levels` work with every test script).
 - `check_levels.sh <profile|solve|both|stability> [max_profile_shots] [ids…]` — rebuild, sync the sandbox, stability,
   then 4 parallel processes of the removal profile and/or the real solver; results in `/tmp/ss_solve/`.
+  Env: `SS_BOX` (sandbox name, default `gameplay`; use another one for long runs), `SS_OUT` (result dir), `JOBS`,
+  and the solver's `SOLVE_BEAM` / `SOLVE_OFFSETS` / `SOLVE_EXTRA`.
 - `removal_profile.gd` — "how many products can N shots remove?" (solver with the goal overridden to *everything*);
   prints the best removed count after each shot and what is left on the table. Use it to pick `required`.
 - `merge_solutions.py` — `/tmp/ss_solve` → `tests/gameplay/solutions.json` + `docs/agents/gameplay_solutions.md`.
 - `render_level.sh <level> <out.png> [WxH] [idle|aim|fire] [frames,out2.png]` — real render of one level
   (`SS_TARGET="x,y,z"` for the shot, `SS_BOX=<name>` to use another sandbox while tests run in `gameplay`).
+- `contact_sheet.sh <first> <last> <out.png> [cols] [WxH] [tile_width]` — renders every start pose and tiles them
+  (≈ 1 min per level on lavapipe; `KEEP=<dir>` keeps the frames so single levels can be re-rendered and re-tiled).
 - `print_aabb.gd` — merged visual AABB of any scene (used to measure the cannon: carriage 1.56 m, barrel 0.44 m wide).
 
 ## Tests (`tests/gameplay/`)
-- `test_stability.gd` (CI): every level, no shot, 3.5 s; ≤ 2 cm / ≤ 2°; nothing damaged or removed.
+- `test_stability.gd` (CI, ≈ 3 s for 40 levels): every level, no shot, 3.5 s; ≤ 2 cm / ≤ 2°; nothing damaged or removed.
+- `test_flow.gd` (CI, ≈ 15 s, 65 checks): cancel / pause / resume / last shot wins or loses / reward once / retry /
+  world selection — see "What changed in the harbor pass".
 - `slow_solvability.gd` (`RUN_SLOW=1`): beam search (beam 3, 5 aim points per product) for a 3★ win within the level's
   threshold; writes `solution_XX.json` with the exact float aim points.
-- `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 20 s): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
+- `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 25 s for 40 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
   every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then
@@ -115,39 +196,49 @@ Level 3's "sloped base" is realised as cans lying on their side (rollers) — se
   solver shot, 0.4 s and ≈ 3.8 s after firing).
 - `framing_540x960.png`, `framing_540x1170.png`, `framing_768x1024.png` (level 10), `levels_01-10.png`,
   `levels_11-20.png` (contact sheets of all 20 start poses).
+- Harbor: `levels_21-40.png` (contact sheet of the 20 start poses, real `Harbor.tscn`, harbor platform skin),
+  `level25_*`, `level30_*`, `level40_*` (`_1_before`, `_2_impact` 0.4 s and `_3_after` ≈ 3.8 s after the first
+  solver shot; level 40's first ball pushes the roller deck off the rack — 11 removed and counting in the last frame).
 
 ## Known gaps / next steps
-1. Levels 21–40 (harbor) and 41–60 (alpine) are not authored. The recipe blocks and the findings above carry over;
-   budget ≈ 10 min of solver time per batch of 20 on 4 cores.
-2. No real slope: level 3 uses cans lying on their side as rollers. A tilted beam needs layout-tool support for
-   tilted resting poses, and ice (friction 0.12) only holds below ≈ 6°.
-3. No `protect`-style level: the solver has no notion of "avoid", so it was left out rather than shipped unproven.
-4. Every level leans on wooden crates for difficulty (see findings). Visually the base of 10/15/20 is quite brown;
-   a products/cannon-side alternative (heavier decorated base product, or ice friction ≥ 0.25) would allow more
-   colourful sturdy structures.
-5. Back rows of the two-deep tiers are mostly hidden behind the front row from the gameplay camera.
-6. `tests/gameplay/test_flow.gd` (cancel keeps ammo, reward committed once, …) is still not written; the integration
-   test `tests/integration/test_playable.gd` covers pointer input → shot → resolve with the real scenes.
-7. HUD shows the generic box icon for `break_ice` goals (levels 11–12) — ui agent (`GameHUD.setup` gets the goal type).
-8. Solver shots are an upper bound (greedy beam search); a clever player may beat them. Thresholds were not
-   play-tested by a human.
-9. Legacy `data/level_01.json` (repo root of `data/`) is unused (loader prefers `data/levels/`); not in my lane.
+1. Levels 41–60 (alpine) are not authored. Recipe blocks and both findings sections carry over; budget ≈ 10 min of
+   solver time per batch of 20 on 4 cores, plus the exact profiles while calibrating.
+2. Harbor towers are browner than concept 02: sturdiness comes from wooden crates and long crates (7–13 of ≈ 30
+   pieces in the rack levels 24, 27, 30, 34, 35, 39, 40). A sturdy *colourful* structural product (products agent) or
+   a higher ice friction would let the goods dominate more. The towers are also tidier than the concept's leaning pile.
+3. Tagged / ice levels are quick for the solver (4–6 shots): levels 27 and 31 have a 3★ threshold of 5, below
+   level 20's 7. The thresholds are honest (solver + 1) rather than padded.
+4. Levels 21 and 22 require a full clear (see the level table). Not play-tested by a human; if a stray long crate
+   lying flat proves annoying, lower `required` by one and the 3★ threshold to 5.
+5. Initial settle of up to 13.8 mm (level 38) from light boxes under load — static after 0.5 s, inside the 20 mm test
+   limit, but the margin is smaller than in the boardwalk (≤ 6.5 mm). Jolt's penetration slop lives in `project.godot`.
+6. No real slope and no `protect`-style level (unchanged: the layout tool has no tilted resting poses, the solver has
+   no notion of "avoid").
+7. Back rows of two-deep tiers and niche goods behind front singles are partly hidden from the gameplay camera.
+8. HUD shows the generic box icon for `break_ice` goals (11, 12, 27, 34) — ui agent (`GameHUD.setup` gets the goal type).
+   Combo labels of a big collapse overlap each other (visible in `level40_3_after.png`) — ui agent.
+9. Solver shots are an upper bound (greedy beam search); a clever player may beat them. No human play-test, no device
+   build, no Compatibility-renderer check in this pass.
+10. Godot prints `ERROR: 2 resources still in use at exit` when the headless solver / profile scripts quit (seen from
+    the first run of this pass, before any gameplay script changed; it does not affect results or the CI verdict).
+11. Legacy `data/level_01.json` (repo root of `data/`) is unused (loader prefers `data/levels/`); not in my lane.
 
 ## Real test output (last run, pasted verbatim)
-`tools/sandbox.sh gameplay import && tools/ci/run_tests.sh /tmp/ssbox/gameplay` (22 s wall clock in total, exit 0,
-no "owner … inconsistent" lines left in the log):
+`tools/sandbox.sh gameplay import && tools/ci/run_tests.sh /tmp/ssbox/gameplay` (43 s wall clock in total, exit 0):
 ```
 ==== test summary ====
 PASS  tests/unit/run_all.gd
 PASS  tests/cannon/test_cannon.gd
 PASS  tests/environment/test_boardwalk.gd
+PASS  tests/environment/test_harbor.gd
+PASS  tests/gameplay/test_flow.gd
 PASS  tests/gameplay/test_stability.gd
 PASS  tests/integration/test_playable.gd
 PASS  tests/products/test_catalog.gd
 PASS  tests/ui/test_hud.gd
 PASS  tests/ui/test_menus.gd
 ```
-`tests/gameplay/test_stability.gd`:
+`tests/gameplay/test_stability.gd` (from that CI run):
 ```
 PASS level 01 stability: 12 objects, 3.5 s, max move h=0.5 mm v=0.5 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
 PASS level 02 stability: 14 objects, 3.5 s, max move h=4.4 mm v=1.6 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
@@ -169,32 +260,85 @@ PASS level 17 stability: 31 objects, 3.5 s, max move h=2.9 mm v=2.1 mm, max tilt
 PASS level 18 stability: 33 objects, 3.5 s, max move h=1.6 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
 PASS level 19 stability: 35 objects, 3.5 s, max move h=3.2 mm v=2.5 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
 PASS level 20 stability: 36 objects, 3.5 s, max move h=0.7 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-stability: 20 level(s), 0 failure(s)
+PASS level 21 stability: 23 objects, 3.5 s, max move h=9.0 mm v=2.5 mm, max tilt 0.22 deg, removed=0 damaged=0 state=READY
+PASS level 22 stability: 27 objects, 3.5 s, max move h=1.3 mm v=4.5 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
+PASS level 23 stability: 25 objects, 3.5 s, max move h=8.1 mm v=1.9 mm, max tilt 0.20 deg, removed=0 damaged=0 state=READY
+PASS level 24 stability: 28 objects, 3.5 s, max move h=0.7 mm v=0.9 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 25 stability: 22 objects, 3.5 s, max move h=1.5 mm v=0.8 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 26 stability: 25 objects, 3.5 s, max move h=4.1 mm v=6.8 mm, max tilt 0.15 deg, removed=0 damaged=0 state=READY
+PASS level 27 stability: 27 objects, 3.5 s, max move h=0.5 mm v=1.2 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 28 stability: 25 objects, 3.5 s, max move h=1.2 mm v=6.2 mm, max tilt 0.21 deg, removed=0 damaged=0 state=READY
+PASS level 29 stability: 23 objects, 3.5 s, max move h=6.6 mm v=2.9 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
+PASS level 30 stability: 34 objects, 3.5 s, max move h=0.3 mm v=1.9 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 31 stability: 31 objects, 3.5 s, max move h=2.0 mm v=1.2 mm, max tilt 0.49 deg, removed=0 damaged=0 state=READY
+PASS level 32 stability: 26 objects, 3.5 s, max move h=1.1 mm v=2.4 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
+PASS level 33 stability: 31 objects, 3.5 s, max move h=0.3 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 34 stability: 27 objects, 3.5 s, max move h=0.6 mm v=1.0 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 35 stability: 29 objects, 3.5 s, max move h=0.5 mm v=1.7 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 36 stability: 33 objects, 3.5 s, max move h=0.4 mm v=0.5 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 37 stability: 28 objects, 3.5 s, max move h=3.2 mm v=3.3 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
+PASS level 38 stability: 28 objects, 3.5 s, max move h=13.8 mm v=2.9 mm, max tilt 0.46 deg, removed=0 damaged=0 state=READY
+PASS level 39 stability: 31 objects, 3.5 s, max move h=0.4 mm v=2.0 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 40 stability: 37 objects, 3.5 s, max move h=2.9 mm v=1.8 mm, max tilt 0.26 deg, removed=0 damaged=0 state=READY
+stability: 40 level(s), 0 failure(s)
+PASS  tests/gameplay/test_stability.gd
 ```
-`tests/gameplay/slow_solvability.gd` (4 processes, ≈ 7 min; a second full run reproduced every line exactly):
+`tests/gameplay/test_flow.gd`: 65 PASS lines, 0 FAIL, 0 SKIP; the harbor part:
 ```
-PASS level 01 3★ in 2 shot(s) (limit 2, 9/9 removed, 130 sims, 10.9s): (0.54, 1.14, 0.00) -> (-0.71, 1.01, -0.01)
-PASS level 02 3★ in 2 shot(s) (limit 3, 12/12 removed, 125 sims, 14.0s): (0.50, 1.33, 0.00) -> (0.34, 1.01, -0.05)
-PASS level 03 3★ in 2 shot(s) (limit 3, 12/12 removed, 195 sims, 22.1s): (-0.25, 1.99, 0.00) -> (-0.15, 1.42, -0.02)
-PASS level 04 3★ in 3 shot(s) (limit 4, 15/15 removed, 273 sims, 23.0s): (-0.50, 1.97, 0.00) -> (-0.52, 1.09, -0.78) -> (0.69, 1.05, 0.71)
-PASS level 05 3★ in 3 shot(s) (limit 4, 16/16 removed, 343 sims, 32.2s): (-0.43, 1.49, -0.21) -> (-0.08, 1.27, 0.15) -> (0.55, 1.65, -0.29)
-PASS level 06 3★ in 3 shot(s) (limit 4, 16/16 removed, 303 sims, 26.2s): (-0.43, 2.56, -0.00) -> (0.07, 1.12, -0.73) -> (0.57, 1.13, -0.01)
-PASS level 07 3★ in 4 shot(s) (limit 5, 18/18 removed, 531 sims, 61.7s): (0.00, 1.91, -0.00) -> (-0.23, 1.42, 0.02) -> (0.81, 1.14, 0.00) -> (-0.97, 1.01, 0.00)
-PASS level 08 3★ in 4 shot(s) (limit 5, 20/20 removed, 436 sims, 39.7s): (0.55, 2.62, 0.00) -> (0.11, 0.98, 0.00) -> (0.55, 1.56, -0.00) -> (-0.71, 1.43, 0.00)
-PASS level 09 3★ in 4 shot(s) (limit 5, 5/5 removed, 696 sims, 87.9s): (-0.30, 1.45, 0.00) -> (0.36, 0.87, 0.19) -> (-0.35, 0.97, 0.19) -> (0.45, 1.28, -0.17)
-PASS level 10 3★ in 5 shot(s) (limit 6, 24/24 removed, 694 sims, 78.0s): (-0.43, 1.74, 0.00) -> (0.11, 1.43, -0.00) -> (-0.45, 1.43, -0.03) -> (0.97, 1.01, -0.00) -> (-0.81, 1.01, -0.00)
-PASS level 11 3★ in 3 shot(s) (limit 4, 9/9 removed, 493 sims, 71.9s): (-0.50, 1.97, -0.00) -> (0.11, 1.01, 0.21) -> (-0.71, 1.30, 0.05)
-PASS level 12 3★ in 3 shot(s) (limit 4, 18/18 removed, 465 sims, 83.0s): (0.00, 1.26, -0.21) -> (0.00, 1.00, -0.36) -> (-0.13, 1.21, -0.01)
-PASS level 13 3★ in 4 shot(s) (limit 5, 21/21 removed, 566 sims, 69.5s): (0.10, 3.01, 0.00) -> (-0.56, 1.01, 0.00) -> (0.56, 1.01, -0.00) -> (0.95, 1.20, 0.17)
-PASS level 14 3★ in 4 shot(s) (limit 5, 20/20 removed, 421 sims, 52.5s): (0.25, 1.66, 0.00) -> (-0.27, 1.39, 0.06) -> (-0.97, 1.01, -0.00) -> (0.81, 1.14, 0.00)
-PASS level 15 3★ in 4 shot(s) (limit 5, 24/24 removed, 591 sims, 91.9s): (0.00, 2.35, -0.00) -> (0.70, 1.43, -0.00) -> (0.16, 1.43, -0.01) -> (-0.56, 1.56, -0.01)
-PASS level 16 3★ in 5 shot(s) (limit 6, 10/10 removed, 605 sims, 86.5s): (-0.50, 2.17, -0.00) -> (-0.00, 1.07, 0.73) -> (0.11, 0.97, -0.41) -> (0.95, 0.87, -0.02) -> (-0.97, 1.07, 0.00)
-PASS level 17 3★ in 5 shot(s) (limit 6, 25/25 removed, 689 sims, 78.2s): (-0.60, 1.87, 0.00) -> (-0.81, 1.14, -0.00) -> (-0.00, 1.51, -0.00) -> (0.81, 1.14, -0.00) -> (-0.96, 1.00, -0.56)
-PASS level 18 3★ in 5 shot(s) (limit 6, 29/29 removed, 674 sims, 98.0s): (0.55, 1.80, -0.00) -> (-0.11, 0.98, 0.00) -> (-0.55, 1.01, -0.21) -> (-0.57, 1.56, -0.02) -> (0.64, 1.56, -0.02)
-PASS level 19 3★ in 5 shot(s) (limit 6, 14/14 removed, 644 sims, 81.7s): (-0.43, 1.32, 0.21) -> (-0.00, 1.07, -0.20) -> (0.00, 1.07, 0.21) -> (-0.20, 0.97, 0.71) -> (0.58, 1.07, 0.59)
-PASS level 20 3★ in 6 shot(s) (limit 7, 30/30 removed, 1027 sims, 135.6s): (-0.11, 2.43, -0.15) -> (0.09, 1.82, -0.00) -> (-0.39, 1.82, -0.07) -> (0.70, 1.43, 0.00) -> (0.16, 1.43, -0.01) -> (-0.56, 1.56, -0.01)
+PASS level 21 belongs to world 'harbor'
+PASS level 21 reads its world entry from worlds.json
+PASS level 21 environment = res://scenes/world/harbor/Harbor.tscn
+PASS level 21 has a deck collider
+PASS level 21 platform skin = harbor
+PASS level 21 requested music 'harbor'
+PASS level 21 reaches READY with its world scenery
+flow: 0 failure(s)
 ```
-`tests/gameplay/slow_solutions_replay.gd`: `solutions replay: 20 level(s), 0 failure(s)` (10 s).
+`tests/gameplay/slow_solvability.gd` (4 processes; 21–40 ≈ 11 min, 1–20 together with the re-run of 31/32 ≈ 9 min; levels 1–20
+reproduce the aim points of the previous pass exactly):
+```
+PASS level 01 3★ in 2 shot(s) (limit 2, 9/9 removed, 130 sims, 8.0s): (0.54, 1.14, 0.00) -> (-0.71, 1.01, -0.01)
+PASS level 02 3★ in 2 shot(s) (limit 3, 12/12 removed, 125 sims, 9.4s): (0.50, 1.33, 0.00) -> (0.34, 1.01, -0.05)
+PASS level 03 3★ in 2 shot(s) (limit 3, 12/12 removed, 195 sims, 23.9s): (-0.25, 1.99, 0.00) -> (-0.15, 1.42, -0.02)
+PASS level 04 3★ in 3 shot(s) (limit 4, 15/15 removed, 273 sims, 22.5s): (-0.50, 1.97, 0.00) -> (-0.52, 1.09, -0.78) -> (0.69, 1.05, 0.71)
+PASS level 05 3★ in 3 shot(s) (limit 4, 16/16 removed, 343 sims, 30.9s): (-0.43, 1.49, -0.21) -> (-0.08, 1.27, 0.15) -> (0.55, 1.65, -0.29)
+PASS level 06 3★ in 3 shot(s) (limit 4, 16/16 removed, 303 sims, 30.2s): (-0.43, 2.56, -0.00) -> (0.07, 1.12, -0.73) -> (0.57, 1.13, -0.01)
+PASS level 07 3★ in 4 shot(s) (limit 5, 18/18 removed, 531 sims, 73.0s): (0.00, 1.91, -0.00) -> (-0.23, 1.42, 0.02) -> (0.81, 1.14, 0.00) -> (-0.97, 1.01, 0.00)
+PASS level 08 3★ in 4 shot(s) (limit 5, 20/20 removed, 436 sims, 42.9s): (0.55, 2.62, 0.00) -> (0.11, 0.98, 0.00) -> (0.55, 1.56, -0.00) -> (-0.71, 1.43, 0.00)
+PASS level 09 3★ in 4 shot(s) (limit 5, 5/5 removed, 696 sims, 89.8s): (-0.30, 1.45, 0.00) -> (0.36, 0.87, 0.19) -> (-0.35, 0.97, 0.19) -> (0.45, 1.28, -0.17)
+PASS level 10 3★ in 5 shot(s) (limit 6, 24/24 removed, 694 sims, 91.7s): (-0.43, 1.74, 0.00) -> (0.11, 1.43, -0.00) -> (-0.45, 1.43, -0.03) -> (0.97, 1.01, -0.00) -> (-0.81, 1.01, -0.00)
+PASS level 11 3★ in 3 shot(s) (limit 4, 9/9 removed, 493 sims, 78.1s): (-0.50, 1.97, -0.00) -> (0.11, 1.01, 0.21) -> (-0.71, 1.30, 0.05)
+PASS level 12 3★ in 3 shot(s) (limit 4, 18/18 removed, 465 sims, 77.1s): (0.00, 1.26, -0.21) -> (0.00, 1.00, -0.36) -> (-0.13, 1.21, -0.01)
+PASS level 13 3★ in 4 shot(s) (limit 5, 21/21 removed, 566 sims, 81.8s): (0.10, 3.01, 0.00) -> (-0.56, 1.01, 0.00) -> (0.56, 1.01, -0.00) -> (0.95, 1.20, 0.17)
+PASS level 14 3★ in 4 shot(s) (limit 5, 20/20 removed, 421 sims, 52.8s): (0.25, 1.66, 0.00) -> (-0.27, 1.39, 0.06) -> (-0.97, 1.01, -0.00) -> (0.81, 1.14, 0.00)
+PASS level 15 3★ in 4 shot(s) (limit 5, 24/24 removed, 591 sims, 98.5s): (0.00, 2.35, -0.00) -> (0.70, 1.43, -0.00) -> (0.16, 1.43, -0.01) -> (-0.56, 1.56, -0.01)
+PASS level 16 3★ in 5 shot(s) (limit 6, 10/10 removed, 605 sims, 88.2s): (-0.50, 2.17, -0.00) -> (-0.00, 1.07, 0.73) -> (0.11, 0.97, -0.41) -> (0.95, 0.87, -0.02) -> (-0.97, 1.07, 0.00)
+PASS level 17 3★ in 5 shot(s) (limit 6, 25/25 removed, 689 sims, 81.5s): (-0.60, 1.87, 0.00) -> (-0.81, 1.14, -0.00) -> (-0.00, 1.51, -0.00) -> (0.81, 1.14, -0.00) -> (-0.96, 1.00, -0.56)
+PASS level 18 3★ in 5 shot(s) (limit 6, 29/29 removed, 674 sims, 89.4s): (0.55, 1.80, -0.00) -> (-0.11, 0.98, 0.00) -> (-0.55, 1.01, -0.21) -> (-0.57, 1.56, -0.02) -> (0.64, 1.56, -0.02)
+PASS level 19 3★ in 5 shot(s) (limit 6, 14/14 removed, 644 sims, 76.6s): (-0.43, 1.32, 0.21) -> (-0.00, 1.07, -0.20) -> (0.00, 1.07, 0.21) -> (-0.20, 0.97, 0.71) -> (0.58, 1.07, 0.59)
+PASS level 20 3★ in 6 shot(s) (limit 7, 30/30 removed, 1027 sims, 132.0s): (-0.11, 2.43, -0.15) -> (0.09, 1.82, -0.00) -> (-0.39, 1.82, -0.07) -> (0.70, 1.43, 0.00) -> (0.16, 1.43, -0.01) -> (-0.56, 1.56, -0.01)
+PASS level 21 3★ in 5 shot(s) (limit 6, 23/23 removed, 484 sims, 61.6s): (-0.31, 2.43, 0.00) -> (0.00, 1.50, -0.00) -> (0.10, 0.98, -0.00) -> (-0.63, 1.20, 0.61) -> (0.68, 1.05, 0.56)
+PASS level 22 3★ in 5 shot(s) (limit 6, 27/27 removed, 464 sims, 98.6s): (-0.29, 2.65, 0.00) -> (-0.31, 1.42, 0.00) -> (0.10, 0.98, 0.80) -> (0.92, 0.97, 0.34) -> (-0.85, 1.14, -0.03)
+PASS level 23 3★ in 5 shot(s) (limit 6, 23/23 removed, 569 sims, 93.1s): (-0.37, 1.79, -0.00) -> (0.49, 1.90, 0.00) -> (-0.00, 1.20, -0.06) -> (0.52, 1.47, -0.01) -> (-0.55, 1.14, -0.01)
+PASS level 24 3★ in 5 shot(s) (limit 6, 13/13 removed, 959 sims, 161.9s): (-0.52, 2.08, -0.00) -> (0.36, 1.82, 0.00) -> (-0.07, 0.97, 0.49) -> (0.61, 0.98, -0.09) -> (0.89, 2.60, 0.11)
+PASS level 25 3★ in 6 shot(s) (limit 7, 20/20 removed, 692 sims, 84.2s): (-0.31, 2.35, 0.00) -> (0.15, 0.90, -0.51) -> (-0.72, 1.20, 0.32) -> (0.65, 1.01, 0.00) -> (0.26, 0.88, -0.12) -> (0.30, 1.43, -0.03)
+PASS level 26 3★ in 5 shot(s) (limit 6, 14/14 removed, 574 sims, 67.6s): (0.46, 1.43, 0.00) -> (-0.06, 1.31, -0.02) -> (-0.18, 0.97, -0.00) -> (-0.18, 0.87, -0.00) -> (0.78, 1.01, -0.01)
+PASS level 27 3★ in 4 shot(s) (limit 5, 12/12 removed, 786 sims, 127.6s): (-0.21, 2.25, -0.00) -> (0.28, 1.96, -0.00) -> (-0.12, 1.01, 0.00) -> (0.42, 1.12, -0.13)
+PASS level 28 3★ in 6 shot(s) (limit 7, 24/24 removed, 607 sims, 75.4s): (-0.60, 1.55, 0.00) -> (0.60, 1.42, -0.01) -> (0.01, 0.89, -0.01) -> (0.11, 1.05, -0.70) -> (0.70, 1.14, -0.07) -> (-0.45, 1.20, 0.64)
+PASS level 29 3★ in 6 shot(s) (limit 7, 22/22 removed, 602 sims, 75.3s): (-0.20, 0.97, 0.70) -> (0.30, 1.30, -0.00) -> (0.60, 0.97, -0.55) -> (0.29, 1.01, -0.17) -> (0.08, 1.01, -0.63) -> (1.39, 0.94, -0.46)
+PASS level 30 3★ in 7 shot(s) (limit 8, 28/28 removed, 1500 sims, 226.2s): (-0.75, 2.24, -0.00) -> (0.75, 2.24, -0.00) -> (-0.52, 1.84, -0.00) -> (-0.42, 1.46, 0.01) -> (0.24, 2.13, 0.02) -> (0.00, 1.43, -0.01) -> (0.33, 1.09, 0.60)
+PASS level 31 3★ in 4 shot(s) (limit 5, 19/19 removed, 816 sims, 128.8s): (-0.31, 0.97, -0.00) -> (-0.83, 2.21, -0.00) -> (-0.00, 1.93, -0.00) -> (0.17, 1.67, 0.01)
+PASS level 32 3★ in 5 shot(s) (limit 6, 14/14 removed, 849 sims, 102.0s): (-0.72, 1.43, -0.00) -> (0.53, 1.40, 0.00) -> (-0.59, 1.39, -0.01) -> (-0.84, 0.88, -0.00) -> (0.85, 1.85, -0.01)
+PASS level 33 3★ in 5 shot(s) (limit 6, 25/25 removed, 699 sims, 93.2s): (0.07, 1.82, 0.00) -> (-0.76, 2.10, -0.05) -> (0.83, 1.43, -0.00) -> (-0.32, 0.98, -0.00) -> (0.43, 0.87, -0.00)
+PASS level 34 3★ in 5 shot(s) (limit 6, 12/12 removed, 1214 sims, 126.5s): (-0.00, 3.38, 0.00) -> (-0.42, 1.12, -0.00) -> (0.51, 1.12, 0.44) -> (0.30, 1.84, 0.00) -> (0.45, 1.00, -0.90)
+PASS level 35 3★ in 6 shot(s) (limit 7, 13/13 removed, 1452 sims, 145.6s): (-0.80, 3.09, -0.00) -> (0.42, 1.11, 0.00) -> (-0.42, 1.11, -0.00) -> (-0.26, 2.23, -0.00) -> (0.76, 2.35, 0.00) -> (-0.00, 1.43, -0.01)
+PASS level 36 3★ in 6 shot(s) (limit 7, 27/27 removed, 1287 sims, 177.0s): (0.26, 2.65, 0.16) -> (-0.27, 1.93, -0.20) -> (0.27, 1.93, -0.20) -> (0.26, 1.93, -0.21) -> (-0.27, 0.88, -0.21) -> (-0.01, 0.97, 0.55)
+PASS level 37 3★ in 7 shot(s) (limit 8, 26/26 removed, 895 sims, 107.2s): (-0.74, 1.89, 0.00) -> (0.86, 2.63, 0.00) -> (-0.32, 0.98, -0.00) -> (0.53, 1.56, -0.01) -> (-0.53, 1.56, -0.01) -> (0.40, 1.20, 0.70) -> (-0.90, 1.01, -0.03)
+PASS level 38 3★ in 8 shot(s) (limit 9, 28/27 removed, 908 sims, 117.3s): (-0.72, 1.56, -0.00) -> (0.16, 1.43, -0.00) -> (0.72, 1.14, -0.00) -> (0.72, 1.01, -0.00) -> (-0.88, 1.01, -0.00) -> (-0.38, 0.90, 0.66) -> (-0.00, 1.14, -0.02) -> (0.01, 0.96, 0.45)
+PASS level 39 3★ in 8 shot(s) (limit 9, 30/30 removed, 738 sims, 94.6s): (0.79, 1.81, 0.00) -> (-0.42, 1.07, 0.00) -> (-0.31, 0.97, -0.00) -> (0.53, 0.97, -0.00) -> (-0.21, 1.43, -0.01) -> (0.55, 1.56, -0.02) -> (-0.74, 1.01, -0.01) -> (0.87, 1.14, -0.01)
+PASS level 40 3★ in 9 shot(s) (limit 10, 34/34 removed, 1216 sims, 133.8s): (-0.32, 1.05, -0.00) -> (-0.12, 1.43, -0.00) -> (-0.21, 1.85, -0.00) -> (0.45, 1.41, -0.08) -> (-0.12, 1.01, 0.00) -> (0.00, 1.01, -0.46) -> (-0.65, 0.90, -0.38) -> (-0.96, 1.14, -0.12) -> (-0.96, 1.01, -0.22)
+```
+`tests/gameplay/slow_solutions_replay.gd`: `solutions replay: 40 level(s), 0 failure(s)`.
 
-Not run / not done: any device build, a human play-test of the thresholds, `test_flow.gd` (not written),
-renders of levels other than the start poses + the three scripted shots, Compatibility-renderer check of the framing.
+Not run / not done: any device build, a human play-test of the thresholds, a Compatibility-renderer check, renders of
+harbor levels other than the 20 start poses and the three scripted shots (25, 30, 40).

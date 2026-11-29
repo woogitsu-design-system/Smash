@@ -1,0 +1,318 @@
+extends SceneTree
+## Game-flow regression (CI, headless, lite mode — the real Gameplay scene without scenery):
+##  * cancel keeps the ammo,
+##  * pause freezes the flight and the state machine, blocks shooting, resume continues exactly there,
+##  * the last shot can still win (victory is checked before "out of ammo"),
+##  * the last shot can lose, and a defeat never commits a reward,
+##  * the reward is committed exactly once per attempt (also when the verdict code runs again),
+##  * retry asks the Router once, re-enables physics, and a reloaded level starts from scratch,
+##  * levels pick their world from data/worlds.json (environment with fallback, platform skin, music).
+##   godot --headless -s res://tests/gameplay/test_flow.gd
+
+const GAMEPLAY_SCENE := "res://scenes/gameplay/Gameplay.tscn"
+const WORLDS_PATH := "res://data/worlds.json"
+const FALLBACK_ENVIRONMENT := "res://scenes/world/boardwalk/Boardwalk.tscn"
+
+var _failures: int = 0
+var _packed: PackedScene
+
+
+class FakeProfile extends Node:
+	var commits: Array = []
+
+	func commit_level_result(attempt_id: String, level_id: int, stars: int, shots_used: int) -> Dictionary:
+		commits.append({"attempt_id": attempt_id, "level_id": level_id, "stars": stars, "shots_used": shots_used})
+		return {"level_id": level_id, "stars": stars, "shots_used": shots_used, "coins_awarded": 10}
+
+	func get_energy_multiplier() -> float:
+		return 1.0
+
+	func get_bonus_shots() -> int:
+		return 0
+
+	func get_equipped_skin() -> String:
+		return "default"
+
+
+class FakeRouter extends Node:
+	var reloads: int = 0
+	var current_level_id: int = 1
+
+	func reload_level() -> void:
+		reloads += 1
+
+
+func _check(ok: bool, what: String) -> void:
+	print(("PASS " if ok else "FAIL ") + what)
+	if not ok:
+		_failures += 1
+
+
+func _spawn(extra: Dictionary, profile: Object) -> Gameplay:
+	var g: Gameplay = _packed.instantiate()
+	var opts := {"level_id": 1, "lite": true, "energy_multiplier": 1.0, "bonus_shots": 0, "profile": profile}
+	for k: String in extra:
+		opts[k] = extra[k]
+	g.options = opts
+	root.add_child(g)
+	return g
+
+
+func _wait_ready(g: Gameplay, max_ticks: int = 400) -> bool:
+	var ticks := 0
+	while not g.is_ready_to_shoot() and not g.is_finished() and ticks < max_ticks:
+		await physics_frame
+		ticks += 1
+	return g.is_ready_to_shoot()
+
+
+func _wait_rest(g: Gameplay, max_ticks: int = 1500) -> void:
+	var ticks := 0
+	while not g.is_ready_to_shoot() and not g.is_finished() and ticks < max_ticks:
+		await physics_frame
+		ticks += 1
+
+
+func _ticks(n: int) -> void:
+	for i in n:
+		await physics_frame
+
+
+func _tower_target(g: Gameplay) -> Vector3:
+	# the highest product of the level: one hit there always knocks something off the table
+	var best: ProductBody = null
+	for b: ProductBody in g.bodies:
+		if best == null or b.global_position.y > best.global_position.y:
+			best = b
+	return best.global_position
+
+
+func _dispose(g: Gameplay) -> void:
+	g.queue_free()
+	await process_frame
+	await physics_frame
+
+
+func _initialize() -> void:
+	if not ResourceLoader.exists(GAMEPLAY_SCENE):
+		print("SKIP flow: %s missing" % GAMEPLAY_SCENE)
+		quit(0)
+		return
+	_packed = load(GAMEPLAY_SCENE)
+	await _test_cancel_and_pause()
+	await _test_last_shot_wins_and_reward_once()
+	await _test_last_shot_loses()
+	await _test_retry_resets()
+	await _test_world_selection()
+	PhysicsServer3D.set_active(true)
+	print("flow: %d failure(s)" % _failures)
+	quit(1 if _failures > 0 else 0)
+
+
+# ------------------------------------------------------------ cancel / pause ----
+
+func _test_cancel_and_pause() -> void:
+	var profile := FakeProfile.new()
+	var g := _spawn({}, profile)
+	_check(await _wait_ready(g), "level 1 reaches READY in lite mode")
+	if not g.is_ready_to_shoot():
+		await _dispose(g)
+		profile.free()
+		return
+	var total: int = g.shots_left
+	_check(total == g.level.base_shots and g.shots_used == 0, "starts with the level's %d shots" % g.level.base_shots)
+
+	# cancel: READY -> AIMING -> cancel -> READY, nothing spent
+	_check(g.flow.transition(GameFlow.State.AIMING), "aiming starts from READY")
+	g.aim.aiming = true
+	g.aim.cancel_aim()
+	_check(g.flow.state == GameFlow.State.READY and g.shots_left == total and g.shots_used == 0 and not is_instance_valid(g.projectile),
+		"cancelled aim returns to READY and keeps the ammo (%d/%d)" % [g.shots_left, total])
+
+	# pause while idle
+	g.set_paused(true)
+	_check(g.is_paused() and not g.is_ready_to_shoot(), "pause in READY blocks shooting")
+	_check(not g.fire_at(_tower_target(g)) and g.shots_left == total, "fire while paused is refused and costs nothing")
+	g.set_paused(false)
+	_check(not g.is_paused() and g.is_ready_to_shoot() and g.flow.state == GameFlow.State.READY, "resume returns to READY")
+
+	# pause in flight
+	var target := _tower_target(g)
+	_check(g.fire_at(target), "shot fired at the top of the tower")
+	_check(g.shots_left == total - 1 and g.shots_used == 1 and g.flow.state == GameFlow.State.SHOT_IN_FLIGHT, "one shot spent, ball in flight")
+	await _ticks(4)
+	var mid_state: int = g.flow.state
+	_check(mid_state == GameFlow.State.SHOT_IN_FLIGHT and is_instance_valid(g.projectile), "still in flight after 4 ticks")
+	g.set_paused(true)
+	await _ticks(2)
+	var p0: Vector3 = g.projectile.global_position if is_instance_valid(g.projectile) else Vector3.ZERO
+	var t0: float = g.flow.state_time
+	var removed0: int = g.tracker.removed_count()
+	await _ticks(45)
+	var p1: Vector3 = g.projectile.global_position if is_instance_valid(g.projectile) else Vector3.ONE
+	_check(g.is_paused() and g.flow.state == mid_state, "pause keeps the state (%s)" % GameFlow.state_name(g.flow.state))
+	_check(p0.distance_to(p1) < 0.001, "ball does not move while paused (moved %.4f m in 45 ticks)" % p0.distance_to(p1))
+	_check(is_equal_approx(g.flow.state_time, t0), "state clock stands still while paused")
+	_check(g.tracker.removed_count() == removed0 and g.shots_left == total - 1, "nothing is removed or spent while paused")
+	_check(not g.fire_at(target) and g.shots_used == 1, "no second shot while paused in flight")
+	g.set_paused(true)   # idempotent
+	_check(g.is_paused(), "pausing twice is harmless")
+	g.set_paused(false)
+	await _ticks(3)
+	var p2: Vector3 = g.projectile.global_position if is_instance_valid(g.projectile) else Vector3.ONE * 99.0
+	_check(p1.distance_to(p2) > 0.05, "resume continues the flight (ball moved %.2f m in 3 ticks)" % p1.distance_to(p2))
+	await _wait_rest(g)
+	_check(g.is_ready_to_shoot() or g.is_finished(), "the shot resolves after resume (%s)" % GameFlow.state_name(g.flow.state))
+	_check(g.tracker.removed_count() > 0, "the resumed shot knocked %d product(s) off" % g.tracker.removed_count())
+	_check(g.shots_used == 1 and g.shots_left == total - 1, "exactly one shot was spent over pause/resume")
+	_check(profile.commits.is_empty() or g.is_finished(), "no reward before the level is won")
+	await _dispose(g)
+	profile.free()
+
+
+# ---------------------------------------------- last shot wins / reward once ----
+
+func _test_last_shot_wins_and_reward_once() -> void:
+	var profile := FakeProfile.new()
+	# one shot only, one product needed: the last (and only) ball has to decide the level
+	var g := _spawn({"base_shots_override": 1, "goal_required": 1}, profile)
+	_check(await _wait_ready(g) and g.shots_left == 1, "single-shot attempt is READY with 1 shot")
+	var resolved: Array = []
+	g.level_resolved.connect(func(victory: bool, _r: Dictionary) -> void: resolved.append(victory))
+	_check(g.fire_at(_tower_target(g)), "last shot fired")
+	_check(g.shots_left == 0, "ammo is at 0 while the last shot resolves")
+	await _wait_rest(g)
+	_check(g.flow.state == GameFlow.State.VICTORY, "last shot wins: %s with %d/%d removed and 0 shots left" % [
+		GameFlow.state_name(g.flow.state), g.tracker.removed_count(), g.level.goal_required])
+	_check(g.stars == 3, "one shot = 3 stars (got %d)" % g.stars)
+	_check(resolved == [true], "level_resolved(victory) emitted once (%s)" % str(resolved))
+	_check(profile.commits.size() == 1, "reward committed once (%d call(s))" % profile.commits.size())
+	if profile.commits.size() >= 1:
+		var c: Dictionary = profile.commits[0]
+		_check(c["attempt_id"] == g.attempt_id and g.attempt_id != "" and c["level_id"] == 1 and c["stars"] == 3 and c["shots_used"] == 1,
+			"commit carries attempt id, level, stars and shots (%s)" % str(c))
+	_check(int(g.result.get("coins_awarded", 0)) == 10 and int(g.result.get("stars", 0)) == 3, "result is the Profile's answer")
+	# the verdict code running again must not pay twice
+	g._commit_reward()
+	g._enter_victory()
+	g._verdict()
+	await _ticks(90)
+	_check(profile.commits.size() == 1, "still one commit after re-running the verdict (%d)" % profile.commits.size())
+	_check(resolved.size() == 1, "still one level_resolved signal")
+	_check(not g.fire_at(_tower_target(g)) and g.shots_used == 1, "no shooting after the victory")
+	g.set_paused(true)
+	_check(not g.is_paused(), "a finished level cannot be paused")
+	await _dispose(g)
+	profile.free()
+
+
+func _test_last_shot_loses() -> void:
+	var profile := FakeProfile.new()
+	var g := _spawn({"base_shots_override": 1}, profile)
+	_check(await _wait_ready(g), "single-shot attempt (full goal) is READY")
+	# far beside the tower: the ball flies past the table
+	_check(g.fire_at(Vector3(1.9, 3.6, 0.0)), "last shot fired past the tower")
+	await _wait_rest(g)
+	_check(g.flow.state == GameFlow.State.DEFEAT, "out of ammo without the goal = %s" % GameFlow.state_name(g.flow.state))
+	_check(g.stars == 0 and profile.commits.is_empty(), "defeat gives no stars and commits nothing")
+	_check(not g.fire_at(_tower_target(g)), "no shooting after the defeat")
+	await _dispose(g)
+	profile.free()
+
+
+# --------------------------------------------------------------------- retry ----
+
+func _test_retry_resets() -> void:
+	var profile := FakeProfile.new()
+	var router := FakeRouter.new()
+	var g := _spawn({}, profile)
+	_check(await _wait_ready(g), "attempt A is READY")
+	var first_attempt := g.attempt_id
+	g._router = router
+	g.fire_at(_tower_target(g))
+	await _wait_rest(g)
+	var removed_a: int = g.tracker.removed_count()
+	_check(removed_a > 0 and g.shots_used == 1, "attempt A: one shot, %d removed" % removed_a)
+	# retry from the pause menu: physics must be running again for the next scene
+	g.set_paused(true)
+	g._on_hud_retry()
+	_check(router.reloads == 1, "retry asks the Router to reload once (%d)" % router.reloads)
+	await _dispose(g)
+	# what the Router does: a fresh instance of the same level
+	var g2 := _spawn({}, profile)
+	_check(await _wait_ready(g2), "attempt B is READY (physics active after a paused retry)")
+	_check(g2.attempt_id != first_attempt and g2.attempt_id != "", "attempt B has a new attempt id")
+	_check(g2.shots_left == g2.level.base_shots and g2.shots_used == 0, "attempt B has all %d shots again" % g2.level.base_shots)
+	_check(g2.tracker.removed_count() == 0 and g2.bodies.size() == g2.level.items.size(), "attempt B has all %d products back" % g2.level.items.size())
+	var worst := 0.0
+	for it in g2.level.items:
+		var b: ProductBody = g2.bodies_by_id.get(it.id)
+		if is_instance_valid(b):
+			worst = maxf(worst, b.global_position.distance_to(it.position))
+		else:
+			worst = 99.0
+	_check(worst < 0.02, "attempt B starts from the authored poses (max offset %.1f mm)" % (worst * 1000.0))
+	_check(not g2.is_paused() and g2.stars == 0 and g2.result.is_empty(), "attempt B is unpaused with a clean result")
+	_check(g2.fire_at(_tower_target(g2)), "attempt B can shoot")
+	await _ticks(3)
+	_check(is_instance_valid(g2.projectile) and g2.projectile.linear_velocity.length() > 5.0, "the ball of attempt B really flies")
+	await _wait_rest(g2)
+	_check(profile.commits.is_empty(), "no reward was committed by the abandoned attempt")
+	await _dispose(g2)
+	profile.free()
+	router.free()
+
+
+# ---------------------------------------------------------- world selection ----
+
+func _world_entry(world_id: String) -> Dictionary:
+	if not FileAccess.file_exists(WORLDS_PATH):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(WORLDS_PATH))
+	if parsed is Dictionary:
+		for w: Variant in (parsed as Dictionary).get("worlds", []):
+			if w is Dictionary and str((w as Dictionary).get("id", "")) == world_id:
+				return w
+	return {}
+
+
+func _test_world_selection() -> void:
+	var catalog := ProductCatalog.load_default()
+	for level_id: int in [1, 21]:
+		if not LevelLoader.level_exists(level_id):
+			print("SKIP world selection: level %d missing" % level_id)
+			continue
+		var lres := LevelLoader.load_level(level_id, catalog)
+		var world_id: String = (lres["level"] as LevelDefinition).world if lres["ok"] else ""
+		var entry := _world_entry(world_id)
+		if entry.is_empty():
+			print("SKIP world selection: world '%s' not in %s" % [world_id, WORLDS_PATH])
+			continue
+		_check(world_id == ("boardwalk" if level_id <= 20 else "harbor"), "level %d belongs to world '%s'" % [level_id, world_id])
+		# real scenery, no HUD: the scene the player gets
+		var profile := FakeProfile.new()
+		var g: Gameplay = _packed.instantiate()
+		g.options = {"level_id": level_id, "energy_multiplier": 1.0, "bonus_shots": 0, "profile": profile, "hud": false}
+		root.add_child(g)
+		_check(str(g.world_info.get("id", "")) == world_id, "level %d reads its world entry from worlds.json" % level_id)
+		var wanted := str(entry.get("environment_scene", ""))
+		var expected := wanted if ResourceLoader.exists(wanted) else FALLBACK_ENVIRONMENT
+		if not ResourceLoader.exists(expected):
+			print("SKIP level %d environment: neither %s nor the fallback exists" % [level_id, wanted])
+		else:
+			var got := g.environment.scene_file_path if g.environment != null else ""
+			_check(got == expected, "level %d environment = %s%s" % [level_id, got, "" if expected == wanted else " (fallback, %s missing)" % wanted])
+		_check(g.environment != null and g._has_static_body(g.environment), "level %d has a deck collider" % level_id)
+		if g.platform != null and g.platform.has_method("get_skin"):
+			_check(str(g.platform.call("get_skin")) == str(entry.get("platform_skin", world_id)),
+				"level %d platform skin = %s" % [level_id, g.platform.call("get_skin")])
+		else:
+			print("SKIP level %d platform skin: Platform has no get_skin()" % level_id)
+		var audio := root.get_node_or_null("AudioService")
+		if audio != null and audio.get("_music_id") != null:
+			_check(str(audio.get("_music_id")) == str(entry.get("music", world_id)), "level %d requested music '%s'" % [level_id, audio.get("_music_id")])
+		else:
+			print("SKIP level %d music: AudioService does not expose the requested track" % level_id)
+		_check(await _wait_ready(g), "level %d reaches READY with its world scenery" % level_id)
+		await _dispose(g)
+		profile.free()
