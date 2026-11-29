@@ -9,307 +9,114 @@ The solver is greedy, so `solver shots` is an upper bound of the true minimum. P
 crates + launch pivot y 0.735): 3★ threshold = max(lite solver shots + 1, real-scene solver shots); the
 real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.
 
-| L | title | objects | goal | shots | 3★ / 2★ | solver shots | removed | sims | aim points (x, y, z) |
-|---:|---|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | First Stack | 12 | remove 9 | 6 | 3 / 4 | 2 | 10/9 | 140 | (0.45, 1.51, 0.00) → (-0.42, 1.31, -0.11) |
-| 2 | Double Trouble | 14 | remove 12 | 7 | 3 / 5 | 2 | 12/12 | 135 | (0.35, 1.49, 0.00) → (0.34, 1.01, -0.00) |
-| 3 | Rolling Cans | 16 | remove 12 | 7 | 3 / 5 | 2 | 12/12 | 185 | (-0.43, 1.74, -0.00) → (0.00, 1.42, -0.01) |
-| 4 | Heavy Heart | 18 | remove 15 | 8 | 4 / 6 | 3 | 15/15 | 298 | (0.43, 1.79, 0.00) → (-0.55, 1.14, -0.00) → (-0.16, 1.43, -0.00) |
-| 5 | Cardboard Bridge | 20 | remove 16 | 8 | 4 / 6 | 3 | 16/16 | 343 | (-0.16, 1.86, 0.00) → (0.04, 1.31, -0.19) → (0.52, 1.49, 0.21) |
-| 6 | Thin Ice | 20 | remove 17 | 9 | 4 / 6 | 3 | 17/17 | 289 | (0.57, 1.96, 0.00) → (-0.72, 1.01, -0.00) → (0.56, 1.42, 0.01) |
-| 7 | Tipping Point | 23 | remove 18 | 9 | 6 / 7 | 5 | 18/18 | 699 | (-0.60, 1.91, -0.00) → (-0.08, 1.42, 0.24) → (0.97, 1.01, 0.00) → (0.43, 1.01, 0.21) → (0.45, 1.01, -0.40) |
-| 8 | Linked Up | 24 | remove 20 | 10 | 6 / 8 | 5 | 20/20 | 539 | (0.44, 2.01, 0.00) → (0.01, 1.23, 0.01) → (-0.55, 1.55, -0.00) → (0.55, 1.56, -0.00) → (-0.01, 1.09, -0.52) |
-| 9 | Red Jar Hunt | 25 | remove 6 tagged (jam_red) | 10 | 5 / 8 | 4 | 6/6 | 646 | (0.43, 1.26, 0.00) → (-0.35, 1.07, 0.19) → (0.11, 0.98, -0.19) → (-0.01, 0.98, -0.52) |
-| 10 | The Big One | 28 | remove 24 | 12 | 6 / 9 | 5 | 24/24 | 609 | (-0.30, 1.93, 0.00) → (-0.27, 1.56, 0.00) → (0.97, 1.01, -0.00) → (0.27, 1.43, -0.00) → (-0.81, 1.01, -0.00) |
-| 11 | Ice Works | 25 | clear 9 ice | 9 | 4 / 6 | 3 | 9/9 | 468 | (-0.00, 1.79, 0.00) → (-0.00, 1.29, -0.00) → (0.89, 1.11, 0.02) |
-| 12 | Frozen Bridge | 32 | clear 18 ice | 10 | 5 / 7 | 4 | 18/18 | 601 | (0.40, 2.08, 0.00) → (-0.05, 1.32, -0.22) → (-0.00, 1.00, 0.19) → (-0.93, 1.11, 0.00) |
-| 13 | Triple Stack | 24 | remove 22 | 11 | 5 / 8 | 4 | 22/22 | 451 | (-0.11, 3.01, 0.00) → (0.88, 1.01, -0.00) → (-0.21, 1.53, 0.02) → (0.72, 1.14, -0.35) |
-| 14 | Roller Deck | 24 | remove 20 | 11 | 6 / 8 | 4 | 20/20 | 441 | (0.43, 1.82, 0.00) → (-0.56, 1.45, -0.11) → (0.97, 1.01, 0.00) → (-0.81, 1.01, -0.00) |
-| 15 | Crate Fortress | 30 | remove 24 | 12 | 5 / 8 | 4 | 24/24 | 576 | (0.00, 2.35, -0.00) → (-0.39, 1.43, -0.00) → (0.17, 1.43, -0.01) → (0.56, 1.56, -0.02) |
-| 16 | Blue Hunt | 27 | remove 10 tagged (soda_blue, jam_blue) | 12 | 6 / 9 | 5 | 10/10 | 484 | (-0.43, 1.99, -0.00) → (-0.78, 0.97, -0.00) → (0.78, 0.97, 0.00) → (0.33, 1.14, -0.69) → (0.33, 1.01, -0.69) |
-| 17 | Balancing Act | 31 | remove 25 (80 %) | 12 | 6 / 9 | 5 | 25/25 | 704 | (0.43, 1.68, 0.00) → (-0.81, 1.14, -0.00) → (0.81, 1.14, -0.00) → (-0.00, 1.51, -0.00) → (-0.96, 1.00, -0.58) |
-| 18 | Twin Peaks | 33 | remove 29 | 13 | 6 / 9 | 5 | 29/29 | 594 | (-0.55, 1.93, -0.00) → (0.00, 1.23, 0.00) → (0.11, 0.98, 0.00) → (0.40, 1.43, -0.00) → (-0.57, 1.43, -0.01) |
-| 19 | Glass House | 35 | remove 14 tagged (glass) | 13 | 6 / 9 | 5 | 14/14 | 829 | (0.64, 2.14, -0.00) → (-0.59, 1.32, -0.28) → (0.00, 1.07, 0.21) → (-0.00, 0.97, -0.41) → (0.21, 0.97, 0.71) |
-| 20 | Boardwalk Finale | 36 | remove 30 | 14 | 7 / 10 | 6 | 30/30 | 1077 | (-0.40, 2.77, -0.00) → (0.08, 1.82, 0.00) → (-0.46, 1.82, -0.00) → (0.70, 1.43, 0.00) → (0.15, 1.43, -0.01) → (-0.58, 1.43, -0.01) |
-| 21 | Harbor Welcome | 23 | remove 23 | 13 | 6 / 9 | 5 | 23/23 | 439 | (-0.35, 2.73, 0.01) → (0.35, 1.81, -0.04) → (0.34, 1.06, -0.49) → (0.03, 0.98, -0.64) → (-0.62, 1.05, 0.60) |
-| 22 | Peanut Rollers | 27 | remove 27 | 13 | 7 / 9 | 6 | 27/27 | 542 | (-0.29, 2.65, 0.00) → (-0.09, 0.98, 0.83) → (-0.22, 0.96, 0.38) → (0.82, 1.14, -0.00) → (-0.73, 1.01, -0.06) → (-0.02, 1.01, -0.13) |
-| 23 | Split Cargo | 25 | remove 25 | 13 | 6 / 9 | 5 | 25/25 | 444 | (0.47, 1.90, 0.00) → (-0.55, 1.14, -0.00) → (-0.49, 1.22, 0.18) → (0.10, 0.97, -0.50) → (0.64, 1.01, -0.07) |
-| 24 | Tin Hunt | 28 | remove 13 tagged (peanut_tin) | 13 | 6 / 9 | 5 | 13/13 | 984 | (-0.80, 2.60, -0.00) → (0.32, 0.98, 0.00) → (-0.47, 1.09, -0.56) → (0.46, 1.82, -0.00) → (-0.27, 1.82, -0.01) |
-| 25 | Heavy Lift | 22 | remove 20 | 14 | 7 / 10 | 6 | 20/20 | 712 | (0.36, 2.63, 0.00) → (0.06, 0.99, -0.58) → (-0.82, 1.29, -0.00) → (0.85, 1.29, -0.00) → (-0.31, 1.43, -0.00) → (0.29, 1.43, -0.26) |
-| 26 | Marmalade Run | 25 | remove 14 tagged (orange_jar, jam_red) | 13 | 6 / 9 | 5 | 14/14 | 574 | (-0.46, 1.43, 0.00) → (0.26, 0.97, 0.64) → (0.18, 1.07, 0.00) → (-0.07, 0.97, -0.00) → (-0.36, 1.07, 0.64) |
-| 27 | Cold Storage | 27 | clear 12 ice | 12 | 5 / 8 | 4 | 12/12 | 741 | (0.40, 1.84, 0.00) → (-0.56, 2.12, -0.00) → (-0.12, 0.95, 0.71) → (0.42, 1.12, -0.37) |
-| 28 | The Gate | 25 | remove 24 | 14 | 7 / 10 | 6 | 24/24 | 637 | (-0.43, 2.93, -0.00) → (-0.01, 2.63, -0.00) → (-0.17, 0.97, 0.33) → (0.35, 1.05, 0.64) → (0.76, 1.01, 0.00) → (-0.45, 1.20, 0.64) |
-| 29 | Dockside Mix | 23 | remove 22 (95 %) | 14 | 6 / 10 | 5 | 22/22 | 574 | (-0.28, 1.79, 0.00) → (0.66, 1.43, 0.00) → (-0.43, 1.36, -0.19) → (-0.38, 1.05, -0.43) → (0.98, 1.01, -0.00) |
-| 30 | Harbor Master | 34 | remove 28 | 16 | 8 / 12 | 7 | 28/28 | 1450 | (0.52, 2.76, 0.00) → (-0.51, 2.24, -0.00) → (-0.52, 1.72, -0.01) → (-0.12, 1.43, -0.00) → (0.33, 1.40, 0.01) → (-0.55, 1.40, -0.08) → (0.86, 1.56, -0.00) |
-| 31 | Tin Parade | 31 | remove 19 tagged (metal) | 12 | 7 / 9 | 4 | 19/19 | 831 | (0.31, 0.97, 0.00) → (0.52, 2.08, -0.00) → (0.11, 1.82, -0.00) → (-0.72, 1.01, -0.00) |
-| 32 | Cookie Stowaways | 26 | remove 14 tagged (cookies) | 13 | 6 / 9 | 5 | 14/14 | 909 | (0.72, 1.43, -0.00) → (-0.42, 1.34, -0.00) → (0.42, 1.20, -0.12) → (0.09, 2.10, 0.05) → (-0.84, 1.01, -0.00) |
-| 33 | Carnival Pyramid | 31 | remove 25 tagged (peanut_tin, orange_jar) | 13 | 5 / 9 | 4 | 25/25 | 571 | (-0.07, 1.82, 0.00) → (0.43, 1.82, -0.02) → (-0.42, 0.98, -0.00) → (0.42, 0.98, 0.00) |
-| 34 | Ice Dock | 27 | clear 12 ice | 13 | 6 / 9 | 5 | 12/12 | 1264 | (-0.00, 3.26, 0.00) → (-0.42, 1.00, -0.00) → (0.31, 1.00, -0.00) → (0.30, 1.84, -0.00) → (-0.43, 1.96, -0.01) |
-| 35 | Glass Cargo | 29 | remove 13 tagged (glass) | 14 | 6 / 10 | 5 | 13/13 | 1159 | (-0.00, 3.38, 0.00) → (0.42, 1.11, 0.00) → (-0.34, 1.11, -0.11) → (-0.61, 2.24, -0.00) → (0.72, 2.24, 0.00) |
-| 36 | Deep Hold | 33 | remove 27 | 14 | 9 / 10 | 8 | 27/27 | 1663 | (-0.00, 3.05, 0.00) → (-0.36, 1.93, 0.20) → (0.22, 2.11, -0.34) → (-0.06, 1.82, 0.08) → (-0.27, 1.01, -0.21) → (-0.77, 1.11, 0.35) → (-0.11, 1.01, -0.21) → (-0.10, 1.01, 0.15) |
-| 37 | Twin Cranes | 28 | remove 26 (90 %) | 16 | 9 / 12 | 8 | 26/26 | 1023 | (0.52, 2.04, 0.00) → (-0.19, 2.73, 0.00) → (0.32, 0.98, 0.00) → (-0.32, 0.98, -0.00) → (0.32, 0.98, -0.00) → (-0.52, 1.30, -0.01) → (0.53, 1.30, -0.02) → (0.00, 1.01, -0.17) |
-| 38 | Three Masts | 28 | remove 27 | 17 | 8 / 13 | 7 | 27/27 | 915 | (-0.16, 1.43, -0.00) → (0.21, 1.39, 0.11) → (0.16, 1.01, -0.00) → (-0.27, 1.11, 0.51) → (-0.87, 1.01, -0.07) → (0.57, 1.01, -0.00) → (0.04, 1.22, 0.13) |
-| 39 | High Tide | 31 | remove 30 (95 %) | 17 | 9 / 13 | 8 | 30/30 | 778 | (-0.52, 1.43, -0.00) → (0.20, 0.97, 0.76) → (0.31, 0.97, -0.00) → (-0.55, 0.97, -0.02) → (0.52, 1.43, -0.01) → (-0.53, 1.30, -0.03) → (-0.72, 1.01, -0.00) → (0.84, 1.14, -0.00) |
-| 40 | Harbor Finale | 37 | remove 34 | 18 | 9 / 14 | 8 | 34/34 | 1093 | (0.51, 3.19, 0.00) → (-0.42, 1.34, -0.00) → (0.42, 1.34, 0.00) → (0.00, 1.43, -0.01) → (-0.52, 1.98, -0.00) → (0.73, 1.72, -0.01) → (-0.00, 1.14, -0.00) → (0.89, 1.56, -0.14) |
-| 41 | Alpine Welcome | 26 | remove 24 | 14 | 7 / 10 | 6 | 24/24 | 643 | (-0.69, 1.73, 0.00) → (0.79, 1.39, 0.55) → (0.06, 1.40, -0.07) → (0.55, 1.01, -0.02) → (0.39, 1.01, -0.07) → (-0.41, 1.01, -0.01) |
-| 42 | Station Bench | 26 | remove 23 | 14 | 7 / 10 | 6 | 25/23 | 752 | (-0.21, 1.63, -0.10) → (-0.92, 1.00, -0.08) → (0.90, 1.00, -0.10) → (-0.34, 1.10, 0.28) → (0.48, 0.97, -0.09) → (0.19, 1.00, -0.41) |
-| 43 | Station Kiosk | 30 | remove 25 | 14 | 8 / 10 | 7 | 25/25 | 930 | (0.69, 1.65, -0.60) → (-0.11, 1.39, 0.30) → (0.86, 1.09, 0.20) → (-0.86, 0.98, 0.20) → (0.59, 1.01, -0.79) → (0.81, 1.01, -0.82) → (-0.41, 1.10, -0.08) |
-| 44 | Icicle Works | 27 | clear 14 ice | 13 | 6 / 9 | 5 | 14/14 | 459 | (-0.20, 1.54, -0.00) → (-0.16, 1.01, -0.47) → (0.99, 0.92, 0.02) → (-0.01, 1.01, -0.63) → (0.42, 1.01, -0.00) |
-| 45 | Railway Sleepers | 29 | remove 27 | 14 | 8 / 10 | 7 | 27/27 | 825 | (-0.39, 1.65, 0.22) → (-0.15, 1.29, 0.26) → (0.05, 1.32, -0.12) → (-0.33, 0.90, 0.89) → (0.01, 1.14, -0.82) → (-0.01, 1.14, -0.85) → (-0.09, 0.97, -0.52) |
-| 46 | Two Summits | 29 | remove 27 (90 %) | 16 | 7 / 12 | 6 | 27/27 | 737 | (-0.47, 2.26, -0.20) → (0.20, 1.45, 0.07) → (-0.19, 1.25, -0.07) → (-0.42, 1.01, -0.21) → (-0.33, 1.01, -0.01) → (-0.68, 1.01, -0.46) |
-| 47 | Red Signal | 27 | remove 13 tagged (red) | 14 | 9 / 10 | 8 | 13/13 | 883 | (-0.60, 1.71, -0.30) → (0.11, 1.11, 0.38) → (0.74, 1.11, -0.25) → (0.84, 1.11, -0.25) → (-0.82, 0.92, 0.05) → (-0.93, 1.11, 0.05) → (0.05, 1.14, 0.53) → (0.40, 1.11, -0.30) |
-| 48 | Top Heavy | 25 | remove 25 | 17 | 7 / 13 | 6 | 25/25 | 497 | (0.00, 1.12, -0.55) → (-0.72, 1.41, -0.28) → (-0.31, 1.22, 0.24) → (0.76, 1.12, 0.38) → (-0.17, 1.00, -0.31) → (0.27, 1.05, 0.35) |
-| 49 | Cookie Express | 25 | remove 13 tagged (cookies) | 13 | 7 / 9 | 6 | 13/13 | 902 | (-0.32, 1.67, 0.00) → (-0.30, 0.96, 0.74) → (-0.42, 0.94, -0.09) → (0.72, 1.01, 0.00) → (1.05, 1.01, -0.27) → (0.83, 0.96, 0.60) |
-| 50 | Station Master | 33 | remove 33 | 19 | 10 / 15 | 9 | 33/33 | 1336 | (0.62, 1.54, -0.30) → (-0.85, 1.28, 0.30) → (0.00, 0.88, 0.78) → (0.93, 1.30, 0.09) → (0.33, 1.00, 0.39) → (0.58, 1.00, 0.32) → (-0.36, 0.98, -0.86) → (0.61, 1.01, -0.45) → (0.12, 0.98, -1.02) |
-| 51 | Five Pines | 30 | remove 29 | 17 | 8 / 13 | 7 | 29/29 | 910 | (0.33, 1.79, -0.45) → (-0.56, 1.42, 0.27) → (0.44, 0.98, -0.45) → (-0.33, 1.09, -0.45) → (-0.11, 1.14, -0.11) → (0.24, 0.98, -0.47) → (-0.35, 0.98, -0.71) |
-| 52 | Glacier | 29 | clear 20 ice | 14 | 8 / 10 | 7 | 20/20 | 890 | (-0.64, 1.52, -0.30) → (-0.54, 1.00, 0.32) → (0.78, 1.11, -0.29) → (-0.15, 1.52, -0.24) → (-0.77, 0.92, -0.71) → (-0.61, 1.00, -0.16) → (0.03, 1.14, 0.34) |
-| 53 | Ski Slope | 36 | remove 35 | 17 | 11 / 13 | 10 | 36/35 | 1624 | (0.62, 1.70, -0.52) → (0.61, 2.47, -0.61) → (-0.54, 1.42, -0.00) → (-0.52, 1.00, -0.51) → (-0.01, 1.14, -0.05) → (-0.67, 1.14, -0.12) → (0.62, 1.01, -0.00) → (0.12, 1.12, -0.60) → (0.65, 1.01, -0.32) → (-0.40, 1.01, -0.71) |
-| 54 | Glass Pass | 24 | remove 19 tagged (glass) | 17 | 10 / 13 | 9 | 19/19 | 1476 | (0.36, 1.88, -0.00) → (-0.95, 0.97, 0.02) → (-0.95, 0.97, 0.02) → (0.96, 0.97, 0.00) → (0.96, 0.97, 0.00) → (-0.10, 1.39, -0.03) → (-0.36, 1.49, -0.01) → (0.49, 1.11, 0.35) → (0.23, 1.39, -0.09) |
-| 55 | Avalanche | 33 | remove 32 (95 %) | 17 | 7 / 13 | 6 | 32/32 | 952 | (-0.21, 1.58, 0.12) → (0.33, 1.57, -0.26) → (-0.56, 1.00, 0.12) → (0.96, 1.00, -0.30) → (0.34, 1.01, 0.60) → (0.40, 1.12, -0.46) |
-| 56 | Triple Summit | 36 | remove 35 | 18 | 10 / 14 | 9 | 35/35 | 1031 | (0.70, 2.26, -0.20) → (-0.55, 1.79, -0.00) → (-0.06, 1.09, -1.02) → (-0.35, 1.09, 0.64) → (-0.67, 1.01, -0.10) → (-0.06, 1.09, 0.01) → (-0.19, 1.01, -0.48) → (0.70, 1.01, -0.00) → (0.32, 1.09, 0.27) |
-| 57 | Refreshment Car | 26 | remove 19 tagged (drink) | 16 | 7 / 12 | 6 | 19/19 | 852 | (0.00, 2.12, -0.25) → (0.74, 1.72, -0.60) → (-0.71, 1.01, -0.25) → (0.42, 1.01, -0.26) → (0.41, 1.03, 0.28) → (-0.39, 1.01, -0.25) |
-| 58 | Frozen Vault | 22 | clear 13 ice | 16 | 11 / 12 | 10 | 13/13 | 964 | (-0.62, 1.54, 0.00) → (0.30, 1.00, 0.05) → (0.98, 1.01, -0.01) → (-0.20, 1.46, -0.05) → (0.43, 1.12, -0.05) → (0.11, 1.01, -0.01) → (-0.04, 1.01, -0.32) → (0.35, 1.01, -0.89) → (-0.41, 1.00, -0.19) → (-0.55, 1.12, -0.19) |
-| 59 | The Viaduct | 35 | remove 35 | 19 | 11 / 15 | 9 | 35/35 | 1206 | (0.00, 1.94, 0.00) → (0.27, 1.62, 0.22) → (-0.29, 1.40, -0.29) → (-0.41, 0.97, 0.10) → (-0.52, 0.97, 0.10) → (0.12, 1.01, -0.00) → (0.60, 0.97, 0.02) → (0.59, 1.00, -0.51) → (-0.04, 1.01, -0.32) |
-| 60 | Summit Express | 39 | remove 38 | 20 | 12 / 16 | 11 | 38/38 | 1502 | (0.36, 2.32, 0.00) → (-0.18, 1.73, 0.54) → (-0.42, 1.38, 0.30) → (0.31, 1.01, -0.78) → (-0.20, 0.87, 0.32) → (-0.18, 0.97, -0.02) → (-0.02, 1.01, -1.05) → (-0.01, 1.01, -1.06) → (-0.01, 0.88, -1.07) → (-0.71, 1.14, 0.03) → (-0.77, 1.01, -0.30) |
+`hash` is the content hash the solution was recorded for (level file + used products + shared physics part,
+`tests/gameplay/support/level_hash.gd`); `tests/gameplay/test_level_hashes.gd` fails when it is stale.
 
-## Raw solver output (last full run)
+| L | title | objects | goal | shots | 3★ / 2★ | solver shots | removed | sims | hash | aim points (x, y, z) |
+|---:|---|---:|---|---:|---:|---:|---:|---:|---|---|
+| 1 | First Stack | 12 | remove 9 | 6 | 3 / 4 | 2 | 10/9 | 140 | `5cdfcc1a1ede9c6c` | (0.45, 1.51, 0.00) → (-0.42, 1.31, -0.11) |
+| 2 | Double Trouble | 14 | remove 12 | 7 | 3 / 5 | 2 | 12/12 | 135 | `e0166c6c6543fedf` | (0.35, 1.49, 0.00) → (0.34, 1.01, -0.00) |
+| 3 | Rolling Cans | 16 | remove 12 | 7 | 3 / 5 | 2 | 12/12 | 185 | `7c0c103fa5c994aa` | (-0.43, 1.74, -0.00) → (0.00, 1.42, -0.01) |
+| 4 | Heavy Heart | 18 | remove 15 | 8 | 4 / 6 | 3 | 15/15 | 298 | `bd1bdfa746732f74` | (0.43, 1.79, 0.00) → (-0.55, 1.14, -0.00) → (-0.16, 1.43, -0.00) |
+| 5 | Cardboard Bridge | 20 | remove 16 | 8 | 4 / 6 | 3 | 16/16 | 343 | `76429dbd954cd4e7` | (-0.16, 1.86, 0.00) → (0.04, 1.31, -0.19) → (0.52, 1.49, 0.21) |
+| 6 | Thin Ice | 20 | remove 17 | 9 | 4 / 6 | 3 | 17/17 | 289 | `6b96ab93a878140d` | (0.57, 1.96, 0.00) → (-0.72, 1.01, -0.00) → (0.56, 1.42, 0.01) |
+| 7 | Tipping Point | 23 | remove 18 | 9 | 6 / 7 | 5 | 18/18 | 699 | `c4f8688be70e4ad9` | (-0.60, 1.91, -0.00) → (-0.08, 1.42, 0.24) → (0.97, 1.01, 0.00) → (0.43, 1.01, 0.21) → (0.45, 1.01, -0.40) |
+| 8 | Linked Up | 24 | remove 20 | 10 | 6 / 8 | 5 | 20/20 | 539 | `32c22147fa7ef669` | (0.44, 2.01, 0.00) → (0.01, 1.23, 0.01) → (-0.55, 1.55, -0.00) → (0.55, 1.56, -0.00) → (-0.01, 1.09, -0.52) |
+| 9 | Red Jar Hunt | 25 | remove 6 tagged (jam_red) | 10 | 5 / 8 | 4 | 6/6 | 646 | `accb37814291c2f4` | (0.43, 1.26, 0.00) → (-0.35, 1.07, 0.19) → (0.11, 0.98, -0.19) → (-0.01, 0.98, -0.52) |
+| 10 | The Big One | 28 | remove 24 | 12 | 6 / 9 | 5 | 24/24 | 609 | `a5f84d4ccad23fed` | (-0.30, 1.93, 0.00) → (-0.27, 1.56, 0.00) → (0.97, 1.01, -0.00) → (0.27, 1.43, -0.00) → (-0.81, 1.01, -0.00) |
+| 11 | Ice Works | 25 | clear 9 ice | 9 | 4 / 6 | 3 | 9/9 | 468 | `5500900991cdd8b7` | (-0.00, 1.79, 0.00) → (-0.00, 1.29, -0.00) → (0.89, 1.11, 0.02) |
+| 12 | Frozen Bridge | 32 | clear 18 ice | 10 | 5 / 7 | 4 | 18/18 | 601 | `1c9904c32c2a257c` | (0.40, 2.08, 0.00) → (-0.05, 1.32, -0.22) → (-0.00, 1.00, 0.19) → (-0.93, 1.11, 0.00) |
+| 13 | Triple Stack | 24 | remove 22 | 11 | 5 / 8 | 4 | 22/22 | 451 | `24f6d578fc4d1dbe` | (-0.11, 3.01, 0.00) → (0.88, 1.01, -0.00) → (-0.21, 1.53, 0.02) → (0.72, 1.14, -0.35) |
+| 14 | Roller Deck | 24 | remove 20 | 11 | 6 / 8 | 4 | 20/20 | 441 | `b72a1c569a121066` | (0.43, 1.82, 0.00) → (-0.56, 1.45, -0.11) → (0.97, 1.01, 0.00) → (-0.81, 1.01, -0.00) |
+| 15 | Crate Fortress | 30 | remove 24 | 12 | 5 / 8 | 4 | 24/24 | 576 | `ec51a530cbf998c6` | (0.00, 2.35, -0.00) → (-0.39, 1.43, -0.00) → (0.17, 1.43, -0.01) → (0.56, 1.56, -0.02) |
+| 16 | Blue Hunt | 27 | remove 10 tagged (soda_blue, jam_blue) | 12 | 6 / 9 | 5 | 10/10 | 484 | `7ae997cfffe11ecd` | (-0.43, 1.99, -0.00) → (-0.78, 0.97, -0.00) → (0.78, 0.97, 0.00) → (0.33, 1.14, -0.69) → (0.33, 1.01, -0.69) |
+| 17 | Balancing Act | 31 | remove 25 (80 %) | 12 | 6 / 9 | 5 | 25/25 | 704 | `564aa20581260b49` | (0.43, 1.68, 0.00) → (-0.81, 1.14, -0.00) → (0.81, 1.14, -0.00) → (-0.00, 1.51, -0.00) → (-0.96, 1.00, -0.58) |
+| 18 | Twin Peaks | 33 | remove 29 | 13 | 6 / 9 | 5 | 29/29 | 594 | `6347ac65aa3c2e68` | (-0.55, 1.93, -0.00) → (0.00, 1.23, 0.00) → (0.11, 0.98, 0.00) → (0.40, 1.43, -0.00) → (-0.57, 1.43, -0.01) |
+| 19 | Glass House | 35 | remove 14 tagged (glass) | 13 | 6 / 9 | 5 | 14/14 | 829 | `2a20e3569a6020be` | (0.64, 2.14, -0.00) → (-0.59, 1.32, -0.28) → (0.00, 1.07, 0.21) → (-0.00, 0.97, -0.41) → (0.21, 0.97, 0.71) |
+| 20 | Boardwalk Finale | 36 | remove 30 | 14 | 7 / 10 | 6 | 30/30 | 1077 | `b2874a73d7b48b29` | (-0.40, 2.77, -0.00) → (0.08, 1.82, 0.00) → (-0.46, 1.82, -0.00) → (0.70, 1.43, 0.00) → (0.15, 1.43, -0.01) → (-0.58, 1.43, -0.01) |
+| 21 | Harbor Welcome | 23 | remove 23 | 13 | 6 / 9 | 5 | 23/23 | 369 | `5181826bf90637ee` | (-0.39, 1.01, 0.00) → (-0.31, 1.00, 0.54) → (0.75, 1.40, -0.01) → (0.58, 1.01, -0.02) → (-0.24, 1.00, 0.35) |
+| 22 | Peanut Rollers | 27 | remove 27 | 13 | 7 / 9 | 6 | 27/27 | 542 | `fe3acdf7ddbfa5e8` | (-0.29, 2.65, 0.00) → (-0.09, 0.98, 0.83) → (-0.22, 0.96, 0.38) → (0.82, 1.14, -0.00) → (-0.73, 1.01, -0.06) → (-0.02, 1.01, -0.13) |
+| 23 | Split Cargo | 25 | remove 25 | 13 | 6 / 9 | 5 | 25/25 | 579 | `8c4c9c246f546b4a` | (0.55, 1.14, 0.00) → (-0.71, 1.01, 0.00) → (-0.10, 1.05, 0.00) → (-0.41, 1.01, -0.28) → (0.31, 1.20, 0.23) |
+| 24 | Tin Hunt | 27 | remove 13 tagged (peanut_tin) | 13 | 6 / 9 | 5 | 13/13 | 734 | `fb061226e24cc1df` | (-0.43, 2.21, 0.00) → (-0.33, 0.94, -1.07) → (-0.52, 1.30, -0.00) → (0.34, 1.71, -0.01) → (-0.47, 1.09, -0.18) |
+| 25 | Heavy Lift | 23 | remove 22 | 14 | 7 / 10 | 5 | 22/22 | 619 | `4e91f28ab954023d` | (0.26, 2.74, 0.00) → (0.00, 1.56, -0.00) → (0.05, 1.20, -0.94) → (0.86, 1.01, -0.07) → (0.29, 1.01, -0.32) |
+| 26 | Marmalade Run | 25 | remove 14 tagged (orange_jar, jam_red) | 13 | 6 / 9 | 5 | 14/14 | 574 | `1c51707c1f5718c4` | (-0.46, 1.43, 0.00) → (0.26, 0.97, 0.64) → (0.18, 1.07, 0.00) → (-0.07, 0.97, -0.00) → (-0.36, 1.07, 0.64) |
+| 27 | Cold Storage | 29 | clear 11 ice | 12 | 5 / 8 | 4 | 11/11 | 691 | `e50302a716bfe256` | (-0.42, 2.25, -0.00) → (0.35, 1.72, 0.02) → (0.49, 1.10, 0.73) → (-0.42, 1.00, -0.01) |
+| 28 | The Gate | 25 | remove 24 | 14 | 7 / 10 | 6 | 24/24 | 637 | `970f812213ed20c2` | (-0.43, 2.93, -0.00) → (-0.01, 2.63, -0.00) → (-0.17, 0.97, 0.33) → (0.35, 1.05, 0.64) → (0.76, 1.01, 0.00) → (-0.45, 1.20, 0.64) |
+| 29 | Dockside Mix | 23 | remove 22 (95 %) | 14 | 7 / 10 | 6 | 22/22 | 682 | `6763be007140f9c1` | (0.30, 1.14, -0.00) → (0.36, 0.96, 1.28) → (1.11, 1.01, -0.11) → (-0.47, 1.20, -0.61) → (0.45, 1.01, -0.04) → (0.35, 1.29, -0.29) |
+| 30 | Harbor Master | 36 | remove 35 | 16 | 8 / 12 | 7 | 35/35 | 830 | `feddad2a51ddfca1` | (-0.72, 1.43, -0.00) → (0.18, 2.13, 0.00) → (0.00, 1.56, -0.01) → (-0.72, 1.01, -0.00) → (0.53, 1.05, 0.00) → (0.10, 0.97, 0.80) → (0.96, 1.14, -0.08) |
+| 31 | Tin Parade | 33 | remove 19 tagged (metal) | 12 | 5 / 8 | 4 | 19/19 | 756 | `18da28242e88357c` | (-0.46, 1.81, -0.00) → (0.96, 1.01, -0.00) → (0.36, 1.81, -0.01) → (-0.42, 0.97, -0.00) |
+| 32 | Cookie Stowaways | 27 | remove 14 tagged (cookies) | 13 | 6 / 9 | 5 | 14/14 | 884 | `d1a12eea30251fee` | (-0.84, 1.56, -0.00) → (0.72, 1.43, 0.00) → (-0.44, 1.34, -0.02) → (0.40, 0.92, -0.56) → (0.49, 0.96, -0.61) |
+| 33 | Carnival Pyramid | 31 | remove 25 tagged (peanut_tin, orange_jar) | 13 | 5 / 9 | 4 | 25/25 | 571 | `2e65a80c7c314d88` | (-0.07, 1.82, 0.00) → (0.43, 1.82, -0.02) → (-0.42, 0.98, -0.00) → (0.42, 0.98, 0.00) |
+| 34 | Ice Dock | 27 | clear 15 ice | 13 | 6 / 9 | 5 | 15/15 | 884 | `9b767fc357057f1f` | (-0.45, 2.10, 0.00) → (0.22, 2.16, 0.00) → (-0.50, 1.00, 0.59) → (0.42, 1.12, -0.00) → (0.42, 1.12, -0.00) |
+| 35 | Glass Cargo | 29 | remove 13 tagged (glass) | 14 | 6 / 10 | 5 | 13/13 | 789 | `894b2eb2b75be5ff` | (-0.72, 1.43, -0.00) → (0.83, 1.84, 0.00) → (0.19, 0.97, 0.51) → (0.42, 1.30, 0.00) → (-0.62, 1.07, 0.60) |
+| 36 | Deep Hold | 34 | remove 27 | 14 | 8 / 10 | 7 | 27/27 | 1660 | `5135eaa060ff42f5` | (0.24, 2.99, 0.00) → (-0.26, 1.82, 0.20) → (0.32, 1.82, 0.22) → (-0.00, 1.30, -0.21) → (0.31, 1.43, -0.22) → (-0.84, 1.37, 0.01) → (0.83, 0.98, -0.36) |
+| 37 | Twin Cranes | 34 | remove 31 (90 %) | 16 | 9 / 12 | 8 | 31/31 | 1298 | `5ffcab659c4d597c` | (0.42, 2.71, -0.00) → (-0.43, 1.87, 0.00) → (0.12, 1.01, -0.00) → (-0.83, 1.43, -0.00) → (-0.00, 1.01, -0.00) → (-0.52, 0.97, -0.57) → (0.54, 1.55, -0.02) → (0.74, 1.01, -0.02) |
+| 38 | Three Masts | 28 | remove 27 | 17 | 8 / 13 | 7 | 27/27 | 915 | `2c66757ae1bd4ac4` | (-0.16, 1.43, -0.00) → (0.21, 1.39, 0.11) → (0.16, 1.01, -0.00) → (-0.27, 1.11, 0.51) → (-0.87, 1.01, -0.07) → (0.57, 1.01, -0.00) → (0.04, 1.22, 0.13) |
+| 39 | High Tide | 33 | remove 32 (95 %) | 17 | 9 / 13 | 8 | 32/32 | 808 | `f5dd93cd1c04f717` | (0.60, 3.47, 0.00) → (0.31, 0.97, -0.00) → (0.52, 0.97, -0.00) → (0.84, 1.43, -0.01) → (-0.85, 1.43, -0.00) → (-0.42, 1.07, 0.00) → (0.01, 1.14, -0.90) → (0.04, 1.14, -1.00) |
+| 40 | Harbor Finale | 39 | remove 39 | 18 | 9 / 14 | 8 | 39/39 | 1128 | `cbe4e63885da5e8f` | (0.72, 1.43, 0.00) → (-0.84, 1.56, -0.00) → (-0.42, 0.97, -0.62) → (0.00, 1.30, 0.00) → (-0.77, 0.97, -0.61) → (-0.06, 1.01, -0.08) → (0.61, 1.05, -0.06) → (0.06, 1.01, -0.76) |
+| 41 | Alpine Welcome | 26 | remove 24 | 14 | 7 / 10 | 6 | 24/24 | 643 | `2c424e20fb87a489` | (-0.69, 1.73, 0.00) → (0.79, 1.39, 0.55) → (0.06, 1.40, -0.07) → (0.55, 1.01, -0.02) → (0.39, 1.01, -0.07) → (-0.41, 1.01, -0.01) |
+| 42 | Station Bench | 26 | remove 23 | 14 | 7 / 10 | 6 | 25/23 | 752 | `00b81003109baa67` | (-0.21, 1.63, -0.10) → (-0.92, 1.00, -0.08) → (0.90, 1.00, -0.10) → (-0.34, 1.10, 0.28) → (0.48, 0.97, -0.09) → (0.19, 1.00, -0.41) |
+| 43 | Station Kiosk | 30 | remove 25 | 14 | 8 / 10 | 7 | 25/25 | 930 | `be5902efe36a1027` | (0.69, 1.65, -0.60) → (-0.11, 1.39, 0.30) → (0.86, 1.09, 0.20) → (-0.86, 0.98, 0.20) → (0.59, 1.01, -0.79) → (0.81, 1.01, -0.82) → (-0.41, 1.10, -0.08) |
+| 44 | Icicle Works | 27 | clear 14 ice | 13 | 6 / 9 | 5 | 14/14 | 459 | `a23ce68cd6eb615c` | (-0.20, 1.54, -0.00) → (-0.16, 1.01, -0.47) → (0.99, 0.92, 0.02) → (-0.01, 1.01, -0.63) → (0.42, 1.01, -0.00) |
+| 45 | Railway Sleepers | 29 | remove 27 | 14 | 8 / 10 | 7 | 27/27 | 825 | `310979ab613668b1` | (-0.39, 1.65, 0.22) → (-0.15, 1.29, 0.26) → (0.05, 1.32, -0.12) → (-0.33, 0.90, 0.89) → (0.01, 1.14, -0.82) → (-0.01, 1.14, -0.85) → (-0.09, 0.97, -0.52) |
+| 46 | Two Summits | 29 | remove 27 (90 %) | 16 | 7 / 12 | 6 | 27/27 | 737 | `e940ce088e46ce37` | (-0.47, 2.26, -0.20) → (0.20, 1.45, 0.07) → (-0.19, 1.25, -0.07) → (-0.42, 1.01, -0.21) → (-0.33, 1.01, -0.01) → (-0.68, 1.01, -0.46) |
+| 47 | Red Signal | 27 | remove 13 tagged (red) | 14 | 9 / 10 | 8 | 13/13 | 883 | `ec3fdf642a56d81e` | (-0.60, 1.71, -0.30) → (0.11, 1.11, 0.38) → (0.74, 1.11, -0.25) → (0.84, 1.11, -0.25) → (-0.82, 0.92, 0.05) → (-0.93, 1.11, 0.05) → (0.05, 1.14, 0.53) → (0.40, 1.11, -0.30) |
+| 48 | Top Heavy | 25 | remove 25 | 17 | 7 / 13 | 6 | 25/25 | 497 | `c394180634abfdf1` | (0.00, 1.12, -0.55) → (-0.72, 1.41, -0.28) → (-0.31, 1.22, 0.24) → (0.76, 1.12, 0.38) → (-0.17, 1.00, -0.31) → (0.27, 1.05, 0.35) |
+| 49 | Cookie Express | 25 | remove 13 tagged (cookies) | 13 | 7 / 9 | 6 | 13/13 | 902 | `cfc5313133b51c7f` | (-0.32, 1.67, 0.00) → (-0.30, 0.96, 0.74) → (-0.42, 0.94, -0.09) → (0.72, 1.01, 0.00) → (1.05, 1.01, -0.27) → (0.83, 0.96, 0.60) |
+| 50 | Station Master | 33 | remove 33 | 19 | 10 / 15 | 9 | 33/33 | 1336 | `d6c145d494c3a63e` | (0.62, 1.54, -0.30) → (-0.85, 1.28, 0.30) → (0.00, 0.88, 0.78) → (0.93, 1.30, 0.09) → (0.33, 1.00, 0.39) → (0.58, 1.00, 0.32) → (-0.36, 0.98, -0.86) → (0.61, 1.01, -0.45) → (0.12, 0.98, -1.02) |
+| 51 | Five Pines | 30 | remove 29 | 17 | 8 / 13 | 7 | 29/29 | 910 | `2d9e27249f8bb238` | (0.33, 1.79, -0.45) → (-0.56, 1.42, 0.27) → (0.44, 0.98, -0.45) → (-0.33, 1.09, -0.45) → (-0.11, 1.14, -0.11) → (0.24, 0.98, -0.47) → (-0.35, 0.98, -0.71) |
+| 52 | Glacier | 29 | clear 20 ice | 14 | 8 / 10 | 7 | 20/20 | 890 | `9364bdffbcd877ce` | (-0.64, 1.52, -0.30) → (-0.54, 1.00, 0.32) → (0.78, 1.11, -0.29) → (-0.15, 1.52, -0.24) → (-0.77, 0.92, -0.71) → (-0.61, 1.00, -0.16) → (0.03, 1.14, 0.34) |
+| 53 | Ski Slope | 36 | remove 35 | 17 | 11 / 13 | 10 | 36/35 | 1624 | `4fe17b554e557c75` | (0.62, 1.70, -0.52) → (0.61, 2.47, -0.61) → (-0.54, 1.42, -0.00) → (-0.52, 1.00, -0.51) → (-0.01, 1.14, -0.05) → (-0.67, 1.14, -0.12) → (0.62, 1.01, -0.00) → (0.12, 1.12, -0.60) → (0.65, 1.01, -0.32) → (-0.40, 1.01, -0.71) |
+| 54 | Glass Pass | 24 | remove 19 tagged (glass) | 17 | 10 / 13 | 9 | 19/19 | 1476 | `942d93bce3cb4d64` | (0.36, 1.88, -0.00) → (-0.95, 0.97, 0.02) → (-0.95, 0.97, 0.02) → (0.96, 0.97, 0.00) → (0.96, 0.97, 0.00) → (-0.10, 1.39, -0.03) → (-0.36, 1.49, -0.01) → (0.49, 1.11, 0.35) → (0.23, 1.39, -0.09) |
+| 55 | Avalanche | 33 | remove 32 (95 %) | 17 | 7 / 13 | 6 | 32/32 | 952 | `941a890b92367351` | (-0.21, 1.58, 0.12) → (0.33, 1.57, -0.26) → (-0.56, 1.00, 0.12) → (0.96, 1.00, -0.30) → (0.34, 1.01, 0.60) → (0.40, 1.12, -0.46) |
+| 56 | Triple Summit | 36 | remove 35 | 18 | 10 / 14 | 9 | 35/35 | 1031 | `1b05d37f92b7b9ab` | (0.70, 2.26, -0.20) → (-0.55, 1.79, -0.00) → (-0.06, 1.09, -1.02) → (-0.35, 1.09, 0.64) → (-0.67, 1.01, -0.10) → (-0.06, 1.09, 0.01) → (-0.19, 1.01, -0.48) → (0.70, 1.01, -0.00) → (0.32, 1.09, 0.27) |
+| 57 | Refreshment Car | 26 | remove 19 tagged (drink) | 16 | 7 / 12 | 6 | 19/19 | 852 | `726775c13a37ca86` | (0.00, 2.12, -0.25) → (0.74, 1.72, -0.60) → (-0.71, 1.01, -0.25) → (0.42, 1.01, -0.26) → (0.41, 1.03, 0.28) → (-0.39, 1.01, -0.25) |
+| 58 | Frozen Vault | 22 | clear 13 ice | 16 | 11 / 12 | 10 | 13/13 | 964 | `c52e531822d0fb73` | (-0.62, 1.54, 0.00) → (0.30, 1.00, 0.05) → (0.98, 1.01, -0.01) → (-0.20, 1.46, -0.05) → (0.43, 1.12, -0.05) → (0.11, 1.01, -0.01) → (-0.04, 1.01, -0.32) → (0.35, 1.01, -0.89) → (-0.41, 1.00, -0.19) → (-0.55, 1.12, -0.19) |
+| 59 | The Viaduct | 35 | remove 35 | 19 | 11 / 15 | 9 | 35/35 | 1206 | `6e9ad9c4128c4c71` | (0.00, 1.94, 0.00) → (0.27, 1.62, 0.22) → (-0.29, 1.40, -0.29) → (-0.41, 0.97, 0.10) → (-0.52, 0.97, 0.10) → (0.12, 1.01, -0.00) → (0.60, 0.97, 0.02) → (0.59, 1.00, -0.51) → (-0.04, 1.01, -0.32) |
+| 60 | Summit Express | 39 | remove 38 | 20 | 12 / 16 | 11 | 38/38 | 1502 | `2e4fc8a7cd137122` | (0.36, 2.32, 0.00) → (-0.18, 1.73, 0.54) → (-0.42, 1.38, 0.30) → (0.31, 1.01, -0.78) → (-0.20, 0.87, 0.32) → (-0.18, 0.97, -0.02) → (-0.02, 1.01, -1.05) → (-0.01, 1.01, -1.06) → (-0.01, 0.88, -1.07) → (-0.71, 1.14, 0.03) → (-0.77, 1.01, -0.30) |
+
+## Raw solver output (last run: 19 level(s))
 ```
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 01 3★ in 2 shot(s) (limit 3, 10/9 removed, 140 sims, 7.9s): (0.45, 1.51, 0.00) -> (-0.42, 1.31, -0.11)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-PASS level 02 3★ in 2 shot(s) (limit 3, 12/12 removed, 135 sims, 8.1s): (0.35, 1.49, 0.00) -> (0.34, 1.01, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 03 3★ in 2 shot(s) (limit 3, 12/12 removed, 185 sims, 14.4s): (-0.43, 1.74, -0.00) -> (0.00, 1.42, -0.01)
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 04 3★ in 3 shot(s) (limit 4, 15/15 removed, 298 sims, 17.7s): (0.43, 1.79, 0.00) -> (-0.55, 1.14, -0.00) -> (-0.16, 1.43, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 05 3★ in 3 shot(s) (limit 4, 16/16 removed, 343 sims, 23.1s): (-0.16, 1.86, 0.00) -> (0.04, 1.31, -0.19) -> (0.52, 1.49, 0.21)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 06 3★ in 3 shot(s) (limit 4, 17/17 removed, 289 sims, 15.6s): (0.57, 1.96, 0.00) -> (-0.72, 1.01, -0.00) -> (0.56, 1.42, 0.01)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 07 3★ in 5 shot(s) (limit 6, 18/18 removed, 699 sims, 54.2s): (-0.60, 1.91, -0.00) -> (-0.08, 1.42, 0.24) -> (0.97, 1.01, 0.00) -> (0.43, 1.01, 0.21) -> (0.45, 1.01, -0.40)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 08 3★ in 5 shot(s) (limit 6, 20/20 removed, 539 sims, 28.0s): (0.44, 2.01, 0.00) -> (0.01, 1.23, 0.01) -> (-0.55, 1.55, -0.00) -> (0.55, 1.56, -0.00) -> (-0.01, 1.09, -0.52)
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 09 3★ in 4 shot(s) (limit 5, 6/6 removed, 646 sims, 42.1s): (0.43, 1.26, 0.00) -> (-0.35, 1.07, 0.19) -> (0.11, 0.98, -0.19) -> (-0.01, 0.98, -0.52)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 10 3★ in 5 shot(s) (limit 6, 24/24 removed, 609 sims, 37.9s): (-0.30, 1.93, 0.00) -> (-0.27, 1.56, 0.00) -> (0.97, 1.01, -0.00) -> (0.27, 1.43, -0.00) -> (-0.81, 1.01, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 11 3★ in 3 shot(s) (limit 4, 9/9 removed, 468 sims, 36.0s): (-0.00, 1.79, 0.00) -> (-0.00, 1.29, -0.00) -> (0.89, 1.11, 0.02)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 12 3★ in 4 shot(s) (limit 5, 18/18 removed, 601 sims, 55.0s): (0.40, 2.08, 0.00) -> (-0.05, 1.32, -0.22) -> (-0.00, 1.00, 0.19) -> (-0.93, 1.11, 0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 13 3★ in 4 shot(s) (limit 5, 22/22 removed, 451 sims, 32.4s): (-0.11, 3.01, 0.00) -> (0.88, 1.01, -0.00) -> (-0.21, 1.53, 0.02) -> (0.72, 1.14, -0.35)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-PASS level 14 3★ in 4 shot(s) (limit 6, 20/20 removed, 441 sims, 31.2s): (0.43, 1.82, 0.00) -> (-0.56, 1.45, -0.11) -> (0.97, 1.01, 0.00) -> (-0.81, 1.01, -0.00)
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 15 3★ in 4 shot(s) (limit 5, 24/24 removed, 576 sims, 45.7s): (0.00, 2.35, -0.00) -> (-0.39, 1.43, -0.00) -> (0.17, 1.43, -0.01) -> (0.56, 1.56, -0.02)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 16 3★ in 5 shot(s) (limit 6, 10/10 removed, 484 sims, 34.0s): (-0.43, 1.99, -0.00) -> (-0.78, 0.97, -0.00) -> (0.78, 0.97, 0.00) -> (0.33, 1.14, -0.69) -> (0.33, 1.01, -0.69)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 17 3★ in 5 shot(s) (limit 6, 25/25 removed, 704 sims, 41.2s): (0.43, 1.68, 0.00) -> (-0.81, 1.14, -0.00) -> (0.81, 1.14, -0.00) -> (-0.00, 1.51, -0.00) -> (-0.96, 1.00, -0.58)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 18 3★ in 5 shot(s) (limit 6, 29/29 removed, 594 sims, 36.2s): (-0.55, 1.93, -0.00) -> (0.00, 1.23, 0.00) -> (0.11, 0.98, 0.00) -> (0.40, 1.43, -0.00) -> (-0.57, 1.43, -0.01)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 19 3★ in 5 shot(s) (limit 6, 14/14 removed, 829 sims, 57.4s): (0.64, 2.14, -0.00) -> (-0.59, 1.32, -0.28) -> (0.00, 1.07, 0.21) -> (-0.00, 0.97, -0.41) -> (0.21, 0.97, 0.71)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 20 3★ in 6 shot(s) (limit 7, 30/30 removed, 1077 sims, 75.3s): (-0.40, 2.77, -0.00) -> (0.08, 1.82, 0.00) -> (-0.46, 1.82, -0.00) -> (0.70, 1.43, 0.00) -> (0.15, 1.43, -0.01) -> (-0.58, 1.43, -0.01)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 21 3★ in 5 shot(s) (limit 6, 23/23 removed, 439 sims, 22.4s): (-0.35, 2.73, 0.01) -> (0.35, 1.81, -0.04) -> (0.34, 1.06, -0.49) -> (0.03, 0.98, -0.64) -> (-0.62, 1.05, 0.60)
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 22 3★ in 6 shot(s) (limit 7, 27/27 removed, 542 sims, 37.2s): (-0.29, 2.65, 0.00) -> (-0.09, 0.98, 0.83) -> (-0.22, 0.96, 0.38) -> (0.82, 1.14, -0.00) -> (-0.73, 1.01, -0.06) -> (-0.02, 1.01, -0.13)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 23 3★ in 5 shot(s) (limit 6, 25/25 removed, 444 sims, 24.8s): (0.47, 1.90, 0.00) -> (-0.55, 1.14, -0.00) -> (-0.49, 1.22, 0.18) -> (0.10, 0.97, -0.50) -> (0.64, 1.01, -0.07)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 24 3★ in 5 shot(s) (limit 6, 13/13 removed, 984 sims, 68.5s): (-0.80, 2.60, -0.00) -> (0.32, 0.98, 0.00) -> (-0.47, 1.09, -0.56) -> (0.46, 1.82, -0.00) -> (-0.27, 1.82, -0.01)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 25 3★ in 6 shot(s) (limit 7, 20/20 removed, 712 sims, 39.3s): (0.36, 2.63, 0.00) -> (0.06, 0.99, -0.58) -> (-0.82, 1.29, -0.00) -> (0.85, 1.29, -0.00) -> (-0.31, 1.43, -0.00) -> (0.29, 1.43, -0.26)
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 26 3★ in 5 shot(s) (limit 6, 14/14 removed, 574 sims, 30.9s): (-0.46, 1.43, 0.00) -> (0.26, 0.97, 0.64) -> (0.18, 1.07, 0.00) -> (-0.07, 0.97, -0.00) -> (-0.36, 1.07, 0.64)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 27 3★ in 4 shot(s) (limit 5, 12/12 removed, 741 sims, 56.0s): (0.40, 1.84, 0.00) -> (-0.56, 2.12, -0.00) -> (-0.12, 0.95, 0.71) -> (0.42, 1.12, -0.37)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 28 3★ in 6 shot(s) (limit 7, 24/24 removed, 637 sims, 39.6s): (-0.43, 2.93, -0.00) -> (-0.01, 2.63, -0.00) -> (-0.17, 0.97, 0.33) -> (0.35, 1.05, 0.64) -> (0.76, 1.01, 0.00) -> (-0.45, 1.20, 0.64)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 29 3★ in 5 shot(s) (limit 6, 22/22 removed, 574 sims, 38.5s): (-0.28, 1.79, 0.00) -> (0.66, 1.43, 0.00) -> (-0.43, 1.36, -0.19) -> (-0.38, 1.05, -0.43) -> (0.98, 1.01, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 30 3★ in 7 shot(s) (limit 8, 28/28 removed, 1450 sims, 111.6s): (0.52, 2.76, 0.00) -> (-0.51, 2.24, -0.00) -> (-0.52, 1.72, -0.01) -> (-0.12, 1.43, -0.00) -> (0.33, 1.40, 0.01) -> (-0.55, 1.40, -0.08) -> (0.86, 1.56, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 31 3★ in 4 shot(s) (limit 7, 19/19 removed, 831 sims, 86.0s): (0.31, 0.97, 0.00) -> (0.52, 2.08, -0.00) -> (0.11, 1.82, -0.00) -> (-0.72, 1.01, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 32 3★ in 5 shot(s) (limit 6, 14/14 removed, 909 sims, 55.7s): (0.72, 1.43, -0.00) -> (-0.42, 1.34, -0.00) -> (0.42, 1.20, -0.12) -> (0.09, 2.10, 0.05) -> (-0.84, 1.01, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 33 3★ in 4 shot(s) (limit 5, 25/25 removed, 571 sims, 47.0s): (-0.07, 1.82, 0.00) -> (0.43, 1.82, -0.02) -> (-0.42, 0.98, -0.00) -> (0.42, 0.98, 0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 34 3★ in 5 shot(s) (limit 6, 12/12 removed, 1264 sims, 75.5s): (-0.00, 3.26, 0.00) -> (-0.42, 1.00, -0.00) -> (0.31, 1.00, -0.00) -> (0.30, 1.84, -0.00) -> (-0.43, 1.96, -0.01)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 35 3★ in 5 shot(s) (limit 6, 13/13 removed, 1159 sims, 61.3s): (-0.00, 3.38, 0.00) -> (0.42, 1.11, 0.00) -> (-0.34, 1.11, -0.11) -> (-0.61, 2.24, -0.00) -> (0.72, 2.24, 0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 36 3★ in 8 shot(s) (limit 9, 27/27 removed, 1663 sims, 117.6s): (-0.00, 3.05, 0.00) -> (-0.36, 1.93, 0.20) -> (0.22, 2.11, -0.34) -> (-0.06, 1.82, 0.08) -> (-0.27, 1.01, -0.21) -> (-0.77, 1.11, 0.35) -> (-0.11, 1.01, -0.21) -> (-0.10, 1.01, 0.15)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 37 3★ in 8 shot(s) (limit 9, 26/26 removed, 1023 sims, 60.3s): (0.52, 2.04, 0.00) -> (-0.19, 2.73, 0.00) -> (0.32, 0.98, 0.00) -> (-0.32, 0.98, -0.00) -> (0.32, 0.98, -0.00) -> (-0.52, 1.30, -0.01) -> (0.53, 1.30, -0.02) -> (0.00, 1.01, -0.17)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 38 3★ in 7 shot(s) (limit 8, 27/27 removed, 915 sims, 71.1s): (-0.16, 1.43, -0.00) -> (0.21, 1.39, 0.11) -> (0.16, 1.01, -0.00) -> (-0.27, 1.11, 0.51) -> (-0.87, 1.01, -0.07) -> (0.57, 1.01, -0.00) -> (0.04, 1.22, 0.13)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 39 3★ in 8 shot(s) (limit 9, 30/30 removed, 778 sims, 56.4s): (-0.52, 1.43, -0.00) -> (0.20, 0.97, 0.76) -> (0.31, 0.97, -0.00) -> (-0.55, 0.97, -0.02) -> (0.52, 1.43, -0.01) -> (-0.53, 1.30, -0.03) -> (-0.72, 1.01, -0.00) -> (0.84, 1.14, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 40 3★ in 8 shot(s) (limit 9, 34/34 removed, 1093 sims, 83.0s): (0.51, 3.19, 0.00) -> (-0.42, 1.34, -0.00) -> (0.42, 1.34, 0.00) -> (0.00, 1.43, -0.01) -> (-0.52, 1.98, -0.00) -> (0.73, 1.72, -0.01) -> (-0.00, 1.14, -0.00) -> (0.89, 1.56, -0.14)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 41 3★ in 6 shot(s) (limit 7, 24/24 removed, 643 sims, 45.3s): (-0.69, 1.73, 0.00) -> (0.79, 1.39, 0.55) -> (0.06, 1.40, -0.07) -> (0.55, 1.01, -0.02) -> (0.39, 1.01, -0.07) -> (-0.41, 1.01, -0.01)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 42 3★ in 6 shot(s) (limit 7, 25/23 removed, 752 sims, 40.8s): (-0.21, 1.63, -0.10) -> (-0.92, 1.00, -0.08) -> (0.90, 1.00, -0.10) -> (-0.34, 1.10, 0.28) -> (0.48, 0.97, -0.09) -> (0.19, 1.00, -0.41)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 43 3★ in 7 shot(s) (limit 8, 25/25 removed, 930 sims, 53.4s): (0.69, 1.65, -0.60) -> (-0.11, 1.39, 0.30) -> (0.86, 1.09, 0.20) -> (-0.86, 0.98, 0.20) -> (0.59, 1.01, -0.79) -> (0.81, 1.01, -0.82) -> (-0.41, 1.10, -0.08)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 44 3★ in 5 shot(s) (limit 6, 14/14 removed, 459 sims, 29.3s): (-0.20, 1.54, -0.00) -> (-0.16, 1.01, -0.47) -> (0.99, 0.92, 0.02) -> (-0.01, 1.01, -0.63) -> (0.42, 1.01, -0.00)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 45 3★ in 7 shot(s) (limit 8, 27/27 removed, 825 sims, 59.1s): (-0.39, 1.65, 0.22) -> (-0.15, 1.29, 0.26) -> (0.05, 1.32, -0.12) -> (-0.33, 0.90, 0.89) -> (0.01, 1.14, -0.82) -> (-0.01, 1.14, -0.85) -> (-0.09, 0.97, -0.52)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 46 3★ in 6 shot(s) (limit 7, 27/27 removed, 737 sims, 56.8s): (-0.47, 2.26, -0.20) -> (0.20, 1.45, 0.07) -> (-0.19, 1.25, -0.07) -> (-0.42, 1.01, -0.21) -> (-0.33, 1.01, -0.01) -> (-0.68, 1.01, -0.46)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 47 3★ in 8 shot(s) (limit 9, 13/13 removed, 883 sims, 54.3s): (-0.60, 1.71, -0.30) -> (0.11, 1.11, 0.38) -> (0.74, 1.11, -0.25) -> (0.84, 1.11, -0.25) -> (-0.82, 0.92, 0.05) -> (-0.93, 1.11, 0.05) -> (0.05, 1.14, 0.53) -> (0.40, 1.11, -0.30)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 48 3★ in 6 shot(s) (limit 7, 25/25 removed, 497 sims, 34.9s): (0.00, 1.12, -0.55) -> (-0.72, 1.41, -0.28) -> (-0.31, 1.22, 0.24) -> (0.76, 1.12, 0.38) -> (-0.17, 1.00, -0.31) -> (0.27, 1.05, 0.35)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 49 3★ in 6 shot(s) (limit 7, 13/13 removed, 902 sims, 65.4s): (-0.32, 1.67, 0.00) -> (-0.30, 0.96, 0.74) -> (-0.42, 0.94, -0.09) -> (0.72, 1.01, 0.00) -> (1.05, 1.01, -0.27) -> (0.83, 0.96, 0.60)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 50 3★ in 9 shot(s) (limit 10, 33/33 removed, 1336 sims, 82.0s): (0.62, 1.54, -0.30) -> (-0.85, 1.28, 0.30) -> (0.00, 0.88, 0.78) -> (0.93, 1.30, 0.09) -> (0.33, 1.00, 0.39) -> (0.58, 1.00, 0.32) -> (-0.36, 0.98, -0.86) -> (0.61, 1.01, -0.45) -> (0.12, 0.98, -1.02)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 51 3★ in 7 shot(s) (limit 8, 29/29 removed, 910 sims, 67.6s): (0.33, 1.79, -0.45) -> (-0.56, 1.42, 0.27) -> (0.44, 0.98, -0.45) -> (-0.33, 1.09, -0.45) -> (-0.11, 1.14, -0.11) -> (0.24, 0.98, -0.47) -> (-0.35, 0.98, -0.71)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 52 3★ in 7 shot(s) (limit 8, 20/20 removed, 890 sims, 44.9s): (-0.64, 1.52, -0.30) -> (-0.54, 1.00, 0.32) -> (0.78, 1.11, -0.29) -> (-0.15, 1.52, -0.24) -> (-0.77, 0.92, -0.71) -> (-0.61, 1.00, -0.16) -> (0.03, 1.14, 0.34)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 53 3★ in 10 shot(s) (limit 11, 36/35 removed, 1624 sims, 134.0s): (0.62, 1.70, -0.52) -> (0.61, 2.47, -0.61) -> (-0.54, 1.42, -0.00) -> (-0.52, 1.00, -0.51) -> (-0.01, 1.14, -0.05) -> (-0.67, 1.14, -0.12) -> (0.62, 1.01, -0.00) -> (0.12, 1.12, -0.60) -> (0.65, 1.01, -0.32) -> (-0.40, 1.01, -0.71)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 54 3★ in 9 shot(s) (limit 10, 19/19 removed, 1476 sims, 52.6s): (0.36, 1.88, -0.00) -> (-0.95, 0.97, 0.02) -> (-0.95, 0.97, 0.02) -> (0.96, 0.97, 0.00) -> (0.96, 0.97, 0.00) -> (-0.10, 1.39, -0.03) -> (-0.36, 1.49, -0.01) -> (0.49, 1.11, 0.35) -> (0.23, 1.39, -0.09)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 55 3★ in 6 shot(s) (limit 7, 32/32 removed, 952 sims, 62.0s): (-0.21, 1.58, 0.12) -> (0.33, 1.57, -0.26) -> (-0.56, 1.00, 0.12) -> (0.96, 1.00, -0.30) -> (0.34, 1.01, 0.60) -> (0.40, 1.12, -0.46)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 56 3★ in 9 shot(s) (limit 10, 35/35 removed, 1031 sims, 86.7s): (0.70, 2.26, -0.20) -> (-0.55, 1.79, -0.00) -> (-0.06, 1.09, -1.02) -> (-0.35, 1.09, 0.64) -> (-0.67, 1.01, -0.10) -> (-0.06, 1.09, 0.01) -> (-0.19, 1.01, -0.48) -> (0.70, 1.01, -0.00) -> (0.32, 1.09, 0.27)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 57 3★ in 6 shot(s) (limit 7, 19/19 removed, 852 sims, 48.2s): (0.00, 2.12, -0.25) -> (0.74, 1.72, -0.60) -> (-0.71, 1.01, -0.25) -> (0.42, 1.01, -0.26) -> (0.41, 1.03, 0.28) -> (-0.39, 1.01, -0.25)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 58 3★ in 10 shot(s) (limit 11, 13/13 removed, 964 sims, 46.7s): (-0.62, 1.54, 0.00) -> (0.30, 1.00, 0.05) -> (0.98, 1.01, -0.01) -> (-0.20, 1.46, -0.05) -> (0.43, 1.12, -0.05) -> (0.11, 1.01, -0.01) -> (-0.04, 1.01, -0.32) -> (0.35, 1.01, -0.89) -> (-0.41, 1.00, -0.19) -> (-0.55, 1.12, -0.19)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 59 3★ in 9 shot(s) (limit 11, 35/35 removed, 1206 sims, 78.8s): (0.00, 1.94, 0.00) -> (0.27, 1.62, 0.22) -> (-0.29, 1.40, -0.29) -> (-0.41, 0.97, 0.10) -> (-0.52, 0.97, 0.10) -> (0.12, 1.01, -0.00) -> (0.60, 0.97, 0.02) -> (0.59, 1.00, -0.51) -> (-0.04, 1.01, -0.32)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
-PASS level 60 3★ in 11 shot(s) (limit 12, 38/38 removed, 1502 sims, 115.7s): (0.36, 2.32, 0.00) -> (-0.18, 1.73, 0.54) -> (-0.42, 1.38, 0.30) -> (0.31, 1.01, -0.78) -> (-0.20, 0.87, 0.32) -> (-0.18, 0.97, -0.02) -> (-0.02, 1.01, -1.05) -> (-0.01, 1.01, -1.06) -> (-0.01, 0.88, -1.07) -> (-0.71, 1.14, 0.03) -> (-0.77, 1.01, -0.30)
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+PASS level 21 3★ in 5 shot(s) (limit 6, 23/23 removed, 369 sims, 30.0s): (-0.39, 1.01, 0.00) -> (-0.31, 1.00, 0.54) -> (0.75, 1.40, -0.01) -> (0.58, 1.01, -0.02) -> (-0.24, 1.00, 0.35)
+PASS level 22 3★ in 6 shot(s) (limit 7, 27/27 removed, 542 sims, 51.2s): (-0.29, 2.65, 0.00) -> (-0.09, 0.98, 0.83) -> (-0.22, 0.96, 0.38) -> (0.82, 1.14, -0.00) -> (-0.73, 1.01, -0.06) -> (-0.02, 1.01, -0.13)
+PASS level 23 3★ in 5 shot(s) (limit 6, 25/25 removed, 579 sims, 50.5s): (0.55, 1.14, 0.00) -> (-0.71, 1.01, 0.00) -> (-0.10, 1.05, 0.00) -> (-0.41, 1.01, -0.28) -> (0.31, 1.20, 0.23)
+PASS level 24 3★ in 5 shot(s) (limit 6, 13/13 removed, 734 sims, 70.2s): (-0.43, 2.21, 0.00) -> (-0.33, 0.94, -1.07) -> (-0.52, 1.30, -0.00) -> (0.34, 1.71, -0.01) -> (-0.47, 1.09, -0.18)
+PASS level 25 3★ in 5 shot(s) (limit 7, 22/22 removed, 619 sims, 39.2s): (0.26, 2.74, 0.00) -> (0.00, 1.56, -0.00) -> (0.05, 1.20, -0.94) -> (0.86, 1.01, -0.07) -> (0.29, 1.01, -0.32)
+PASS level 26 3★ in 5 shot(s) (limit 6, 14/14 removed, 574 sims, 37.6s): (-0.46, 1.43, 0.00) -> (0.26, 0.97, 0.64) -> (0.18, 1.07, 0.00) -> (-0.07, 0.97, -0.00) -> (-0.36, 1.07, 0.64)
+PASS level 27 3★ in 4 shot(s) (limit 5, 11/11 removed, 691 sims, 65.7s): (-0.42, 2.25, -0.00) -> (0.35, 1.72, 0.02) -> (0.49, 1.10, 0.73) -> (-0.42, 1.00, -0.01)
+PASS level 28 3★ in 6 shot(s) (limit 7, 24/24 removed, 637 sims, 49.9s): (-0.43, 2.93, -0.00) -> (-0.01, 2.63, -0.00) -> (-0.17, 0.97, 0.33) -> (0.35, 1.05, 0.64) -> (0.76, 1.01, 0.00) -> (-0.45, 1.20, 0.64)
+PASS level 29 3★ in 6 shot(s) (limit 7, 22/22 removed, 682 sims, 55.9s): (0.30, 1.14, -0.00) -> (0.36, 0.96, 1.28) -> (1.11, 1.01, -0.11) -> (-0.47, 1.20, -0.61) -> (0.45, 1.01, -0.04) -> (0.35, 1.29, -0.29)
+PASS level 30 3★ in 7 shot(s) (limit 8, 35/35 removed, 830 sims, 87.0s): (-0.72, 1.43, -0.00) -> (0.18, 2.13, 0.00) -> (0.00, 1.56, -0.01) -> (-0.72, 1.01, -0.00) -> (0.53, 1.05, 0.00) -> (0.10, 0.97, 0.80) -> (0.96, 1.14, -0.08)
+PASS level 31 3★ in 4 shot(s) (limit 5, 19/19 removed, 756 sims, 104.6s): (-0.46, 1.81, -0.00) -> (0.96, 1.01, -0.00) -> (0.36, 1.81, -0.01) -> (-0.42, 0.97, -0.00)
+PASS level 32 3★ in 5 shot(s) (limit 6, 14/14 removed, 884 sims, 67.0s): (-0.84, 1.56, -0.00) -> (0.72, 1.43, 0.00) -> (-0.44, 1.34, -0.02) -> (0.40, 0.92, -0.56) -> (0.49, 0.96, -0.61)
+PASS level 34 3★ in 5 shot(s) (limit 6, 15/15 removed, 884 sims, 76.4s): (-0.45, 2.10, 0.00) -> (0.22, 2.16, 0.00) -> (-0.50, 1.00, 0.59) -> (0.42, 1.12, -0.00) -> (0.42, 1.12, -0.00)
+PASS level 35 3★ in 5 shot(s) (limit 6, 13/13 removed, 789 sims, 79.0s): (-0.72, 1.43, -0.00) -> (0.83, 1.84, 0.00) -> (0.19, 0.97, 0.51) -> (0.42, 1.30, 0.00) -> (-0.62, 1.07, 0.60)
+PASS level 36 3★ in 7 shot(s) (limit 8, 27/27 removed, 1660 sims, 158.9s): (0.24, 2.99, 0.00) -> (-0.26, 1.82, 0.20) -> (0.32, 1.82, 0.22) -> (-0.00, 1.30, -0.21) -> (0.31, 1.43, -0.22) -> (-0.84, 1.37, 0.01) -> (0.83, 0.98, -0.36)
+PASS level 37 3★ in 8 shot(s) (limit 9, 31/31 removed, 1298 sims, 126.0s): (0.42, 2.71, -0.00) -> (-0.43, 1.87, 0.00) -> (0.12, 1.01, -0.00) -> (-0.83, 1.43, -0.00) -> (-0.00, 1.01, -0.00) -> (-0.52, 0.97, -0.57) -> (0.54, 1.55, -0.02) -> (0.74, 1.01, -0.02)
+PASS level 38 3★ in 7 shot(s) (limit 8, 27/27 removed, 915 sims, 87.5s): (-0.16, 1.43, -0.00) -> (0.21, 1.39, 0.11) -> (0.16, 1.01, -0.00) -> (-0.27, 1.11, 0.51) -> (-0.87, 1.01, -0.07) -> (0.57, 1.01, -0.00) -> (0.04, 1.22, 0.13)
+PASS level 39 3★ in 8 shot(s) (limit 9, 32/32 removed, 808 sims, 73.2s): (0.60, 3.47, 0.00) -> (0.31, 0.97, -0.00) -> (0.52, 0.97, -0.00) -> (0.84, 1.43, -0.01) -> (-0.85, 1.43, -0.00) -> (-0.42, 1.07, 0.00) -> (0.01, 1.14, -0.90) -> (0.04, 1.14, -1.00)
+PASS level 40 3★ in 8 shot(s) (limit 9, 39/39 removed, 1128 sims, 168.9s): (0.72, 1.43, 0.00) -> (-0.84, 1.56, -0.00) -> (-0.42, 0.97, -0.62) -> (0.00, 1.30, 0.00) -> (-0.77, 0.97, -0.61) -> (-0.06, 1.01, -0.08) -> (0.61, 1.05, -0.06) -> (0.06, 1.01, -0.76)
 ```
 
 ## Stability (no shot, 3.5 s) — last run
 ```
-PASS level 01 stability: 12 objects, 3.5 s, max move h=0.5 mm v=0.5 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 02 stability: 14 objects, 3.5 s, max move h=4.4 mm v=1.6 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
-PASS level 03 stability: 16 objects, 3.5 s, max move h=5.0 mm v=3.0 mm, max tilt 1.16 deg, removed=0 damaged=0 state=READY
-PASS level 04 stability: 18 objects, 3.5 s, max move h=6.5 mm v=4.3 mm, max tilt 0.18 deg, removed=0 damaged=0 state=READY
-PASS level 05 stability: 20 objects, 3.5 s, max move h=0.2 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
-PASS level 06 stability: 20 objects, 3.5 s, max move h=0.6 mm v=3.0 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
-PASS level 07 stability: 23 objects, 3.5 s, max move h=3.7 mm v=2.6 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
-PASS level 08 stability: 24 objects, 3.5 s, max move h=0.7 mm v=1.5 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 09 stability: 25 objects, 3.5 s, max move h=0.9 mm v=0.7 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 10 stability: 28 objects, 3.5 s, max move h=1.0 mm v=1.7 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 11 stability: 25 objects, 3.5 s, max move h=0.9 mm v=2.1 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
-PASS level 12 stability: 32 objects, 3.5 s, max move h=0.4 mm v=1.0 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 13 stability: 24 objects, 3.5 s, max move h=1.1 mm v=2.4 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
-PASS level 14 stability: 24 objects, 3.5 s, max move h=5.1 mm v=3.9 mm, max tilt 0.99 deg, removed=0 damaged=0 state=READY
-PASS level 15 stability: 30 objects, 3.5 s, max move h=0.7 mm v=2.5 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 16 stability: 27 objects, 3.5 s, max move h=2.4 mm v=3.6 mm, max tilt 0.11 deg, removed=0 damaged=0 state=READY
-PASS level 17 stability: 31 objects, 3.5 s, max move h=2.9 mm v=2.1 mm, max tilt 0.11 deg, removed=0 damaged=0 state=READY
-PASS level 18 stability: 33 objects, 3.5 s, max move h=1.6 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 19 stability: 35 objects, 3.5 s, max move h=3.2 mm v=2.5 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
-PASS level 20 stability: 36 objects, 3.5 s, max move h=0.7 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 21 stability: 23 objects, 3.5 s, max move h=9.0 mm v=2.5 mm, max tilt 0.22 deg, removed=0 damaged=0 state=READY
+PASS level 21 stability: 23 objects, 3.5 s, max move h=7.9 mm v=4.6 mm, max tilt 0.20 deg, removed=0 damaged=0 state=READY
 PASS level 22 stability: 27 objects, 3.5 s, max move h=1.3 mm v=4.5 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
-PASS level 23 stability: 25 objects, 3.5 s, max move h=8.1 mm v=1.9 mm, max tilt 0.20 deg, removed=0 damaged=0 state=READY
-PASS level 24 stability: 28 objects, 3.5 s, max move h=0.7 mm v=0.9 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
-PASS level 25 stability: 22 objects, 3.5 s, max move h=1.5 mm v=0.8 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 23 stability: 25 objects, 3.5 s, max move h=8.7 mm v=3.2 mm, max tilt 0.22 deg, removed=0 damaged=0 state=READY
+PASS level 24 stability: 27 objects, 3.5 s, max move h=0.4 mm v=1.0 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 25 stability: 23 objects, 3.5 s, max move h=1.4 mm v=1.2 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
 PASS level 26 stability: 25 objects, 3.5 s, max move h=4.1 mm v=6.8 mm, max tilt 0.15 deg, removed=0 damaged=0 state=READY
-PASS level 27 stability: 27 objects, 3.5 s, max move h=0.5 mm v=1.2 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 27 stability: 29 objects, 3.5 s, max move h=1.1 mm v=1.6 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY
 PASS level 28 stability: 25 objects, 3.5 s, max move h=1.2 mm v=6.2 mm, max tilt 0.21 deg, removed=0 damaged=0 state=READY
-PASS level 29 stability: 23 objects, 3.5 s, max move h=6.6 mm v=2.9 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
-PASS level 30 stability: 34 objects, 3.5 s, max move h=0.3 mm v=1.9 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 31 stability: 31 objects, 3.5 s, max move h=2.0 mm v=1.2 mm, max tilt 0.49 deg, removed=0 damaged=0 state=READY
-PASS level 32 stability: 26 objects, 3.5 s, max move h=1.1 mm v=2.4 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
-PASS level 33 stability: 31 objects, 3.5 s, max move h=0.3 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
-PASS level 34 stability: 27 objects, 3.5 s, max move h=0.6 mm v=1.0 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
-PASS level 35 stability: 29 objects, 3.5 s, max move h=0.5 mm v=1.7 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 36 stability: 33 objects, 3.5 s, max move h=0.4 mm v=0.5 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
-PASS level 37 stability: 28 objects, 3.5 s, max move h=3.2 mm v=3.3 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
+PASS level 29 stability: 23 objects, 3.5 s, max move h=3.3 mm v=3.2 mm, max tilt 0.12 deg, removed=0 damaged=0 state=READY
+PASS level 30 stability: 36 objects, 3.5 s, max move h=1.3 mm v=4.6 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
+PASS level 31 stability: 33 objects, 3.5 s, max move h=3.0 mm v=1.4 mm, max tilt 0.75 deg, removed=0 damaged=0 state=READY
+PASS level 32 stability: 27 objects, 3.5 s, max move h=1.8 mm v=1.8 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY
+PASS level 34 stability: 27 objects, 3.5 s, max move h=1.1 mm v=2.0 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 35 stability: 29 objects, 3.5 s, max move h=1.4 mm v=3.5 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
+PASS level 36 stability: 34 objects, 3.5 s, max move h=0.7 mm v=0.6 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 37 stability: 34 objects, 3.5 s, max move h=1.1 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
 PASS level 38 stability: 28 objects, 3.5 s, max move h=13.8 mm v=2.9 mm, max tilt 0.46 deg, removed=0 damaged=0 state=READY
-PASS level 39 stability: 31 objects, 3.5 s, max move h=0.4 mm v=2.0 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
-PASS level 40 stability: 37 objects, 3.5 s, max move h=2.9 mm v=1.8 mm, max tilt 0.26 deg, removed=0 damaged=0 state=READY
-PASS level 41 stability: 26 objects, 3.5 s, max move h=2.5 mm v=2.5 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY
-PASS level 42 stability: 26 objects, 3.5 s, max move h=1.1 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 43 stability: 30 objects, 3.5 s, max move h=0.2 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
-PASS level 44 stability: 27 objects, 3.5 s, max move h=1.9 mm v=1.9 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
-PASS level 45 stability: 29 objects, 3.5 s, max move h=0.8 mm v=0.7 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 46 stability: 29 objects, 3.5 s, max move h=1.1 mm v=1.2 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 47 stability: 27 objects, 3.5 s, max move h=0.9 mm v=0.6 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 48 stability: 25 objects, 3.5 s, max move h=1.2 mm v=1.1 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
-PASS level 49 stability: 25 objects, 3.5 s, max move h=0.7 mm v=0.9 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
-PASS level 50 stability: 33 objects, 3.5 s, max move h=4.7 mm v=2.1 mm, max tilt 0.13 deg, removed=0 damaged=0 state=READY
-PASS level 51 stability: 30 objects, 3.5 s, max move h=0.6 mm v=0.3 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
-PASS level 52 stability: 29 objects, 3.5 s, max move h=3.7 mm v=2.4 mm, max tilt 0.12 deg, removed=0 damaged=0 state=READY
-PASS level 53 stability: 36 objects, 3.5 s, max move h=0.9 mm v=0.4 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 54 stability: 24 objects, 3.5 s, max move h=0.4 mm v=0.4 mm, max tilt 0.02 deg, removed=0 damaged=0 state=READY
-PASS level 55 stability: 33 objects, 3.5 s, max move h=0.4 mm v=0.2 mm, max tilt 0.02 deg, removed=0 damaged=0 state=READY
-PASS level 56 stability: 36 objects, 3.5 s, max move h=1.9 mm v=1.5 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
-PASS level 57 stability: 26 objects, 3.5 s, max move h=0.9 mm v=0.9 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
-PASS level 58 stability: 22 objects, 3.5 s, max move h=1.3 mm v=0.4 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
-PASS level 59 stability: 35 objects, 3.5 s, max move h=1.7 mm v=2.8 mm, max tilt 0.08 deg, removed=0 damaged=0 state=READY
-PASS level 60 stability: 39 objects, 3.5 s, max move h=0.7 mm v=2.1 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
-stability: 60 level(s), 0 failure(s)
+PASS level 39 stability: 33 objects, 3.5 s, max move h=4.4 mm v=3.4 mm, max tilt 0.23 deg, removed=0 damaged=0 state=READY
+PASS level 40 stability: 39 objects, 3.5 s, max move h=6.4 mm v=3.9 mm, max tilt 0.56 deg, removed=0 damaged=0 state=READY
 ```

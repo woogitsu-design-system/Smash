@@ -3,14 +3,14 @@
  "id": 40,
  "world": "harbor",
  "title": "Harbor Finale",
- "design": "world finale: a two-storey crate rack with stowed goods, heavy decks on rolling tins and a split ice deck on top",
+ "design": "world finale: a two-storey rack with stowed goods, a heavy deck, cookie packs riding on rolling tins and a split ice deck on top",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 34
+  "required": 39
  },
  "base_shots": 18,
  "stars": {
@@ -170,7 +170,7 @@
   },
   {
    "id": "p11",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     -0.84,
     1.43,
@@ -185,7 +185,7 @@
   },
   {
    "id": "p12",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.0,
     1.43,
@@ -200,7 +200,7 @@
   },
   {
    "id": "p13",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     0.84,
     1.43,
@@ -365,10 +365,10 @@
   },
   {
    "id": "p24",
-   "product_id": "wood_crate_long",
+   "product_id": "cookie_pack",
    "position": [
-    -0.52,
-    2.61,
+    -0.78,
+    2.5,
     0.0
    ],
    "rotation_degrees": [
@@ -380,10 +380,10 @@
   },
   {
    "id": "p25",
-   "product_id": "wood_crate_long",
+   "product_id": "cookie_pack",
    "position": [
-    0.52,
-    2.61,
+    -0.26,
+    2.5,
     0.0
    ],
    "rotation_degrees": [
@@ -395,10 +395,10 @@
   },
   {
    "id": "p26",
-   "product_id": "soda_blue",
+   "product_id": "cookie_pack",
    "position": [
-    -0.85,
-    3.0545,
+    0.26,
+    2.5,
     0.0
    ],
    "rotation_degrees": [
@@ -410,10 +410,10 @@
   },
   {
    "id": "p27",
-   "product_id": "soda_lime",
+   "product_id": "cookie_pack",
    "position": [
-    -0.51,
-    3.0545,
+    0.78,
+    2.5,
     0.0
    ],
    "rotation_degrees": [
@@ -427,8 +427,8 @@
    "id": "p28",
    "product_id": "soda_blue",
    "position": [
-    -0.17,
-    3.0545,
+    -0.85,
+    2.8345,
     0.0
    ],
    "rotation_degrees": [
@@ -440,10 +440,10 @@
   },
   {
    "id": "p29",
-   "product_id": "soda_blue",
+   "product_id": "soda_lime",
    "position": [
-    0.17,
-    3.0545,
+    -0.51,
+    2.8345,
     0.0
    ],
    "rotation_degrees": [
@@ -455,10 +455,10 @@
   },
   {
    "id": "p30",
-   "product_id": "soda_lime",
+   "product_id": "soda_blue",
    "position": [
-    0.51,
-    3.0545,
+    -0.17,
+    2.8345,
     0.0
    ],
    "rotation_degrees": [
@@ -472,8 +472,8 @@
    "id": "p31",
    "product_id": "soda_blue",
    "position": [
-    0.85,
-    3.0545,
+    0.17,
+    2.8345,
     0.0
    ],
    "rotation_degrees": [
@@ -485,10 +485,10 @@
   },
   {
    "id": "p32",
-   "product_id": "ice_slab",
+   "product_id": "soda_lime",
    "position": [
-    -0.52,
-    3.389,
+    0.51,
+    2.8345,
     0.0
    ],
    "rotation_degrees": [
@@ -500,10 +500,10 @@
   },
   {
    "id": "p33",
-   "product_id": "ice_slab",
+   "product_id": "soda_blue",
    "position": [
-    0.52,
-    3.389,
+    0.85,
+    2.8345,
     0.0
    ],
    "rotation_degrees": [
@@ -515,10 +515,10 @@
   },
   {
    "id": "p34",
-   "product_id": "orange_jar",
+   "product_id": "ice_slab",
    "position": [
-    -0.74,
-    3.739,
+    -0.52,
+    3.169,
     0.0
    ],
    "rotation_degrees": [
@@ -530,10 +530,10 @@
   },
   {
    "id": "p35",
-   "product_id": "cookie_box",
+   "product_id": "ice_slab",
    "position": [
-    -0.34,
-    3.739,
+    0.52,
+    3.169,
     0.0
    ],
    "rotation_degrees": [
@@ -545,10 +545,10 @@
   },
   {
    "id": "p36",
-   "product_id": "cookie_box",
+   "product_id": "orange_jar",
    "position": [
-    0.34,
-    3.739,
+    -0.74,
+    3.519,
     0.0
    ],
    "rotation_degrees": [
@@ -560,10 +560,40 @@
   },
   {
    "id": "p37",
+   "product_id": "cookie_box",
+   "position": [
+    -0.34,
+    3.519,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p38",
+   "product_id": "cookie_box",
+   "position": [
+    0.34,
+    3.519,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p39",
    "product_id": "orange_jar",
    "position": [
     0.74,
-    3.739,
+    3.519,
     0.0
    ],
    "rotation_degrees": [

@@ -13,7 +13,7 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Harbor colour pass (2026-11-29 night, IN PROGRESS — newest section)
+## Harbor colour pass (2026-11-29 night, DONE — newest section)
 Task (owner-approved, HANDOVER §5 item 5): harbor towers 21–40 read too brown; rebalance toward colourful products,
 keep each level's identity and difficulty slot, no physics change, only existing products.
 
@@ -64,8 +64,78 @@ level  brown%  ice%  colour%   pieces brown/ice/colour
 3. Removal profiles (solver settings, `/tmp/hc/prof1..3`) → `required` re-calibrated where the lighter towers got easier:
    25 `count(20)` → `count(23)` (full clear, 23 objects), 30 `count(28)` → `count(35)` of 36, 34 `ice(12)` → `ice(15)`
    (all ice; two more slabs), 36 `count(27)` → `count(28)` of 34, 40 `count(34)` → `count(39)` (full clear, 39 objects).
+   (First calibration only — 25 ended at `count(22)`, 36 at `count(27)`, 27 at `ice(11)`: steps 4–5; final values in the table.)
    Level 31 with ice-slab deck fell to 3 shots → deck of cracker boxes over tins caged between jam jars (4 shots).
    Level 39 with three cracker-box legs fell to 6 shots → centre leg stays wood, two tins stowed behind the rack (8 shots).
+
+4. Lite solve of the 19 changed levels (`SOLVE_EXTRA=5`, `/tmp/hc/lite1`, `lite2`), solver shots old → new:
+   21: 5→5, 22: 6→6, 23: 5→5, 24: 5→5, 25: 6→6, 26: 5→5, 27: 4→4 (with `ice(11)` of 12; `ice(12)` needs 5), 28: 6→6,
+   29: 5→6, 30: 7→7, 31: 4→4, 32: 5→5, 34: 5→5, 35: 5→5, 36: 8→7 (`count(27)` of 34; `count(28)` needs 9), 37: 8→8,
+   38: 7→7, 39: 8→8, 40: 8→8. Level 39 is touchy: a jar instead of the lying tin in front of the centre leg → 5 shots.
+   Long stability run (25 s instead of 3.5 s, test constant patched in the sandbox only) for 21, 23–25, 27, 29–32, 34–37,
+   39, 40: all PASS, nothing creeps (the towers with cracker-box legs under a loaded deck move ≤ 6.4 mm, all in the first 0.5 s).
+
+5. Real-scene solve (`SOLVE_REAL=1 SOLVE_EXTRA=4`, beam 3, `/tmp/hc/realA`, `realB`): 21: 5, 22: 5, 23: 5, 24: 6, 26: 5,
+   27: 4, 28: 6, 29: 6, 30: 7, 31: 4, 32: 4, 34: 5, 35: 4, 36: 6, 37: 6, 38: 6, 39: 7, 40: 9. Level 25 as a full clear
+   (`count(23)`): lite 6, real **8** (beam 5 too) → goal lowered to `count(22)` of 23: lite 5, real 7, 3★ stays 7.
+6. Stars = max(lite + 1, real) written into the recipes — changed: 29 (6, 10) → (7, 10), 31 (7, 9) → (5, 8) (the old 7 came
+   from the old tower's real-scene result; lite was and is 4), 36 (9, 10) → (8, 10). Final lite solve of the 19 levels
+   without `SOLVE_EXTRA` (`/tmp/hc/final`): 19 PASS, merged (`merge_solutions.py`, 19 solutions with hashes).
+7. **Landed in the repo in one step** (recipes, `data/levels/level_21..40.json` — 33 byte-identical —, `level_plan.json`,
+   `solutions.json`, `gameplay_solutions.md`). `check_levels.sh status`: 60 up to date, 0 stale, 0 unsolved.
+   `tools/sandbox.sh gp2 import && tools/ci/run_tests.sh /tmp/ssbox/gp2`: **all 15 suites PASS** (unit, cannon, alpine,
+   boardwalk, candy_works, harbor, rooftop_fair, flow, level_hashes, stability, water, integration, products, hud, menus).
+   `FORCE=1 SS_BOX=gp2 check_levels.sh replay`: **60 replayed, 0 skipped, 0 stale, 0 failures**.
+8. Renders: `docs/screenshots/gameplay/harbor_colour_before.png` / `harbor_colour_after.png` (levels 21–40, 405x720 frames,
+   5 columns, Mobile renderer; before = frozen pre-change tree, after = final repo files in `gp2`). Looked at both:
+   every tower now shows green / yellow / blue / red goods between at most one wooden rack or two–three wooden decks;
+   the brownest are 39 (two long-crate decks are the level's idea) and 36 (two-deep crate hold).
+
+**Status: DONE.** Result (brown = `brown_share.py` front-face share; pieces = brown pieces in the level; lite / real = solver shots):
+
+| L | brown % before → after | pieces brown/ice/colour | 3★ old → new | lite old → new | real new | goal |
+|---:|---|---|---|---|---|---|
+| 21 | 32.1 → 23.7 | 4/1/18 → 2/1/20 | 6 → 6 | 5 → 5 | 5 | 23 of 23 |
+| 22 | 31.7 → 28.0 | 6/1/20 → 4/1/22 | 7 → 7 | 6 → 6 | 5 | 27 of 27 |
+| 23 | 49.0 → 22.0 | 8/0/17 → 4/0/21 | 6 → 6 | 5 → 5 | 5 | 25 of 25 |
+| 24 | 61.3 → 26.6 | 12/1/15 → 5/2/20 | 6 → 6 | 5 → 5 | 6 | 13 tins |
+| 25 | 45.6 → 23.7 | 7/0/15 → 4/1/18 | 7 → 7 | 6 → 5 | 7 | **22 of 23** (was 20 of 22) |
+| 26 | 40.9 → 29.9 | 6/1/18 → 4/1/20 | 6 → 6 | 5 → 5 | 5 | 14 jars |
+| 27 | 48.9 → 20.6 | 9/12/6 → 5/12/12 | 5 → 5 | 4 → 4 | 4 | **11 of 12 ice** (was 12 of 12) |
+| 28 | 34.9 → 25.6 | 7/2/16 → 5/2/18 | 7 → 7 | 6 → 6 | 6 | 24 of 25 |
+| 29 | 48.4 → 19.7 | 8/0/15 → 4/0/19 | 6 → 7 | 5 → 6 | 6 | 95 % = 22 of 23 |
+| 30 | 54.0 → 21.7 | 12/1/21 → 5/1/30 | 8 → 8 | 7 → 7 | 7 | **35 of 36** (was 28 of 34) |
+| 31 | 46.0 → 21.9 | 10/2/19 → 5/2/26 | 7 → 5 | 4 → 4 | 4 | 19 metal (all) |
+| 32 | 51.6 → 30.1 | 9/0/17 → 5/0/22 | 6 → 6 | 5 → 5 | 4 | 14 of 15 cookies |
+| 33 | 25.6 → 25.6 | 5/0/26 → 5/0/26 | 5 → 5 | 4 → 4 | 4 (old run) | unchanged level |
+| 34 | 57.0 → 22.5 | 12/13/2 → 5/15/7 | 6 → 6 | 5 → 5 | 5 | **15 of 15 ice** (was 12 of 13) |
+| 35 | 64.1 → 23.6 | 15/1/13 → 5/3/21 | 6 → 6 | 5 → 5 | 4 | 13 glass |
+| 36 | 32.9 → 27.6 | 10/1/22 → 10/1/23 | 9 → 8 | 8 → 7 | 6 | 27 of **34** (was of 33) |
+| 37 | 53.0 → 23.5 | 9/3/16 → 5/3/26 | 9 → 9 | 8 → 8 | 6 | 90 % = **31 of 34** (was 26 of 28) |
+| 38 | 30.8 → 14.2 | 6/0/22 → 3/0/25 | 8 → 8 | 7 → 7 | 6 | 27 of 28 |
+| 39 | 48.0 → 31.2 | 9/2/20 → 5/2/26 | 9 → 9 | 8 → 8 | 7 | 95 % = **32 of 33** (was 30 of 31) |
+| 40 | 44.6 → 23.1 | 10/2/25 → 5/2/32 | 9 → 9 | 8 → 8 | 9 | **39 of 39** (was 34 of 37) |
+
+Not changed: physics, `data/products.json`, `data/projectile.json`, any script, levels 1–20 and 41–60, level 33, shot limits,
+2★ thresholds (except 31: 9 → 8). No new products used (the products lane's candy products are not in any level).
+
+Notes / gaps of this pass:
+- Over the 30 % mark on the proxy: **39 (31.2 %)** and 32 (30.1 %); 26 is at 29.9 %. Level 39 keeps both long-crate pairs
+  (the crates riding on rolling tins are the level); with three cracker-box legs it would be 30.2 % but only 6 solver shots.
+- Zero real-scene margin (real = 3★): 24, 25, 40. Real-scene runs of 29, 31, 36 were made before their stars changed
+  (stars are not part of the physics; their real results 6 / 4 / 6 are inside the new thresholds 7 / 5 / 8).
+- Difficulty moves: 29 one shot harder (3★ 6 → 7), 36 one easier (9 → 8), 31 back to 5 (was 7 only because of the old
+  real-scene result). Sum of harbor 3★ thresholds 138 → 136. 21–23 are still full clears, 40 is now a full clear (39 of 39).
+- Level 39 is sensitive: one front piece swapped (lying tin → jar) changed the lite result from 8 to 5 shots.
+- Cracker-box legs (`LEGS3_BOX`, 0.25 kg) under a loaded long-crate deck are used in 30, 32, 34, 35, 40 and as outer legs
+  in 39: they sink ≤ 6.4 mm and hold for 25 s, but have not been watched on a phone (Compatibility / other CPU).
+- Colour variety is limited by the catalogue: no colourful piece longer than 0.55 m exists except ice, so a rack with
+  niches still needs two long wooden crates. A colourful long product (e.g. a 1.0 m candy / biscuit box) from the products
+  lane would let the remaining racks go below 20 %.
+- The harbor tables further down ("Level set (harbor 21–40)", "Level design findings — harbor") describe the pre-colour
+  towers and thresholds; this section and `data/level_plan.json` win. `levels_21-40.png` is the old sheet.
+- The brown share is a front-view proxy (no perspective, no top faces); the contact sheets are the visual proof.
+- Scratch files of this pass (`/tmp/hc/…`) are not in the repo.
 
 ## M0 foundations + level-granted balls (2026-11-29 evening, DONE)
 Task: milestone M0 of `docs/research/levels_1000.md` (no new levels, no physics change) plus the owner-approved
@@ -704,6 +774,7 @@ that is exactly the visible deck and declares the sea on its root (`water_y = -1
   tests run in `gameplay`). ≈ 1 s per frame on lavapipe when nothing else runs.
 - `contact_sheet.sh <first> <last> <out.png> [cols] [WxH] [tile_width]` — renders every start pose and tiles them
   (≈ 1 min per level on lavapipe; `KEEP=<dir>` keeps the frames so single levels can be re-rendered and re-tiled).
+- `brown_share.py [--dir <levels dir>] [ids…]` — colour-family share (brown / ice / colour) of a tower's front faces; default levels 21–40.
 - `print_aabb.gd` — merged visual AABB of any scene (used to measure the cannon: carriage 1.56 m, barrel 0.44 m wide).
 
 ## Tests (`tests/gameplay/`)

@@ -158,7 +158,7 @@
   },
   {
    "id": "p10",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.84,
     1.43,
@@ -173,7 +173,7 @@
   },
   {
    "id": "p11",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.0,
     1.43,
@@ -188,7 +188,7 @@
   },
   {
    "id": "p12",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.84,
     1.43,
@@ -323,9 +323,9 @@
   },
   {
    "id": "p21",
-   "product_id": "wood_crate_long",
+   "product_id": "cracker_box",
    "position": [
-    0.0,
+    -0.3,
     2.77,
     0.0
    ],
@@ -338,10 +338,10 @@
   },
   {
    "id": "p22",
-   "product_id": "cookie_pack",
+   "product_id": "cracker_box",
    "position": [
-    -0.27,
-    3.08,
+    0.3,
+    2.77,
     0.0
    ],
    "rotation_degrees": [
@@ -355,7 +355,7 @@
    "id": "p23",
    "product_id": "cookie_pack",
    "position": [
-    0.27,
+    -0.27,
     3.08,
     0.0
    ],
@@ -368,6 +368,21 @@
   },
   {
    "id": "p24",
+   "product_id": "cookie_pack",
+   "position": [
+    0.27,
+    3.08,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p25",
    "product_id": "cookie_box",
    "position": [
     -0.27,
@@ -382,7 +397,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p25",
+   "id": "p26",
    "product_id": "cookie_box",
    "position": [
     0.27,
@@ -397,7 +412,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p26",
+   "id": "p27",
    "product_id": "cookie_pack",
    "position": [
     0.0,

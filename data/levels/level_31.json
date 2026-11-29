@@ -3,7 +3,7 @@
  "id": 31,
  "world": "harbor",
  "title": "Tin Parade",
- "design": "tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice",
+ "design": "tagged goal: everything made of metal - tins lying in the rack niches, tins caged between jam jars under a deck of cracker boxes, a row of cans and tins rolling under the ice",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
@@ -17,8 +17,8 @@
  },
  "base_shots": 12,
  "stars": {
-  "three_star_max_shots": 7,
-  "two_star_max_shots": 9
+  "three_star_max_shots": 5,
+  "two_star_max_shots": 8
  },
  "products": [
   {
@@ -173,10 +173,10 @@
   },
   {
    "id": "p11",
-   "product_id": "wood_crate_small",
+   "product_id": "jam_orange",
    "position": [
     -0.72,
-    1.82,
+    1.81,
     0.0
    ],
    "rotation_degrees": [
@@ -188,14 +188,14 @@
   },
   {
    "id": "p12",
-   "product_id": "wood_crate_small",
+   "product_id": "peanut_tin",
    "position": [
-    0.0,
-    1.82,
+    -0.36,
+    1.81,
     0.0
    ],
    "rotation_degrees": [
-    0.0,
+    90.0,
     0.0,
     0.0
    ],
@@ -203,10 +203,10 @@
   },
   {
    "id": "p13",
-   "product_id": "wood_crate_small",
+   "product_id": "jam_orange",
    "position": [
-    0.72,
-    1.82,
+    0.0,
+    1.81,
     0.0
    ],
    "rotation_degrees": [
@@ -218,10 +218,10 @@
   },
   {
    "id": "p14",
-   "product_id": "soda_blue",
+   "product_id": "peanut_tin",
    "position": [
-    -0.36,
-    1.79,
+    0.36,
+    1.81,
     0.0
    ],
    "rotation_degrees": [
@@ -233,14 +233,14 @@
   },
   {
    "id": "p15",
-   "product_id": "soda_blue",
+   "product_id": "jam_orange",
    "position": [
-    0.36,
-    1.79,
+    0.72,
+    1.81,
     0.0
    ],
    "rotation_degrees": [
-    90.0,
+    0.0,
     0.0,
     0.0
    ],
@@ -248,10 +248,10 @@
   },
   {
    "id": "p16",
-   "product_id": "wood_crate_long",
+   "product_id": "cracker_box",
    "position": [
-    -0.52,
-    2.21,
+    -0.78,
+    2.19,
     0.0
    ],
    "rotation_degrees": [
@@ -263,10 +263,10 @@
   },
   {
    "id": "p17",
-   "product_id": "wood_crate_long",
+   "product_id": "cracker_box",
    "position": [
-    0.52,
-    2.21,
+    -0.26,
+    2.19,
     0.0
    ],
    "rotation_degrees": [
@@ -278,10 +278,10 @@
   },
   {
    "id": "p18",
-   "product_id": "soda_blue",
+   "product_id": "cracker_box",
    "position": [
-    -0.85,
-    2.6545,
+    0.26,
+    2.19,
     0.0
    ],
    "rotation_degrees": [
@@ -293,10 +293,10 @@
   },
   {
    "id": "p19",
-   "product_id": "soda_blue",
+   "product_id": "cracker_box",
    "position": [
-    -0.51,
-    2.6545,
+    0.78,
+    2.19,
     0.0
    ],
    "rotation_degrees": [
@@ -310,8 +310,8 @@
    "id": "p20",
    "product_id": "soda_blue",
    "position": [
-    -0.17,
-    2.6545,
+    -0.85,
+    2.6345,
     0.0
    ],
    "rotation_degrees": [
@@ -323,10 +323,10 @@
   },
   {
    "id": "p21",
-   "product_id": "soda_blue",
+   "product_id": "soda_lime",
    "position": [
-    0.17,
-    2.6545,
+    -0.51,
+    2.6345,
     0.0
    ],
    "rotation_degrees": [
@@ -340,8 +340,8 @@
    "id": "p22",
    "product_id": "soda_blue",
    "position": [
-    0.51,
-    2.6545,
+    -0.17,
+    2.6345,
     0.0
    ],
    "rotation_degrees": [
@@ -355,8 +355,8 @@
    "id": "p23",
    "product_id": "soda_blue",
    "position": [
-    0.85,
-    2.6545,
+    0.17,
+    2.6345,
     0.0
    ],
    "rotation_degrees": [
@@ -368,10 +368,10 @@
   },
   {
    "id": "p24",
-   "product_id": "ice_beam",
+   "product_id": "soda_lime",
    "position": [
-    0.0,
-    2.989,
+    0.51,
+    2.6345,
     0.0
    ],
    "rotation_degrees": [
@@ -383,31 +383,31 @@
   },
   {
    "id": "p25",
-   "product_id": "peanut_tin",
+   "product_id": "soda_blue",
    "position": [
-    -0.45,
-    3.259,
+    0.85,
+    2.6345,
     0.0
    ],
    "rotation_degrees": [
     0.0,
     0.0,
-    90.0
+    0.0
    ],
    "counts_for_goal": true
   },
   {
    "id": "p26",
-   "product_id": "peanut_tin",
+   "product_id": "ice_beam",
    "position": [
     0.0,
-    3.259,
+    2.969,
     0.0
    ],
    "rotation_degrees": [
     0.0,
     0.0,
-    90.0
+    0.0
    ],
    "counts_for_goal": true
   },
@@ -415,8 +415,8 @@
    "id": "p27",
    "product_id": "peanut_tin",
    "position": [
-    0.45,
-    3.259,
+    -0.45,
+    3.239,
     0.0
    ],
    "rotation_degrees": [
@@ -428,16 +428,16 @@
   },
   {
    "id": "p28",
-   "product_id": "ice_beam",
+   "product_id": "peanut_tin",
    "position": [
     0.0,
-    3.529,
+    3.239,
     0.0
    ],
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
@@ -445,23 +445,23 @@
    "id": "p29",
    "product_id": "peanut_tin",
    "position": [
-    -0.36,
-    3.809,
+    0.45,
+    3.239,
     0.0
    ],
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
   {
    "id": "p30",
-   "product_id": "peanut_tin",
+   "product_id": "ice_beam",
    "position": [
     0.0,
-    3.809,
+    3.509,
     0.0
    ],
    "rotation_degrees": [
@@ -475,8 +475,38 @@
    "id": "p31",
    "product_id": "peanut_tin",
    "position": [
+    -0.36,
+    3.789,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p32",
+   "product_id": "peanut_tin",
+   "position": [
+    0.0,
+    3.789,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p33",
+   "product_id": "peanut_tin",
+   "position": [
     0.36,
-    3.809,
+    3.789,
     0.0
    ],
    "rotation_degrees": [

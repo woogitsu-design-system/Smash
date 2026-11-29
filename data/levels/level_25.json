@@ -3,14 +3,14 @@
  "id": 25,
  "world": "harbor",
  "title": "Heavy Lift",
- "design": "heavy decks: three long wooden crates as storeys - they do not slide like ice, the goods have to be picked off",
+ "design": "heavy decks: two long wooden crates as storeys - they do not slide like ice, the goods have to be picked off; an ice deck on top",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 20
+  "required": 22
  },
  "base_shots": 14,
  "stars": {
@@ -50,7 +50,7 @@
   },
   {
    "id": "p03",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.81,
     1.01,
@@ -65,7 +65,7 @@
   },
   {
    "id": "p04",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.81,
     1.01,
@@ -260,10 +260,10 @@
   },
   {
    "id": "p17",
-   "product_id": "peanut_tin",
+   "product_id": "soda_lime",
    "position": [
     0.0,
-    2.74,
+    2.7945,
     0.0
    ],
    "rotation_degrees": [
@@ -290,10 +290,10 @@
   },
   {
    "id": "p19",
-   "product_id": "wood_crate_long",
+   "product_id": "ice_beam",
    "position": [
     0.0,
-    3.13,
+    3.129,
     0.0
    ],
    "rotation_degrees": [
@@ -307,8 +307,8 @@
    "id": "p20",
    "product_id": "soda_blue",
    "position": [
-    -0.35,
-    3.5745,
+    -0.5,
+    3.4635,
     0.0
    ],
    "rotation_degrees": [
@@ -322,8 +322,8 @@
    "id": "p21",
    "product_id": "cola_glass",
    "position": [
-    0.0,
-    3.65,
+    -0.17,
+    3.539,
     0.0
    ],
    "rotation_degrees": [
@@ -335,10 +335,25 @@
   },
   {
    "id": "p22",
+   "product_id": "cola_glass",
+   "position": [
+    0.17,
+    3.539,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
    "product_id": "soda_blue",
    "position": [
-    0.35,
-    3.5745,
+    0.5,
+    3.4635,
     0.0
    ],
    "rotation_degrees": [

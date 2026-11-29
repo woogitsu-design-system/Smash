@@ -122,7 +122,7 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
    audio balance (music vs SFX: `AudioService.MUSIC_DB`), back button, app pause/resume. Then fix what comes up.
 3. **Compatibility renderer**: OpenGL3 fallback on + `CompatTuning` autoload (2026-11-29); products/table still a bit paler than Mobile. Verify on a real old phone.
 4. **Cannon**: done 2026-11-29 (9.8k tris, pivot lowered to 0.735 so the barrel no longer hides the table).
-5. **Harbor towers are brown** (many crates for stability) — rebalance toward colourful products.
+5. **Harbor towers**: recoloured 2026-11-29 (brown share ≤ ~30 % on 21–40, re-solved).
 6. **Break VFX** tuned but only the ball impact was reviewed in-game; review jar/ice/carton breaks.
 7. **Motion polish**: train loop, boat bob/drift, lantern sway, gull flaps done 2026-11-29; deck gloss is satin, not wet/mirror.
 8. **Human playtest** of difficulty (thresholds are solver+1 upper bounds); levels 21–22 require a full clear.

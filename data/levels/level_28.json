@@ -95,7 +95,7 @@
   },
   {
    "id": "p06",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.6,
     1.43,
@@ -110,7 +110,7 @@
   },
   {
    "id": "p07",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.6,
     1.43,

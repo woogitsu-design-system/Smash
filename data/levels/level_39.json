@@ -3,7 +3,7 @@
  "id": 39,
  "world": "harbor",
  "title": "High Tide",
- "design": "percent goal (95 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a crate rack",
+ "design": "percent goal (95 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a rack with one wooden leg and two cracker-box legs, tins stowed behind it",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
@@ -11,7 +11,7 @@
  "goal": {
   "type": "remove_percent",
   "percent": 95,
-  "required": 30
+  "required": 32
  },
  "base_shots": 17,
  "stars": {
@@ -21,7 +21,7 @@
  "products": [
   {
    "id": "p01",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     -0.84,
     1.01,
@@ -51,7 +51,7 @@
   },
   {
    "id": "p03",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     0.84,
     1.01,
@@ -141,6 +141,36 @@
   },
   {
    "id": "p09",
+   "product_id": "peanut_tin",
+   "position": [
+    -0.42,
+    0.98,
+    -0.62
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "peanut_tin",
+   "position": [
+    0.42,
+    0.98,
+    -0.62
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
    "product_id": "wood_crate_long",
    "position": [
     -0.52,
@@ -155,7 +185,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p10",
+   "id": "p12",
    "product_id": "wood_crate_long",
    "position": [
     0.52,
@@ -170,40 +200,10 @@
    "counts_for_goal": true
   },
   {
-   "id": "p11",
-   "product_id": "peanut_tin",
-   "position": [
-    -0.9,
-    1.81,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    90.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p12",
-   "product_id": "peanut_tin",
-   "position": [
-    -0.54,
-    1.81,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    90.0
-   ],
-   "counts_for_goal": true
-  },
-  {
    "id": "p13",
    "product_id": "peanut_tin",
    "position": [
-    -0.18,
+    -0.9,
     1.81,
     0.0
    ],
@@ -218,7 +218,7 @@
    "id": "p14",
    "product_id": "peanut_tin",
    "position": [
-    0.18,
+    -0.54,
     1.81,
     0.0
    ],
@@ -233,7 +233,7 @@
    "id": "p15",
    "product_id": "peanut_tin",
    "position": [
-    0.54,
+    -0.18,
     1.81,
     0.0
    ],
@@ -248,7 +248,7 @@
    "id": "p16",
    "product_id": "peanut_tin",
    "position": [
-    0.9,
+    0.18,
     1.81,
     0.0
    ],
@@ -261,6 +261,36 @@
   },
   {
    "id": "p17",
+   "product_id": "peanut_tin",
+   "position": [
+    0.54,
+    1.81,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "peanut_tin",
+   "position": [
+    0.9,
+    1.81,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
    "product_id": "wood_crate_long",
    "position": [
     -0.52,
@@ -275,7 +305,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p18",
+   "id": "p20",
    "product_id": "wood_crate_long",
    "position": [
     0.52,
@@ -290,7 +320,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p19",
+   "id": "p21",
    "product_id": "orange_jar",
    "position": [
     -0.9,
@@ -305,8 +335,8 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
-   "product_id": "cardboard_box_large",
+   "id": "p22",
+   "product_id": "cereal_box",
    "position": [
     -0.37,
     2.65,
@@ -315,13 +345,13 @@
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
   {
-   "id": "p21",
-   "product_id": "cardboard_box_large",
+   "id": "p23",
+   "product_id": "cookie_box",
    "position": [
     0.37,
     2.65,
@@ -335,7 +365,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p22",
+   "id": "p24",
    "product_id": "orange_jar",
    "position": [
     0.9,
@@ -350,7 +380,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p23",
+   "id": "p25",
    "product_id": "ice_beam",
    "position": [
     0.0,
@@ -365,7 +395,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p24",
+   "id": "p26",
    "product_id": "soda_blue",
    "position": [
     -0.6,
@@ -380,7 +410,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p25",
+   "id": "p27",
    "product_id": "soda_blue",
    "position": [
     -0.3,
@@ -395,7 +425,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p26",
+   "id": "p28",
    "product_id": "soda_blue",
    "position": [
     0.0,
@@ -410,7 +440,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p27",
+   "id": "p29",
    "product_id": "soda_blue",
    "position": [
     0.3,
@@ -425,7 +455,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p28",
+   "id": "p30",
    "product_id": "soda_blue",
    "position": [
     0.6,
@@ -440,7 +470,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p29",
+   "id": "p31",
    "product_id": "ice_beam",
    "position": [
     0.0,
@@ -455,7 +485,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p30",
+   "id": "p32",
    "product_id": "cookie_pack",
    "position": [
     -0.4,
@@ -470,7 +500,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p31",
+   "id": "p33",
    "product_id": "cookie_pack",
    "position": [
     0.4,
