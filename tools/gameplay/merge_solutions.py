@@ -51,7 +51,8 @@ for s in out:
         lv["two_star_max_shots"], s["shots_used"], ok, s["removed"], s["required"], s["sims"], shots))
 raw = []
 for path in sorted(glob.glob(os.path.join(src, "solve_*.txt"))):
-    raw.append(open(path).read().strip())
+    # (Godot prints "ERROR: N resources still in use at exit" when a headless run quits; not a test result)
+    raw.append("\n".join(l for l in open(path).read().splitlines() if "resources still in use at exit" not in l).strip())
 lines += ["", "## Raw solver output (last full run)", "```"] + [r for r in raw if r] + ["```", ""]
 stab = os.path.join(src, "stability.txt")
 if os.path.exists(stab):
