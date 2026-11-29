@@ -542,7 +542,7 @@ func _build_shared() -> void:
 static func _shade(tex_name: String, u: float, v: float) -> float:
 	match tex_name:
 		"chip":
-			return 1.0 if v < u * 0.35 - 0.02 else 0.74
+			return 1.0 if v < u * 0.35 - 0.02 else 0.8
 		"splinter":
 			return 1.0 if v + u * 0.12 < 0.0 else 0.72
 	return 1.0
