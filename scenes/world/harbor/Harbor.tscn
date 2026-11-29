@@ -1,44 +1,47 @@
 [gd_scene format=3]
 
-[ext_resource type="Environment" path="res://assets/environment/harbor/harbor_environment.tres" id="1_staxg"]
-[ext_resource type="Script" path="res://scripts/world/bob.gd" id="2_lawfx"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/boat.res" id="3_7sco1"]
-[ext_resource type="Script" path="res://scripts/world/orbit.gd" id="4_yau2b"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/gull_a.res" id="5_i6ihj"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/gull_b.res" id="6_i4ynl"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/deck.res" id="7_qba1b"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/props.res" id="8_8b7fn"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/foliage.res" id="9_evvpy"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/glass.res" id="10_wj32g"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/decals.res" id="11_lcvu3"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/props_ns.res" id="12_kvbcj"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/far.res" id="13_hhnkr"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/ocean.res" id="14_bofil"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/clouds.res" id="15_u8c18"]
-[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/glow.res" id="16_ckvny"]
+[ext_resource type="Environment" path="res://assets/environment/harbor/harbor_environment.tres" id="1_7sco1"]
+[ext_resource type="Script" path="res://scripts/world/bob.gd" id="2_yau2b"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/boat.res" id="3_i6ihj"]
+[ext_resource type="Script" path="res://scripts/world/orbit.gd" id="4_i4ynl"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/gull_a.res" id="5_qba1b"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/gull_b.res" id="6_8b7fn"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/deck.res" id="7_evvpy"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/props.res" id="8_wj32g"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/foliage.res" id="9_lcvu3"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/glass.res" id="10_kvbcj"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/decals.res" id="11_hhnkr"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/props_ns.res" id="12_bofil"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/far.res" id="13_u8c18"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/ocean.res" id="14_ckvny"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/clouds.res" id="15_07uqc"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/swing.res" id="16_5lls1"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/floaters.res" id="17_tnxoc"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/harbor/meshes/glow.res" id="18_kll3f"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_07uqc"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h1deg"]
 friction = 0.8
 bounce = 0.05
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5lls1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vd6kx"]
 size = Vector3(17, 2, 15.55)
 
-[sub_resource type="MultiMesh" id="MultiMesh_tnxoc"]
+[sub_resource type="MultiMesh" id="MultiMesh_ffgoo"]
 transform_format = 1
 use_colors = true
+use_custom_data = true
 instance_count = 14
-mesh = ExtResource("16_ckvny")
-buffer = PackedFloat32Array(0.28366667, 0, 0, -2.280055, 0, 0.28366667, 0, 4.125, 0, 0, 0.28366667, -3.6601868, 0.2909804, 0.78588235, 1, 0.7, 0.30257776, 0, 0, -2.0740573, 0, 0.30257776, 0, 4.125, 0, 0, 0.30257776, -3.6891377, 0.2909804, 0.78588235, 1, 0.7, 0.24584444, 0, 0, -1.8118783, 0, 0.24584444, 0, 4.125, 0, 0, 0.24584444, -3.7259846, 0.2909804, 0.78588235, 1, 0.7, 0.18911111, 0, 0, -1.5817281, 0, 0.18911111, 0, 4.235465, 0, 0, 0.18911111, -3.75833, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.0642762, 0, 0.18911111, 0, 4.4086666, 0, 0, 0.18911111, -3.6905124, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.549359, 0, 0.18911111, 0, 4.2332644, 0, 0, 0.18911111, -3.6223385, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.5349162, 0, 0.18911111, 0, 3.9994717, 0, 0, 0.18911111, -3.6243684, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -2.0659463, 0, 0.18911111, 0, 3.841334, 0, 0, 0.18911111, -3.6902778, 0.6, 0.22352941, 0.47058824, 0.7, 0.18911111, 0, 0, -1.5783631, 0, 0.18911111, 0, 4.018944, 0, 0, 0.18911111, -3.7588031, 0.6, 0.22352941, 0.47058824, 0.7, 0.8, 0, 0, -1.5509427, 0, 0.8, 0, 2.3766, 0, 0, 0.8, -2.669294, 1, 0.6447059, 0.2164706, 0.70000005, 0.864, 0, 0, -2.1946168, 0, 0.864, 0, 2.1534, 0, 0, 0.864, -2.5788314, 1, 0.6447059, 0.2164706, 0.70000005, 0.8, 0, 0, -2.8878045, 0, 0.8, 0, 2.4366, 0, 0, 0.8, -2.4814103, 1, 0.6447059, 0.2164706, 0.70000005, 0.864, 0, 0, -3.6305056, 0, 0.864, 0, 2.2134, 0, 0, 0.864, -2.3770306, 1, 0.6447059, 0.2164706, 0.70000005, 0.8, 0, 0, -4.3732066, 0, 0.8, 0, 2.3366, 0, 0, 0.8, -2.2726507, 1, 0.6447059, 0.2164706, 0.70000005)
+mesh = ExtResource("18_kll3f")
+buffer = PackedFloat32Array(0.28366667, 0, 0, -2.280055, 0, 0.28366667, 0, 4.125, 0, 0, 0.28366667, -3.6601868, 0.2909804, 0.78588235, 1, 0.7, 0, 0, 0, 0, 0.30257776, 0, 0, -2.0740573, 0, 0.30257776, 0, 4.125, 0, 0, 0.30257776, -3.6891377, 0.2909804, 0.78588235, 1, 0.7, 0, 0, 0, 0, 0.24584444, 0, 0, -1.8118783, 0, 0.24584444, 0, 4.125, 0, 0, 0.24584444, -3.7259846, 0.2909804, 0.78588235, 1, 0.7, 0, 0, 0, 0, 0.18911111, 0, 0, -1.5817281, 0, 0.18911111, 0, 4.235465, 0, 0, 0.18911111, -3.75833, 0.6, 0.22352941, 0.47058824, 0.7, 0, 0, 0, 0, 0.18911111, 0, 0, -2.0642762, 0, 0.18911111, 0, 4.4086666, 0, 0, 0.18911111, -3.6905124, 0.6, 0.22352941, 0.47058824, 0.7, 0, 0, 0, 0, 0.18911111, 0, 0, -2.549359, 0, 0.18911111, 0, 4.2332644, 0, 0, 0.18911111, -3.6223385, 0.6, 0.22352941, 0.47058824, 0.7, 0, 0, 0, 0, 0.18911111, 0, 0, -2.5349162, 0, 0.18911111, 0, 3.9994717, 0, 0, 0.18911111, -3.6243684, 0.6, 0.22352941, 0.47058824, 0.7, 0, 0, 0, 0, 0.18911111, 0, 0, -2.0659463, 0, 0.18911111, 0, 3.841334, 0, 0, 0.18911111, -3.6902778, 0.6, 0.22352941, 0.47058824, 0.7, 0, 0, 0, 0, 0.18911111, 0, 0, -1.5783631, 0, 0.18911111, 0, 4.018944, 0, 0, 0.18911111, -3.7588031, 0.6, 0.22352941, 0.47058824, 0.7, 0, 0, 0, 0, 0.8, 0, 0, -1.5509427, 0, 0.8, 0, 2.3766, 0, 0, 0.8, -2.669294, 1, 0.6447059, 0.2164706, 0.70000005, 0.5634, 3.13, 0, 0, 0.864, 0, 0, -2.1946168, 0, 0.864, 0, 2.1534, 0, 0, 0.864, -2.5788314, 1, 0.6447059, 0.2164706, 0.70000005, 0.7866, 5.57, 0, 0, 0.8, 0, 0, -2.8878045, 0, 0.8, 0, 2.4366, 0, 0, 0.8, -2.4814103, 1, 0.6447059, 0.2164706, 0.70000005, 0.5034, 2.31, 0, 0, 0.864, 0, 0, -3.6305056, 0, 0.864, 0, 2.2134, 0, 0, 0.864, -2.3770306, 1, 0.6447059, 0.2164706, 0.70000005, 0.7266, 6.82, 0, 0, 0.8, 0, 0, -4.3732066, 0, 0.8, 0, 2.3366, 0, 0, 0.8, -2.2726507, 1, 0.6447059, 0.2164706, 0.70000005, 0.6034, 4.44, 0, 0)
 
-[node name="Harbor" type="Node3D" unique_id=737679870]
+[node name="Harbor" type="Node3D" unique_id=713623918]
 metadata/water_y = -1.1
 metadata/deck_rect = Rect2(-8.5, -6.9500003, 17, 15.55)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2062500556]
-environment = ExtResource("1_staxg")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1019546037]
+environment = ExtResource("1_7sco1")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1677768590]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=744720295]
 transform = Transform3D(0.7661916, 0.37436596, -0.5223032, 0, 0.81278133, 0.58256894, 0.6426123, -0.44635943, 0.62274617, 0, 10, 0)
 light_color = Color(1, 0.9372549, 0.8156863, 1)
 light_energy = 2.05
@@ -55,104 +58,117 @@ directional_shadow_blend_splits = true
 directional_shadow_fade_start = 0.85
 directional_shadow_max_distance = 18.0
 
-[node name="Deck" type="StaticBody3D" parent="." unique_id=1450744]
+[node name="Deck" type="StaticBody3D" parent="." unique_id=1235060148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0.825)
 collision_mask = 0
-physics_material_override = SubResource("PhysicsMaterial_07uqc")
+physics_material_override = SubResource("PhysicsMaterial_h1deg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck" unique_id=1983355035]
-shape = SubResource("BoxShape3D_5lls1")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck" unique_id=553267683]
+shape = SubResource("BoxShape3D_vd6kx")
 
-[node name="Scenery" type="Node3D" parent="." unique_id=1539435824]
+[node name="Scenery" type="Node3D" parent="." unique_id=728642835]
 
-[node name="FishingBoat" type="Node3D" parent="Scenery" unique_id=1277415833]
+[node name="FishingBoat" type="Node3D" parent="Scenery" unique_id=566616860]
 physics_interpolation_mode = 2
 transform = Transform3D(0.4067366, 0, -0.9135455, 0, 1, 0, 0.9135455, 0, 0.4067366, 6.9, -1.08, -27.5)
-script = ExtResource("2_lawfx")
+script = ExtResource("2_yau2b")
 bob_height = 0.05
 bob_speed = 0.8
 rock_deg = Vector3(1.2, 0, 2.2)
 
-[node name="Boat" type="MeshInstance3D" parent="Scenery/FishingBoat" unique_id=2069295576]
+[node name="Boat" type="MeshInstance3D" parent="Scenery/FishingBoat" unique_id=2087330322]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("3_7sco1")
+mesh = ExtResource("3_i6ihj")
 
-[node name="GullA" type="Node3D" parent="Scenery" unique_id=554307963]
+[node name="GullA" type="Node3D" parent="Scenery" unique_id=1002487209]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 10.6, -33)
-script = ExtResource("4_yau2b")
+script = ExtResource("4_i4ynl")
 radius = 2.6
 speed_deg = 14.0
 height_wobble = 0.35
 phase_deg = 200.0
 
-[node name="GullA" type="MeshInstance3D" parent="Scenery/GullA" unique_id=2058674391]
+[node name="GullA" type="MeshInstance3D" parent="Scenery/GullA" unique_id=202281310]
 cast_shadow = 0
+extra_cull_margin = 0.6
 gi_mode = 0
-mesh = ExtResource("5_i6ihj")
+mesh = ExtResource("5_qba1b")
 
-[node name="GullB" type="Node3D" parent="Scenery" unique_id=942463189]
+[node name="GullB" type="Node3D" parent="Scenery" unique_id=1940992296]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 14.5, -52)
-script = ExtResource("4_yau2b")
+script = ExtResource("4_i4ynl")
 radius = 5.0
 speed_deg = -10.0
 height_wobble = 0.5
 phase_deg = 40.0
 
-[node name="GullB" type="MeshInstance3D" parent="Scenery/GullB" unique_id=1571771110]
+[node name="GullB" type="MeshInstance3D" parent="Scenery/GullB" unique_id=1402502120]
+cast_shadow = 0
+extra_cull_margin = 0.6
+gi_mode = 0
+mesh = ExtResource("6_8b7fn")
+
+[node name="Deck" type="MeshInstance3D" parent="Scenery" unique_id=1567540251]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("6_i4ynl")
+mesh = ExtResource("7_evvpy")
 
-[node name="Deck" type="MeshInstance3D" parent="Scenery" unique_id=199738107]
-cast_shadow = 0
+[node name="Props" type="MeshInstance3D" parent="Scenery" unique_id=1350420712]
 gi_mode = 0
-mesh = ExtResource("7_qba1b")
+mesh = ExtResource("8_wj32g")
 
-[node name="Props" type="MeshInstance3D" parent="Scenery" unique_id=1658241977]
-gi_mode = 0
-mesh = ExtResource("8_8b7fn")
-
-[node name="Foliage" type="MeshInstance3D" parent="Scenery" unique_id=1956362315]
+[node name="Foliage" type="MeshInstance3D" parent="Scenery" unique_id=1178410607]
 extra_cull_margin = 0.5
 gi_mode = 0
-mesh = ExtResource("9_evvpy")
+mesh = ExtResource("9_lcvu3")
 
-[node name="Glass" type="MeshInstance3D" parent="Scenery" unique_id=2042453610]
+[node name="Glass" type="MeshInstance3D" parent="Scenery" unique_id=653017737]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("10_wj32g")
+mesh = ExtResource("10_kvbcj")
 
-[node name="Decals" type="MeshInstance3D" parent="Scenery" unique_id=1334935295]
+[node name="Decals" type="MeshInstance3D" parent="Scenery" unique_id=1349493965]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("11_lcvu3")
+mesh = ExtResource("11_hhnkr")
 
-[node name="PropsNs" type="MeshInstance3D" parent="Scenery" unique_id=1689886940]
+[node name="PropsNs" type="MeshInstance3D" parent="Scenery" unique_id=47047309]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("12_kvbcj")
+mesh = ExtResource("12_bofil")
 
-[node name="Far" type="MeshInstance3D" parent="Scenery" unique_id=1478621761]
+[node name="Far" type="MeshInstance3D" parent="Scenery" unique_id=1707660484]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("13_hhnkr")
+mesh = ExtResource("13_u8c18")
 
-[node name="Ocean" type="MeshInstance3D" parent="Scenery" unique_id=1073134186]
+[node name="Ocean" type="MeshInstance3D" parent="Scenery" unique_id=1255535075]
 cast_shadow = 0
 gi_mode = 0
-mesh = ExtResource("14_bofil")
+mesh = ExtResource("14_ckvny")
 
-[node name="Clouds" type="MeshInstance3D" parent="Scenery" unique_id=1817115074]
+[node name="Clouds" type="MeshInstance3D" parent="Scenery" unique_id=1457089111]
 cast_shadow = 0
 extra_cull_margin = 40.0
 gi_mode = 0
-mesh = ExtResource("15_u8c18")
+mesh = ExtResource("15_07uqc")
 
-[node name="Glow" type="MultiMeshInstance3D" parent="Scenery" unique_id=1646214627]
+[node name="Swing" type="MeshInstance3D" parent="Scenery" unique_id=34329245]
+extra_cull_margin = 0.3
+gi_mode = 0
+mesh = ExtResource("16_5lls1")
+
+[node name="Floaters" type="MeshInstance3D" parent="Scenery" unique_id=307136875]
+cast_shadow = 0
+extra_cull_margin = 8.0
+gi_mode = 0
+mesh = ExtResource("17_tnxoc")
+
+[node name="Glow" type="MultiMeshInstance3D" parent="Scenery" unique_id=2088608564]
 cast_shadow = 0
 gi_mode = 0
-multimesh = SubResource("MultiMesh_tnxoc")
+multimesh = SubResource("MultiMesh_ffgoo")
 metadata/instance_transforms = Array[Transform3D]([Transform3D(0.28366667, 0, 0, 0, 0.28366667, 0, 0, 0, 0.28366667, -2.280055, 4.125, -3.6601868), Transform3D(0.30257776, 0, 0, 0, 0.30257776, 0, 0, 0, 0.30257776, -2.0740573, 4.125, -3.6891377), Transform3D(0.24584444, 0, 0, 0, 0.24584444, 0, 0, 0, 0.24584444, -1.8118783, 4.125, -3.7259846), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -1.5817281, 4.235465, -3.75833), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.0642762, 4.4086666, -3.6905124), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.549359, 4.2332644, -3.6223385), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.5349162, 3.9994717, -3.6243684), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -2.0659463, 3.841334, -3.6902778), Transform3D(0.18911111, 0, 0, 0, 0.18911111, 0, 0, 0, 0.18911111, -1.5783631, 4.018944, -3.7588031), Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -1.5509427, 2.3766, -2.669294), Transform3D(0.864, 0, 0, 0, 0.864, 0, 0, 0, 0.864, -2.1946168, 2.1534, -2.5788314), Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.8878045, 2.4366, -2.4814103), Transform3D(0.864, 0, 0, 0, 0.864, 0, 0, 0, 0.864, -3.6305056, 2.2134, -2.3770306), Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -4.3732066, 2.3366, -2.2726507)])

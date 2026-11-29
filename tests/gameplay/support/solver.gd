@@ -70,6 +70,14 @@ func _state_of(s: LevelSim.Sim, shots: Array) -> Dictionary:
 ## are close to the table edge or already knocked down low (easier to finish).
 func _score(g: Node) -> float:
 	var sc := 0.0
+	# Non-counting crates (shields in tagged / ice goals): a broken or removed one must score above a cracked one.
+	var alive := {}
+	for b: ProductBody in g.bodies:
+		if is_instance_valid(b) and not b.is_destroyed and not g.tracker.is_gone(b.item_id):
+			alive[b.item_id] = true
+	for it in g.level.items:
+		if not it.counts_for_goal and str(it.product_id).begins_with("wood_crate") and not alive.has(it.id):
+			sc += 2.0 * CRACKED_CRATE_BONUS
 	for b: ProductBody in g.bodies:
 		if b.is_destroyed or g.tracker.is_gone(b.item_id):
 			continue

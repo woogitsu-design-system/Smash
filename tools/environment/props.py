@@ -78,20 +78,27 @@ class Kit:
         m.ry(ry).move(x, y, z)
         self.W.add('decals', m)
 
-    def finish_instances(self, puff_mesh=None, bulb_mesh=None, halo=True):
+    def finish_instances(self, puff_mesh=None, bulb_mesh=None, halo=True, bulb_sway=None):
+        """bulb_sway: per bulb (drop, phase) -> the bulbs and their glow swing with their wire (env_swing / halo)"""
         W = self.W
+        kw = {}
+        if bulb_sway is not None:
+            kw['custom'] = [[float(d), float(ph), 0.0, 0.0] for (d, ph) in bulb_sway]
         if self.puffs:
             W.add_multimesh('flower_puffs', puff_mesh or flower_puff_mesh(),
                             [(p, rnd(0, 360), s) for (p, s, c) in self.puffs], [c for (p, s, c) in self.puffs],
                             material='wind', shadow=False)
         if self.bulbs:
-            W.add_multimesh('bulbs', bulb_mesh or bulb_mesh_default(), [(p, 0.0, s) for (p, s, c) in self.bulbs],
-                            [c for (p, s, c) in self.bulbs], material='vcol', shadow=False)
+            bm = bulb_mesh or bulb_mesh_default()
+            if bulb_sway is not None:
+                bm = bm.copy(); bm.uv[:] = 0.0          # env_swing reads UV as (drop, phase): the instance data carries them
+            W.add_multimesh('bulbs', bm, [(p, 0.0, s) for (p, s, c) in self.bulbs],
+                            [c for (p, s, c) in self.bulbs], material='swing' if bulb_sway is not None else 'vcol', shadow=False, **kw)
             if halo:
                 q = Mesh([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]], np.tile([0, 0, 1], (4, 1)), [[0, 1, 2], [0, 2, 3]],
                          uv=[[0, 0], [1, 0], [1, 1], [0, 1]])
                 W.add_multimesh('bulb_halos', q, [(np.asarray(p) + np.array([0, -0.06 * s, 0]), 0.0, s * 0.34) for (p, s, c) in self.bulbs],
-                                [c for (p, s, c) in self.bulbs], material='halo', shadow=False)
+                                [c for (p, s, c) in self.bulbs], material='halo', shadow=False, **kw)
 
 
 def hang(mesh, pivot_y, phase):
@@ -101,6 +108,49 @@ def hang(mesh, pivot_y, phase):
     m.uv[:, 0] = np.clip(pivot_y - m.v[:, 1], 0.0, None)
     m.uv[:, 1] = phase
     m.uv2[:, 0] = 0.0
+    return m
+
+
+def hang_string(mesh, p0, p1, sag, phase):
+    """tag a string-of-lights wire (catenary from p0 to p1) for env_swing: every vertex gets the sag of the wire at its
+    place along the chord as its drop, so the whole string swings about the line p0-p1. Returns (mesh, drop(point))."""
+    p0 = np.asarray(p0, dtype=np.float64); p1 = np.asarray(p1, dtype=np.float64)
+    d = (p1 - p0)[[0, 2]]
+
+    def drop(pts):
+        pts = np.asarray(pts, dtype=np.float64).reshape(-1, 3)
+        t = np.clip(((pts[:, [0, 2]] - p0[[0, 2]]) @ d) / float(d @ d), 0, 1)
+        return sag * 4 * t * (1 - t)
+
+    m = mesh.copy()
+    m.uv[:, 0] = drop(m.v)
+    m.uv[:, 1] = phase
+    m.uv2[:, 0] = 0.0
+    return m, drop
+
+
+def sway_dir_across(p0, p1):
+    """direction index k (0..15) for env_sway whose swing direction is square to the horizontal line p0 -> p1"""
+    dx, dz = p1[0] - p0[0], p1[2] - p0[2]
+    return int(round(math.degrees(math.atan2(dx, -dz)) / 22.5)) % 16
+
+
+def afloat(mesh, phase, drift, ry, bob=0.07):
+    """tag an already placed boat / buoy for shaders/world/env_float.gdshader. ry = the yaw (degrees) it was placed with
+    (its long axis is local Z), drift = metres it wanders to and fro along that axis, bob = metres up and down."""
+    m = mesh.copy()
+    m.uv[:, 0] = phase
+    m.uv[:, 1] = drift
+    m.uv2[:, 0] = math.radians(ry - 90.0)
+    m.uv2[:, 1] = bob
+    return m
+
+
+def flap(mesh, span, phase):
+    """tag a flying seagull (props_harbor.seagull: beak +X, wings along +-Z) for shaders/world/env_flap.gdshader"""
+    m = mesh.copy()
+    m.uv[:, 0] = np.clip(np.abs(m.v[:, 2]) - 0.075 * span / 1.2, 0.0, None)
+    m.uv[:, 1] = phase
     return m
 
 

@@ -318,3 +318,14 @@ leaf crown is excluded on purpose (it is invisible and has no collider).
 5. Triangle trim (single-sided daisies, lighter clouds / dapple): 183 k -> 163 k. 15 draw calls measured.
 6. Final screenshots (540x960, 540x1170, 768x1024, comparisons, closeups), camera-envelope spot check on two extreme corners
    (looked fine), full CI run, this document.
+
+
+### Motion + lamp log (2026-11-29, third environment agent)
+1. **Alpine street lamp (level 42)**: the near lamp moved 0.46 m outward onto the railing line (`gen_alpine.py`, `RZ + 0.06`); on a
+   9:16 phone its head now spans 84-97 % of the width (was 76-90 %; a full-width tower hides up to 80.5 %), tablet 76-86 %. The second
+   lamp (61 % of the width = always behind the tower, visible through gaps) was removed. `alpine_game_42_before.png` / `_after.png`.
+2. **Alpine train moves**: the four carriages are one 4-instance MultiMesh (`Scenery/Train/Carriages`, 3.2 k tris each) under the
+   scripted node `Scenery/Train` (`scripts/world/train.gd`): 14 s parked at the old pose (level start = concept composition), 20 s
+   pulling out along +X (away from the camera, never towards the lane) into a new tunnel portal in a small pine hill at the end of
+   the track (`props_alpine.tunnel_hill`, bucket `tunnel`), 6 s away, 20 s rolling back in. A carriage is hidden once it is entirely
+   behind the portal wall. `train.gd.offset_at()` is a pure function (tests sample the loop).

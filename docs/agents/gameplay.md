@@ -33,7 +33,17 @@ Work log (steps, each finished step is appended here):
    would still shoot from 0.985. Provisional runs therefore use `/tmp/gp/run.sh` (scratch copy of `check_levels.sh`
    with `PATCH=1`: seds the pivot to 0.735 in the *sandbox copy* of `Cannon.tscn` / `toy_cannon.gd`; repo untouched).
    **Final solve / thresholds / solutions.json only after the cannon change has landed** (lead will say so).
-4. Provisional lite solve, new pivot, all 60 (`/tmp/gp/lite2`) — running.
+4. Lite solve, new pivot, all 60 (`/tmp/gp/lite2`; the patched sandbox scene was byte-identical to the cannon change
+   that landed in commit 12f321c). Solver shots: 1–3: 2; 4,5: 3; 6: **2**; 7,8: 5; 9: 3; 10: 5; 11: 3; 12: 4; 13: 3;
+   14,15: 4; 16–19: 5; 20: 6; 21: 5; 22: 6; 23: **3**; 24: 5; 25: 6; 26: 5; 27: 4; 28: 6; 29: 5; 30: 7; 31: 4; 32: 5; 33: 4;
+   34: 5; 35: 5; 36: 8; 37: 8; 38: 7; 39: 8; 40: 8; 41: 6; 42: 6; 43: 7; 44: 5; 45: 7; 46: 6; 47: 8; 48: 5; 49: 4; 50: 9;
+   51: 7; 52: 4; 53: 9; **54: unsolved (18/19 in 17 shots)**; 55: 5; **56: unsolved (34/35 in 18)**; 57: 6; 58: 8; 59: 9; 60: 11.
+5. Why 54 / 56 failed: the greedy search ranks by removed count, and the first hit on a crate only cracks it (removes
+   nothing), so crates were never finished. **Solver fix** (`tests/gameplay/support/solver.gd::_score`): tie-break
+   bonus for a cracked wooden crate (+3) and for a broken non-counting (shield) crate (+6). With it 54 → 9 shots,
+   56 → 9 shots, 23 → 3 shots (unchanged).
+6. Lite solve of all 60 with the fixed solver (`/tmp/gp/lite3`) — running. Then the real-scene run, thresholds, rebuilds
+   (candidates: 6 and 23 — trivial; curve dips 9, 13, 48, 49, 52, 55).
 
 ## What changed in the alpine pass (levels 41–60)
 1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,
