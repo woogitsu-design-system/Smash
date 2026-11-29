@@ -4,10 +4,12 @@ extends Node
 ## different space. This nudges every WorldEnvironment / DirectionalLight3D as it enters the tree so both
 ## renderers look alike. No effect on the Mobile renderer, physics or gameplay.
 
-const EXPOSURE := 0.86      # multiplies Environment.tonemap_exposure
-const CONTRAST := 1.08
-const SATURATION := 1.06
-const SUN_ENERGY := 0.92    # multiplies DirectionalLight3D.light_energy
+const EXPOSURE := 1.0       # multiplies Environment.tonemap_exposure
+const CONTRAST := 1.0
+const SATURATION := 0.88   # GLES3 comes out over-saturated (red deck)
+const SUN_ENERGY := 0.55    # multiplies DirectionalLight3D.light_energy; GLES3 sun reads ~1.8x brighter
+## Tuned 2026-11-29 on levels 1/21/41 (lavapipe GLES3 vs Vulkan Mobile). Products/table still read a bit paler than on
+## Mobile (material-level, not fixable globally).
 
 var active := false
 
