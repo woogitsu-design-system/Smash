@@ -1,20 +1,28 @@
 # Gameplay agent — status
 
-**Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Platform /
-Cannon / HUD / products. **Levels 1–40 are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40), all pass the
-no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus shots, no boosters) wins every one
-of them with 3★ inside the thresholds — in exactly `threshold − 1` shots everywhere (level 1: exactly the threshold).
-Gameplay picks the environment, platform skin and music from `data/worlds.json` (verified by `test_flow.gd` with the
-real `Harbor.tscn`). Levels 41–60 (alpine) are **not** authored. Real output of the last runs is at the bottom and in
-`docs/agents/gameplay_solutions.md`.
+**Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
+Platform / Cannon / HUD / products. **All 60 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
+Alpine Station 41–60), all pass the no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus
+shots, no boosters) wins every one of them with 3★ inside the thresholds — in exactly `threshold − 1` shots everywhere
+(level 1: exactly the threshold). Gameplay picks the environment, platform skin and music from `data/worlds.json`
+(verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
+last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Alpine pass (levels 41–60) — IN PROGRESS (working notes, replaced by the final section when done)
-- Recipes for 41–60 exist in `tools/gameplay/level_recipes.py` (section "ALPINE 41-60"), all 20 pass the stability test.
-- `required` / thresholds are still being calibrated with `removal_profile.gd` (solver settings); the numbers in the
-  level files are placeholders until the solver run is recorded in `docs/agents/gameplay_solutions.md`.
-- Measured so far: single crates riding on ice are cheap (they tumble off with the avalanche); a long crate across the
-  front ("bench") shelters low goods; long crates lying lengthwise ("sleepers") cost 2–3 shots each; goods against a
-  back wall must be shattered / crushed; masts on single crates give the smoothest one-per-shot tail.
+## What changed in the alpine pass (levels 41–60)
+1. **Levels 41–60** (`tools/gameplay/level_recipes.py`, section "ALPINE 41-60" → `data/levels/level_41..60.json`,
+   `data/level_plan.json` with 60 levels / worlds `boardwalk`, `harbor`, `alpine`). Levels 1–40 and their recorded
+   solutions are byte-for-byte unchanged. New recipe helpers: `zs(row, z)` / `rows(z, layers)` (write a tower at z = 0,
+   place it at any depth), `masts([(x, z, [bottom → top]), …])` (separate stacks of different heights) and the blocks
+   `BENCH`, `SLEEPERS`, `TALL5`, `TALL4`, `CANS5`, `JARS4`, `CARTONS4`, `COOKIES3`.
+2. **Less wood, more ice, more colour** (the harbor gap #2): 74 wooden pieces in 577 objects (13 %, harbor 135 / 560 =
+   24 %), 191 ice pieces (33 %, harbor 8 %); the front-facing wood area per level is 0.4–2.0 m² (harbor 0.7–3.5 m²).
+   Five levels have only one or two wooden pieces (42, 47, 52, 55: the bench; 54: bench + counter).
+3. **`tests/gameplay/test_flow.gd`**: the world-selection part also covers level 41 (world `alpine`, environment with
+   fallback, deck collider, platform skin, music) — 72 checks now.
+4. **Dev render**: `debug_fire` accepts a sequence `SS_TARGET="x,y,z;x,y,z"` and fires each next shot as soon as the
+   previous one has resolved (the solver's rule), so a render can show the state after the first *n* solver shots.
+   Nothing else in `scripts/gameplay/` changed.
+5. No change to the solver, the stability test or the thresholds policy (3★ = solver shots + 1).
 
 ## What changed in the harbor pass (levels 21–40)
 1. **Levels 21–40** (`tools/gameplay/level_recipes.py` → `data/levels/level_21..40.json`, `data/level_plan.json` with
@@ -127,7 +135,7 @@ level of the game so far. Shot limits 12–18 (level 20: 14). Goal types: 9 × `
 Levels 21 and 22 ask for **everything** on the table (23/23, 27/27): with anything less the solver needs only 3–4 shots;
 both are built so that every piece is light or loosely supported (profile: all removed after 5 shots).
 
-## Level design findings — harbor (measured, keep in mind for 41–60)
+## Level design findings — harbor (measured)
 - **Ice decks = one-shot towers** (as in the boardwalk): the first drafts of 21–40 with `ice_beam` / `ice_slab` decks
   lost 60–80 % of their objects to the first ball (e.g. draft 30: 25 of 35), then only crates were left.
 - **`wood_crate_long` decks** (3.6 kg, friction 0.65) do not slide: a tower of long-crate storeys loses one deck's worth
@@ -152,6 +160,74 @@ both are built so that every piece is light or loosely supported (profile: all r
   such levels end up at 4–6 shots however many niches they have. Count / percent goals that include heavy crates
   reach 7–9.
 
+## Level set (alpine 41–60, "Alpine Station")
+`objects / goal / shots / 3★ / 2★ / solver shots`, wood and ice pieces — aim points: `docs/agents/gameplay_solutions.md`.
+
+| L | Title | Mechanic | Obj | Goal | Shots | 3★/2★ | Solver | Wood / ice |
+|---:|---|---|---:|---|---:|---:|---:|---:|
+| 41 | Alpine Welcome | four crates riding on ice decks; the tower stands forward on the table, so the crates have to cross it | 22 | remove 22 (all) | 14 | 7/10 | 6 | 4 / 5 |
+| 42 | Station Bench | the bench: a long crate across the front, ice tower behind it, two bottle necks showing over the bench | 26 | remove 23 | 14 | 7/10 | 6 | 1 / 7 |
+| 43 | Station Kiosk | counter (long crate mid-table) with goods on and behind it, luggage crates at both ends, ice shelves on two crates at the back | 30 | remove 25 | 14 | 7/10 | 6 | 5 / 4 |
+| 44 | Icicle Works | `break_ice` — ice tower plus cubes walled in by three crates (they cannot be pushed out, only crushed) | 27 | clear 14 ice (all) | 13 | 6/9 | 5 | 3 / 14 |
+| 45 | Railway Sleepers | two long crates lying lengthwise, three jars in the channel between them (closed by a crate), two-row ice tower | 29 | remove 27 | 14 | 7/10 | 6 | 4 / 9 |
+| 46 | Two Summits | `remove_percent` 90 % — twin ice towers, each on a two-deep pair of crates | 29 | remove 27 (90 %) | 16 | 8/12 | 7 | 4 / 9 |
+| 47 | Red Signal | `remove_tagged` tag `red` — bottles and half-hidden jars behind the bench, red cans / jars / cola on the ice | 27 | 13 tagged (all) | 14 | 7/10 | 6 | 1 / 6 |
+| 48 | Top Heavy | five stacks, each with a crate riding high on ice legs | 25 | remove 25 (all) | 17 | 9/13 | 8 | 5 / 9 |
+| 49 | Cookie Express | `remove_tagged` tag `cookies` — boxes lying in rack niches under ice lintels, packs on the table, two decks | 23 | 11 tagged (all) | 13 | 6/9 | 5 | 3 / 4 |
+| 50 | Station Master | milestone: bench with ice behind it, tall tower on two crate legs, two more crates half-way up | 33 | remove 32 | 19 | 11/15 | 10 | 5 / 11 |
+| 51 | Five Pines | five separate masts — three on crates, two on small crates | 30 | remove 29 | 17 | 9/13 | 8 | 5 / 7 |
+| 52 | Glacier | `break_ice` — pillars, cubes and slabs all the way up, three cubes safe behind the bench | 27 | clear 18 ice (all) | 14 | 7/10 | 6 | 1 / 18 |
+| 53 | Ski Slope | nine separate stacks in three rising rows (grandstand) | 36 | remove 35 | 17 | 9/13 | 8 | 5 / 10 |
+| 54 | Glass Pass | `remove_tagged` tag `glass` — two barriers (bench + counter), bottle necks behind both, jars beside and on them | 24 | 19 of 20 tagged | 17 | 9/13 | 8 | 2 / 2 |
+| 55 | Avalanche | `remove_percent` 95 % — two-deep pyramid of ice cubes, cans and jars behind the bench | 33 | remove 32 (95 %) | 17 | 9/13 | 8 | 1 / 18 |
+| 56 | Triple Summit | three ice towers on single crates, two foothills on small crates in front | 36 | remove 35 | 18 | 10/14 | 9 | 5 / 12 |
+| 57 | Refreshment Car | `remove_tagged` tag `drink` — cans behind the bench, juice / milk / cola on the ice decks | 24 | 17 tagged (all) | 17 | 9/13 | 8 | 3 / 4 |
+| 58 | Frozen Vault | `break_ice` — crate rack with a back wall (the cubes inside must be crushed), long crate on cracked pillars | 22 | clear 13 ice (all) | 16 | 8/12 | 7 | 5 / 13 |
+| 59 | The Viaduct | piers of crate + ice, jars and ice under the arches against a back wall, a train of crates on top | 35 | remove 35 (all) | 19 | 11/15 | 10 | 6 / 16 |
+| 60 | Summit Express | grand finale: sleepers + buffer stop form a vault with jars and ice locked inside, two-row ice tower, crates up to the summit | 39 | remove 38 | 20 | 12/16 | 11 | 6 / 13 |
+
+3★ thresholds run 7,7,7,6,7,8,7,9,6,**11** | 9,7,9,9,9,10,9,8,11,**12** (harbor: 6,6,6,6,7,6,5,7,7,**8** | 5,6,6,6,7,7,8,9,9,**10**):
+the world opens three notches below the harbor finale, climbs to the milestone at 50 (the hardest level so far), drops
+back for 51–58 and ends with the two hardest levels of the game. Shot limits 13–20. Goal types: 11 × `remove_count`,
+4 × `remove_tagged` (all by tag: `red`, `cookies`, `glass`, `drink`), 3 × `break_ice`, 2 × `remove_percent`.
+Full clears on purpose: 41, 48 and 59 (count) and the three ice / three of the four tagged goals.
+
+Removed objects after each shot of the recorded solutions (exact lite replays): 41: 15,18,20,21,21,22 · 42: 15,19,21,22,22,23 ·
+43: 16,19,20,23,24,25 · 44: 10,11,13,13,14 · 45: 13,21,23,24,25,27 · 46: 14,20,23,25,25,26,27 · 47: 7,8,9,12,12,13 ·
+48: 14,20,21,22,23,24,24,25 · 49: 7,8,9,10,11 · 50: 2,19,23,26,27,27,27,31,31,32 · 51: 15,21,23,24,26,27,28,29 ·
+52: 10,13,15,16,17,18 · 53: 11,22,26,28,31,33,34,35 · 54: 7,11,14,15,16,17,18,19 · 55: 15,21,24,26,28,30,31,32 ·
+56: 7,28,30,31,32,33,34,34,35 · 57: 9,12,13,14,15,16,16,17 · 58: 6,8,10,11,12,12,13 · 59: 18,23,25,27,29,30,32,33,34,35 ·
+60: 2,26,29,30,31,33,35,37,37,37,38.
+
+## Level design findings — alpine (measured with `removal_profile.gd` at solver settings)
+- **Ice towers are 3–5-shot levels whatever they look like.** Eight lab layouts (crates on ice decks, five masts on small
+  crates, a back stop, twin towers, pillar colonnades, small-crate racks with ice lintels, three slim towers) were all
+  *fully* cleared in 4–6 shots. First drafts of 44 (2 shots), 48 (3), 53 with can rollers (3) and 43 as a tagged level
+  (3–4) had to be rebuilt.
+- **Crates riding on ice are cheap**: they tumble off with the avalanche (draft 48: four crates on pillars, 24 objects,
+  everything gone in 3 shots; two *long* crates on pillars: 4 shots, also with a buffer stop behind). They are scenery
+  that falls spectacularly, not difficulty — unless something keeps them on the table (bench, level 50).
+- What does cost shots, with far fewer wooden pieces than a harbor rack:
+  - **Bench** (one `wood_crate_long` across the front, z = 0.78): nothing lower than ≈ 0.5 m behind it can be hit.
+    Sheltered *ice* comes out smoothly (it slides when the bench is shoved: 52: 10,13,15,16,17,18; 55: 15,21,24,…,32),
+    sheltered *cans* about one per shot (57), bottle necks can be shot over it (one each). Sheltered *jars* and *crates*
+    are a grind (first draft of 50: stuck at 28–30 of 36 from shot 3 to shot 11; first draft of 54: one more jar in six
+    shots) — avoid, or put the jar half behind the bench end (47).
+  - **Sleepers** (`wood_crate_long/90`, lying lengthwise): 2–3 shots each; with a crate / long crate closing the channel
+    behind them the jars inside cannot be pushed out and are shattered one per shot (45, 60).
+  - **Back wall** behind rack niches or arches (58, 59): ice has to be crushed (crack, then break), jars shattered.
+  - **Two-deep crate pair** (46): ≈ 3 shots per pair.
+  - **Separate stacks on single crates** (48, 51, 53, 56): about one shot per crate and the smoothest curve
+    (51: 15,21,23,24,26,27,28,29).
+- **Tagged goals on fragile goods are easy** (glass shatters on any direct hit, cartons fly): a tagged level needs
+  targets that are sheltered *and* separate — bottle necks behind two barriers (54), cans behind the bench (57),
+  boxes in niches (49, still only 5 shots).
+- The removal profile at solver settings predicted the solver's shot count exactly for all 20 levels again
+  (`required = profile[n]` ⇒ solver needs `n`). A profile run takes 35–120 s per level, so a "lab" recipe file with
+  ids ≥ 100 (see Tools) is the fastest way to compare ideas: four lab batches (22 layouts) cost ≈ 20 min in total.
+- Every draft passed the stability test on its first build. The only large settle was a draft of 43 with `cookie_pack`
+  toppers on crates under an ice beam (15.5 mm — the harbor finding again); the final set stays ≤ 4.7 mm (level 50).
+
 ## Architecture (`scripts/gameplay/`, all statically typed, no `@tool`)
 | File | Role |
 |---|---|
@@ -173,27 +249,33 @@ both are built so that every piece is light or loosely supported (profile: all r
 - `layout_tool.py build|preview|check [ids]` — recipes → exact resting poses → `data/levels/*.json` + `level_plan.json`.
   Token flags: `!` not counting, `~` cracked, `^` protected, `+` stacked in the same layer, `=` deliberately rests on
   only some of the pieces below. `--recipes <file.py> --out <dir>` builds scratch ("lab") levels without touching the
-  repo data (ids ≥ 100 written straight into `/tmp/ssbox/gameplay/data/levels` work with every test script).
+  repo data (ids ≥ 100 written straight into `/tmp/ssbox/<box>/data/levels` work with every test script). A lab file
+  can `import level_recipes as R` and reuse `R.rows`, `R.masts`, `R.BENCH`, …; run the profile on it with
+  `SOLVE_BEAM=3 SOLVE_OFFSETS=5 godot --headless --path /tmp/ssbox/<box> --fixed-fps 60 -s res://tools/gameplay/removal_profile.gd -- <id> <id> 12`
+  (use a box that `check_levels.sh` does not sync, e.g. `gp_lab` — the sync deletes files that are not in the repo).
 - `check_levels.sh <profile|solve|both|stability> [max_profile_shots] [ids…]` — rebuild, sync the sandbox, stability,
   then 4 parallel processes of the removal profile and/or the real solver; results in `/tmp/ss_solve/`.
   Env: `SS_BOX` (sandbox name, default `gameplay`; use another one for long runs), `SS_OUT` (result dir), `JOBS`,
   and the solver's `SOLVE_BEAM` / `SOLVE_OFFSETS` / `SOLVE_EXTRA`.
 - `removal_profile.gd` — "how many products can N shots remove?" (solver with the goal overridden to *everything*);
   prints the best removed count after each shot and what is left on the table. Use it to pick `required`.
-- `merge_solutions.py` — `/tmp/ss_solve` → `tests/gameplay/solutions.json` + `docs/agents/gameplay_solutions.md`.
+- `merge_solutions.py [dir]` — `<dir>` (default `/tmp/ss_solve`) → `tests/gameplay/solutions.json` +
+  `docs/agents/gameplay_solutions.md`. It writes only the levels it finds `solution_XX.json` for, so the directory must
+  hold all 60 (the alpine pass merged the saved 1–40 files with the new 41–60 run and checked that 1–40 came out identical).
 - `render_level.sh <level> <out.png> [WxH] [idle|aim|fire] [frames,out2.png]` — real render of one level
-  (`SS_TARGET="x,y,z"` for the shot, `SS_BOX=<name>` to use another sandbox while tests run in `gameplay`).
+  (`SS_TARGET="x,y,z"` for the shot or `"x,y,z;x,y,z"` for a sequence, `SS_BOX=<name>` to use another sandbox while
+  tests run in `gameplay`). ≈ 1 s per frame on lavapipe when nothing else runs.
 - `contact_sheet.sh <first> <last> <out.png> [cols] [WxH] [tile_width]` — renders every start pose and tiles them
   (≈ 1 min per level on lavapipe; `KEEP=<dir>` keeps the frames so single levels can be re-rendered and re-tiled).
 - `print_aabb.gd` — merged visual AABB of any scene (used to measure the cannon: carriage 1.56 m, barrel 0.44 m wide).
 
 ## Tests (`tests/gameplay/`)
-- `test_stability.gd` (CI, ≈ 3 s for 40 levels): every level, no shot, 3.5 s; ≤ 2 cm / ≤ 2°; nothing damaged or removed.
-- `test_flow.gd` (CI, ≈ 15 s, 65 checks): cancel / pause / resume / last shot wins or loses / reward once / retry /
-  world selection — see "What changed in the harbor pass".
+- `test_stability.gd` (CI, @STAB@ for 60 levels): every level, no shot, 3.5 s; ≤ 2 cm / ≤ 2°; nothing damaged or removed.
+- `test_flow.gd` (CI, @FLOW@, 72 checks): cancel / pause / resume / last shot wins or loses / reward once / retry /
+  world selection (levels 1, 21, 41) — see "What changed in the harbor pass".
 - `slow_solvability.gd` (`RUN_SLOW=1`): beam search (beam 3, 5 aim points per product) for a 3★ win within the level's
   threshold; writes `solution_XX.json` with the exact float aim points.
-- `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 25 s for 40 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
+- `slow_solutions_replay.gd` (`RUN_SLOW=1`, @REPLAY@ for 60 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
   every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then
@@ -207,29 +289,45 @@ both are built so that every piece is light or loosely supported (profile: all r
 - Harbor: `levels_21-40.png` (contact sheet of the 20 start poses, real `Harbor.tscn`, harbor platform skin),
   `level25_*`, `level30_*`, `level40_*` (`_1_before`, `_2_impact` 0.4 s and `_3_after` ≈ 3.8 s after the first
   solver shot; level 40's first ball pushes the roller deck off the rack — 11 removed and counting in the last frame).
+- Alpine: `levels_41-60.png` (contact sheet of the 20 start poses, real `Alpine.tscn`, alpine platform skin),
+  `level45_*`, `level50_*`, `level60_*`: `_1_before`, `_2_impact` (0.4 s after the first solver shot) and `_3_after`.
+  Level 45: ≈ 3.8 s after the first solver shot (13/27, the same count as the lite replay). The recorded solutions
+  of 50 and 60 open with a set-up shot that only knocks out an ice pillar (2 removed in the lite replay *and* in the
+  render), so their `_3_after` frames show the table after the first **two** solver shots (lite replay: 19/32 and
+  26/38; the frames are taken while pieces are still falling).
 
 ## Known gaps / next steps
-1. Levels 41–60 (alpine) are not authored. Recipe blocks and both findings sections carry over; budget ≈ 10 min of
-   solver time per batch of 20 on 4 cores, plus the exact profiles while calibrating.
-2. Harbor towers are browner than concept 02: sturdiness comes from wooden crates and long crates (7–13 of ≈ 30
-   pieces in the rack levels 24, 27, 30, 34, 35, 39, 40). A sturdy *colourful* structural product (products agent) or
-   a higher ice friction would let the goods dominate more. The towers are also tidier than the concept's leaning pile.
-3. Tagged / ice levels are quick for the solver (4–6 shots): levels 27 and 31 have a 3★ threshold of 5, below
-   level 20's 7. The thresholds are honest (solver + 1) rather than padded.
-4. Levels 21 and 22 require a full clear (see the level table). Not play-tested by a human; if a stray long crate
-   lying flat proves annoying, lower `required` by one and the 3★ threshold to 5.
-5. Initial settle of up to 13.8 mm (level 38) from light boxes under load — static after 0.5 s, inside the 20 mm test
-   limit, but the margin is smaller than in the boardwalk (≤ 6.5 mm). Jolt's penetration slop lives in `project.godot`.
-6. No real slope and no `protect`-style level (unchanged: the layout tool has no tilted resting poses, the solver has
+1. **Alpine tails contain "shove" shots.** Solutions of 41, 42, 44, 46, 47, 48, 56, 57, 58 have one shot that removes
+   nothing, 50 has three (27,27,27 → 31 and 31 → 32) and 60 two (37,37,37 → 38): they push the bench / a sleeper / a
+   crate towards the edge. Harbor 40 made progress with every shot. If that feels like a grind in a play-test, lower
+   `required` by one on 50 and 60 (their curves then end at shot 8) and re-run the solver for the thresholds.
+2. **Fewer crates, but difficulty is still wood**: every level above 6 solver shots gets there through a bench,
+   sleepers, a wall or single crates on the table (13 % of the pieces, see the alpine findings). Crates *riding on
+   ice* — the picture of concept 03 — are only decoration for the solver: they fall off with the first avalanche.
+   The benches also hide the bottom 0.4 m of seven towers (42, 47, 50, 52, 54, 55, 57).
+3. Alpine tagged / ice levels: 44 and 49 need only 5 solver shots (3★ = 6, one below the world's opening levels);
+   49 is deliberately the breather before the milestone. Harbor 27 and 31 (3★ = 5) are unchanged.
+4. Full clears: 21, 22, 41, 48, 59 (and most tagged / ice goals). Not play-tested by a human.
+5. Tower heights above the table run from 2.1 m (54: two barriers and a display on the counter) to 3.25 m (46, 56);
+   nine alpine levels are ≥ 2.9 m (41, 42, 44, 46, 47, 50, 52, 59, 60), the mast / pyramid levels (48, 51, 53, 55) are
+   2.2–2.6 m. Limit 3.3 m. "Tall towers" of the brief hold for about half of the world.
+6. Harbor towers are browner than concept 02 (unchanged, see "Level set (harbor)"); the alpine blocks (`BENCH`,
+   `SLEEPERS`, masts on single crates) would let a later pass swap some harbor racks for less wood.
+7. Initial settle of up to 13.8 mm (level 38) from light boxes under load — static after 0.5 s, inside the 20 mm test
+   limit. Alpine: ≤ 4.7 mm.
+8. No real slope and no `protect`-style level (unchanged: the layout tool has no tilted resting poses, the solver has
    no notion of "avoid").
-7. Back rows of two-deep tiers and niche goods behind front singles are partly hidden from the gameplay camera.
-8. HUD shows the generic box icon for `break_ice` goals (11, 12, 27, 34) — ui agent (`GameHUD.setup` gets the goal type).
-   Combo labels of a big collapse overlap each other (visible in `level40_3_after.png`) — ui agent.
-9. Solver shots are an upper bound (greedy beam search); a clever player may beat them. No human play-test, no device
-   build, no Compatibility-renderer check in this pass.
-10. Godot prints `ERROR: 2 resources still in use at exit` when the headless solver / profile scripts quit (seen from
-    the first run of this pass, before any gameplay script changed; it does not affect results or the CI verdict).
-11. Legacy `data/level_01.json` (repo root of `data/`) is unused (loader prefers `data/levels/`); not in my lane.
+9. Back rows of two-deep tiers, niche goods and everything low behind a bench are partly hidden from the gameplay
+   camera (the camera looks down ≈ 9°, so jars behind the bench show only their lids).
+10. Solver shots are an upper bound (greedy beam search); a clever player may beat them. The recorded solutions are
+    exact only for the same Godot build / CPU family (the real-scene renders of 45, 50, 60 did reproduce the lite
+    counts). No human play-test, no device build, no Compatibility-renderer check in this pass.
+11. In the alpine renders a street lamp of `Alpine.tscn` stands right beside the table on the right and overlaps the
+    edge of wide towers on screen (e.g. `levels_41-60.png`, level 42). Environment agent's scene, still in progress
+    while this pass ran — not changed, not filed as a request.
+12. Godot prints `ERROR: 2 resources still in use at exit` when the headless solver / profile scripts quit (it does
+    not affect results or the CI verdict).
+13. Legacy `data/level_01.json` (repo root of `data/`) is unused (loader prefers `data/levels/`); not in my lane.
 
 ## Real test output (last run, pasted verbatim)
 `tools/sandbox.sh gameplay import && tools/ci/run_tests.sh /tmp/ssbox/gameplay` (43 s wall clock in total, exit 0):

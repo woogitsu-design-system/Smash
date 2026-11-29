@@ -3,7 +3,10 @@ extends SceneTree
 ## (energy 1.0, no bonus shots, no boosters).
 ##   godot --headless --fixed-fps 60 -s res://tests/gameplay/slow_solvability.gd -- [first] [last] [out_dir]
 ## Env: SOLVE_BEAM (default 3), SOLVE_OFFSETS (1|3|5, default 5), SOLVE_JITTER (m), SOLVE_SEED,
-##      SOLVE_EXTRA (extra shots allowed beyond the 3-star threshold when no 3-star line is found, default 0)
+##      SOLVE_EXTRA (extra shots allowed beyond the 3-star threshold when no 3-star line is found, default 0),
+##      SOLVE_REAL=1 searches in the real scene (scenery, VFX, debris; no HUD) instead of lite mode: the extra
+##      physics bodies change Jolt's contact ordering, so chaotic collapses differ from lite - a cross-check
+##      that the 3-star threshold does not depend on one exact lite trajectory (slower; not for solutions.json).
 ## Prints one PASS/FAIL line per level and writes <out_dir>/solution_XX.json.
 
 const Solver := preload("res://tests/gameplay/support/solver.gd")
@@ -33,6 +36,8 @@ func _initialize() -> void:
 		solver.jitter = float(_env("SOLVE_JITTER", "0"))
 		solver.jitter_seed = int(_env("SOLVE_SEED", "1"))
 		solver.verbose = _env("SOLVE_VERBOSE", "0") == "1"
+		if _env("SOLVE_REAL", "0") == "1":
+			solver.extra_options = {"lite": false, "hud": false}
 		var extra := int(_env("SOLVE_EXTRA", "0"))
 		var t0 := Time.get_ticks_msec()
 		var res: Dictionary = await solver.solve(level_id, level.three_star_max_shots + extra)
