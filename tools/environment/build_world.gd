@@ -104,6 +104,17 @@ func _world_material(world: String, name: String, extra: Dictionary) -> Material
 		m = _shader_mat("ocean", params, dir + "ocean.tres")
 	elif name == "cloud":
 		m = _shader_mat("cloud", params, dir + "cloud.tres")
+	elif src.has("shader"):
+		# generic world material: extra[<material name>] = {shader = "<file in shaders/world>", use_grain, use_noise, <uniforms>}
+		var sh := String(params["shader"])
+		params.erase("shader")
+		if bool(params.get("use_grain", false)):
+			params["grain_tex"] = _texture("grain", Image.FORMAT_L8)
+		if bool(params.get("use_noise", false)):
+			params["noise_tex"] = _texture("noise", Image.FORMAT_RGB8)
+		params.erase("use_grain")
+		params.erase("use_noise")
+		m = _shader_mat(sh, params, dir + name + ".tres")
 	_mats[key] = m
 	return m
 

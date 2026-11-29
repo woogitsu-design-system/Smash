@@ -76,6 +76,7 @@ var selected_booster: String = ""
 var energy_multiplier: float = 1.0
 var gravity: float = 9.8
 var world_info: Dictionary = {}
+var _debug_targets: Array[Vector3] = []   ## queued aim points of a scripted multi-shot render (debug_fire)
 
 var _profile: Object
 var _router: Object
@@ -392,6 +393,8 @@ func _physics_process(delta: float) -> void:
 			if flow.tick_resolving(delta, _relevant_motion(), tracker.is_goal_reached()):
 				_verdict()
 	_cull_fallen()
+	if not _debug_targets.is_empty() and is_ready_to_shoot():   # dev renders only (debug_fire with several targets)
+		fire_at(_debug_targets.pop_front())
 
 
 func _process(_delta: float) -> void:
@@ -917,12 +920,18 @@ func fire_at(target: Vector3, booster: String = "") -> bool:
 
 
 ## Scripted shot for screenshots (`SHOT_CALL=debug_fire`): aims at the middle of the tower.
+## `SS_TARGET="x,y,z"` picks the aim point; `"x,y,z;x,y,z;..."` fires a sequence, each next shot as soon as
+## the previous one has resolved (the same rule the headless solver uses).
 func debug_fire() -> void:
-	var env := OS.get_environment("SS_TARGET")   # dev renders: "x,y,z"
+	var env := OS.get_environment("SS_TARGET")   # dev renders
 	if env != "":
-		var p := env.split_floats(",")
-		if p.size() == 3:
-			fire_at(Vector3(p[0], p[1], p[2]))
+		_debug_targets.clear()
+		for part in env.split(";", false):
+			var p := part.split_floats(",")
+			if p.size() == 3:
+				_debug_targets.append(Vector3(p[0], p[1], p[2]))
+		if not _debug_targets.is_empty():
+			fire_at(_debug_targets.pop_front())
 			return
 	var y := level.platform_top_y + (level.tower_top_y - level.platform_top_y) * 0.35 if level != null else 1.6
 	fire_at(Vector3(0.12, y, 0.0))
