@@ -3,6 +3,8 @@ GAME_TITLE,Snack Smash,Snack Smash
 WORLD_BOARDWALK,Sunny Boardwalk,Słoneczne Molo
 WORLD_HARBOR,Harbor Festival,Portowy Festyn
 WORLD_ALPINE,Alpine Station,Alpejska Stacja
+WORLD_CANDY_WORKS,Candy Works,Fabryka Słodyczy
+WORLD_ROOFTOP_FAIR,Rooftop Fair,Jarmark na Dachach
 HUD_LEVEL,LEVEL %02d,POZIOM %02d
 HUD_GOAL_REMOVE_COUNT,Knock %d items off the table,Strąć %d produktów ze stołu
 HUD_GOAL_REMOVE_TAGGED,Knock off %d marked jars,Strąć %d oznaczonych słoików

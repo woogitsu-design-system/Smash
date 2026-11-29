@@ -9,6 +9,10 @@ extends Control
 var world_id: String = "boardwalk"
 var horizon: float = 0.37            ## fraction of the height where the deck begins
 
+## Worlds with their own drawing in `_draw()`; every other id is drawn as the boardwalk.
+static func has_art(id: String) -> bool:
+	return id in ["boardwalk", "harbor", "alpine"]
+
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

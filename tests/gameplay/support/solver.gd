@@ -2,6 +2,10 @@ extends RefCounted
 ## Automated shot search used to prove that a level can be won (and won with 3 stars)
 ## by the BASE cannon: energy multiplier 1.0, no bonus shots, no boosters.
 ##
+## Level-granted special balls (`ball_sequence`) need no handling here: Gameplay picks the ball from the
+## shot number (`shots_used + 1`), which every snapshot carries, so a candidate shot fired from a restored
+## state and the final from-scratch replay both get the level's ball. A solution stays a list of aim points.
+##
 ## Beam search over shot sequences. Candidate shots are aimed at the products that are
 ## still on the table (centre and a few offsets). Candidates are evaluated in parallel
 ## from a snapshot of the settled state; every state kept in the beam — and the final

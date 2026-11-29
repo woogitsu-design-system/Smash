@@ -87,6 +87,53 @@ func test_last_level_has_no_next() -> void:
 	eq(r.next_level, 0, "no next level after the last one")
 	eq(p.get_highest_unlocked_level(), max_level, "unlock clamped to the last level")
 
+func test_declared_worlds_without_levels_stay_hidden() -> void:
+	# data/worlds.json declares candy_works (61-80) and rooftop_fair (81-100) ahead of their levels
+	var all: Array = JsonStore.read("res://data/worlds.json").data.worlds
+	check(all.size() >= 5, "worlds.json declares the next worlds")
+	var playable := ProgressionService.playable_worlds(all)
+	check(playable.size() >= 3 and playable.size() <= all.size(), "playable worlds are a prefix of the declared ones")
+	var last: Dictionary = playable[playable.size() - 1]
+	var any := false
+	for id in range(ProgressionService.first_level(last), ProgressionService.last_level(last) + 1):
+		any = any or LevelLoader.level_exists(id)
+	check(any, "the last playable world (%s) has an authored level" % last.id)
+	for i in range(playable.size(), all.size()):
+		var w: Dictionary = all[i]
+		for id in range(ProgressionService.first_level(w), ProgressionService.last_level(w) + 1):
+			check(not LevelLoader.level_exists(id), "hidden world %s has no level %d" % [w.id, id])
+	ProgressionService.include_unbuilt_worlds = true
+	var s := ProgressionService.new(ProgressionService.load_worlds())
+	ProgressionService.include_unbuilt_worlds = false
+	eq(s.max_level, 100, "all declared worlds: 100 levels")
+	eq(s.world_of_level(61), "candy_works", "L61 is Candy Works")
+	eq(s.world_of_level(80), "candy_works", "L80 is Candy Works")
+	eq(s.world_of_level(81), "rooftop_fair", "L81 is Rooftop Fair")
+	eq(s.world_of_level(100), "rooftop_fair", "L100 is Rooftop Fair")
+	eq(s.world_of_level(101), "", "L101 is not declared")
+
+func test_save_that_finished_the_old_last_level_gets_the_new_world() -> void:
+	# a real save can only store highest_unlocked_level = 60 while 60 is the last level (it is clamped on write)
+	var three := ProgressionService.new(ProgressionService.default_worlds())
+	var data := {"highest_unlocked_level": 1, "levels": {}}
+	for id in range(1, 61):
+		three.apply_win(data, id, 3, 2)
+	eq(int(data.highest_unlocked_level), 60, "stored unlock is clamped to the last level of the 60-level game")
+	eq(three.highest_unlocked(data), 60, "nothing beyond the last level while the game has 60")
+	eq(three.current_level(data), 60, "Play stays on the last level when everything is done")
+	# the game grows: the same save, now with the declared worlds 4 and 5
+	ProgressionService.include_unbuilt_worlds = true
+	var five := ProgressionService.new(ProgressionService.load_worlds())
+	ProgressionService.include_unbuilt_worlds = false
+	eq(five.highest_unlocked(data), 61, "level 61 is open for a save that finished level 60")
+	eq(five.is_unlocked(data, 61), true, "L61 unlocked")
+	eq(five.is_unlocked(data, 62), false, "L62 still locked")
+	eq(five.is_world_unlocked(data, "candy_works"), true, "Candy Works unlocked")
+	eq(five.is_world_unlocked(data, "rooftop_fair"), false, "Rooftop Fair locked")
+	eq(five.current_level(data), 61, "Play targets level 61")
+	var r: Dictionary = five.apply_win(data, 61, 2, 5)
+	eq(int(r.unlocked_level), 62, "winning 61 unlocks 62")
+
 func test_world_of_level() -> void:
 	var p := new_profile()
 	eq(p.get_world_of_level(1), "boardwalk", "L1")

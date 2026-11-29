@@ -80,6 +80,62 @@
         "veil_bottom": "#EAF4FA",
         "path_style": "rails"
       }
+    },
+    {
+      "id": "candy_works",
+      "name_key": "WORLD_CANDY_WORKS",
+      "name": "Candy Works",
+      "levels": [
+        61,
+        80
+      ],
+      "environment_scene": "res://scenes/world/candy_works/CandyWorks.tscn",
+      "fallback_world": "boardwalk",
+      "music": "candy_works",
+      "platform_skin": "candy_works",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "alpine"
+      },
+      "mechanic": "Light packaging, conveyors, special balls granted by the level",
+      "palette": {
+        "primary": "#E8588A",
+        "accent": "#14A4AF",
+        "path": "#FFF1DC",
+        "path_dark": "#C2577A",
+        "veil_top": "#F7A8C0",
+        "veil_bottom": "#FFF1DC",
+        "path_style": "planks"
+      }
+    },
+    {
+      "id": "rooftop_fair",
+      "name_key": "WORLD_ROOFTOP_FAIR",
+      "name": "Rooftop Fair",
+      "levels": [
+        81,
+        100
+      ],
+      "environment_scene": "res://scenes/world/rooftop_fair/RooftopFair.tscn",
+      "fallback_world": "harbor",
+      "music": "rooftop_fair",
+      "platform_skin": "rooftop_fair",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "candy_works"
+      },
+      "mechanic": "Colourful terraces, moving bases",
+      "palette": {
+        "primary": "#F39832",
+        "accent": "#28A8DF",
+        "path": "#F5E8D3",
+        "path_dark": "#9A5A2E",
+        "veil_top": "#F7C34F",
+        "veil_bottom": "#F5E8D3",
+        "path_style": "rope"
+      }
     }
   ]
 }

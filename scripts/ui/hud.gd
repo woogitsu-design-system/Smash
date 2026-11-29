@@ -5,7 +5,7 @@ extends Control
 ##
 ## Top pills (level, goal, pause), ammo pill, combo / message pops, pause (with settings) / victory /
 ## defeat cards, and one compact booster button that opens a 3-slot picker (hidden when the player
-## owns no boosters).
+## owns no boosters). The ammo pill's ball icon shows a special ball granted by the level (`set_next_ball`).
 
 signal pause_pressed
 signal retry_pressed
@@ -19,6 +19,7 @@ const PRODUCTS_PATH := "res://data/products.json"
 const HINT_GLASS := Color("8fdcf0")
 const HINT_METAL := Color("cfd9e2")
 const BOOSTER_ORDER: Array[String] = ["", "heavy", "burst", "bounce"]
+const ICON_BALLS: Array[String] = ["heavy", "burst", "bounce"]     ## special balls that have a `booster_<id>` icon
 
 var _level_id: int = 1
 var _goal_type: String = "remove_count"
@@ -38,6 +39,8 @@ var _combo_pop: Label                     ## the one live "Combo ×n" label (rep
 var _pause_button: ChunkyButton
 var _ammo_pill: PanelContainer
 var _ammo_label: Label
+var _ammo_icon: TextureRect
+var _next_ball: String = "normal"
 var _aim_hint: PanelContainer
 var _booster_button: ChunkyButton
 var _booster_tray: PanelContainer
@@ -102,7 +105,9 @@ func _build() -> void:
 	_ammo_pill = UIKit.panel("cream", 44, 8, 26, 10)
 	_ammo_pill.name = "AmmoPill"
 	var ammo_row := UIKit.hbox(16)
-	ammo_row.add_child(UIKit.icon_rect("ball", 72))
+	_ammo_icon = UIKit.icon_rect("ball", 72)
+	_ammo_icon.name = "AmmoIcon"
+	ammo_row.add_child(_ammo_icon)
 	_ammo_label = UIKit.ink_label("0", 62, UIKit.INK, 800)
 	_ammo_label.custom_minimum_size = Vector2(70, 0)
 	_ammo_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -285,6 +290,21 @@ func show_message(key: String) -> void:
 		text = tr(key)
 	var view := get_viewport_rect().size
 	_spawn_pop(text, 96, UIKit.GOLD if key != "LAST_SHOT" else UIKit.WHITE, Vector2(view.x * 0.5, view.y * 0.3), 1.1)
+
+## Ball the level loads for the next shot (level-granted special balls, `ball_sequence` in the level file).
+## `variant`: "normal" | "heavy" | "burst" | "bounce"; `granted` = handed out free by the level.
+## The ammo pill swaps its ball icon (the booster icons double as ball icons) and pops once.
+func set_next_ball(variant: String, granted: bool) -> void:
+	var v := variant if granted and ICON_BALLS.has(variant) else "normal"
+	if v == _next_ball:
+		return
+	_next_ball = v
+	_ammo_icon.texture = UIKit.icon("ball" if v == "normal" else "booster_" + v)
+	if v != "normal":
+		UIKit.punch(_ammo_icon, 1.3)
+
+func get_next_ball() -> String:
+	return _next_ball
 
 func set_boosters(counts: Dictionary, selected: String) -> void:
 	_booster_counts = counts.duplicate()

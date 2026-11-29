@@ -16,6 +16,7 @@ extends Node3D
 ##   bonus_shots:int         override Profile.get_bonus_shots()
 ##   profile:Object          stand-in for the Profile autoload (tests)
 ##   hud:bool                false = no HUD at all
+## Levels may grant special balls for fixed shots (`ball_sequence`, see LevelLoader._read_ball_sequence).
 
 signal level_started(level_id: int)
 signal shot_fired(shots_left: int)
@@ -36,7 +37,6 @@ const MOTION_LINEAR := 0.12       ## m/s   — above this a body is "still movin
 const MOTION_ANGULAR := 0.35      ## rad/s
 const SLOWMO_SCALE := 0.35
 const SLOWMO_SECONDS := 0.8
-const MAX_LEVEL_ID := 60
 
 var options: Dictionary = {}
 
@@ -76,7 +76,8 @@ var stars: int = 0
 var selected_booster: String = ""
 var energy_multiplier: float = 1.0
 var gravity: float = 9.8
-var world_info: Dictionary = {}
+var world_info: Dictionary = {}           ## the level's own entry of data/worlds.json ({"id": ...} when it has none)
+var world_fallback: Dictionary = {}       ## entry of `fallback_world`, set only while the world's own scene is missing
 var _debug_targets: Array[Vector3] = []   ## queued aim points of a scripted multi-shot render (debug_fire)
 
 var _profile: Object
@@ -123,6 +124,7 @@ func _ready() -> void:
 		# level-design tooling only (tools/gameplay/removal_profile.gd): "how many can N shots remove?"
 		level.goal_required = clampi(int(options["goal_required"]), 1, level.counting_item_count())
 	world_info = _load_world_info(level.world)
+	_resolve_world_fallback()
 
 	_build_modules()
 	_build_world()
@@ -150,6 +152,38 @@ func _load_world_info(world_id: String) -> Dictionary:
 				if w is Dictionary and str((w as Dictionary).get("id", "")) == world_id:
 					return w
 	return {"id": world_id}
+
+
+func _conventional_scene(world_id: String) -> String:
+	return "res://scenes/world/%s/%s.tscn" % [world_id, world_id.capitalize().replace(" ", "")]
+
+
+## A world may be declared (data/worlds.json, level files) before its scene is built. Until
+## `environment_scene` (or scenes/world/<id>/<Id>.tscn) exists, the level borrows the whole look -
+## scenery, platform skin, music, camera framing - of the entry's `fallback_world`. Without that key the
+## old behaviour applies: Boardwalk.tscn and the boardwalk defaults of the platform / audio / camera code.
+func _resolve_world_fallback() -> void:
+	world_fallback = {}
+	var own := str(world_info.get("environment_scene", ""))
+	if (own != "" and ResourceLoader.exists(own)) or ResourceLoader.exists(_conventional_scene(level.world)):
+		return
+	var fb := str(world_info.get("fallback_world", ""))
+	if fb != "" and fb != level.world:
+		var info := _load_world_info(fb)
+		if info.size() > 1:
+			world_fallback = info
+
+
+## Value of a world property that decides the look (falls back as a whole, see above).
+func _world_look(key: String, default_value: Variant) -> Variant:
+	if not world_fallback.is_empty():
+		return world_fallback.get(key, default_value)
+	return world_info.get(key, default_value)
+
+
+## World id used for everything visual (== level.world unless the fallback is active).
+func look_world_id() -> String:
+	return str(_world_look("id", level.world))
 
 
 # ------------------------------------------------------------------ assembly ----
@@ -218,7 +252,9 @@ func _build_world() -> void:
 		var candidates: Array[String] = []
 		if world_info.get("environment_scene", null) != null:
 			candidates.append(str(world_info["environment_scene"]))
-		candidates.append("res://scenes/world/%s/%s.tscn" % [level.world, level.world.capitalize().replace(" ", "")])
+		candidates.append(_conventional_scene(level.world))
+		if world_fallback.get("environment_scene", null) != null:
+			candidates.append(str(world_fallback["environment_scene"]))
 		candidates.append(DEFAULT_ENVIRONMENT)
 		for path in candidates:
 			environment = _instance_scene(path) as Node3D
@@ -250,7 +286,7 @@ func _build_world() -> void:
 	platform.name = "Platform"
 	add_child(platform)
 	platform.global_position = Arena.PLATFORM_CENTER
-	var skin_world := str(world_info.get("platform_skin", level.world))
+	var skin_world := str(_world_look("platform_skin", look_world_id()))
 	if platform.has_method("set_skin"):
 		platform.call("set_skin", skin_world)
 
@@ -270,8 +306,8 @@ func _build_world() -> void:
 		var skin := "default"
 		if _profile != null and _profile.has_method("get_equipped_skin"):
 			skin = str(_profile.call("get_equipped_skin"))
-		if skin == "default" and world_info.get("cannon_default_skin", null) != null:
-			skin = str(world_info["cannon_default_skin"])
+		if skin == "default" and _world_look("cannon_default_skin", null) != null:
+			skin = str(_world_look("cannon_default_skin", "default"))
 		cannon.call("set_skin", skin)
 
 	# VFX pool
@@ -355,14 +391,15 @@ func _configure() -> void:
 	shots_left = total_shots
 	shots_used = 0
 	aim.speed = factory.launch_speed(energy_multiplier)
-	camera_rig.configure(level.world, level.tower_top_y)
+	camera_rig.configure(look_world_id(), level.tower_top_y)
 	_hud_call("setup", [level.id, level.goal_type, level.goal_required, shots_left])
 	_hud_call("set_goal_hint", [level.goal_tags, level.goal_product_ids])
 	_hud_call("set_goal_progress", [0, level.goal_required])
 	_hud_call("set_shots", [shots_left])
+	_refresh_next_ball()
 	_refresh_boosters()
 	if _audio != null and _audio.has_method("play_music"):
-		_audio.call("play_music", str(world_info.get("music", level.world)))
+		_audio.call("play_music", str(_world_look("music", look_world_id())))
 	_check_cannon_geometry()
 
 
@@ -553,9 +590,16 @@ func _on_fire_requested(sol: Dictionary) -> void:
 	if shots_left <= 0 or frame == _last_fire_frame or not bool(sol.get("valid", false)):
 		flow.transition(GameFlow.State.READY)
 		return
+	# Ball for this shot: a ball granted by the level (`ball_sequence`, free, by absolute shot number) wins;
+	# otherwise the booster the player selected and owns; otherwise the ordinary ball.
 	var variant := "normal"
-	if selected_booster != "" and factory.has_variant(selected_booster) and _booster_count(selected_booster) > 0:
+	var from_booster := false
+	var granted := granted_ball_for_next_shot()
+	if granted != "":
+		variant = granted
+	elif selected_booster != "" and factory.has_variant(selected_booster) and _booster_count(selected_booster) > 0:
 		variant = selected_booster
+		from_booster = true
 	_clear_projectile()
 	var p := factory.spawn(sol["origin"], sol["velocity"], variant)
 	if p == null:
@@ -565,7 +609,9 @@ func _on_fire_requested(sol: Dictionary) -> void:
 	_last_fire_frame = frame
 	shots_left -= 1
 	shots_used += 1
-	if variant != "normal":
+	if from_booster:
+		# only a player's own booster is spent; a granted ball never touches the inventory and leaves the
+		# player's selection alone (it is used by the next shot that has no granted ball)
 		if _profile != null and _profile.has_method("consume_booster"):
 			_profile.call("consume_booster", variant)
 		selected_booster = ""
@@ -574,6 +620,7 @@ func _on_fire_requested(sol: Dictionary) -> void:
 	combo.reset()
 	flow.transition(GameFlow.State.SHOT_IN_FLIGHT)
 	_hud_call("set_shots", [shots_left])
+	_refresh_next_ball()
 	shot_fired.emit(shots_left)
 	if cannon != null:
 		cannon.call("aim_at_direction", sol["direction"], true)
@@ -668,7 +715,8 @@ func _commit_reward() -> Dictionary:
 		return result
 	_committed = true
 	var r: Dictionary = {}
-	if _profile != null and _profile.has_method("commit_level_result"):
+	# lab / fixture levels (ids >= 9000) are never part of the player's progress
+	if _profile != null and _profile.has_method("commit_level_result") and not LevelLoader.is_lab_id(level.id):
 		var v: Variant = _profile.call("commit_level_result", attempt_id, level.id, stars, shots_used)
 		if v is Dictionary:
 			r = v
@@ -786,6 +834,22 @@ func _on_impact(body: ProductBody, impulse: float, position: Vector3, normal: Ve
 
 # ------------------------------------------------------------------ boosters ----
 
+## Special ball the level grants for the next shot ("" = none). Shot numbers are absolute, so the
+## answer only depends on `shots_used` (which snapshots carry - the solver gets it for free).
+func granted_ball_for_next_shot() -> String:
+	if level == null or shots_left <= 0:
+		return ""
+	var v := level.granted_ball(shots_used + 1)
+	return v if v != "" and factory != null and factory.has_variant(v) else ""
+
+
+## HUD (optional method): `set_next_ball(variant: String, granted: bool)` - the ammo pill shows the ball the
+## level loads for the next shot. Not called with the player's own booster choice (the booster button shows it).
+func _refresh_next_ball() -> void:
+	var v := granted_ball_for_next_shot()
+	_hud_call("set_next_ball", [v if v != "" else "normal", v != ""])
+
+
 func _booster_count(id: String) -> int:
 	if _profile != null and _profile.has_method("get_booster_count"):
 		return int(_profile.call("get_booster_count", id))
@@ -870,7 +934,7 @@ func _on_hud_next() -> void:
 	var next_id := level.id + 1
 	if _router == null:
 		return
-	if next_id <= MAX_LEVEL_ID and LevelLoader.level_exists(next_id) and _router.has_method("play_level"):
+	if not LevelLoader.is_lab_id(next_id) and LevelLoader.level_exists(next_id) and _router.has_method("play_level"):
 		_router.call("play_level", next_id)
 	elif _router.has_method("go_to_map"):
 		_router.call("go_to_map")
@@ -1040,3 +1104,4 @@ func apply_snapshot(snap: Dictionary) -> void:
 	tracker.completed = tracker.is_goal_reached()
 	shots_left = int(snap["shots_left"])
 	shots_used = int(snap["shots_used"])
+	_refresh_next_ball()

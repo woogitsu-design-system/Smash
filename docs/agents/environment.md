@@ -1,8 +1,8 @@
 # Environment agent — status
 
-**Status: Boardwalk (concept 01), Harbor (concept 02) and Alpine (concept 03) are built, rendered, contract-tested and show up
-in the real game.** Last update: "Motion + lamp" (alpine lamp moved, train / boats / lanterns / string lights / gulls animated; see the
-section at the bottom, which supersedes the older "does not move / does not sway / glide only" remarks above). Nothing is in progress.
+**Status: Boardwalk (concept 01), Harbor (concept 02), Alpine (concept 03) and Candy Works (levels 61-80, no concept image, waits
+for the owner's approval) are built, rendered and contract-tested.** Last update: "Candy Works" (section near the bottom). The
+"Motion + lamp" section supersedes the older "does not move / does not sway / glide only" remarks. Nothing is in progress.
 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
@@ -392,3 +392,82 @@ python3 tools/environment/contact_sheet.py out.png "label" 0.5 --crop 0,310,130,
   is the widest thing on screen in every one of them; 42 / 47 / 55 (phone) and 42 (3:4 tablet) were rendered, the lamp is clear.
 - Long sequences `motion_harbor_drift.png`, `motion_boardwalk_drift.png` (8 frames 10 s apart): no boat runs into the headland,
   the island, the fishing boat or another boat over a full drift cycle.
+
+## Candy Works world (levels 61-80) — what exists
+Owner decision 2026-11-29: levels 61-80 are a new world. There is no concept image; it is designed in the style of the three
+paintings and waits for the owner's approval of real screenshots.
+
+- `scenes/world/candy_works/CandyWorks.tscn` — generated. Root `Node3D` `CandyWorks`, same contract as the other worlds:
+  `WorldEnvironment` (the shared sky shader, seen through the windows; filmic, light warm depth fog, saturation 1.22), `Sun` (the only
+  light, from behind the camera and a little from the left), `Deck` (`StaticBody3D`, box 60 x 2 x 60, top y = 0, layer 1 — the only
+  physics body; indoors, so **no `water_y` / `deck_rect` metadata**) and `Scenery/*`. No camera, platform, cannon or script.
+- `scenes/world/candy_works/CandyWorksPreview.tscn` — contract camera + dummy table (cream / pink), tower, cannon.
+- `tools/environment/gen_candy_works.py` — **the layout** (prints `lane check: OK`; `SCREEN=1` prints where the key props land on a
+  phone / tablet). `tools/environment/props_candy.py` — the props: `tile_floor`, `window_wall` (real arched openings), `wainscot`,
+  `lollipop_disc` / `lollipop_stick`, `gear`, `candy_pipe`, sweets (`sw_donut`, `sw_cupcake`, `sw_candy`, `sw_macaron`, `sw_choc`,
+  `sw_swirl`, `sweet(i)`), `conveyor`, `cleat`, `gauge` (ticks only), `gumball_dome`, `candy_machine`, `icing_drips`, `glaze_tunnel`,
+  `candy_lift` / `lift_tray`, `pendant_lamp`, `gift_box`, `big_jar`, `cart`, and the motion tags `spin()` / `convey()`.
+- `shaders/world/env_spin.gdshader` (turns about world Z: UV = pivot x/y, UV2.x = rad/s) and `env_convey.gdshader` (straight run that
+  wraps: UV.x = phase, material `travel` + `rate`). `build_world.gd` was not changed (generic `extra[<name>] = dict(shader=...)`).
+- `tests/environment/test_candy_works.gd` — the contract checks of the other worlds + no water metadata, flat floor, the stricter
+  play volume, and the motion checks. `tools/ci/run_tests.sh` finds it by itself (`find tests -name 'test_*.gd'`).
+- `tools/environment/game_in_world.gd` — dev render: the real `Gameplay.tscn` of any existing level with its environment swapped for
+  another world scene (no level data touched). Used for the in-game shots because no level 61+ exists yet.
+
+Content: glazed caramel / cream checker floor (`deck_gloss`), aqua walls with cream pilasters, a pink / cream striped dado and five
+tall arched windows (real holes: blue sky + drifting clouds). Along the back (z = -8.9): **left** the mint sweet-making machine (dial
+without numerals, buttons, porthole, a meshing pair of turning gears, gumball globe on top, pink / white pipe up into the wall),
+a belt that carries nine sweets through the cream **glazing tunnel** with pink icing (it sits exactly behind the tower and hides the
+motion there), **right** the blue bucket lift: trays with sweets ride up behind a striped awning, a gear turns on its top housing.
+Giant swirl lollipops (heads turn slowly), gift boxes, jars of sweets, a cart; five pendant lamps that sway, pastel bunting.
+Foreground beside the cannon lane (below y = 1.3): gift boxes, jars, a small lollipop.
+
+### Candy Works measurements (540x960, Mobile renderer, lavapipe, world scene alone)
+- **18 draw calls, 18 objects** (`measure.gd`, measured before the last tile / intake tweak, same buckets); **63.9 k triangles**
+  (props 33.6 k, clouds 7.6 k, far 4.1 k, convey 3.7 k, convey_up 3.6 k, spin 3.4 k, deck 2.3 k, swing 2.3 k, props_ns 1.6 k,
+  glass 1.6 k, cloth 0.2 k). Test: 13 visible mesh instances (12 meshes + the glow MultiMesh), 11 materials, no new textures, 0 scripts.
+- Budgets: <= 150 draw calls, <= 200 k triangles.
+
+### Candy Works rules that matter
+- Phone strips are ~105 px wide, so each side is a VERTICAL stack: left = window, lamp, globe + pipe, machine front with gears,
+  lollipop; right = window, lamp, lift, gift boxes. The belt itself is mostly a tablet thing (phones see one sweet enter the lift).
+- Walls, ceiling, bunting and the lift trays are in no-shadow buckets (one sun, indoors). The ceiling stops at z = -2.6: the lane test
+  has no upper bound, a ceiling over the table would count as "geometry in the lane".
+- Play volume: besides CONTRACTS section 8, nothing above the floor in |x| < 2.3, z in [-2.5, 2.2]; in front of that only the low
+  foreground props beside the cannon lane. All motion is at z < -4 and the belt runs sideways, the lift straight up.
+- `env_convey` wraps where the item is hidden: the belt run starts inside the machine and ends inside the lift's intake, the lift
+  run starts inside the intake and ends inside the top housing. Keep both ends inside a hood when moving things.
+- `env_spin` / `env_convey` / `env_swing` work in world space: their mesh instances must stay at the origin (tested).
+- Meshing gears: `gear_pair()` in the layout sets phases and speeds (speed ~ 1 / teeth, opposite sign).
+
+### Candy Works screenshots (`docs/screenshots/environment/`)
+- `candy_works_game_01_phone_540x960.png`, `candy_works_game_14_phone_540x960.png` (tall tower), `candy_works_game_01_tall_540x1200.png`
+  (9:20), `candy_works_game_01_tablet_768x1024.png` — the real game with an existing level's tower (`game_in_world.gd`).
+- `candy_works_motion.png` — 6 in-game frames 0.5 s apart + crops + difference row. `candy_works_motion_compat.png` — Compatibility
+  renderer (opengl3), no shader errors, same motion. `candy_works_closeup_line.png`, `candy_works_closeup_machine.png`.
+```
+tools/environment/build.sh candy_works            # AO=0 for quick layout iterations
+SS_LEVEL=1 tools/sandbox.sh environment render --fixed-fps 60 --resolution 540x960 -s res://tools/environment/game_in_world.gd -- \
+    res://scenes/world/candy_works/CandyWorks.tscn /abs/prefix 40 [count step_frames]
+```
+
+### Candy Works known gaps
+- Not approved by the owner yet. Compared with the paintings it is flatter and more pastel: no painted light, simple wall, and the
+  floor is still lighter than the concepts' decks (the sunlit cream tiles are close to white).
+- The shots use boardwalk / other levels' towers, the default table skin and no camera tweak (`WORLD_TWEAKS` has no `candy_works`
+  entry; `Platform.set_skin("candy_works")` is the cannon agent's). The game's own Compatibility tuning was not rendered, only the
+  bare world. 1080x1920 and the camera envelope were not rendered.
+- Sweets wrap by teleporting inside the hoods; after an hour `TIME` rolls over and the gears / belt jump once.
+- Products that fly behind the table land on the flat collider and visually pass through the machines (no colliders, as in alpine).
+- No steam, no workers, the belt surface itself does not scroll (cleats ride on it instead).
+
+### Candy Works log (fourth environment agent, 2026-11-29)
+1. Thin slice: props, layout, two shaders, test, first build (no builder changes).
+2. Colour pass after the first renders (too pale / foggy): saturated palette, fog 0.1, warm caramel tiles, deeper aqua wall, pilasters.
+3. `SCREEN=1` layout pass: machine and lift moved into the phone strips, lollipop lowered so it does not cover the gears, lift
+   shortened so the lamp sits above it, cart moved to the tablet zone.
+4. `game_in_world.gd`; in-game shots (phone, 9:20, tablet, tall tower); motion sheet; bunting and lift trays stop casting shadows;
+   sweets enlarged; Compatibility render; draw calls measured; full CI run.
+5. Review pass: lift intake raised to 1.62 m and the tray run shortened so the tallest sweet wraps out of sight (the generator now
+   asserts this), darker tiles (the floor sampled near white in game); all in-game shots and the motion sheet re-rendered. The
+   Compatibility sheet predates this tweak (shaders unchanged).

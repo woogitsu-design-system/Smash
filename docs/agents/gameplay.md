@@ -1,6 +1,7 @@
 # Gameplay agent — status
 
-**Read the "Breakable-crate + lower-pivot pass" section first: thresholds and solver numbers in this summary are from before it.**
+**Read the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
+"Breakable-crate + lower-pivot pass": thresholds and solver numbers in this summary are from before it.**
 
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
 Platform / Cannon / HUD / products. **All 60 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
@@ -12,7 +13,159 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Breakable-crate + lower-pivot pass (2026-11-29, DONE — newest section, supersedes older numbers below)
+## M0 foundations + level-granted balls (2026-11-29 evening, DONE — newest section)
+Task: milestone M0 of `docs/research/levels_1000.md` (no new levels, no physics change) plus the owner-approved
+mechanic "level-granted special balls". Baseline before any edit (sandbox `gp`): CI suite all PASS, replay 60 / 0.
+
+Work log (each finished step is appended here):
+1. **One resolver for "which levels exist"** — `LevelLoader` (`level_ids()`, `level_exists()`, `level_path()`,
+   `ids_from_args()`, `world_of()`, `is_lab_id()`, `LAB_ID_MIN = 9000`) reads the new `data/levels/index.json`
+   (written by `layout_tool.py build`; id, file, world). File-name rule `level_%02d.json` (two digits minimum, so
+   1–60 keep their names, 100 → `level_100.json`). Ids not in the index fall back to a file probe (lab levels).
+   `Gameplay.MAX_LEVEL_ID` removed. Default ranges of `test_stability.gd`, `slow_solvability.gd`,
+   `removal_profile.gd` come from the index; `test_stability.gd` also checks index ⇔ files ⇔ worlds.
+   UI lane (authorized): `map_page.gd`, `router.gd`, `bootstrap.gd`, `tests/ui/test_menus.gd` call
+   `LevelLoader.level_exists()` instead of probing `level_%02d.json` themselves.
+2. **Granted balls, game side** — `ball_sequence` in the level file (schema below), `LevelDefinition.granted_ball()`,
+   fire pipeline, optional HUD call `set_next_ball(variant, granted)`; `hud.gd` + `fallback_hud.gd` show it.
+   Recipes: `level(..., balls={3: "heavy"})`. Existing 60 level files and `level_plan.json` are byte-identical after a rebuild.
+3. **Lab ids ≥ 9000** — `layout_tool.py`: campaign recipes must use ids < 9000, `--recipes/--out` builds must use
+   ids ≥ 9000 (the old convention was ≥ 100); lab levels are never indexed and `Gameplay` never commits a reward for
+   them. Repo fixtures: `tests/gameplay/levels/level_9001.json` / `level_9002.json` (recipes in
+   `fixture_recipes.py` next to them); `LevelLoader` finds ids ≥ 9000 in `data/levels/` first (scratch files in a
+   sandbox), then in `tests/gameplay/levels/`.
+4. **World mapping** — `data/worlds.json` (ui lane) now declares `candy_works` 61–80 and `rooftop_fair` 81–100 with
+   a new key `fallback_world` (boardwalk / harbor). `Gameplay._resolve_world_fallback()`: while the world's own scene
+   (`environment_scene` or `scenes/world/<id>/<Id>.tscn`) is missing, the level borrows the fallback world's whole look
+   (scenery, platform skin, music, camera tweak, default cannon skin); as soon as `CandyWorks.tscn` exists it is used
+   with no further change. `ProgressionService.playable_worlds()` (ui lane) hides declared worlds after the last one
+   that has an authored level, so the map, `max_level` (60) and the unlock chain are unchanged until `level_61.json`
+   is built — then page 4 appears by itself.
+5. `test_flow.gd` grew from 72 to 120 checks: world fallback (fixtures 9001 / 9002 in the real scene), `ball_sequence`
+   schema, granted balls end to end, solver on the fixture (3★ in 3 shots, 66 sims). Run time ≈ 80 s without
+   `--fixed-fps` (was ≈ 13 s). `CandyWorks.tscn` landed from the environment agent while this ran: fixture 9001 now
+   loads it (own look), fixture 9002 (`rooftop_fair`) still exercises the fallback path (Harbor look).
+6. **Content hashes** — `tests/gameplay/support/level_hash.gd` (the only implementation; Python copies, never
+   computes). Every entry of `tests/gameplay/solutions.json` now has `hash` (and `sims`, back-filled from the old
+   log); the file has a `physics` header with the six shared parts. Stamped by a forced full replay:
+   **60 replayed, 0 failures** (with all gameplay changes of this pass). `git diff` of `solutions.json` is
+   insertions only (shot floats untouched). New CI test `test_level_hashes.gd`; `slow_solutions_replay.gd`,
+   `slow_solvability.gd`, `check_levels.sh` and `merge_solutions.py` are hash-aware / incremental (see below).
+   Checked in a scratch sandbox: renaming a level's `title` + re-indenting the file → nothing stale; moving one
+   product of level 12 by 1 mm → exactly level 12 stale (and its recorded solution really fails: 15/18 in 4 shots);
+   `jam_blue` mass + 0.01, a tint change of `cola_glass` and a brand-new product → exactly the 16 levels that use `jam_blue`.
+7. UI lane, map with more than three worlds: `map_page.gd` backdrop falls back to the `fallback_world` drawing,
+   `menu_preview.gd` got `UI_WORLDS=all` + save preset `sixty`, `test_menus.gd` case F (five pages, level 61 current,
+   Rooftop Fair locked; 110 checks). The page / dot code in `main_menu.gd` was already data-driven and is unchanged.
+8. Renders (Mobile renderer, sandbox): `docs/screenshots/gameplay/granted_ball_fixture9001_candy_works.png` (fixture 9001
+   in the real `CandyWorks.tscn` after shot 1 — the ammo pill shows the heavy ball granted for shot 2) and
+   `map_page4_candy_works_preview.png` (`UI_WORLDS=all UI_SAVE=sixty UI_LEVELS=70 UI_NO3D=1`: page 4 of 5, five dots,
+   level 61 current; drawn backdrop borrowed from the boardwalk because Candy Works has no drawn one).
+9. **Final verification** (sandbox `gp`, after the last edit): forced full replay `slow_solutions_replay.gd` →
+   **60 replayed, 0 skipped, 0 stale, 0 failures**; `tools/ci/run_tests.sh /tmp/ssbox/gp` → 13 of 14 suites PASS
+   (unit, cannon, alpine, boardwalk, harbor, flow, level_hashes, stability, water, integration, products, hud, menus);
+   the 14th, `tests/environment/test_candy_works.gd`, is the environment agent's new test for the scene it is still
+   building (`FAIL has Scenery/Foliage` at the time of the run) — not touched. `layout_tool.py build` leaves
+   `data/levels/level_*.json` and `data/level_plan.json` byte-identical; `solutions.json` diff = 132 insertions, 0 deletions.
+   `check_levels.sh` modes exercised: `status`, `replay` (forced and incremental), `solve` (incremental: "0 of 60
+   need a new proof"), `solve 0 9001` (fixture: 3★ in 3 shots). `profile` / `both` were not re-run after the rewrite.
+
+**Status: DONE.** Not changed: physics, `data/projectile.json`, the 60 level files, `CONTRACTS.md`, `tools/ci/run_tests.sh`,
+`export_presets.cfg`, anything under `scenes/world`, `tools/environment`, `assets/environment`.
+
+UI-lane files touched (authorized by the lead for this task): `scripts/ui/map_page.gd`, `scripts/ui/map_backdrop.gd`,
+`scripts/ui/hud.gd`, `scripts/ui/bootstrap.gd`, `scripts/ui/menu_preview.gd`, `scripts/autoload/router.gd`,
+`scripts/meta/progression_service.gd`, `data/worlds.json`, `i18n/strings.csv`, `tests/ui/test_hud.gd`,
+`tests/ui/test_menus.gd`, `tests/unit/test_data.gd`, `tests/unit/test_progression.gd`.
+
+Gaps / follow-ups of this pass:
+- M0 items **not** done here (outside the task): determinism experiment on a GitHub runner, lite / real parity
+  experiment, generator v0, novelty thresholds, level packs. The physics-freeze note in `DECISIONS.md` waits for the phone test.
+- `test_level_hashes.gd` is strict on purpose. It has only run in this container; the hash contains nothing
+  machine-specific by design (rounded numbers, engine version string, file text), but the first CI run is the proof.
+- No campaign level uses `ball_sequence` yet (only fixture 9001), so the mechanic has not been play-tested and the
+  ammo-pill icon is the only cue (no text, no animation on the cannon). The booster picker stays usable on a granted
+  shot although the selection then waits for the next shot — may want a hint in the UI lane.
+- `candy_works` / `rooftop_fair` have no platform skin, music or drawn map backdrop of their own: the platform and
+  audio code fall back to boardwalk, the map backdrop to the `fallback_world` drawing (cannon / ui lanes).
+- `data/level_01.json` (legacy, repo root of `data/`) is still unused; the loader's legacy path is kept.
+- `tools/products/measure_crate_impulse.gd` (products lane) still has its own level range.
+- `test_flow.gd` now takes ≈ 80 s on CI (real-time physics; the new cases wait for five missed shots and run a small solver).
+
+### Schema decisions of this pass (CONTRACTS-style; the lead may copy them into CONTRACTS.md)
+```jsonc
+// data/levels/level_XX.json — new optional key
+"ball_sequence": {"3": "heavy", "5": "burst"}   // canonical: object, key = shot number (1 = first shot of the attempt)
+"ball_sequence": ["normal", "normal", "heavy"]  // also accepted: list, entry i = shot i + 1; "normal" / "" / null = ordinary ball
+```
+- Variants: `heavy` | `burst` | `bounce` (`ProjectileFactory.VARIANTS`, physics in `data/projectile.json`; unchanged).
+- Shot numbers are **absolute** and must be ≤ `base_shots`: workshop bonus shots come after the base shots and never
+  shift the sequence. Unknown variant, shot < 1 or > `base_shots`, a non-numeric key or a wrong type is a **load error**.
+- On a granted shot the level's ball is fired **free**: `Profile.consume_booster` is not called, the inventory is not
+  read (works with no profile at all, as in lite sims). If the player has a booster selected, it is neither used nor
+  spent on that shot and stays selected for the next shot without a granted ball.
+- Game API: `LevelDefinition.ball_sequence` (`{int shot: String}`), `LevelDefinition.granted_ball(shot) -> String`,
+  `Gameplay.granted_ball_for_next_shot() -> String` (from `shots_used + 1`; snapshots already carry `shots_used`, so
+  the solver, the replay and the removal profile need no special case and solutions stay plain aim points).
+- HUD (optional, called `has_method`-guarded after `setup`, after every shot and after `apply_snapshot`):
+  `func set_next_ball(variant: String, granted: bool) -> void` — `GameHUD` swaps the ammo pill's ball icon to
+  `booster_<variant>.svg` (node `AmmoIcon`), `get_next_ball()` for tests; `FallbackHUD` prints H / B / J.
+- Recipes: `level(..., balls={3: "heavy"})` or a list; `layout_tool.py` validates it and writes the object form into the
+  level file and into `level_plan.json` (key present only when the level grants something, so 1–60 are unchanged).
+
+```jsonc
+// data/levels/index.json — written by `layout_tool.py build`; the list of campaign levels
+{"schema_version": 1, "lab_id_min": 9000, "level_count": 60, "levels": [
+ {"id": 1, "file": "level_01.json", "world": "boardwalk"}, ...]}
+```
+- File names stay `level_%02d.json` (two digits minimum: `level_61.json`, `level_100.json`, `level_1000.json`); the index
+  is authoritative, the name rule is the fallback for ids that are not indexed. `export_presets.cfg` already ships
+  `data/levels/*.json`, so the index is in the APK. `level_plan.json` (design summary) is unchanged and still written.
+- Everybody asks `LevelLoader`: `level_exists(id)`, `level_ids()`, `max_level_id()`, `world_of(id)`, `level_path(id)`,
+  `ids_from_args(args)`, `is_lab_id(id)`. `test_stability.gd` fails when the index and the files disagree.
+- **Lab / fixture ids ≥ 9000** (`LevelLoader.LAB_ID_MIN`, `layout_tool.LAB_ID_MIN`): never indexed, never rewarded,
+  resolved by file name in `data/levels/` (scratch levels in a sandbox) then `tests/gameplay/levels/` (repo fixtures).
+
+```jsonc
+// data/worlds.json — new optional key per world (ui lane owns the file)
+"fallback_world": "boardwalk"   // whose look to borrow while this world's `environment_scene` does not exist
+```
+- Declared now: `candy_works` 61–80 (fallback boardwalk, scene `res://scenes/world/candy_works/CandyWorks.tscn`),
+  `rooftop_fair` 81–100 (fallback harbor, scene `res://scenes/world/rooftop_fair/RooftopFair.tscn`), with `name_key`s
+  `WORLD_CANDY_WORKS` / `WORLD_ROOFTOP_FAIR`, palettes, `music` / `platform_skin` = the world id (the audio and
+  platform code fall back to boardwalk for ids they do not know — cannon lane, not changed).
+- A world is **playable** (map page, `Profile.get_max_level()`, unlock chain) only up to the last world that has an
+  authored level: `ProgressionService.playable_worlds()`. `ProgressionService.include_unbuilt_worlds` (static, previews
+  and tests) switches the filter off.
+
+```jsonc
+// tests/gameplay/solutions.json
+{"note": "...", "hash_note": "...",
+ "physics": {"hash": "5682a1505195837b", "parts": {"cannon": "pivot 0.0000,0.7350,3.6000 barrel 0.6200 speed 15.0000 gravity 9.8000",
+             "code": "…", "engine": "4.6.0.stable", "platform": "…", "project": "…", "projectile": "…"}},
+ "solutions": [{"level": 1, "stars": 3, "shots_used": 2, "removed": 10, "required": 9, "sims": 140,
+                "hash": "5cdfcc1a1ede9c6c", "shots": [[x, y, z], ...]}, ...]}
+```
+- `hash` = first 16 hex digits of sha256 over three parts: **level** (the level file without `title`, `design`,
+  `layout_status`, in a canonical form that ignores key order, whitespace and int / float spelling), **products**
+  (per product id the level uses: `dimensions, collider, collider_radius, collider_height, material, mass, friction,
+  bounce, break_impulse, damage_mode, tags`), **physics** (shared): `data/projectile.json`; the `physics/3d/*`,
+  `physics/jolt_physics_3d/*` and tick-rate project settings; launch pivot / barrel length / launch speed / gravity as a
+  lite `Gameplay` really uses them (so a change of `Cannon.tscn` shows up); the collision shapes of the real
+  `Platform.tscn`; the Godot version; the text of nine gameplay scripts (`product_body`, `projectile`,
+  `projectile_factory`, `tower_builder`, `ballistics`, `aim_controller`, `goal_tracker`, `game_flow`, `destruction_service`).
+- **Not covered**: `gameplay.gd` (changes for flow / HUD reasons; a forced replay covers it), `water_service.gd`
+  (not in lite), `level_loader.gd`, the Jolt build beyond the engine version string, the CPU family.
+- **This is the physics-freeze guard**: `tests/gameplay/test_level_hashes.gd` runs in CI (≈ 1 s) and fails when any
+  campaign level has no solution or a stale hash, naming the levels and the physics parts that moved. Even a comment
+  edit in one of the nine scripts trips it — the fix is one command (`check_levels.sh replay`, ≈ 40 s for 60 levels).
+- Workflow after any change: `SS_BOX=<box> tools/gameplay/check_levels.sh status` (what is stale) → `… replay`
+  (replays only the stale levels, stamps the ones that still win 3★) → `… solve` (no ids: replays, then solves only what
+  is still stale / unsolved) → `merge_solutions.py` (merges only the levels just solved; refuses anything that is not a
+  3★ lite solution). `FORCE=1` or explicit ids override the hashes. `slow_solutions_replay.gd` without arguments
+  (= `RUN_SLOW=1`) still replays **everything**; `-- changed` is the incremental mode.
+
+## Breakable-crate + lower-pivot pass (2026-11-29, DONE — superseded only where the M0 section says so)
 Trigger: wooden crates became breakable (`crumble`, break_impulse 4.5 / 5.0 / 6.0: a normal ball cracks, the second hit
 breaks, a heavy ball breaks at once), `max_contacts_reported` 8 → 24, water past the deck edge in the real scenes.
 Owner decision: re-solve all 60, new 3★ thresholds, rebuild levels that became trivial (1–2 solver shots; the opening
@@ -457,19 +610,24 @@ that is exactly the visible deck and declares the sea on its root (`water_y = -1
 - `layout_tool.py build|preview|check [ids]` — recipes → exact resting poses → `data/levels/*.json` + `level_plan.json`.
   Token flags: `!` not counting, `~` cracked, `^` protected, `+` stacked in the same layer, `=` deliberately rests on
   only some of the pieces below. `--recipes <file.py> --out <dir>` builds scratch ("lab") levels without touching the
-  repo data (ids ≥ 100 written straight into `/tmp/ssbox/<box>/data/levels` work with every test script). A lab file
+  repo data (ids **≥ 9000** — the tool refuses lower ids for lab builds since the M0 pass — written straight into
+  `/tmp/ssbox/<box>/data/levels` work with every test script). A lab file
   can `import level_recipes as R` and reuse `R.rows`, `R.masts`, `R.BENCH`, …; run the profile on it with
   `SOLVE_BEAM=3 SOLVE_OFFSETS=5 godot --headless --path /tmp/ssbox/<box> --fixed-fps 60 -s res://tools/gameplay/removal_profile.gd -- <id> <id> 12`
   (use a box that `check_levels.sh` does not sync, e.g. `gp_lab` — the sync deletes files that are not in the repo).
-- `check_levels.sh <profile|solve|both|stability> [max_profile_shots] [ids…]` — rebuild, sync the sandbox, stability,
-  then 4 parallel processes of the removal profile and/or the real solver; results in `/tmp/ss_solve/`.
+- `check_levels.sh <profile|solve|both|stability|status|replay> [max_profile_shots] [ids…]` — rebuild, sync the sandbox,
+  stability, then 4 parallel processes of the removal profile and/or the real solver; results in `/tmp/ss_solve/`.
+  Default ids come from `data/levels/index.json`; `solve` without ids is incremental by content hash, `status` lists
+  stale / unsolved levels, `replay` re-proves and re-stamps stale ones (M0 section, "Workflow after any change").
+- `level_hashes.gd` — prints the hash state of every campaign level (`STALE …` / `UNSOLVED …` lines for scripts).
   Env: `SS_BOX` (sandbox name, default `gameplay`; use another one for long runs), `SS_OUT` (result dir), `JOBS`,
   and the solver's `SOLVE_BEAM` / `SOLVE_OFFSETS` / `SOLVE_EXTRA`.
 - `removal_profile.gd` — "how many products can N shots remove?" (solver with the goal overridden to *everything*);
   prints the best removed count after each shot and what is left on the table. Use it to pick `required`.
 - `merge_solutions.py [dir]` — `<dir>` (default `/tmp/ss_solve`) → `tests/gameplay/solutions.json` +
-  `docs/agents/gameplay_solutions.md`. It writes only the levels it finds `solution_XX.json` for, so the directory must
-  hold all 60 (the alpine pass merged the saved 1–40 files with the new 41–60 run and checked that 1–40 came out identical).
+  `docs/agents/gameplay_solutions.md`. Incremental since the M0 pass: levels without a `solution_XX.json` in `<dir>` keep
+  their recorded entry; only 3★ lite solutions (with a hash) are recorded. `--stamp <replay_out.json>` stores new hashes
+  after a successful replay. The `.md` log is rewritten on a merge (its raw-output section then shows the last run only).
 - `render_level.sh <level> <out.png> [WxH] [idle|aim|fire] [frames,out2.png]` — real render of one level
   (`SS_TARGET="x,y,z"` for the shot or `"x,y,z;x,y,z"` for a sequence, `SS_BOX=<name>` to use another sandbox while
   tests run in `gameplay`). ≈ 1 s per frame on lavapipe when nothing else runs.
@@ -479,14 +637,17 @@ that is exactly the visible deck and declares the sea on its root (`water_y = -1
 
 ## Tests (`tests/gameplay/`)
 - `test_stability.gd` (CI, ≈ 18 s (3 s with `--fixed-fps 60`) for 60 levels): every level, no shot, 3.5 s; ≤ 2 cm / ≤ 2°; nothing damaged or removed.
-- `test_flow.gd` (CI, ≈ 13 s, 72 checks): cancel / pause / resume / last shot wins or loses / reward once / retry /
+- `test_flow.gd` (CI, ≈ 80 s, 120 checks; + world fallback, `ball_sequence`, granted balls, solver on fixture 9001): cancel / pause / resume / last shot wins or loses / reward once / retry /
   world selection (levels 1, 21, 41) — see "What changed in the harbor pass".
 - `slow_solvability.gd` (`RUN_SLOW=1`): beam search (beam 3, 5 aim points per product) for a 3★ win within the level's
   threshold; writes `solution_XX.json` with the exact float aim points. `SOLVE_REAL=1` runs the same search in the
   real scene (2–6 min per alpine level; cross-check only, never merge those files into `solutions.json` — the replay
   test runs in lite mode).
+- `test_level_hashes.gd` (CI, ≈ 1 s): every campaign level has a recorded solution whose content hash is current —
+  the physics-freeze guard (M0 section).
+- `levels/level_9001.json`, `level_9002.json` (+ `fixture_recipes.py`): fixture levels for `test_flow.gd`.
 - `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 40 s for 60 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
-  every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
+  every level (`-- changed`: only levels with a stale hash; a campaign level without a solution is a FAIL). Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
 - `test_water.gd` (CI, ≈ 25 s): see "Water".
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then

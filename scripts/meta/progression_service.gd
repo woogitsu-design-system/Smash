@@ -6,8 +6,11 @@ extends RefCounted
 
 const DEFAULT_WORLDS_PATH := "res://data/worlds.json"
 
-var worlds: Array = []      ## Array of world dictionaries from data/worlds.json
-var max_level: int = 60
+## Previews / tests only: keep worlds that have no authored level yet (see playable_worlds()).
+static var include_unbuilt_worlds: bool = false
+
+var worlds: Array = []      ## Array of world dictionaries (data/worlds.json, without trailing unbuilt worlds)
+var max_level: int = 60     ## last level of the last world; recomputed in _init()
 
 func _init(world_list: Array = []) -> void:
 	worlds = world_list if not world_list.is_empty() else default_worlds()
@@ -31,9 +34,26 @@ static func load_worlds(path: String = DEFAULT_WORLDS_PATH) -> Array:
 					and typeof((w as Dictionary).get("levels")) == TYPE_ARRAY and (w["levels"] as Array).size() == 2:
 				out.append(w)
 		if not out.is_empty():
-			return out
+			return playable_worlds(out)
 	push_warning("ProgressionService: cannot read %s, using built-in worlds" % path)
 	return default_worlds()
+
+## data/worlds.json may declare worlds whose levels are not authored yet (e.g. candy_works 61-80 before
+## level 61 exists). The map, the star totals and the unlock chain only see worlds up to the last one that
+## has at least one authored level (LevelLoader / data/levels/index.json), so a declared-but-empty world
+## changes nothing for the player and appears by itself with its first level. If no level exists at all
+## (stripped test project) every declared world is kept.
+static func playable_worlds(all_worlds: Array) -> Array:
+	if include_unbuilt_worlds:
+		return all_worlds
+	var keep := 0
+	for i in all_worlds.size():
+		var w: Dictionary = all_worlds[i]
+		for id in range(first_level(w), last_level(w) + 1):
+			if LevelLoader.level_exists(id):
+				keep = i + 1
+				break
+	return all_worlds if keep == 0 else all_worlds.slice(0, keep)
 
 static func first_level(world: Dictionary) -> int:
 	return int((world["levels"] as Array)[0])
@@ -83,8 +103,14 @@ func best_shots(data: Dictionary, level_id: int) -> int:
 func is_completed(data: Dictionary, level_id: int) -> bool:
 	return bool(_entry(data, level_id).get("completed", false))
 
+## The stored value is clamped to `max_level` when it is written. If the game later grows (a new world gets
+## its first level), a save that had finished the old last level must find the new level open, so a completed
+## "highest unlocked" level always unlocks its successor.
 func highest_unlocked(data: Dictionary) -> int:
-	return clampi(int(data.get("highest_unlocked_level", 1)), 1, max_level)
+	var h := clampi(int(data.get("highest_unlocked_level", 1)), 1, max_level)
+	if h < max_level and is_completed(data, h):
+		h += 1
+	return h
 
 func is_unlocked(data: Dictionary, level_id: int) -> bool:
 	return is_valid_level(level_id) and level_id <= highest_unlocked(data)
@@ -169,10 +195,10 @@ func apply_win(data: Dictionary, level_id: int, stars: int, shots_used: int) -> 
 		shots = prev_shots
 	var world_id := world_of_level(level_id)
 	var world_was_done := is_world_completed(data, world_id)
+	var before := highest_unlocked(data)      # before the level is marked completed (see highest_unlocked)
 	if typeof(data.get("levels")) != TYPE_DICTIONARY:
 		data["levels"] = {}
 	(data["levels"] as Dictionary)[str(level_id)] = {"best_stars": best, "completed": true, "best_shots": shots}
-	var before := highest_unlocked(data)
 	var after := clampi(maxi(before, level_id + 1), 1, max_level)
 	data["highest_unlocked_level"] = after
 	var world_completed := ""

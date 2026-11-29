@@ -7,22 +7,25 @@ extends SceneTree
 ##      SOLVE_REAL=1 searches in the real scene (scenery, VFX, debris; no HUD) instead of lite mode: the extra
 ##      physics bodies change Jolt's contact ordering, so chaotic collapses differ from lite - a cross-check
 ##      that the 3-star threshold does not depend on one exact lite trajectory (slower; not for solutions.json).
-## Prints one PASS/FAIL line per level and writes <out_dir>/solution_XX.json.
+## Prints one PASS/FAIL line per level and writes <out_dir>/solution_XX.json (with the level's content hash).
+## Default range: every level of data/levels/index.json. Incremental use (only levels whose hash changed):
+## tools/gameplay/check_levels.sh solve.
 
 const Solver := preload("res://tests/gameplay/support/solver.gd")
+const LevelHash := preload("res://tests/gameplay/support/level_hash.gd")
 
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	var first := int(args[0]) if args.size() > 0 else 1
-	var last := int(args[1]) if args.size() > 1 else 60
 	var out_dir := args[2] if args.size() > 2 else ""
+	var ids: Array[int] = LevelLoader.ids_from_args(args)   # default: every level of data/levels/index.json
 	var catalog := ProductCatalog.load_default()
+	var hasher := LevelHash.new(self)
+	await hasher.prepare()
+	var real_scene := _env("SOLVE_REAL", "0") == "1"
 	var failures := 0
 	var total := 0
-	for level_id in range(first, last + 1):
-		if not LevelLoader.level_exists(level_id):
-			continue
+	for level_id in ids:
 		var lres := LevelLoader.load_level(level_id, catalog)
 		if not lres["ok"]:
 			print("FAIL level %02d: invalid data %s" % [level_id, lres["errors"]])
@@ -62,7 +65,11 @@ func _initialize() -> void:
 					"level": level_id, "solved": res.get("solved", false), "stars": res.get("stars", 0),
 					"shots_used": res.get("shots_used", 0), "three_star_max_shots": level.three_star_max_shots,
 					"removed": res.get("removed", 0), "required": res.get("required", level.goal_required),
-					"sims": res.get("sims", 0), "seconds": secs, "shots": shots_arr,
+					"sims": res.get("sims", 0), "seconds": secs,
+					# content hash the solution was found for (support/level_hash.gd); real-scene runs are cross-checks
+					# and must never be merged, so they carry none
+					"hash": "" if real_scene else hasher.level_hash(level_id), "physics": hasher.physics_parts(),
+					"shots": shots_arr,
 				}, " ", true, true))
 				f.close()
 	print("solvability: %d level(s), %d failure(s)" % [total, failures])

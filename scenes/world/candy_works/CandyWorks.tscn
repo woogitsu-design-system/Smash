@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://assets/environment/candy_works/candy_works_environment.tres" id="1_vc588"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/deck.res" id="2_v4flj"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/props.res" id="3_i3xqe"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/glass.res" id="4_l4y5a"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/decals.res" id="5_mq4kj"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/props_ns.res" id="6_lpxde"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/far.res" id="7_tvtr3"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/clouds.res" id="8_s2mbq"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/swing.res" id="9_d5di5"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/spin.res" id="10_inbrn"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/cloth.res" id="11_psyt3"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/convey.res" id="12_d4gbe"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/convey_up.res" id="13_ast4u"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/candy_works/meshes/glow.res" id="14_7ajpx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vqkor"]
+friction = 0.8
+bounce = 0.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkrb0"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="MultiMesh" id="MultiMesh_w71es"]
+transform_format = 1
+use_colors = true
+use_custom_data = true
+instance_count = 5
+mesh = ExtResource("14_7ajpx")
+buffer = PackedFloat32Array(1.144, 0, 0, -2.75, 0, 1.144, 0, 4.858, 0, 0, 1.144, -6.3, 1, 0.7645098, 0.43137255, 0.7, 5.642, 0.3, 0, 0, 1.144, 0, 0, 2.75, 0, 1.144, 0, 4.858, 0, 0, 1.144, -6.3, 1, 0.7645098, 0.43137255, 0.7, 5.642, 4.6, 0, 0, 1.3, 0, 0, 0, 0, 1.3, 0, 5.825, 0, 0, 1.3, -10.4, 1, 0.7645098, 0.43137255, 0.7, 4.675, 8.2, 0, 0, 1.196, 0, 0, -5.8, 0, 1.196, 0, 4.947, 0, 0, 1.196, -8, 1, 0.7645098, 0.43137255, 0.7, 5.553, 2.7, 0, 0, 1.196, 0, 0, 5.8, 0, 1.196, 0, 4.947, 0, 0, 1.196, -8, 1, 0.7645098, 0.43137255, 0.7, 5.553, 6.4, 0, 0)
+
+[node name="CandyWorks" type="Node3D" unique_id=2015589441]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1178200287]
+environment = ExtResource("1_vc588")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2138218037]
+transform = Transform3D(0.9170701, 0.26293585, -0.29974535, 0, 0.7517575, 0.65943974, 0.39872614, -0.6047525, 0.68941426, 0, 10, 0)
+light_color = Color(1, 0.9411765, 0.84705883, 1)
+light_energy = 2.15
+light_specular = 0.6
+light_bake_mode = 0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.2
+shadow_opacity = 0.9
+shadow_blur = 1.4
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.42
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 19.0
+
+[node name="Deck" type="StaticBody3D" parent="." unique_id=1348318302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_vqkor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck" unique_id=1318127163]
+shape = SubResource("BoxShape3D_bkrb0")
+
+[node name="Scenery" type="Node3D" parent="." unique_id=2031898322]
+
+[node name="Deck" type="MeshInstance3D" parent="Scenery" unique_id=687605952]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("2_v4flj")
+
+[node name="Props" type="MeshInstance3D" parent="Scenery" unique_id=397792437]
+gi_mode = 0
+mesh = ExtResource("3_i3xqe")
+
+[node name="Glass" type="MeshInstance3D" parent="Scenery" unique_id=3479896]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("4_l4y5a")
+
+[node name="Decals" type="MeshInstance3D" parent="Scenery" unique_id=856062926]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("5_mq4kj")
+
+[node name="PropsNs" type="MeshInstance3D" parent="Scenery" unique_id=202250212]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("6_lpxde")
+
+[node name="Far" type="MeshInstance3D" parent="Scenery" unique_id=323679273]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("7_tvtr3")
+
+[node name="Clouds" type="MeshInstance3D" parent="Scenery" unique_id=1179821286]
+cast_shadow = 0
+extra_cull_margin = 40.0
+gi_mode = 0
+mesh = ExtResource("8_s2mbq")
+
+[node name="Swing" type="MeshInstance3D" parent="Scenery" unique_id=2099274624]
+extra_cull_margin = 0.6
+gi_mode = 0
+mesh = ExtResource("9_d5di5")
+
+[node name="Spin" type="MeshInstance3D" parent="Scenery" unique_id=928802113]
+extra_cull_margin = 0.2
+gi_mode = 0
+mesh = ExtResource("10_inbrn")
+
+[node name="Cloth" type="MeshInstance3D" parent="Scenery" unique_id=471637016]
+cast_shadow = 0
+extra_cull_margin = 0.5
+gi_mode = 0
+mesh = ExtResource("11_psyt3")
+
+[node name="Convey" type="MeshInstance3D" parent="Scenery" unique_id=2018560049]
+extra_cull_margin = 7.0
+gi_mode = 0
+mesh = ExtResource("12_d4gbe")
+
+[node name="ConveyUp" type="MeshInstance3D" parent="Scenery" unique_id=1679547244]
+cast_shadow = 0
+extra_cull_margin = 5.0
+gi_mode = 0
+mesh = ExtResource("13_ast4u")
+
+[node name="Glow" type="MultiMeshInstance3D" parent="Scenery" unique_id=1303952086]
+cast_shadow = 0
+gi_mode = 0
+multimesh = SubResource("MultiMesh_w71es")
+metadata/instance_transforms = Array[Transform3D]([Transform3D(1.144, 0, 0, 0, 1.144, 0, 0, 0, 1.144, -2.75, 4.858, -6.3), Transform3D(1.144, 0, 0, 0, 1.144, 0, 0, 0, 1.144, 2.75, 4.858, -6.3), Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 5.825, -10.4), Transform3D(1.196, 0, 0, 0, 1.196, 0, 0, 0, 1.196, -5.8, 4.947, -8), Transform3D(1.196, 0, 0, 0, 1.196, 0, 0, 0, 1.196, 5.8, 4.947, -8)])

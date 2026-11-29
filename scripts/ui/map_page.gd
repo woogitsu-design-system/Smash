@@ -7,7 +7,6 @@ extends Control
 signal level_pressed(level_id: int)
 
 const COLS := 4
-const LEVEL_FILE := "res://data/levels/level_%02d.json"
 
 var world: Dictionary = {}
 var world_id: String = ""
@@ -51,7 +50,8 @@ func setup(world_data: Dictionary) -> void:
 	_path_style = str(pal.get("path_style", "planks"))
 
 	backdrop = MapBackdrop.new()
-	backdrop.world_id = world_id
+	# worlds without their own drawn backdrop borrow the one of their `fallback_world` (data/worlds.json)
+	backdrop.world_id = world_id if MapBackdrop.has_art(world_id) else str(world.get("fallback_world", world_id))
 	add_child(backdrop)
 	_path_layer = UIFx.DrawLayer.new(_paint_path)
 	_path_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -105,7 +105,7 @@ func node_for(level_id: int) -> LevelNode:
 static var debug_levels_exist_until: int = 0
 
 static func level_exists(level_id: int) -> bool:
-	return level_id <= debug_levels_exist_until or FileAccess.file_exists(LEVEL_FILE % level_id)
+	return level_id <= debug_levels_exist_until or LevelLoader.level_exists(level_id)
 
 ## Re-reads the profile and updates every node. `selected_level` gets the ball marker.
 func refresh(selected_level: int) -> void:

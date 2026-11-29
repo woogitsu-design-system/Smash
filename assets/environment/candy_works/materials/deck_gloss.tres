@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/deck_gloss.gdshader" id="1_qm8ua"]
+[ext_resource type="Texture2D" path="res://assets/environment/shared/textures/grain.res" id="2_ahlgi"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qm8ua")
+shader_parameter/grain_tex = ExtResource("2_ahlgi")
+shader_parameter/grain_amount = 1.0
+shader_parameter/specular_amount = 0.45
+shader_parameter/emission_gain = 1.0
+shader_parameter/sheen_color = Color(1, 0.94509804, 0.8627451, 1)
+shader_parameter/sheen_amount = 0.22
+shader_parameter/sheen_power = 2.6
+shader_parameter/streak_scale = 1.0
+shader_parameter/streak_amount = 0.7

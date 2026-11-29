@@ -1,22 +1,131 @@
 class_name LevelLoader
 ## Reads `data/levels/level_XX.json`, validates it against the product catalogue and
 ## produces an immutable LevelDefinition. Invalid data never reaches the scene.
+##
+## Which levels exist (single source for gameplay, UI, tests and tools):
+##  * `data/levels/index.json` (written by `tools/gameplay/layout_tool.py build`) lists every campaign
+##    level: `{"schema_version": 1, "levels": [{"id": 1, "file": "level_01.json", "world": "boardwalk"}, ...]}`.
+##  * File names: `level_%02d.json` - at least two digits, so 1-60 keep their names and 100 / 1000 become
+##    `level_100.json` / `level_1000.json`. The index is authoritative; the name rule is the fallback.
+##  * Lab / fixture levels have ids >= LAB_ID_MIN (9000). They are never in the index and never shipped:
+##    they are looked up by file name in `data/levels/` (scratch levels written into a sandbox) and then in
+##    `tests/gameplay/levels/` (test fixtures in the repo).
 
 const LEVEL_DIR := "res://data/levels"
 const LEGACY_LEVEL_DIR := "res://data"
+const FIXTURE_DIR := "res://tests/gameplay/levels"
+const INDEX_PATH := "res://data/levels/index.json"
+const LAB_ID_MIN := 9000
+
+static var _index: Dictionary = {}       ## id -> {"file": String, "world": String}
+static var _index_ids: Array[int] = []
+static var _index_loaded: bool = false
+
+
+static func is_lab_id(level_id: int) -> bool:
+	return level_id >= LAB_ID_MIN
+
+
+static func file_name(level_id: int) -> String:
+	return "level_%02d.json" % level_id
+
+
+## Forget the cached index (tests / tools that rewrite it).
+static func reload_index() -> void:
+	_index_loaded = false
+
+
+static func _ensure_index() -> void:
+	if _index_loaded:
+		return
+	_index_loaded = true
+	_index = {}
+	_index_ids = []
+	if FileAccess.file_exists(INDEX_PATH):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(INDEX_PATH))
+		if parsed is Dictionary and (parsed as Dictionary).get("levels", null) is Array:
+			for e: Variant in (parsed as Dictionary)["levels"]:
+				if e is Dictionary and int((e as Dictionary).get("id", 0)) > 0:
+					var id := int((e as Dictionary)["id"])
+					_index[id] = {"file": str((e as Dictionary).get("file", file_name(id))), "world": str((e as Dictionary).get("world", ""))}
+	if _index.is_empty():
+		# no index (old checkout, stripped test project): scan the folder
+		for id in scan_level_dir():
+			if not is_lab_id(id):
+				_index[id] = {"file": file_name(id), "world": ""}
+	for id: int in _index:
+		_index_ids.append(id)
+	_index_ids.sort()
+
+
+## Ids of the `level_<n>.json` files that are really in `data/levels/` (numeric order, lab ids included).
+static func scan_level_dir() -> Array[int]:
+	var out: Array[int] = []
+	for f in DirAccess.get_files_at(LEVEL_DIR):
+		if f.begins_with("level_") and f.ends_with(".json"):
+			var num := f.substr(6, f.length() - 11)
+			if num.is_valid_int() and int(num) > 0:
+				out.append(int(num))
+	out.sort()
+	return out
+
+
+## Campaign level ids in ascending order (never lab ids).
+static func level_ids() -> Array[int]:
+	_ensure_index()
+	return _index_ids.duplicate()
+
+
+## Ids for a test / tool run: `args` = [] -> every campaign level; [first] -> that level; [first, last] ->
+## the existing levels in that range (campaign levels from the index, lab levels by file).
+static func ids_from_args(args: PackedStringArray) -> Array[int]:
+	if args.is_empty() or not args[0].is_valid_int():
+		return level_ids()
+	var first := int(args[0])
+	var last := int(args[1]) if args.size() > 1 and args[1].is_valid_int() else first
+	var out: Array[int] = []
+	if last - first > 20000:
+		return out
+	for id in range(first, last + 1):
+		if level_exists(id):
+			out.append(id)
+	return out
+
+
+static func max_level_id() -> int:
+	_ensure_index()
+	return 0 if _index_ids.is_empty() else _index_ids[_index_ids.size() - 1]
+
+
+## World id of a campaign level according to the index ("" when unknown).
+static func world_of(level_id: int) -> String:
+	_ensure_index()
+	return str((_index.get(level_id, {}) as Dictionary).get("world", ""))
 
 
 static func level_path(level_id: int) -> String:
-	var p := "%s/level_%02d.json" % [LEVEL_DIR, level_id]
+	_ensure_index()
+	if _index.has(level_id):
+		return "%s/%s" % [LEVEL_DIR, _index[level_id]["file"]]
+	var p := "%s/%s" % [LEVEL_DIR, file_name(level_id)]
 	if FileAccess.file_exists(p):
 		return p
-	var legacy := "%s/level_%02d.json" % [LEGACY_LEVEL_DIR, level_id]
+	if is_lab_id(level_id):
+		var fixture := "%s/%s" % [FIXTURE_DIR, file_name(level_id)]
+		if FileAccess.file_exists(fixture):
+			return fixture
+		return p
+	var legacy := "%s/%s" % [LEGACY_LEVEL_DIR, file_name(level_id)]
 	if FileAccess.file_exists(legacy):
 		return legacy
 	return p
 
 
+## True when the level can be loaded. Indexed levels answer without touching the file system.
 static func level_exists(level_id: int) -> bool:
+	_ensure_index()
+	if _index.has(level_id):
+		return true
 	return FileAccess.file_exists(level_path(level_id))
 
 
@@ -88,6 +197,10 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 	if lv.base_shots > 0 and lv.two_star_max_shots > lv.base_shots:
 		errors.append("two_star_max_shots must be <= base_shots")
 
+	# --- level-granted special balls (optional) ---
+	if d.has("ball_sequence"):
+		_read_ball_sequence(d["ball_sequence"], lv, errors)
+
 	# --- products ---
 	var list: Variant = d.get("products", null)
 	if not (list is Array) or (list as Array).is_empty():
@@ -153,6 +266,39 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 	if errors.is_empty():
 		return {"ok": true, "level": lv, "errors": errors}
 	return {"ok": false, "level": null, "errors": errors}
+
+
+## `ball_sequence`: free special balls handed out by the level for fixed shots.
+##   object form (canonical, written by the layout tool): {"3": "heavy", "5": "burst"} - key = shot number, 1-based
+##   list form: ["normal", "normal", "heavy"] - entry i is shot i + 1; "normal" / "" / null = ordinary ball
+## Shot numbers are absolute (1 = the first shot of the attempt) and must be <= base_shots, so workshop bonus
+## shots (always appended after the base shots) never shift the sequence. Variants: ProjectileFactory.VARIANTS.
+static func _read_ball_sequence(raw: Variant, lv: LevelDefinition, errors: PackedStringArray) -> void:
+	var pairs: Array = []   # [shot_number, variant]
+	if raw is Dictionary:
+		for k: Variant in raw:
+			if not str(k).is_valid_int():
+				errors.append("ball_sequence: key '%s' is not a shot number" % str(k))
+				continue
+			pairs.append([int(str(k)), (raw as Dictionary)[k]])
+	elif raw is Array:
+		for i in (raw as Array).size():
+			pairs.append([i + 1, (raw as Array)[i]])
+	else:
+		errors.append("ball_sequence must be an object {shot: variant} or a list of variants")
+		return
+	for pair: Array in pairs:
+		var shot: int = pair[0]
+		var variant := "" if pair[1] == null else str(pair[1])
+		if variant == "" or variant == "normal":
+			continue
+		if not (pair[1] is String) or not ProjectileFactory.VARIANTS.has(variant):
+			errors.append("ball_sequence: unknown ball '%s' for shot %d" % [variant, shot])
+			continue
+		if shot < 1 or (lv.base_shots > 0 and shot > lv.base_shots):
+			errors.append("ball_sequence: shot %d is outside 1..base_shots (%d)" % [shot, lv.base_shots])
+			continue
+		lv.ball_sequence[shot] = variant
 
 
 static func _matches_goal(lv: LevelDefinition, profile: Dictionary) -> bool:
