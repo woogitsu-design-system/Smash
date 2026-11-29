@@ -3,15 +3,15 @@
  "id": 29,
  "world": "harbor",
  "title": "Dockside Mix",
- "design": "percent goal (90 %): a tall slim stack with crate decks next to a low crate pile, like a lighthouse on the quay",
+ "design": "percent goal (95 %): a tall slim stack with crate decks next to a low crate pile, like a lighthouse on the quay",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_percent",
-  "percent": 90,
-  "required": 21
+  "percent": 95,
+  "required": 22
  },
  "base_shots": 14,
  "stars": {

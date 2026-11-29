@@ -2,14 +2,15 @@
  "schema_version": 2,
  "id": 37,
  "world": "harbor",
- "title": "Deep Hold",
- "design": "two-deep hold: crate plinth, two double decks of long crates and two-deep tiers of tins, cans and jars",
+ "title": "Twin Cranes",
+ "design": "percent goal (90 %): twin towers on a shared crate rack, each with its own heavy deck, bridged by ice at the top",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
-  "type": "remove_count",
+  "type": "remove_percent",
+  "percent": 90,
   "required": 26
  },
  "base_shots": 16,
@@ -22,13 +23,13 @@
    "id": "p01",
    "product_id": "wood_crate",
    "position": [
-    -0.27,
+    -0.84,
     1.01,
-    0.21
+    0.0
    ],
    "rotation_degrees": [
     0.0,
-    0.0,
+    90.0,
     0.0
    ],
    "counts_for_goal": true
@@ -37,13 +38,13 @@
    "id": "p02",
    "product_id": "wood_crate",
    "position": [
-    0.27,
+    0.0,
     1.01,
-    0.21
+    0.0
    ],
    "rotation_degrees": [
     0.0,
-    0.0,
+    90.0,
     0.0
    ],
    "counts_for_goal": true
@@ -52,24 +53,24 @@
    "id": "p03",
    "product_id": "wood_crate",
    "position": [
-    -0.27,
+    0.84,
     1.01,
-    -0.21
+    0.0
    ],
    "rotation_degrees": [
     0.0,
-    0.0,
+    90.0,
     0.0
    ],
    "counts_for_goal": true
   },
   {
    "id": "p04",
-   "product_id": "wood_crate",
+   "product_id": "peanut_tin",
    "position": [
-    0.27,
-    1.01,
-    -0.21
+    -0.42,
+    0.98,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -80,10 +81,10 @@
   },
   {
    "id": "p05",
-   "product_id": "orange_jar",
+   "product_id": "peanut_tin",
    "position": [
-    -0.8,
-    1.05,
+    0.42,
+    0.98,
     0.0
    ],
    "rotation_degrees": [
@@ -97,9 +98,9 @@
    "id": "p06",
    "product_id": "orange_jar",
    "position": [
-    0.8,
+    -0.4,
     1.05,
-    0.0
+    0.7
    ],
    "rotation_degrees": [
     0.0,
@@ -110,14 +111,14 @@
   },
   {
    "id": "p07",
-   "product_id": "peanut_tin",
+   "product_id": "orange_jar",
    "position": [
-    -0.55,
-    0.97,
-    0.62
+    0.4,
+    1.05,
+    0.7
    ],
    "rotation_degrees": [
-    90.0,
+    0.0,
     0.0,
     0.0
    ],
@@ -125,11 +126,11 @@
   },
   {
    "id": "p08",
-   "product_id": "jam_red",
+   "product_id": "wood_crate_long",
    "position": [
-    0.0,
-    0.97,
-    0.76
+    -0.52,
+    1.43,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -140,14 +141,14 @@
   },
   {
    "id": "p09",
-   "product_id": "peanut_tin",
+   "product_id": "wood_crate_long",
    "position": [
-    0.55,
-    0.97,
-    0.62
+    0.52,
+    1.43,
+    0.0
    ],
    "rotation_degrees": [
-    90.0,
+    0.0,
     0.0,
     0.0
    ],
@@ -155,11 +156,11 @@
   },
   {
    "id": "p10",
-   "product_id": "wood_crate_long",
+   "product_id": "cardboard_box_large",
    "position": [
-    0.0,
-    1.43,
-    0.21
+    -0.52,
+    1.89,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -170,11 +171,11 @@
   },
   {
    "id": "p11",
-   "product_id": "wood_crate_long",
+   "product_id": "cardboard_box_large",
    "position": [
-    0.0,
-    1.43,
-    -0.21
+    0.52,
+    1.89,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -185,10 +186,10 @@
   },
   {
    "id": "p12",
-   "product_id": "jam_red",
+   "product_id": "wood_crate_long",
    "position": [
-    -0.8,
-    1.47,
+    -0.52,
+    2.35,
     0.0
    ],
    "rotation_degrees": [
@@ -200,10 +201,10 @@
   },
   {
    "id": "p13",
-   "product_id": "jam_red",
+   "product_id": "wood_crate_long",
    "position": [
-    0.8,
-    1.47,
+    0.52,
+    2.35,
     0.0
    ],
    "rotation_degrees": [
@@ -217,9 +218,9 @@
    "id": "p14",
    "product_id": "peanut_tin",
    "position": [
-    -0.36,
-    1.82,
-    0.2
+    -0.86,
+    2.74,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -232,9 +233,9 @@
    "id": "p15",
    "product_id": "peanut_tin",
    "position": [
-    0.0,
-    1.82,
-    0.2
+    -0.52,
+    2.74,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -247,9 +248,9 @@
    "id": "p16",
    "product_id": "peanut_tin",
    "position": [
-    0.36,
-    1.82,
-    0.2
+    -0.18,
+    2.74,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -260,11 +261,11 @@
   },
   {
    "id": "p17",
-   "product_id": "wood_crate_small",
+   "product_id": "peanut_tin",
    "position": [
-    -0.27,
-    1.82,
-    -0.2
+    0.18,
+    2.74,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -275,11 +276,11 @@
   },
   {
    "id": "p18",
-   "product_id": "wood_crate_small",
+   "product_id": "peanut_tin",
    "position": [
-    0.27,
-    1.82,
-    -0.2
+    0.52,
+    2.74,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -290,11 +291,11 @@
   },
   {
    "id": "p19",
-   "product_id": "wood_crate_long",
+   "product_id": "peanut_tin",
    "position": [
-    0.0,
-    2.21,
-    0.21
+    0.86,
+    2.74,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -305,11 +306,11 @@
   },
   {
    "id": "p20",
-   "product_id": "wood_crate_long",
+   "product_id": "ice_slab",
    "position": [
-    0.0,
-    2.21,
-    -0.21
+    -0.52,
+    3.02,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -320,11 +321,11 @@
   },
   {
    "id": "p21",
-   "product_id": "soda_blue",
+   "product_id": "ice_slab",
    "position": [
-    -0.35,
-    2.6545,
-    0.16
+    0.52,
+    3.02,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -335,11 +336,11 @@
   },
   {
    "id": "p22",
-   "product_id": "soda_lime",
+   "product_id": "orange_jar",
    "position": [
-    0.0,
-    2.6545,
-    0.16
+    -0.74,
+    3.37,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -350,11 +351,11 @@
   },
   {
    "id": "p23",
-   "product_id": "soda_blue",
+   "product_id": "orange_jar",
    "position": [
-    0.35,
-    2.6545,
-    0.16
+    -0.3,
+    3.37,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -365,11 +366,11 @@
   },
   {
    "id": "p24",
-   "product_id": "soda_lime",
+   "product_id": "orange_jar",
    "position": [
-    -0.35,
-    2.6545,
-    -0.16
+    0.3,
+    3.37,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -380,11 +381,11 @@
   },
   {
    "id": "p25",
-   "product_id": "soda_blue",
+   "product_id": "orange_jar",
    "position": [
-    0.0,
-    2.6545,
-    -0.16
+    0.74,
+    3.37,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -395,11 +396,11 @@
   },
   {
    "id": "p26",
-   "product_id": "soda_lime",
+   "product_id": "ice_beam",
    "position": [
-    0.35,
-    2.6545,
-    -0.16
+    0.0,
+    3.72,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -410,10 +411,10 @@
   },
   {
    "id": "p27",
-   "product_id": "ice_slab",
+   "product_id": "cookie_pack",
    "position": [
-    0.0,
-    2.989,
+    -0.4,
+    3.92,
     0.0
    ],
    "rotation_degrees": [
@@ -425,86 +426,11 @@
   },
   {
    "id": "p28",
-   "product_id": "orange_jar",
-   "position": [
-    -0.2,
-    3.339,
-    0.17
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p29",
-   "product_id": "orange_jar",
-   "position": [
-    0.2,
-    3.339,
-    0.17
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p30",
-   "product_id": "orange_jar",
-   "position": [
-    -0.2,
-    3.339,
-    -0.17
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p31",
-   "product_id": "orange_jar",
-   "position": [
-    0.2,
-    3.339,
-    -0.17
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p32",
    "product_id": "cookie_pack",
    "position": [
-    0.0,
-    3.689,
-    0.17
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
+    0.4,
+    3.92,
     0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p33",
-   "product_id": "cookie_pack",
-   "position": [
-    0.0,
-    3.689,
-    -0.17
    ],
    "rotation_degrees": [
     0.0,

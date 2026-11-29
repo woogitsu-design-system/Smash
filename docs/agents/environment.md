@@ -1,15 +1,8 @@
 # Environment agent — status
 
-**IN PROGRESS (Harbor, concept 02):** `scenes/world/harbor/Harbor.tscn` + `HarborPreview.tscn` are built by
-`tools/environment/build.sh harbor` (`gen_harbor.py` layout + `props_harbor.py` props), the contract test
-`tests/environment/test_harbor.gd` passes, 16 draw calls / 108 k triangles, and the real game renders levels 21/24 on it.
-Still polishing (deck sheen, prop details) and the final screenshots/doc section below are not written yet.
-If you take over: run `tools/environment/build.sh harbor`, then `tools/sandbox.sh environment run -s res://tests/environment/test_harbor.gd`,
-then `SS_BOX=environment FRAMES=20 tools/gameplay/render_level.sh 21 /abs/out.png 540x960` and compare with the concept.
-
-
-**Status: Boardwalk world is built, rendered, contract-tested and shows up in the real game.**
-Last update: step 4 "light AO bake, final placement, final screenshots" (see log at the bottom). Nothing is in progress.
+**Status: Boardwalk (concept 01) and Harbor (concept 02) are built, rendered, contract-tested and show up in the real game.**
+Last update: Harbor step 6 "final screenshots, tests, docs" (see the log at the bottom). Nothing is in progress.
+Alpine (concept 03) is not started.
 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
@@ -30,6 +23,75 @@ barrel at the sides; two palms + broad-leaf plant top-left; two runs of string l
 an invisible shadow-only palm crown that dapples the foreground deck; ocean shader; island + pink ferris wheel
 (10 coloured gondolas, rotating via `scripts/world/ferris_wheel.gd`) and a sailboat on the right; 8 mesh clouds; hill ring.
 
+## Harbor world (concept 02) — what exists
+- `scenes/world/harbor/Harbor.tscn` — generated. Root `Node3D` `Harbor` with `WorldEnvironment` (same sky/tonemap setup as
+  Boardwalk, warm late-morning light, haze, saturation 1.22), `Sun` (the only light, 2-split shadows, 18 m, elevation ~35 deg
+  from behind-left of the camera so the stall fronts are lit and the lanterns hang in the awning's shade), `Deck`
+  (`StaticBody3D`, box 60 x 2 x 60, top y = 0, layer 1 — the only physics body) and `Scenery/*`. No camera/platform/cannon.
+- `scenes/world/harbor/HarborPreview.tscn` — Harbor + contract camera + dummy table (gold/red) / tower / cannon.
+- `tools/environment/gen_harbor.py` — **the layout** (edit positions here, never in the `.tscn`). It prints a
+  `lane check: OK` line (same triangle test as the Godot test) so lane mistakes show up before the build.
+- `tools/environment/props_harbor.py` — harbor props, usable from other worlds too: `rope_fence`/`bollard`, `lantern`,
+  `neon_fish` (tube outline, no text), `fish`, `ice_display`, `ivy`, `produce_pile`/`produce_crate`/`light_crate`,
+  `veg_rack`, `fish_stall`, `veg_stall`, `half_barrel`/`flower_barrel`, `net_drape`, `fishing_boat`, `piling`, `buoy`,
+  `lighthouse`, `house`, `headland`, `seagull`. Props may return `'halos'` (additive glow sprites); `gen_harbor.put()`
+  collects them into the `Glow` MultiMesh (`halo.gdshader`).
+- `tests/environment/test_harbor.gd` — same contract checks as `test_boardwalk.gd` + harbor content, the Preview camera
+  and `data/worlds.json -> environment_scene`.
+- `tools/environment/shot_cam.gd` — screenshots from any camera (close-ups, the gameplay rig's framing via `game <top_y>`).
+- `shaders/world/ocean.gdshader` got three optional uniforms (`sparkle_scale`, `sparkle_threshold`, `patch_contrast`);
+  the defaults reproduce the Boardwalk look exactly (re-rendered and compared).
+
+Content (priority order of the brief): reddish weathered plank deck; rope fence (round bollards + sagging twisted rope) along
+the back edge with a life ring and a sitting gull; **left** fish-market stall — timber frame, purple sign gable with the
+glowing neon fish (+ pink oval), red/white scalloped awning, 5 hanging lanterns with glow sprites, blue-grey counter with a
+slanted ice display of fish behind a glass guard, shelves with lemon/veg boxes and jars, ivy over the roof and gable, two
+half-barrels of pink flowers; **right** blue/white awning stall with a two-tier slanted rack of tomato / lemon / pepper /
+greens crates, three more produce crates on the floor in the gap next to the table, ivy on the post; red/white/navy bunting
+from the fish stall's roof to the veg stall's pole and on to both sides; **foreground** (beside the cannon lane, below
+y = 1.3) teal fishing net draped over a crate, a big life ring, a second crate, a flower barrel and a rope coil;
+**background** calm blue sea with fine sparkles, a moored white/red/blue fishing boat (bobs, `bob.gd`), four sailboats,
+two buoys, mooring pilings, a green faceted headland with pale cliffs, woods, five small houses and the red/white
+lighthouse, a hazy hill ring, two circling gulls (`orbit.gd`), 10 mesh clouds.
+
+### Harbor measurements (540x960, Mobile renderer, lavapipe)
+- Contract camera, `Harbor.tscn` alone: **16 draw calls, 16 objects** (`measure.gd`); scene total **112 k triangles**
+  (props 58 k, foliage 14 k, clouds 15 k, far 9 k, deck 8 k, boat 3.5 k, ocean 3 k). 13 visible mesh instances, 3 scripted nodes.
+- No new textures (the shared 512 grain + 256 noise), no new materials except `assets/environment/harbor/materials/{ocean,cloud}.tres`.
+
+### Harbor layout rules that matter
+- Phone 9:16: visible half-width is ~0.25 x distance and the toy table hides |ndc_x| < 0.61, so each side has a strip
+  ~20 % of the screen wide. Left strip = sign (top), awning, two lanterns, right end of the ice display, flower barrel.
+  Right strip = lighthouse (top), fishing boat, fence post with life ring, produce crates, blue awning corner; the
+  foreground life ring/net is a sliver at the bottom-right. 3:4 tablets see the whole stall fronts — that view is the
+  one that matches the concept's framing 1:1 (`harbor_vs_concept.png`).
+- The stalls are ~1.4x real scale (counter 1.3 m, awning edge ~3 m, sign gable to 5 m): that is what puts the sign at the
+  concept's screen height from the gameplay camera. Everything tall sits at z < -2.2 (outside the lane boxes); the awnings'
+  inner corners reach x = -1.05 / +1.5 there, i.e. just beside a full-width tower.
+- Screen stacking in the right strip, top to bottom: bunting, lighthouse, awning corner, boat (its waterline must stay above
+  the veg rack's top), rope fence, floor crates. Moving the boat closer than z ~ -26 hides it behind the rack.
+- Awning rails / long thin triangles must be segmented: the lane test uses triangle bounding boxes.
+
+### Harbor screenshots (`docs/screenshots/environment/`)
+- `harbor_game_21.png`, `harbor_game_33.png` — the real `Gameplay.tscn` on harbor levels (540x960).
+- `harbor_game_21_tall_540x1170.png`, `harbor_game_21_tablet_768x1024.png` — same on 19.5:9 and 3:4.
+- `harbor_vs_concept.png` (concept | tablet game), `harbor_vs_concept_phone.png` (concept centre crop | phone game).
+- `harbor_preview.png`, `harbor_preview_tall_540x1170.png`, `harbor_preview_tablet_768x1024.png` — contract camera + dummies.
+- `harbor_world.png` — the bare world from the gameplay rig's camera; `harbor_closeup_{fish_stall,veg_stall,sea}.png`.
+
+### Harbor known gaps
+- Deck is matte: the concept's wet specular streaks would need the sun in front of the camera (ours is behind it so the
+  stall fronts are lit) or a dedicated deck shader. Colours are a little less saturated/contrasty than the painting.
+- Stall is seen frontally (8 deg), the concept shows it at a stronger angle; the awning's left 2/3 is off-screen on phones.
+- On phones the fishing net and the big foreground life ring are only slivers (lane rule); the mooring pilings are tablet-only.
+- Gulls glide without wing flaps; lanterns do not sway; the lighthouse lamp is a static emissive band.
+- Headland is a simple faceted dome; no harbour town / masts cluster as in the concept's far left.
+- Compatibility renderer and 1080x1920 not rendered (same as Boardwalk). Camera envelope (+-0.5 m, +-3 deg) checked on four
+  extreme corners only (looked fine).
+- The menu's harbor page loads the scene through `data/worlds.json`; I did not render the menu itself.
+- `shot_cam.gd` quirk: a camera created at runtime in a bare world scene renders with a wrong aspect under Xvfb — always
+  shoot the *Preview* scene (`SHOT_HIDE=Dummies` hides the dummies).
+
 ## How to rebuild / check
 ```
 tools/environment/build.sh boardwalk     # gen_textures + gen_boardwalk + Godot builder (render mode) + copy back (~15 s)
@@ -39,6 +101,18 @@ tools/sandbox.sh environment run -s res://tests/environment/test_boardwalk.gd
 tools/sandbox.sh environment render --resolution 540x960 --quit-after 400 -s res://tools/environment/measure.gd -- \
     res://scenes/world/boardwalk/Boardwalk.tscn
 ```
+Harbor:
+```
+tools/environment/build.sh harbor        # AO=0 tools/environment/build.sh harbor  for quick layout iterations
+tools/sandbox.sh environment run -s res://tests/environment/test_harbor.gd
+tools/sandbox.sh environment shot res://scenes/world/harbor/HarborPreview.tscn /abs/out.png 12 540x960
+SS_BOX=environment FRAMES=30 tools/gameplay/render_level.sh 21 /abs/out.png 540x960      # the real game on a harbor level
+SHOT_HIDE=Dummies tools/sandbox.sh environment render --resolution 540x960 -s res://tools/environment/shot_cam.gd -- \
+    res://scenes/world/harbor/HarborPreview.tscn /abs/world.png 6 game 3.6 /abs/closeup.png -1.2 2.6 1.6 -2.7 2.7 -4 50
+```
+lavapipe is slow when the other agents' solvers use all cores: keep frame counts small (6-30) and never start two renders in
+the same sandbox at once.
+
 The builder **must run with a rendering context** (`sandbox.sh ... render`, already wired into `build.sh`): the headless
 dummy RenderingServer silently drops MultiMesh buffers (first build had invisible bulbs/flowers and black gondolas).
 For the same reason the builder stores every MultiMesh's instance transforms as node metadata `instance_transforms`,
@@ -88,19 +162,16 @@ leaf crown is excluded on purpose (it is invisible and has no collider).
 - Concept details still missing: second (yellow/teal) stall, more clouds near the horizon, sea sparkle tuning, hills are
   barely visible, no seagulls; the stall's left half is off-screen on phones by design.
 - Textures are uncompressed `ImageTexture` `.res` (grain 512 L8, noise 256 RGB) rather than VRAM-compressed imports.
-- Harbor and Alpine worlds: not started.
+- Alpine world: not started.
 
-**Harbor (concept 02)** — new `gen_harbor.py` reusing `plank_deck`, `railing`, `stall`, `awning`, `bunting`,
-`crate`, `fruit_crate`, `barrel`, `life_ring`, `rope_*`, `sailboat`, `island`, `cloud`. New props needed: fish
-stall with an emissive fish-outline sign (tube shape, no text) and an ice display of fish, hanging lanterns
-(`lamp_post` head + `halo`), ivy (leaf cards on a wall), lighthouse on a hill, fishing boat, vegetable stand,
-net, rope posts, seagulls (`orbit.gd`). Red/white and blue/white awnings, red/white/navy bunting.
+**Harbor (concept 02)** — done, see the Harbor sections above.
 
 **Alpine (concept 03)** — new `gen_alpine.py`. New props needed: station building with carved beams and a stone
 wall, hanging flower baskets, wall clock (no numerals), bench, red train on rails, stone viaduct, snowy peaks,
 meadows. Reuse `pine`, `lamp_post`, `railing` + `flower_planter`, `plank_deck`, `cloud`. No ocean bucket.
 
-**Each world also needs** its own Preview scene, test, screenshots and a line in this file.
+**Each world also needs** its own Preview scene, test, screenshots and a section in this file. Alpine can reuse from
+`props_harbor.py`: `lantern` (street lamps / station lamps), `ivy`, `flower_barrel`, `house`, `rope_fence`, `light_crate`.
 
 
 ## Log
@@ -111,3 +182,16 @@ meadows. Reuse `pine`, `lamp_post`, `railing` + `flower_planter`, `plank_deck`, 
 4. Light AO bake on props, stronger stall pink, warm bulbs + brighter halos, string lights now end on a pole at the
    pier corner, cone/wheel/island nudged toward the centre so they survive gameplay's narrower FOV. Test re-run: PASS.
    `preview_07*.png`, `game_07.png`.
+
+### Harbor log
+1. `props_harbor.py` + `gen_harbor.py`; first build worked, composition already readable (stall left, sea view right).
+2. Fixed inside-out lantern caps (lathe profiles must run bottom -> top), crisp hull bands on the boat, fuller produce
+   crates, darker stall interior so the lanterns glow, bigger/bluer fish, thicker neon tube.
+3. Ocean: optional finer/sparser sparkle uniforms (the default pattern was white blotches at this sun angle); headland
+   rebuilt (faceted dome, cliffs, woods, houses), lighthouse 11 m.
+4. Contract test `test_harbor.gd` (found a lane false-positive from an unsegmented awning rail -> segmented); python lane
+   check in the layout script; 16 draw calls measured; real game rendered on levels 21 / 24 / 27 / 33.
+5. Deck palette (reddish brown, less stripy), lighter sea, greener headland, buoys instead of centre pilings, life ring on
+   the fence post in the phone's right strip, boat closer, bigger clouds; contrast (ambient 0.86, sun 2.05).
+6. Final screenshots (540x960, 540x1170, 768x1024, comparisons), camera-envelope spot check, full CI run, this document.
+

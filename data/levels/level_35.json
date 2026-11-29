@@ -2,23 +2,23 @@
  "schema_version": 2,
  "id": 35,
  "world": "harbor",
- "title": "Cookie Stowaways",
- "design": "tagged goal: every pack and box of cookies - most of them stowed two-deep in the niches of a tall crate rack",
+ "title": "Glass Cargo",
+ "design": "tagged goal: fragile glass - bottles stowed in the tall rack niches, jam caged between small crates, jars on the decks and the quay",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_tagged",
-  "required": 14,
+  "required": 13,
   "tags": [
-   "cookies"
+   "glass"
   ]
  },
- "base_shots": 13,
+ "base_shots": 14,
  "stars": {
-  "three_star_max_shots": 6,
-  "two_star_max_shots": 9
+  "three_star_max_shots": 7,
+  "two_star_max_shots": 10
  },
  "products": [
   {
@@ -68,11 +68,11 @@
   },
   {
    "id": "p04",
-   "product_id": "cookie_box",
+   "product_id": "cola_glass",
    "position": [
     -0.42,
-    1.05,
-    0.13
+    1.11,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -83,11 +83,11 @@
   },
   {
    "id": "p05",
-   "product_id": "cookie_box",
+   "product_id": "cola_glass",
    "position": [
-    -0.42,
-    1.05,
-    -0.13
+    0.42,
+    1.11,
+    0.0
    ],
    "rotation_degrees": [
     0.0,
@@ -98,11 +98,11 @@
   },
   {
    "id": "p06",
-   "product_id": "cookie_box",
+   "product_id": "jam_red",
    "position": [
-    0.42,
-    1.05,
-    0.13
+    -0.62,
+    0.97,
+    0.6
    ],
    "rotation_degrees": [
     0.0,
@@ -113,11 +113,11 @@
   },
   {
    "id": "p07",
-   "product_id": "cookie_box",
+   "product_id": "orange_jar",
    "position": [
-    0.42,
+    0.0,
     1.05,
-    -0.13
+    0.8
    ],
    "rotation_degrees": [
     0.0,
@@ -128,11 +128,11 @@
   },
   {
    "id": "p08",
-   "product_id": "cookie_pack",
+   "product_id": "jam_red",
    "position": [
-    -0.3,
-    0.9,
-    0.72
+    0.62,
+    0.97,
+    0.6
    ],
    "rotation_degrees": [
     0.0,
@@ -143,22 +143,7 @@
   },
   {
    "id": "p09",
-   "product_id": "cookie_pack",
-   "position": [
-    0.3,
-    0.9,
-    0.72
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p10",
-   "product_id": "shipping_box",
+   "product_id": "wood_crate",
    "position": [
     -0.84,
     1.43,
@@ -172,8 +157,8 @@
    "counts_for_goal": true
   },
   {
-   "id": "p11",
-   "product_id": "shipping_box",
+   "id": "p10",
+   "product_id": "wood_crate",
    "position": [
     0.0,
     1.43,
@@ -187,8 +172,8 @@
    "counts_for_goal": true
   },
   {
-   "id": "p12",
-   "product_id": "shipping_box",
+   "id": "p11",
+   "product_id": "wood_crate",
    "position": [
     0.84,
     1.43,
@@ -202,37 +187,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p13",
-   "product_id": "cookie_pack",
-   "position": [
-    -0.42,
-    1.4,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p14",
-   "product_id": "cookie_pack",
-   "position": [
-    0.42,
-    1.4,
-    0.0
-   ],
-   "rotation_degrees": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p15",
+   "id": "p12",
    "product_id": "wood_crate_long",
    "position": [
     -0.52,
@@ -247,7 +202,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p16",
+   "id": "p13",
    "product_id": "wood_crate_long",
    "position": [
     0.52,
@@ -262,11 +217,56 @@
    "counts_for_goal": true
   },
   {
-   "id": "p17",
-   "product_id": "cookie_box",
+   "id": "p14",
+   "product_id": "wood_crate_small",
    "position": [
-    -0.75,
-    2.31,
+    -0.72,
+    2.24,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "wood_crate_small",
+   "position": [
+    0.0,
+    2.24,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "wood_crate_small",
+   "position": [
+    0.72,
+    2.24,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "jam_red",
+   "position": [
+    -0.365,
+    2.23,
     0.0
    ],
    "rotation_degrees": [
@@ -278,10 +278,10 @@
   },
   {
    "id": "p18",
-   "product_id": "orange_jar",
+   "product_id": "jam_blue",
    "position": [
-    -0.3,
-    2.31,
+    0.365,
+    2.23,
     0.0
    ],
    "rotation_degrees": [
@@ -293,10 +293,10 @@
   },
   {
    "id": "p19",
-   "product_id": "orange_jar",
+   "product_id": "wood_crate_long",
    "position": [
-    0.3,
-    2.31,
+    -0.52,
+    2.63,
     0.0
    ],
    "rotation_degrees": [
@@ -308,10 +308,10 @@
   },
   {
    "id": "p20",
-   "product_id": "cookie_box",
+   "product_id": "wood_crate_long",
    "position": [
-    0.75,
-    2.31,
+    0.52,
+    2.63,
     0.0
    ],
    "rotation_degrees": [
@@ -323,10 +323,10 @@
   },
   {
    "id": "p21",
-   "product_id": "wood_crate_long",
+   "product_id": "orange_jar",
    "position": [
-    0.0,
-    2.77,
+    -0.9,
+    3.09,
     0.0
    ],
    "rotation_degrees": [
@@ -338,10 +338,10 @@
   },
   {
    "id": "p22",
-   "product_id": "cookie_pack",
+   "product_id": "cardboard_box_large",
    "position": [
-    -0.27,
-    3.08,
+    -0.37,
+    3.09,
     0.0
    ],
    "rotation_degrees": [
@@ -353,10 +353,10 @@
   },
   {
    "id": "p23",
-   "product_id": "cookie_pack",
+   "product_id": "cardboard_box_large",
    "position": [
-    0.27,
-    3.08,
+    0.37,
+    3.09,
     0.0
    ],
    "rotation_degrees": [
@@ -368,10 +368,10 @@
   },
   {
    "id": "p24",
-   "product_id": "cookie_box",
+   "product_id": "orange_jar",
    "position": [
-    -0.27,
-    3.43,
+    0.9,
+    3.09,
     0.0
    ],
    "rotation_degrees": [
@@ -383,10 +383,10 @@
   },
   {
    "id": "p25",
-   "product_id": "cookie_box",
+   "product_id": "ice_beam",
    "position": [
-    0.27,
-    3.43,
+    0.0,
+    3.44,
     0.0
    ],
    "rotation_degrees": [
@@ -398,10 +398,55 @@
   },
   {
    "id": "p26",
-   "product_id": "cookie_pack",
+   "product_id": "jam_red",
    "position": [
+    -0.54,
+    3.71,
+    0.0
+   ],
+   "rotation_degrees": [
     0.0,
-    3.78,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p27",
+   "product_id": "jam_orange",
+   "position": [
+    -0.18,
+    3.71,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p28",
+   "product_id": "jam_orange",
+   "position": [
+    0.18,
+    3.71,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p29",
+   "product_id": "jam_red",
+   "position": [
+    0.54,
+    3.71,
     0.0
    ],
    "rotation_degrees": [

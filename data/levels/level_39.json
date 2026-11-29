@@ -3,20 +3,20 @@
  "id": 39,
  "world": "harbor",
  "title": "High Tide",
- "design": "percent goal (90 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a crate rack",
+ "design": "percent goal (95 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a crate rack",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_percent",
-  "percent": 90,
-  "required": 28
+  "percent": 95,
+  "required": 30
  },
- "base_shots": 16,
+ "base_shots": 17,
  "stars": {
-  "three_star_max_shots": 8,
-  "two_star_max_shots": 12
+  "three_star_max_shots": 9,
+  "two_star_max_shots": 13
  },
  "products": [
   {
