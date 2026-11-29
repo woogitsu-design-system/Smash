@@ -17,3 +17,4 @@
   5-hour window resets. Watch the weekly limit too.
 - **APK**: build/send only when the owner asks (not automatically in the morning).
 - Questions to the owner: as clickable choices.
+- **All agents run on Fable** (effort medium), max 2 at a time.
