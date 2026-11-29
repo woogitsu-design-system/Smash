@@ -131,8 +131,14 @@ def hex_rgb(h: str):
 
 
 # ============================================================================ geometry
-PIVOT_Y = 0.985
+PIVOT_Y = 0.985      # launch geometry: gameplay reads the Pitch / Muzzle nodes, the level proofs depend on them
 MUZZLE_Z = -0.62
+# Tessellation of the cannon (budget: <= 10 000 triangles with all three emblems, see docs/agents/cannon.md).
+# Silhouettes stay round through smooth normals; the fillets are 2-step arcs.
+CANNON_SEG = 28      # base pedestal and barrel
+DECK_SEG = 40        # turntable (largest radius)
+WHEEL_SEG = 24
+CANNON_FILLET = 2
 
 
 def ring_of(part_fn, count: int, start_deg: float = 0.0) -> Part:
@@ -197,7 +203,7 @@ def build_cannon_base() -> Model:
         "base_a", (0.31, 0.215), (0.235, 0.37, 0.22), (0.30, 0.51, 0.06),
         "base_b", (0.372, 0.525, 0.01), (0.372, 0.562, 0.01),
         "accent", (0.40, 0.566), (0.63, 0.598), (0.66, 0.640),
-    ], seg=32, fillet_n=3)
+    ], seg=CANNON_SEG, fillet_n=CANNON_FILLET)
     m.add(body, 38)
     gear = extrude(gear_poly(0.635, 0.69, 28, duty=0.5, slope=0.2), 0.034, mat="accent").xf(rot_x(-90), translate(0, 0.618, 0))
     m.add(gear, 30)
@@ -213,7 +219,7 @@ def wheel_part() -> Part:
         "wheel_face", (0.20, 0.042, 0.004), (0.115, 0.042),
         "joint", (0.115, 0.070, 0.012), (0.075, 0.094, 0.02),
         "metal", (0.042, 0.097), (0.042, 0.107, 0.004), (0.0, 0.109),
-    ], seg=28, fillet_n=3)
+    ], seg=WHEEL_SEG, fillet_n=CANNON_FILLET)
     tyre.smooth(38)
     dots = ring_of(lambda k: dome(0.017, 0.009, seg=8, rings=2, mat="accent").xf(translate(0.158, 0.042, 0)), 5, 0)
     dots.smooth(60)
@@ -228,7 +234,7 @@ def build_cannon_yaw() -> Model:
         "deck_b", (0.47, 0.735),
         "deck_c", (0.425, 0.735),
         "deck_b", (0.0, 0.735),
-    ], seg=48, fillet_n=3)
+    ], seg=DECK_SEG, fillet_n=CANNON_FILLET)
     m.add(deck, 38)
     studs = ring_of(lambda k: dome(0.016, 0.009, seg=8, rings=2, mat="accent").xf(rot_z(-90), translate(0.78, 0.702, 0)), 16, 11.25)
     m.add(studs, 60)
@@ -274,7 +280,7 @@ def build_cannon_barrel() -> Model:
         "ring", (0.152, 0.618), (0.141, 0.612, 0.004),
         "bore", (0.141, 0.36), (0.0, 0.36),
     ]
-    barrel = lathe(prof, seg=32, fillet_n=3).xf(rot_x(-90))
+    barrel = lathe(prof, seg=CANNON_SEG, fillet_n=CANNON_FILLET).xf(rot_x(-90))
     m.add(barrel, 38)
     # toy fuse knob on top of the breech
     knob = lathe(["ring", (0.0, -0.01), (0.046, -0.01), (0.046, 0.010, 0.006), (0.034, 0.014),
