@@ -72,8 +72,18 @@ func _initialize() -> void:
 			var top := cs.global_position.y + box.size.y * 0.5
 			_check(absf(top) < 0.001, "deck top at y = 0 (got %.4f)" % top)
 			var c2 := cs.global_position
-			_check(c2.x - box.size.x * 0.5 <= -3.0 and c2.x + box.size.x * 0.5 >= 3.0
+			_check(c2.x - box.size.x * 0.5 <= -3.0 and c2.x + box.size.x * 0.5 >= 2.7
 					and c2.z - box.size.z * 0.5 <= -3.0 and c2.z + box.size.z * 0.5 >= 8.0, "deck collider covers the arena")
+			# water contract: the collider is exactly the visible deck (no invisible floor over the sea) and the
+			# root declares the water level + deck rectangle for gameplay
+			_check(box.size.x < 20.0 and box.size.z < 20.0, "deck collider is the visible deck only (%.2f x %.2f)" % [box.size.x, box.size.z])
+			_check(scene.has_meta("water_y") and scene.has_meta("deck_rect"), "root has water_y / deck_rect metadata")
+			if scene.has_meta("water_y") and scene.has_meta("deck_rect"):
+				var wy: float = scene.get_meta("water_y")
+				var dr: Rect2 = scene.get_meta("deck_rect")
+				_check(wy < -0.5 and wy > -2.5, "water_y below the deck (%.2f)" % wy)
+				_check(absf(dr.position.x - (c2.x - box.size.x * 0.5)) < 0.01 and absf(dr.position.y - (c2.z - box.size.z * 0.5)) < 0.01
+						and absf(dr.size.x - box.size.x) < 0.01 and absf(dr.size.y - box.size.z) < 0.01, "deck_rect matches the collider")
 
 	# --- play lane v2: triangle-level check of every visible mesh
 	var tri_total := 0

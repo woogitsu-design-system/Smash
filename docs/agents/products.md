@@ -64,3 +64,12 @@ playable, products catalogue (2487 passed, 0 failed, 0 skipped). `RUN_SLOW=1` so
 - No harbor / alpine exclusive art beyond tags (crates, kraft boxes, ice variants exist; e.g. fish tins, fruit crates,
   cocoa tins for those worlds are not made).
 - Not done: `.uid` side-files for the new scripts are only generated inside sandboxes (Godot recreates them).
+
+## Crates breakable (session 3 — owner feedback "wooden crates are annoyingly hard to break")
+Step 1 (done): `wood_crate`, `wood_crate_small`, `wood_crate_long` got a hidden `Damaged` node (generator:
+`_crate(..., damaged=True)` / `_crate_face(..., dmg=...)` in `tools/products/gen_products.py`): every board slightly
+skewed, braces snapped into two jagged stubs, one top-frame board snapped short, darker inner panel. Same atlas /
+material, clamped to the collider, 914 / 914 / 1094 tris. New meshes `assets/products/meshes/wood_crate*_damaged.res`.
+Debris scenes unchanged (6 jagged planks, ≤ 32 tris each). Showcase (top = intact, middle = damaged, bottom = debris):
+`docs/screenshots/products/crates_breakable.png`. Note: `build.sh` rewrites `unique_id`s in every generated `.tscn`;
+the unrelated scenes were restored to their committed content to keep the diff small.

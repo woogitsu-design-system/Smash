@@ -24,7 +24,7 @@ friction = 0.8
 bounce = 0.05
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xlgic"]
-size = Vector3(60, 2, 60)
+size = Vector3(11.75, 2, 15.7)
 
 [sub_resource type="MultiMesh" id="MultiMesh_51f18"]
 transform_format = 1
@@ -55,12 +55,14 @@ instance_count = 17
 mesh = ExtResource("18_r06kb")
 buffer = PackedFloat32Array(0.0476, 0, 0, -4.081818, 0, 0.0476, 0, 5.070319, 0, 0, 0.0476, -2.415909, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -3.4454546, 0, 0.0476, 0, 4.677344, 0, 0, 0.0476, -2.8477273, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -2.8090909, 0, 0.0476, 0, 4.3504844, 0, 0, 0.0476, -3.2795455, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -2.1727273, 0, 0.0476, 0, 4.0897403, 0, 0, 0.0476, -3.7113636, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -1.5363636, 0, 0.0476, 0, 3.8951125, 0, 0, 0.0476, -4.143182, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -0.9, 0, 0.0476, 0, 3.7666, 0, 0, 0.0476, -4.575, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -0.26363635, 0, 0.0476, 0, 3.7042034, 0, 0, 0.0476, -5.0068183, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, 0.37272727, 0, 0.0476, 0, 3.7079222, 0, 0, 0.0476, -5.4386363, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, 1.0090909, 0, 0.0476, 0, 3.777757, 0, 0, 0.0476, -5.8704543, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, 1.6454545, 0, 0.0476, 0, 3.9137075, 0, 0, 0.0476, -6.302273, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, 2.2818182, 0, 0.0476, 0, 4.1157737, 0, 0, 0.0476, -6.734091, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -4.6583333, 0, 0.0476, 0, 5.0749335, 0, 0, 0.0476, -2.475, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -5.175, 0, 0.0476, 0, 4.7416, 0, 0, 0.0476, -3.025, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -5.6916666, 0, 0.0476, 0, 4.5416, 0, 0, 0.0476, -3.575, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -6.2083335, 0, 0.0476, 0, 4.474933, 0, 0, 0.0476, -4.125, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -6.725, 0, 0.0476, 0, 4.5416, 0, 0, 0.0476, -4.675, 1, 0.7529412, 0.2901961, 0.7, 0.0476, 0, 0, -7.241667, 0, 0.0476, 0, 4.7416, 0, 0, 0.0476, -5.225, 1, 0.7529412, 0.2901961, 0.7)
 
-[node name="Boardwalk" type="Node3D" unique_id=593966477]
+[node name="Boardwalk" type="Node3D" unique_id=705139724]
+metadata/water_y = -1.1
+metadata/deck_rect = Rect2(-9, -7.1, 11.75, 15.7)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1118920664]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1260451849]
 environment = ExtResource("1_a1pi1")
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=712259062]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=540456028]
 transform = Transform3D(0.60691357, 0.5651957, -0.55875736, 0, 0.7030447, 0.7111457, 0.7947678, -0.43160397, 0.4266874, 0, 10, 0)
 light_color = Color(1, 0.94509804, 0.8392157, 1)
 light_energy = 1.85
@@ -77,104 +79,104 @@ directional_shadow_blend_splits = true
 directional_shadow_fade_start = 0.85
 directional_shadow_max_distance = 17.0
 
-[node name="Deck" type="StaticBody3D" parent="." unique_id=1041800121]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+[node name="Deck" type="StaticBody3D" parent="." unique_id=2082523562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.125, -1, 0.75)
 collision_mask = 0
 physics_material_override = SubResource("PhysicsMaterial_ej07s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck" unique_id=1465221936]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Deck" unique_id=12933286]
 shape = SubResource("BoxShape3D_xlgic")
 
-[node name="Scenery" type="Node3D" parent="." unique_id=1756259256]
+[node name="Scenery" type="Node3D" parent="." unique_id=1267813004]
 
-[node name="FerrisWheel" type="Node3D" parent="Scenery" unique_id=1090365161]
+[node name="FerrisWheel" type="Node3D" parent="Scenery" unique_id=986263469]
 physics_interpolation_mode = 2
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 9.5, 8.4, -44)
 script = ExtResource("2_tkdbb")
 speed_deg = 5.0
 
-[node name="Wheel" type="Node3D" parent="Scenery/FerrisWheel" unique_id=657484252]
+[node name="Wheel" type="Node3D" parent="Scenery/FerrisWheel" unique_id=758902332]
 
-[node name="Wheel" type="MeshInstance3D" parent="Scenery/FerrisWheel/Wheel" unique_id=1585210595]
+[node name="Wheel" type="MeshInstance3D" parent="Scenery/FerrisWheel/Wheel" unique_id=1256036546]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("3_6ktuf")
 
-[node name="WheelSupport" type="MeshInstance3D" parent="Scenery/FerrisWheel" unique_id=478234517]
+[node name="WheelSupport" type="MeshInstance3D" parent="Scenery/FerrisWheel" unique_id=1855239444]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("4_gh0b8")
 
-[node name="Gondolas" type="MultiMeshInstance3D" parent="Scenery/FerrisWheel" unique_id=986017135]
+[node name="Gondolas" type="MultiMeshInstance3D" parent="Scenery/FerrisWheel" unique_id=1812473700]
 cast_shadow = 0
 gi_mode = 0
 multimesh = SubResource("MultiMesh_51f18")
 metadata/instance_transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.045085, 2.9389262, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.545085, 4.7552824, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.545085, 4.7552824, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.045085, 2.9389262, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.123234e-16, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.045085, -2.9389262, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.545085, -4.7552824, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.545085, -4.7552824, 0), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.045085, -2.9389262, 0)])
 
-[node name="Deck" type="MeshInstance3D" parent="Scenery" unique_id=2085058892]
+[node name="Deck" type="MeshInstance3D" parent="Scenery" unique_id=910473098]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("6_th5b8")
 
-[node name="Props" type="MeshInstance3D" parent="Scenery" unique_id=333522783]
+[node name="Props" type="MeshInstance3D" parent="Scenery" unique_id=1168512368]
 gi_mode = 0
 mesh = ExtResource("7_mlt1l")
 
-[node name="Foliage" type="MeshInstance3D" parent="Scenery" unique_id=1914627593]
+[node name="Foliage" type="MeshInstance3D" parent="Scenery" unique_id=819468315]
 extra_cull_margin = 0.5
 gi_mode = 0
 mesh = ExtResource("8_otrxy")
 
-[node name="Glass" type="MeshInstance3D" parent="Scenery" unique_id=1466059642]
+[node name="Glass" type="MeshInstance3D" parent="Scenery" unique_id=1378382822]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("9_qg630")
 
-[node name="Decals" type="MeshInstance3D" parent="Scenery" unique_id=341416754]
+[node name="Decals" type="MeshInstance3D" parent="Scenery" unique_id=1864689370]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("10_6or4f")
 
-[node name="PropsNs" type="MeshInstance3D" parent="Scenery" unique_id=658810153]
+[node name="PropsNs" type="MeshInstance3D" parent="Scenery" unique_id=666818167]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("11_4ee8d")
 
-[node name="Far" type="MeshInstance3D" parent="Scenery" unique_id=1290972190]
+[node name="Far" type="MeshInstance3D" parent="Scenery" unique_id=756147067]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("12_rd10k")
 
-[node name="Ocean" type="MeshInstance3D" parent="Scenery" unique_id=1596539017]
+[node name="Ocean" type="MeshInstance3D" parent="Scenery" unique_id=816055014]
 cast_shadow = 0
 gi_mode = 0
 mesh = ExtResource("13_uf6w2")
 
-[node name="Clouds" type="MeshInstance3D" parent="Scenery" unique_id=549892838]
+[node name="Clouds" type="MeshInstance3D" parent="Scenery" unique_id=35794219]
 cast_shadow = 0
 extra_cull_margin = 40.0
 gi_mode = 0
 mesh = ExtResource("14_3olhl")
 
-[node name="ShadowLeaves" type="MeshInstance3D" parent="Scenery" unique_id=2084995921]
+[node name="ShadowLeaves" type="MeshInstance3D" parent="Scenery" unique_id=656492469]
 cast_shadow = 3
 extra_cull_margin = 2.0
 gi_mode = 0
 mesh = ExtResource("15_ilmfs")
 
-[node name="FlowerPuffs" type="MultiMeshInstance3D" parent="Scenery" unique_id=1674128698]
+[node name="FlowerPuffs" type="MultiMeshInstance3D" parent="Scenery" unique_id=2061000617]
 cast_shadow = 0
 gi_mode = 0
 multimesh = SubResource("MultiMesh_y2rbi")
 metadata/instance_transforms = Array[Transform3D]([Transform3D(-0.099028185, 0, -0.0043769362, 0, 0.09912487, 0, 0.0043769362, 0, -0.099028185, -2.250648, 0.7747783, -2.875111), Transform3D(0.109404035, 0, -0.01847139, 0, 0.1109524, 0, 0.01847139, 0, 0.109404035, -2.2736595, 0.6995691, -2.68211), Transform3D(-0.07504348, 0, -0.060216155, 0, 0.09621595, 0, 0.060216155, 0, -0.07504348, -2.2778041, 0.6778409, -3.0891645), Transform3D(-0.022564871, 0, 0.08849981, 0, 0.091331206, 0, -0.08849981, 0, -0.022564871, -2.2523828, 0.7796104, -2.8252017), Transform3D(-0.056275785, 0, 0.09024622, 0, 0.1063548, 0, -0.09024622, 0, -0.056275785, -2.2221816, 0.7536803, -2.8962626), Transform3D(0.08563672, 0, 0.059295904, 0, 0.10416166, 0, -0.059295904, 0, 0.08563672, -2.1097772, 0.7699135, -2.8984401), Transform3D(0.035145245, 0, 0.09508448, 0, 0.101371825, 0, -0.09508448, 0, 0.035145245, -2.236799, 0.7316357, -3.0298188), Transform3D(0.101214424, 0, -0.026466412, 0, 0.10461755, 0, 0.026466412, 0, 0.101214424, -2.2143645, 0.66992474, -3.1216748), Transform3D(-0.07880718, 0, -0.042622507, 0, 0.08959492, 0, 0.042622507, 0, -0.07880718, -2.239998, 0.7555695, -2.8609564), Transform3D(-0.07279746, 0, 0.08131192, 0, 0.10913798, 0, -0.08131192, 0, -0.07279746, -2.0931365, 0.72385484, -2.8769808), Transform3D(-0.0154444985, 0, 0.10998817, 0, 0.11106723, 0, -0.10998817, 0, -0.0154444985, -2.070705, 0.6846445, -2.7762778), Transform3D(0.08622924, 0, 0.020295614, 0, 0.08858552, 0, -0.020295614, 0, 0.08622924, -1.9683052, 0.72232187, -2.9188876), Transform3D(0.003122554, 0, 0.1081528, 0, 0.10819787, 0, -0.1081528, 0, 0.003122554, -1.7985543, 0.79270095, -2.9930456), Transform3D(0.020279353, 0, -0.114538044, 0, 0.116319455, 0, 0.114538044, 0, 0.020279353, -1.9190584, 0.7002357, -3.0890746), Transform3D(-0.11451381, 0, -0.0014349751, 0, 0.1145228, 0, 0.0014349751, 0, -0.11451381, -1.6554703, 0.7416324, -3.0645068), Transform3D(-0.086835176, 0, -0.014624932, 0, 0.088058144, 0, 0.014624932, 0, -0.086835176, -1.7981479, 0.78336257, -2.9575493), Transform3D(0.09385194, 0, 0.05508112, 0, 0.10882149, 0, -0.05508112, 0, 0.09385194, -1.8297213, 0.76369685, -2.92455), Transform3D(-0.004070975, 0, 0.09663744, 0, 0.09672315, 0, -0.09663744, 0, -0.004070975, -1.8118492, 0.6709655, -2.6848273), Transform3D(-0.09492029, 0, -0.037808813, 0, 0.102173224, 0, 0.037808813, 0, -0.09492029, -1.7578576, 0.7805411, -2.899065), Transform3D(-0.041211095, 0, 0.079537764, 0, 0.089580186, 0, -0.079537764, 0, -0.041211095, -1.5913395, 0.7316825, -2.9569924), Transform3D(-0.035531487, 0, 0.085514896, 0, 0.09260283, 0, -0.085514896, 0, -0.035531487, -1.686505, 0.783949, -2.8757038), Transform3D(0.0025235366, 0, -0.115315825, 0, 0.11534344, 0, 0.115315825, 0, 0.0025235366, -1.8461021, 0.7485488, -3.060531), Transform3D(-0.034399737, 0, 0.083732195, 0, 0.09052305, 0, -0.083732195, 0, -0.034399737, -3.020314, 1.0035557, -2.6537952), Transform3D(0.051989317, 0, 0.06747544, 0, 0.085181125, 0, -0.06747544, 0, 0.051989317, -2.897895, 0.90926915, -2.9436128), Transform3D(-0.0567789, 0, -0.063186795, 0, 0.08494948, 0, 0.063186795, 0, -0.0567789, -2.9267554, 0.93533987, -2.9332194), Transform3D(0.05294931, 0, -0.06994526, 0, 0.08772667, 0, 0.06994526, 0, 0.05294931, -2.8895476, 0.9336666, -2.5440433), Transform3D(-0.071572036, 0, -0.06370061, 0, 0.095814005, 0, 0.06370061, 0, -0.071572036, -2.8578506, 0.9386943, -2.5843968), Transform3D(-0.07968577, 0, -0.04935342, 0, 0.09373143, 0, 0.04935342, 0, -0.07968577, -2.9973223, 0.98604643, -2.6809018), Transform3D(-0.08323981, 0, -0.038846128, 0, 0.09185798, 0, 0.038846128, 0, -0.08323981, -2.9538603, 0.9832903, -2.7548673), Transform3D(0.02380384, 0, 0.08046937, 0, 0.08391628, 0, -0.08046937, 0, 0.02380384, -2.908944, 0.9940569, -2.8943574), Transform3D(-0.08071688, 0, 0.0085676685, 0, 0.08117031, 0, -0.0085676685, 0, -0.08071688, -3.203387, 0.89711136, -2.7204165), Transform3D(0.05197449, 0, -0.09273632, 0, 0.10630792, 0, 0.09273632, 0, 0.05197449, -3.0229166, 0.98737514, -2.731503), Transform3D(0.044797283, 0, -0.09321012, 0, 0.103416264, 0, 0.09321012, 0, 0.044797283, -3.0689583, 0.9687262, -2.7954788), Transform3D(0.008455907, 0, -0.084979825, 0, 0.08539949, 0, 0.084979825, 0, 0.008455907, -1.5356296, 0.97250795, 2.7643695), Transform3D(-0.084468044, 0, 0.0047510113, 0, 0.08460155, 0, -0.0047510113, 0, -0.084468044, -1.4331176, 0.95094055, 2.8871117), Transform3D(0.027120378, 0, -0.09958131, 0, 0.103208296, 0, 0.09958131, 0, 0.027120378, -1.4622961, 0.9597559, 2.9502432), Transform3D(0.08584431, 0, -0.064867295, 0, 0.10759652, 0, 0.064867295, 0, 0.08584431, -1.5279504, 0.97907, 2.90323), Transform3D(0.0736851, 0, 0.055462297, 0, 0.0922256, 0, -0.055462297, 0, 0.0736851, -1.4399645, 0.9155096, 2.6705427), Transform3D(0.10183133, 0, -0.028080808, 0, 0.105632156, 0, 0.028080808, 0, 0.10183133, -1.5075624, 0.9559788, 2.7580218), Transform3D(0.025837611, 0, 0.09994732, 0, 0.10323299, 0, -0.09994732, 0, 0.025837611, -1.4861997, 0.99235135, 2.7900631), Transform3D(-0.07965686, 0, -0.060430437, 0, 0.099985264, 0, 0.060430437, 0, -0.07965686, -1.3913372, 0.92728406, 2.8594224), Transform3D(-0.079705365, 0, 0.009893812, 0, 0.08031707, 0, -0.009893812, 0, -0.079705365, -1.5160642, 1.0052359, 2.8396564), Transform3D(-0.07304737, 0, -0.03359481, 0, 0.0804023, 0, 0.03359481, 0, -0.07304737, -1.498256, 0.9032674, 2.6469212), Transform3D(-0.10081168, 0, -0.001056088, 0, 0.10081721, 0, 0.001056088, 0, -0.10081168, -1.7314986, 0.864201, 2.746773)])
 
-[node name="Bulbs" type="MultiMeshInstance3D" parent="Scenery" unique_id=441906365]
+[node name="Bulbs" type="MultiMeshInstance3D" parent="Scenery" unique_id=1652455226]
 cast_shadow = 0
 gi_mode = 0
 multimesh = SubResource("MultiMesh_qgk2c")
 metadata/instance_transforms = Array[Transform3D]([Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -4.081818, 5.078719, -2.415909), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -3.4454546, 4.685744, -2.8477273), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -2.8090909, 4.3588843, -3.2795455), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -2.1727273, 4.0981407, -3.7113636), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -1.5363636, 3.9035125, -4.143182), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -0.9, 3.775, -4.575), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -0.26363635, 3.7126033, -5.0068183), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0.37272727, 3.7163224, -5.4386363), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 1.0090909, 3.7861571, -5.8704543), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 1.6454545, 3.9221075, -6.302273), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 2.2818182, 4.1241736, -6.734091), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -4.6583333, 5.0833335, -2.475), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -5.175, 4.75, -3.025), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -5.6916666, 4.55, -3.575), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -6.2083335, 4.483333, -4.125), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -6.725, 4.55, -4.675), Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, -7.241667, 4.75, -5.225)])
 
-[node name="BulbHalos" type="MultiMeshInstance3D" parent="Scenery" unique_id=900165283]
+[node name="BulbHalos" type="MultiMeshInstance3D" parent="Scenery" unique_id=1829470888]
 cast_shadow = 0
 gi_mode = 0
 multimesh = SubResource("MultiMesh_4jwvq")

@@ -134,7 +134,10 @@ W.extra = dict(
     sky=dict(zenith_color='#1668E0', mid_color='#3D9BF5', horizon_color='#BFE6FB', ground_color='#5AA6D8',
              sun_color='#FFF2CC', energy=1.0),
     sun=dict(dir=[0.55, -0.70, -0.42], color='#FFF1D6', energy=1.85, shadow_distance=17.0, split=0.42),
-    deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
+    # collider = the visible deck rectangle only; beyond it is open sea (gameplay reads the root metadata
+    # `water_y` / `deck_rect` and makes things splash, float or sink there)
+    deck=dict(size=[DX1 - DX0, 2.0, DZ1 - DZ0], center=[(DX0 + DX1) / 2, 0, (DZ0 + DZ1) / 2], friction=0.8, bounce=0.05,
+              water_y=SEA_Y),
     ocean=dict(near_color='#18B2E2', mid_color='#0F7FDC', far_color='#0B62CC', horizon_color='#9FD6F5'),
     cloud=dict(sun_dir=[-0.55, 0.70, 0.42]),
     nodes=[dict(path='Scenery/FerrisWheel', pos=WHEEL_POS, rot=[0, 28, 0], script='res://scripts/world/ferris_wheel.gd',

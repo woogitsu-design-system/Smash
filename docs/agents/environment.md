@@ -6,7 +6,7 @@ in the real game.** Last update: Alpine step 6 "final screenshots, tests, docs" 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
   shader, filmic tonemap, depth fog/haze, saturation 1.2), `Sun` (the only light, 2-split shadows, 17 m), `Deck`
-  (`StaticBody3D`, box 60 x 2 x 60, top y = 0, layer 1 — the only physics body) and `Scenery/*` (15 mesh instances).
+  (`StaticBody3D`, box 11.75 x 2 x 15.7 = the visible deck only, top y = 0, layer 1 — the only physics body) and `Scenery/*` (15 mesh instances).
   No camera, no platform, no cannon.
 - `scenes/world/boardwalk/BoardwalkPreview.tscn` — Boardwalk + contract camera (0, 2.25, 6.6) -> (0, 1.85, 0), FOV 46,
   dummy table/tower/cannon. Screenshots only.
@@ -26,7 +26,7 @@ an invisible shadow-only palm crown that dapples the foreground deck; ocean shad
 - `scenes/world/harbor/Harbor.tscn` — generated. Root `Node3D` `Harbor` with `WorldEnvironment` (same sky/tonemap setup as
   Boardwalk, warm late-morning light, haze, saturation 1.22), `Sun` (the only light, 2-split shadows, 18 m, elevation ~35 deg
   from behind-left of the camera so the stall fronts are lit and the lanterns hang in the awning's shade), `Deck`
-  (`StaticBody3D`, box 60 x 2 x 60, top y = 0, layer 1 — the only physics body) and `Scenery/*`. No camera/platform/cannon.
+  (`StaticBody3D`, box 17 x 2 x 15.55 = the visible deck only, top y = 0, layer 1 — the only physics body) and `Scenery/*`. No camera/platform/cannon.
 - `scenes/world/harbor/HarborPreview.tscn` — Harbor + contract camera + dummy table (gold/red) / tower / cannon.
 - `tools/environment/gen_harbor.py` — **the layout** (edit positions here, never in the `.tscn`). It prints a
   `lane check: OK` line (same triangle test as the Godot test) so lane mistakes show up before the build.
@@ -176,6 +176,20 @@ lane, below y = 1.3) two flower planters on the right, suitcases + a milk churn 
 - Pines are simple 4-tier cones; the forest on the hills is ~120 instances + a dark green ground tone, not a closed canopy.
 - Compatibility renderer and 1080x1920 not rendered. Camera envelope (+-0.5 m, +-3 deg) checked on two extreme corners only.
 - The menu's alpine page loads the scene through `data/worlds.json`; I did not render the menu itself.
+
+## Water contract (deck collider = visible deck)
+
+Phone playtest: products knocked off the back rolled on an invisible floor above the sea. Fixed at the source:
+
+- The `Deck` collider of **boardwalk** and **harbor** is now exactly the visible plank rectangle from the generator
+  constants (`DX0, DX1, DZ0, DZ1`): boardwalk x -9.0..2.75, z -7.1..8.6; harbor x -8.5..8.5, z -6.95..8.6. Still one
+  `StaticBody3D`, one `BoxShape3D`, top at y = 0, layer 1. Beyond it there is nothing to stand on.
+- The scene root carries metadata for gameplay: `water_y` (float, = `SEA_Y` = -1.1) and `deck_rect` (`Rect2` in x/z,
+  identical to the collider). Written by `build_world.gd` when the generator's `deck` dict has `water_y`.
+- **Alpine has no water** (flat ground at y ~ -0.95 and the track bed at -0.42 all round, buildings on the left), so it keeps
+  the 60 x 2 x 60 floor and declares no metadata; gameplay treats "no `water_y`" as "no water".
+- `tests/environment/test_boardwalk.gd` / `test_harbor.gd` assert the collider is the deck only, still covers the play
+  arena, and that `deck_rect` matches it. Draw calls / triangles unchanged (boardwalk 15 instances, 109 202 tris).
 
 ## How to rebuild / check
 ```

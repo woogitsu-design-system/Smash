@@ -276,6 +276,11 @@ func _build_world(world: String) -> bool:
 	cs.shape = box
 	root.add_child(body); body.owner = root
 	body.add_child(cs); cs.owner = root
+	# water contract for gameplay: worlds whose deck stands in the sea declare the water level and the
+	# deck rectangle (x/z) on the scene root; worlds without water (alpine) declare nothing.
+	if deck_cfg.has("water_y"):
+		root.set_meta("water_y", float(deck_cfg["water_y"]))
+		root.set_meta("deck_rect", Rect2(centre.x - size.x * 0.5, centre.z - size.z * 0.5, size.x, size.z))
 
 	# --- declared helper nodes (animated groups etc.)
 	_node_at(root, "Scenery")

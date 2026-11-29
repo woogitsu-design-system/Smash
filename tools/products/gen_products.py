@@ -1677,16 +1677,37 @@ def _board(length, width, thick, strip, rng, chamfer=0.004):
     return slab((length, width, thick), chamfer, "wood", rect)
 
 
-def _crate_face(W, H, bt, bw, rng, bays=1, diag="x", z=0.0):
-    """Frame + braces for one face of size W x H in the XY plane; outer surface at z."""
+def _crate_face(W, H, bt, bw, rng, bays=1, diag="x", z=0.0, dmg=None):
+    """Frame + braces for one face of size W x H in the XY plane; outer surface at z.
+    dmg = {"rng", "break": bool, "drop": bool} builds the cracked variant: every board slightly skewed,
+    optionally the outer brace snapped in two (break) and one frame board snapped short (drop)."""
     parts = []
     zc = z - bt / 2
+    drng = dmg["rng"] if dmg else None
+
+    def skew(m, deg, slide):
+        if drng is None:
+            return m
+        return m.rotate("z", drng.uniform(-deg, deg)).translate(drng.uniform(-slide, slide), drng.uniform(-slide, slide), 0)
+
+    def snapped(L, wd, t, gap=0.16, sag=7.0):
+        """Board of length L along X replaced by two jagged stubs with a gap; the second one sags."""
+        la = L * drng.uniform(0.34, 0.46)
+        lb = L * (1.0 - gap) - la
+        a = broken_plank(la, wd, t, int(drng.integers(1000))).translate(-L / 2 + la / 2, 0, 0)
+        b = broken_plank(lb, wd, t, int(drng.integers(1000))).rotate("z", -sag).translate(L / 2 - lb / 2, -0.012, -t * 0.3)
+        return merge([a, b])
     for sy in (-1, 1):
-        parts.append(_board(W, bw, bt, int(rng.integers(N_STRIPS)), rng).translate(0, sy * (H - bw) / 2, zc))
+        if dmg and dmg.get("drop") and sy == 1:
+            b = snapped(W, bw, bt, gap=0.2, sag=4.0)
+        else:
+            b = skew(_board(W, bw, bt, int(rng.integers(N_STRIPS)), rng), 1.2, 0.003)
+        parts.append(b.translate(0, sy * (H - bw) / 2, zc))
     nx = bays + 1
     xs = np.linspace(-(W - bw) / 2, (W - bw) / 2, nx)
     for x in xs:
-        parts.append(_board(H - 2 * bw, bw, bt, int(rng.integers(N_STRIPS)), rng).rotate("z", 90).translate(x, 0, zc))
+        parts.append(skew(_board(H - 2 * bw, bw, bt, int(rng.integers(N_STRIPS)), rng).rotate("z", 90), 1.5, 0.003)
+                     .translate(x, 0, zc))
     ih = H - 2 * bw
     for b in range(bays):
         xa, xb = xs[b] + bw / 2, xs[b + 1] - bw / 2
@@ -1697,12 +1718,15 @@ def _crate_face(W, H, bt, bw, rng, bays=1, diag="x", z=0.0):
         kinds = (1, -1) if diag == "x" else ((1,) if (b % 2 == 0) else (-1,))
         for j, sgn in enumerate(kinds):
             t = bt * (0.72 - 0.16 * j)
-            parts.append(_board(L, bw * 0.82, t, int(rng.integers(N_STRIPS)), rng).rotate("z", sgn * ang)
-                         .translate(cxm, 0, z - bt + t / 2))
+            if dmg and dmg.get("break") and j == 0 and b == 0:
+                m = snapped(L * 0.94, bw * 0.82, t)
+            else:
+                m = skew(_board(L, bw * 0.82, t, int(rng.integers(N_STRIPS)), rng), 4.0, 0.006)
+            parts.append(m.rotate("z", sgn * ang).translate(cxm, 0, z - bt + t / 2))
     return merge(parts)
 
 
-def _crate(size, seed, bays=1, bt=0.02, bw=0.062):
+def _crate(size, seed, bays=1, bt=0.02, bw=0.062, damaged=False):
     w, h, d = size
     rng = np.random.default_rng(seed)
     y0 = N_STRIPS * STRIP_H
@@ -1715,15 +1739,22 @@ def _crate(size, seed, bays=1, bt=0.02, bw=0.062):
     inner = (w - 2 * bt, h - 2 * bt, d - 2 * bt)
     faces = {"+z": prect(w, h), "-z": prect(w, h), "+x": prect(d, h), "-x": prect(d, h), "+y": prect(w, d), "-y": prect(w, d)}
     panel = rbox(inner, 0.003, "wood", faces, bev=1)
-    panel.tint(lambda p, c: c * 0.86)
+    panel.tint(lambda p, c: c * (0.62 if damaged else 0.86))     # cracked: darker inside reads as gaps / holes
+    drng = np.random.default_rng(seed + 900)
+
+    def dm(**kw):
+        return dict(rng=drng, **kw) if damaged else None
     parts = [panel]
-    parts.append(_crate_face(w, h, bt, bw, rng, bays, "x", d / 2))
-    parts.append(_crate_face(w, h, bt, bw, rng, bays, "x", d / 2).rotate("y", 180))
-    parts.append(_crate_face(d - 2 * bt, h, bt, bw, rng, 1, "s", w / 2).rotate("y", 90))
-    parts.append(_crate_face(d - 2 * bt, h, bt, bw, rng, 1, "s", w / 2).rotate("y", -90))
-    parts.append(_crate_face(w - 2 * bt, d - 2 * bt, bt, bw, rng, bays, "s", h / 2).rotate("x", -90))
-    parts.append(_crate_face(w - 2 * bt, d - 2 * bt, bt, bw, rng, bays, "n", h / 2).rotate("x", 90))
-    return merge(parts)
+    parts.append(_crate_face(w, h, bt, bw, rng, bays, "x", d / 2, dm(**{"break": True, "drop": True})))
+    parts.append(_crate_face(w, h, bt, bw, rng, bays, "x", d / 2, dm(**{"break": True})).rotate("y", 180))
+    parts.append(_crate_face(d - 2 * bt, h, bt, bw, rng, 1, "s", w / 2, dm(**{"break": True})).rotate("y", 90))
+    parts.append(_crate_face(d - 2 * bt, h, bt, bw, rng, 1, "s", w / 2, dm()).rotate("y", -90))
+    parts.append(_crate_face(w - 2 * bt, d - 2 * bt, bt, bw, rng, bays, "s", h / 2, dm(drop=True)).rotate("x", -90))
+    parts.append(_crate_face(w - 2 * bt, d - 2 * bt, bt, bw, rng, bays, "n", h / 2, dm()).rotate("x", 90))
+    m = merge(parts)
+    if damaged:
+        ml.clamp_to(m, np.array(size) / 2)
+    return m
 
 
 def broken_plank(length, width, thick, seed):
@@ -1756,7 +1787,7 @@ def _crate_product(pid, seed, bays=1, bw=0.062):
             m = broken_plank(L, bw, 0.02, seed * 20 + i)
             m.rotate("z", rng.uniform(-30, 30) + (90 if i >= 3 else 0)).rotate("y", rng.uniform(0, 180))
             deb.append(piece(f"Plank{i + 1}", m.translate(*(rng.uniform(-0.3, 0.3, 3) * np.array(size)))))
-        return {"intact": intact, "debris": deb}
+        return {"intact": intact, "damaged": _crate(size, seed, bays, bw=bw, damaged=True), "debris": deb}
     PRODUCTS[pid] = build
 
 

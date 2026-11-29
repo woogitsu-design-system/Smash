@@ -5,9 +5,9 @@ extends Node3D
 ## textures and unshaded vertex-colour materials: works on Mobile and Compatibility.
 ## Joins the group "vfx_pool" so ToyCannon.fire() can find it.
 
-enum Kind { FLASH, PUFF, DUST, CHIP, SPLINTER, DROP, RING, SPARKLE, STAR }
+enum Kind { FLASH, PUFF, DUST, CHIP, SPLINTER, DROP, RING, SPARKLE, STAR, SPLASH, RIPPLE }
 
-const POOL_SIZES: Array[int] = [4, 6, 4, 5, 3, 4, 3, 2, 3]   ## indexed by Kind
+const POOL_SIZES: Array[int] = [4, 6, 4, 5, 3, 4, 3, 2, 3, 5, 5]   ## indexed by Kind
 const TRAIL_COUNT := 2
 const TEX := 32
 const TEX_STAR := 64          ## the crisp impact star needs more pixels than the soft blobs
@@ -20,10 +20,13 @@ const COL_ICE := Color(0.5, 0.84, 1.0)
 const COL_GLASS := Color(0.72, 0.94, 1.0)
 const COL_METAL := Color(0.72, 0.78, 0.86)
 const COL_STAR := Color(1.0, 0.98, 0.86)
+const COL_WATER := Color(0.82, 0.97, 1.0)
+const COL_FOAM := Color(0.96, 1.0, 1.0)
 
 var _textures: Dictionary = {}            ## name -> ImageTexture (shared by all emitters of this pool)
 var _materials: Dictionary = {}           ## name -> StandardMaterial3D
 var _quad: QuadMesh = null
+var _flat: PlaneMesh = null               ## horizontal quad for the ripple ring lying on the water
 
 var _pools: Array = []                    ## Kind -> Array[CPUParticles3D]
 var _cursor: PackedInt32Array = PackedInt32Array()
@@ -144,6 +147,16 @@ func spawn_burst(pos: Vector3, radius: float) -> void:
 	_emit(Kind.RING, pos, Vector3.UP, Color(1.0, 0.86, 0.55, 0.9), r * 2.0, 0.0)
 	_emit(Kind.FLASH, pos, Vector3.UP, Color(1.0, 0.9, 0.6), 0.9, 0.0)
 	_emit(Kind.PUFF, pos, Vector3.UP, COL_CREAM, 1.6, 1.8)
+
+
+## Something dropped into the water at `pos` (a point on the surface). size 0..1: 0.15 = a crumb, 0.4 = a can,
+## 1 = a big crate. White/cyan droplets thrown up, a short foam puff and two rings spreading flat on the water.
+func spawn_splash(pos: Vector3, size: float) -> void:
+	var s := clampf(size, 0.1, 1.0)
+	_emit(Kind.RIPPLE, pos + Vector3(0.0, 0.03, 0.0), Vector3.UP, COL_FOAM, 0.55 + 1.5 * s, 0.0)
+	_emit(Kind.SPLASH, pos + Vector3(0.0, 0.04, 0.0), Vector3.UP, COL_WATER, 0.6 + 0.9 * s, 0.55 + 0.75 * s)
+	if s > 0.3:
+		_emit(Kind.PUFF, pos + Vector3(0.0, 0.06, 0.0), Vector3.UP, COL_FOAM, 0.9 + 1.3 * s, 0.6 + 0.6 * s)
 
 
 ## Small victory sparkle (v2).
@@ -351,6 +364,32 @@ func _make(kind: int) -> CPUParticles3D:
 			p.color_ramp = _fade(0.9, 0.2)
 			size = 1.0
 			speed = 0.0
+		Kind.SPLASH:   # water droplets thrown up in a crown, falling back
+			p = _base("dot", false)
+			p.amount = 14
+			p.lifetime = 0.7
+			p.explosiveness = 0.92
+			p.gravity = Vector3(0.0, -9.0, 0.0)
+			p.spread = 38.0
+			p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+			p.emission_sphere_radius = 0.07
+			p.scale_amount_curve = _curve(0.8, 1.0, 0.3)
+			p.color_ramp = _fade(0.95, 0.7)
+			size = 0.07
+			speed = 4.2
+		Kind.RIPPLE:   # two rings spreading flat on the water surface
+			p = _base("ring", false)
+			p.mesh = _flat
+			p.material_override = _material("ring", false, true)
+			p.amount = 2
+			p.lifetime = 0.9
+			p.explosiveness = 0.72
+			p.gravity = Vector3.ZERO
+			p.spread = 0.0
+			p.scale_amount_curve = _curve(0.2, 0.62, 1.0)
+			p.color_ramp = _fade(0.85, 0.3)
+			size = 1.0
+			speed = 0.0
 		_:
 			p = _base("star", true)
 			p.amount = 14
@@ -427,8 +466,8 @@ static func _confetti() -> Gradient:
 	return g
 
 
-func _material(tex: String, additive: bool) -> StandardMaterial3D:
-	var key := tex + ("+" if additive else "")
+func _material(tex: String, additive: bool, flat: bool = false) -> StandardMaterial3D:
+	var key := tex + ("+" if additive else "") + ("_" if flat else "")
 	if _materials.has(key):
 		return _materials[key]
 	var m := StandardMaterial3D.new()
@@ -436,8 +475,11 @@ func _material(tex: String, additive: bool) -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if additive else BaseMaterial3D.BLEND_MODE_MIX
 	m.vertex_color_use_as_albedo = true
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	m.billboard_keep_scale = true
+	if flat:   # lies in the emitter's XZ plane (water rings), visible from both sides
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	else:
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		m.billboard_keep_scale = true
 	m.albedo_texture = _textures[tex]
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	m.disable_receive_shadows = true
@@ -454,6 +496,8 @@ func _build_shared() -> void:
 		return
 	_quad = QuadMesh.new()
 	_quad.size = Vector2.ONE
+	_flat = PlaneMesh.new()
+	_flat.size = Vector2.ONE
 	for tex_name: String in ["soft", "dot", "chip", "splinter", "star", "ring", "spark"]:
 		var n := TEX_STAR if tex_name == "spark" else TEX
 		var img := Image.create(n, n, false, Image.FORMAT_RGBA8)

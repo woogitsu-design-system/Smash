@@ -437,7 +437,7 @@ W.extra = dict(
     sky=dict(zenith_color='#1156D6', mid_color='#3690F0', horizon_color='#BFE3FB', ground_color='#7FB7DA',
              sun_color='#FFF4D8', energy=1.0),
     sun=dict(dir=[float(v) for v in SUN], color='#FFF1D6', energy=2.3, shadow_distance=19.0, split=0.42),
-    deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
+    deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),   # no water here: solid ground / track bed all round, so the floor stays
     deck_gloss=dict(shader='deck_gloss', use_grain=True, specular_amount=0.3, sheen_color='#FFD29A', sheen_amount=0.34, sheen_power=2.4,
                     streak_scale=1.0, streak_amount=0.85),
     glow_decal=dict(shader='glow_decal', intensity=0.55),

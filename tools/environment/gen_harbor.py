@@ -227,7 +227,10 @@ W.extra = dict(
     sky=dict(zenith_color='#1560DE', mid_color='#3A93F2', horizon_color='#B9E2FB', ground_color='#4C9AD6',
              sun_color='#FFF0C8', energy=1.0),
     sun=dict(dir=[0.52, -0.58, -0.62], color='#FFEFD0', energy=2.05, shadow_distance=18.0, split=0.42),
-    deck=dict(size=[60.0, 2.0, 60.0], center=[0, 0, 0], friction=0.8, bounce=0.05),
+    # collider = the visible deck rectangle only; beyond it is open sea (gameplay reads the root metadata
+    # `water_y` / `deck_rect` and makes things splash, float or sink there)
+    deck=dict(size=[DX1 - DX0, 2.0, DZ1 - DZ0], center=[(DX0 + DX1) / 2, 0, (DZ0 + DZ1) / 2], friction=0.8, bounce=0.05,
+              water_y=SEA_Y),
     ocean=dict(near_color='#25A0E8', mid_color='#187CE0', far_color='#1062CE', horizon_color='#9FD3F5', foam_amount=0.16,
                sparkle_amount=1.35, sparkle_scale=3.0, sparkle_threshold=0.55, patch_contrast=0.2, swell_height=0.035,
                sun_xz=[-0.75, 0.35],
