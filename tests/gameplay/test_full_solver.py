@@ -58,12 +58,13 @@ if args[6] == 'res://tests/gameplay/slow_solvability.gd':
         sys.exit(37)
     solved = 'replay' in behavior or 'replay_error' in behavior
     aims = plan['aims'] if solved else plan['aims'][:1]
-    proof = dict(level=level, solved=solved, stars=3 if solved else 0, shots_used=len(aims),
+    used = behavior.get('shots_used', len(aims))
+    proof = dict(level=level, solved=solved, stars=3 if solved else 0, shots_used=used,
                  three_star_max_shots=shot_cap, removed=7 if solved else 3, required=7,
                  sims=behavior['sims'], seconds=0.1, hash='', physics={}, shots=aims)
     (out / f'solution_{level}.json').write_text(json.dumps(proof))
     if solved:
-        print(f'PASS level {level} 3★ in 2 shot(s) (limit {shot_cap}, 7/7 removed, {proof["sims"]} sims, 0.1s):')
+        print(f'PASS level {level} 3★ in {used} shot(s) (limit {shot_cap}, 7/7 removed, {proof["sims"]} sims, 0.1s):')
         print('solvability: 1 level(s), 0 failure(s)')
         sys.exit(0)
     print(f'FAIL level {level} no solution within {shot_cap} shots (best 3/7 removed, {proof["sims"]} sims, 0.1s)')
@@ -157,7 +158,8 @@ class FullSolverTest(unittest.TestCase):
     def test_width_first_advances_after_early_terminal_and_stops_at_verified_win(self):
         self.install_fixture(2)
         self.run_solver("width-first", {
-            "beam1-offset1": {"sims": 3, "replay": {"won": False, "removed": [7], "unfired_prefix": 2}},
+            "beam1-offset1": {"sims": 3, "shots_used": 1,
+                             "replay": {"won": False, "removed": [7], "unfired_prefix": 2}},
             "beam3-offset1": {"sims": 7, "replay": {"won": True, "removed": [4, 7]}},
         }, 0)
         self.verify_summary("verified_win", 10,
