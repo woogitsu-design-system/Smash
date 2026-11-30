@@ -1,0 +1,24 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PASS calibrated full Alpine scene and HUD
+PASS visible turntable ring exists
+PASS first exact aim fired with base ammunition
+PASS first turn is near 22.5 degrees after two counted removals
+PASS matches all 24 archived survivor IDs
+PASS touch and scripted input locked during the turn
+PASS all 24 global body transforms and ring held at all 65 paused samples
+PASS touch and scripted input locked while pause panel is open
+PASS visible HUD Resume button
+PASS HUD resumes game and closes pause panel
+PASS READY after one 45-degree turn with all 24 survivors
+PASS turn_entry ring/body geometry agrees with independent control
+PASS midturn ring/body geometry agrees with independent control
+PASS first_ready ring/body geometry agrees with independent control
+PASS exact archived aim 2 fired
+PASS exact archived aim 3 fired
+PASS archived route reaches 2, 3, 7 removals and wins three stars on shot three
+RESULT {"failures":[],"mode":"paused","outcome":{"fired":3,"removals":[2,3,7],"stars":3,"turns":2,"won":true}}
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 24 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

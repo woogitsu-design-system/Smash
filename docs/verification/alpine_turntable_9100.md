@@ -39,6 +39,44 @@ All three layouts passed the strict 3.5-second and 20-second no-shot checks. The
 
 On each stepped table the audit recorded all 24 starting transforms at the transition into `TURNING`. At every emitted angle it compared each transform with the expected world-Y rotation about `Arena.PLATFORM_CENTER` and measured the separation of every pair. The platform anchor stayed fixed, and the visible ring tracked the reported angle throughout 31 updates. At the transition back to `READY` the maximum measured position difference was 0 mm and the orientation difference was below 0.000002°. One physics frame later the position difference from the final turn pose reached 0.285 mm as Jolt resumed normal motion. All survivors in this sample were inside the rim. The separate two-bottle lab covers pieces falling beyond it. [Turntable regression fixtures](../agents/turntable_lab.md)
 
+## Pausing the 45° full scene
+
+On 2026-11-30, a separate control/paused pair ran the calibrated 45° fixture with the full Alpine scene and HUD enabled. The run used Linux x86-64 on an Intel Xeon Platinum 8573C, Godot `4.6.stable.official.89cea1439`, Jolt at fixed 60 fps, and gameplay revision `528681d0d79f9ac3f12062bc6504d870b55554db`. Both processes fired the three exact static-lite aims previously transferred to the 45° full scene. The opening removed two counting products and left 24 bodies on the table. [Exact aims](alpine_turntable_pause/aims.json)
+
+The paused run sent a synthetic application-pause notification at 22.500002° of the first turn. All 24 survivor world transforms and the ring held exactly for 60 physics samples in the background and five after the synthetic foreground notification. The probe confirmed that touch aiming and scripted firing were locked during the turn and with the pause panel open. Emitting the HUD Resume button’s pressed signal closed the panel and completed the turn. The control and paused receipts showed zero measured position and basis-vector differences for the ring and all 24 bodies at turn entry, halfway, and the synchronous first `READY` transition. The probe compares those phases using the 3 mm position and 0.003 basis-axis tolerances.
+
+Both runs recorded **2, 3, 7** cumulative removals after shots one, two and three. Each completed two turns, won three stars on shot three and exited 0 with no failed checks. [Control receipt](alpine_turntable_pause/control.json) · [Paused receipt](alpine_turntable_pause/paused.json)
+
+Godot emitted ObjectDB cleanup warnings and reported 20 resources still in use in control and 24 in paused. [Control log](alpine_turntable_pause/control.log) · [Paused log](alpine_turntable_pause/paused.log)
+
+Run the commands below from the repository root with the archived Linux Godot build on `PATH`. They use the original gameplay revision, a private sandbox and fresh processes. Logs and receipts go in the temporary directory. To compare the stored receipts offline, run `python3 docs/verification/alpine_turntable_pause/readback.py`. [Archive checksums](alpine_turntable_pause/SHA256SUMS)
+
+```sh
+set -eu
+archive="$PWD/docs/verification/alpine_turntable_pause"
+study=$(mktemp -d)
+test "$(godot --version)" = 4.6.stable.official.89cea1439
+printf '9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898  %s\n' "$(command -v godot)" | sha256sum -c -
+(cd "$archive" && sha256sum -c SHA256SUMS)
+git worktree add --detach "$study/source" 528681d0d79f9ac3f12062bc6504d870b55554db
+cd "$study/source"
+name="turn9100-pause-$$"
+tools/sandbox.sh "$name" import
+box="/tmp/ssbox/$name"
+test ! -e "$box/data/levels/level_9100.json"
+cp "$archive/level_9100.json" "$box/tests/gameplay/levels/level_9100.json"
+for mode in control paused; do
+  status=0
+  timeout 150 godot --headless --path "$box" --fixed-fps 60 -s "$archive/check.gd" -- \
+    "$mode" "$archive/aims.json" "$study/control.json" "$study/$mode.json" \
+    > "$study/$mode.log" 2>&1 || status=$?
+  printf '%s\n' "$status" > "$study/$mode.exit"
+  test "$status" -eq 0
+done
+python3 "$archive/readback.py" "$study"
+printf 'Receipts and logs in %s\n' "$study"
+```
+
 ## Reproduce the three fixtures
 
 Run the following commands from the repository root. The benchmark generates an editable seed-41 chapter and calibrates level 9100. Use the **numbered subdirectory** for the input to this experiment. It contains the calibrated goal.
