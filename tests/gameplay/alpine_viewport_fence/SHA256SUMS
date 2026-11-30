@@ -1,0 +1,9 @@
+309d319f794c17320fe8596c396a2a5dc62e8945beb62aa9c24fbc251326fa5c  ../../../docs/verification/alpine_full_batch_drivers/check_fence.py
+3541d6a23de3f3521f43dd1807befa748a1f47b8cfb961cb9e41749e1432f9cc  ../../../docs/verification/alpine_full_batch_drivers/check_lifecycle.py
+52801f74a87ff3283a29e040cde38eb44c74030859ac9b202c7d3c1ced9a6990  ../../../docs/verification/alpine_full_batch_drivers/fence_observer.gd
+35f321787db77441b094a79ad2d3638d575f273712ea8b28c63f9c2b81304df2  ../../../docs/verification/alpine_full_batch_drivers/fence_solver.patch
+4c8d84c4acd9b07e9cf257037a99b78c615ef4ed98d1004b68d6fc3d9f2c8876  ../alpine_search_repeatability/beam1_offset5_four_shots.json
+b6c8475dfc410b38175758fba9c5e4672f51ecd376a8881f3366b5a221294fc8  ../alpine_search_repeatability/beam1_offset5_historical_five_shots.json
+b56fe381b0aadaf2921c2e36f89cf59a906c8dfee506030e7d0dfcb5a2966120  ../alpine_search_repeatability/beam1_offset5_slot05_four_shots.json
+390689547a9c6d63af85cb1d0f9e88e2cdd9c5d3964f762bb7ed9d4e248b250f  ../alpine_search_repeatability/level_9108.json
+f3029a0d63a42c7eb15eb8d4e5b52a22cada008bdd8df3f4ff8568f46575b29d  ledger.json

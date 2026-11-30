@@ -1,0 +1,19 @@
+--- stock/solver.gd
++++ fence/solver_observed.gd
+@@ -17,0 +18,3 @@
++var on_created: Callable
++var note_replay: Callable
++var await_replay_exit: Callable
+@@ -40,0 +44,2 @@
++	if on_created.is_valid():
++		on_created.call(s, "root_replay" if shots.is_empty() else "exact_recheck", -1, -1, -1)
+@@ -47,0 +53 @@
++	var viewport_id := s.viewport.get_instance_id() if is_instance_valid(s.viewport) else 0
+@@ -48,0 +55,4 @@
++	note_replay.call(viewport_id, "queued")
++	if await_replay_exit.is_valid():
++		await await_replay_exit.call(viewport_id)
++	note_replay.call(viewport_id, "continued")
+@@ -167,0 +178,2 @@
++					if on_created.is_valid():
++						on_created.call(s, "candidate_batch", depth, i, j)
