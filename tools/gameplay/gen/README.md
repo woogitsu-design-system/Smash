@@ -42,7 +42,7 @@ python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41-smoke --
 
 The benchmark synchronizes a dedicated, locked sandbox with the project's import helper and runs one Godot process at a time. Repeated runs reuse its import cache. The strict stability gate compares each surviving body’s center with its authored position after 210 no-shot physics ticks (3.5 seconds at 60 Hz). The largest 3D displacement at that final sample must be at most 10 mm. One level per 20 also receives a 1,200-tick check. [Endpoint and peak displacement measurements](../../../docs/verification/settle_trajectory.md)
 
-A removal profile supplies the required count at the target depth with one piece of slack. The first shot must remove at most 65% of the requirement and the earliest qualifying profile shot must fall within one shot of target. The benchmark solves the calibrated level with the base cannon and verifies the 3-star result by replaying the recorded line. Replaying every prefix measures consecutive zero-progress shots on that line.
+A removal profile supplies the required count at the target depth with one piece of slack. The strongest first shot found by the sampled removal profile must remove at most 65% of the requirement and the earliest qualifying profile shot must fall within one shot of target. The benchmark solves the calibrated level with the base cannon and verifies the 3-star result by replaying the recorded line. Replaying every prefix measures consecutive zero-progress shots on that line.
 
 For v0, `benchmark.json` records the first failed gate per candidate and two denominators: all seeded draws and the subset reaching physics validation. The limit selects the first N structural survivors. Each candidate's subdirectory contains stage logs and, upon calibration, its rebuildable `recipe.py` and matching level JSON. A successful solve also writes exact shot coordinates and hashes. Engine errors and timeouts are recorded separately. These lab measurements cover filters 1–8; the real-scene, jitter and phone checks belong to later validation.
 
@@ -78,3 +78,5 @@ before generating or resuming. Outputs may use sibling directories under
 `/tmp/ssbox` outside the per-user cache and lock namespaces.
 
 The seed-41 comparison records all 20 terminal outcomes and separates target profile depth from exact three-star route length. [Paired experiment](../../../docs/verification/generator_spread.md)
+
+A controlled seed-2026 experiment traces which ice pieces fall after two exact openings and shows a case where the profile undercounts a known first shot. [First-shot cascades](../../../docs/verification/generator_first_shot.md)
