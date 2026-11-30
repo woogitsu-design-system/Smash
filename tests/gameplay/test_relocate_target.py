@@ -15,6 +15,7 @@ sys.path.insert(0, str(GENERATOR))
 
 import alpine_lab as lab
 import benchmark
+from relocate_target import moved_layers
 
 
 CONTROL_HASH = "a728293bac4ce97a214a27c4ca2d0091a2be5e6b1ac9cd83bb95d68d2380bc2b"
@@ -32,6 +33,17 @@ def read_json(path):
 
 
 class RelocateTargetTest(unittest.TestCase):
+    def test_signed_coordinates_and_exponents_preserve_orientation_yaw_and_flags(self):
+        catalog = lab.layout.load_products()
+        for position in ("+0.40,+0.25", "4e+0,2.5e+0"):
+            with self.subTest(position=position):
+                token = f"jam_red:sx@{position}/+15~+="
+                layers = ["ice_cube", f"soda_blue {token}"]
+                donor = lab.layout.build_layout(layers, catalog)[2]
+                moved = moved_layers(layers, donor, 2, -0.75, 0.50)
+                self.assertEqual(moved, ["ice_cube", "soda_blue jam_red:sx@-0.75,0.50/+15~+="])
+                self.assertEqual(layers[1], f"soda_blue {token}")
+
     def test_only_donor_moves_and_only_measured_slot_pays(self):
         with tempfile.TemporaryDirectory() as directory:
             control, trial = Path(directory) / "spread", Path(directory) / "moved"
