@@ -1,0 +1,58 @@
+{
+  "archive_head": "5501be249712cf3aa0693bc8609ac395a60fbd3e",
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9102",
+    "<alternate-one-aim.json>"
+  ],
+  "driver": "tools/gameplay/gen/replay_progress.gd",
+  "driver_sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "environment": {
+    "SOLVE_REAL": "0"
+  },
+  "fixed_fps": 60,
+  "fixture": "../alpine_9102_crate_fixed/seed_41_level_9102_crate.json",
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "freeze_manifest_sha256": "8a6060eafd8e30bac613181e7ae3b6ea334d5b2aba2676979cf604fc65363444",
+  "frozen_plan_sha256": "119d7752670ed3a46d910c52fb9dc52416b90631e1915cf2265eca1f3653dba8",
+  "installed_fixture": "tests/gameplay/levels/level_9102.json",
+  "isolated_user_data": true,
+  "launch_revision": "c2aa9e04ec81bf3552feacd030d962f959352375",
+  "launcher_manifest_sha256": "d6c67684947f07e09f366adb0b1370b75bec8db90e4387c3fc538c4f4b33377f",
+  "level": 9102,
+  "ordinary": {
+    "base_shots": 11,
+    "full_scene": false,
+    "profile_overrides": false,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "proof": "../alpine_9102_crate_opener/one-aim.json",
+  "proof_original_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "reciprocal_archive_manifest_sha256": "7475368c17480addbcec45ca88d65c76ef6bb293b4cf69ceea9ad19263d306f6",
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "stop": "One stock ordinary-lite replay of the archived alternate aim on the selected fixture.",
+  "timeout_s": 1200
+}
