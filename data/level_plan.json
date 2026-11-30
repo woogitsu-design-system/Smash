@@ -6,7 +6,7 @@
   "alpine",
   "candy_works"
  ],
- "level_count": 65,
+ "level_count": 80,
  "levels": [
   {
    "id": 1,
@@ -1038,6 +1038,268 @@
    "two_star_max_shots": 7,
    "design": "golden candy (first level): only the five golden sweets count - three on pedestals, two lying behind them",
    "file": "res://data/levels/level_65.json"
+  },
+  {
+   "id": 66,
+   "world": "candy_works",
+   "title": "Marshmallow Mountain",
+   "objects": 21,
+   "goal": {
+    "type": "remove_count",
+    "required": 18
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "marshmallow (first level): two hills of soft, grippy marshmallow bricks with jelly and sweets between them; two weights as a back stop",
+   "file": "res://data/levels/level_66.json"
+  },
+  {
+   "id": 67,
+   "world": "candy_works",
+   "title": "Heavy Delivery",
+   "objects": 9,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 3,
+    "tags": [
+     "golden"
+    ]
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "granted balls (first level): three golden sweets behind a wall of iron weights - the level hands out a heavy ball for shots 2 and 4 to ram the wall",
+   "file": "res://data/levels/level_67.json",
+   "ball_sequence": {
+    "2": "heavy",
+    "4": "heavy"
+   }
+  },
+  {
+   "id": 68,
+   "world": "candy_works",
+   "title": "Candy Cane Bridge",
+   "objects": 27,
+   "goal": {
+    "type": "remove_count",
+    "required": 22
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "bridge: two piers on iron weights, three candy-cane spans, marshmallows under the arch and in front; gumball jars and a macaron stack peek out from behind the weights",
+   "file": "res://data/levels/level_68.json"
+  },
+  {
+   "id": 69,
+   "world": "candy_works",
+   "title": "Gumball Twins",
+   "objects": 22,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 95,
+    "required": 21
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "percent goal (95 % = 21 of 22): twin towers of sweets on wooden crates with a golden candy on top, a gumball jar hidden behind each crate, a jelly stool and a small crate between them",
+   "file": "res://data/levels/level_69.json"
+  },
+  {
+   "id": 70,
+   "world": "candy_works",
+   "title": "Sugar Factory",
+   "objects": 40,
+   "goal": {
+    "type": "remove_count",
+    "required": 29
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "milestone: a rack on three iron weights with gumball jars in its niches, candy-cane decks and a tower of sweets on top; two weight pedestals and a small crate with goods in front, a two-high iron fence behind",
+   "file": "res://data/levels/level_70.json"
+  },
+  {
+   "id": 71,
+   "world": "candy_works",
+   "title": "Cake Guard",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 12
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "breather + protected item (first level): clear most of the tower and the macarons (12 of 14), but the tray of cupcakes on the weight right in front must stay on the table",
+   "file": "res://data/levels/level_71.json"
+  },
+  {
+   "id": 72,
+   "world": "candy_works",
+   "title": "Bouncy Castle",
+   "objects": 20,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 6,
+    "tags": [
+     "golden"
+    ]
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "tagged goal: six golden sweets in a bouncy castle - on the four jelly towers, on the keep inside and at the gate",
+   "file": "res://data/levels/level_72.json"
+  },
+  {
+   "id": 73,
+   "world": "candy_works",
+   "title": "Ice Cream Parlour",
+   "objects": 18,
+   "goal": {
+    "type": "break_ice",
+    "required": 11
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "ice goal (11 of 12): an ice-cream parlour - four ice lollies on a candy-cane counter with ice-cube legs, the freezer stack behind it against a fence of iron weights",
+   "file": "res://data/levels/level_73.json"
+  },
+  {
+   "id": 74,
+   "world": "candy_works",
+   "title": "Wrecking Ball",
+   "objects": 15,
+   "goal": {
+    "type": "remove_count",
+    "required": 10
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "granted balls: a wall of iron weights with macarons and a gumball jar right behind it, a tower on two wooden crates further back - heavy balls on shots 2 and 4 smash the crates",
+   "file": "res://data/levels/level_74.json",
+   "ball_sequence": {
+    "2": "heavy",
+    "4": "heavy"
+   }
+  },
+  {
+   "id": 75,
+   "world": "candy_works",
+   "title": "Popping Candy",
+   "objects": 27,
+   "goal": {
+    "type": "remove_count",
+    "required": 21
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "granted balls: little stacks of sweets inside a horseshoe of iron weights, a small crate at each end - burst balls on shots 2 and 4 pop them over the fence",
+   "file": "res://data/levels/level_75.json",
+   "ball_sequence": {
+    "2": "burst",
+    "4": "burst"
+   }
+  },
+  {
+   "id": 76,
+   "world": "candy_works",
+   "title": "Sugar Pyramid",
+   "objects": 33,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 95,
+    "required": 29
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 11,
+   "design": "percent goal (95 %): a two-deep pyramid of tubs, jars, marshmallows, tins and cupcakes in front of an iron fence",
+   "file": "res://data/levels/level_76.json"
+  },
+  {
+   "id": 77,
+   "world": "candy_works",
+   "title": "Stairway",
+   "objects": 26,
+   "goal": {
+    "type": "remove_count",
+    "required": 21
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "staircase: four stacks rising on a row of iron weights, a gumball jar behind each weight, a golden candy on a jelly stool at the back; heavy balls on shots 4 and 6",
+   "file": "res://data/levels/level_77.json",
+   "ball_sequence": {
+    "4": "heavy",
+    "6": "heavy"
+   }
+  },
+  {
+   "id": 78,
+   "world": "candy_works",
+   "title": "Cage Match",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 11
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "cage: iron pillars, an iron gate and a weighted candy-cane roof around jam and gumball jars; heavy balls on shots 3 and 5",
+   "file": "res://data/levels/level_78.json",
+   "ball_sequence": {
+    "3": "heavy",
+    "5": "heavy"
+   }
+  },
+  {
+   "id": 79,
+   "world": "candy_works",
+   "title": "Chimney Stacks",
+   "objects": 27,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 100,
+    "required": 27
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "percent goal (100 %): clear the table - three chimneys of sweets on wooden crates, two small crates with tubs in front, cola bottles and orange jars hidden between and behind them; heavy balls on shots 3 and 5",
+   "file": "res://data/levels/level_79.json",
+   "ball_sequence": {
+    "3": "heavy",
+    "5": "heavy"
+   }
+  },
+  {
+   "id": 80,
+   "world": "candy_works",
+   "title": "Candy Works Finale",
+   "objects": 29,
+   "goal": {
+    "type": "remove_count",
+    "required": 25
+   },
+   "base_shots": 19,
+   "three_star_max_shots": 11,
+   "two_star_max_shots": 15,
+   "design": "grand finale: a wall of three iron weights with golden sweets on it, cola bottles and an orange jar right behind it, and the tallest tower of the works on three wooden crates further back - candy-cane decks, marshmallows, gumball jars, a golden top; heavy balls on shots 5 and 9",
+   "file": "res://data/levels/level_80.json",
+   "ball_sequence": {
+    "5": "heavy",
+    "9": "heavy"
+   }
   }
  ]
 }

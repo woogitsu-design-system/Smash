@@ -4,8 +4,8 @@
 "Breakable-crate + lower-pivot pass": thresholds and solver numbers in this summary are from before it.**
 
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
-Platform / Cannon / HUD / products. **All 60 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
-Alpine Station 41–60), all pass the no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus
+Platform / Cannon / HUD / products. **All 80 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
+Alpine Station 41–60, Candy Works 61–80 — see the newest section for 61–80; the rest of this summary describes 1–60), all pass the no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus
 shots, no boosters) wins every one of them with 3★ inside the thresholds — in exactly `threshold − 1` shots everywhere
 (level 1: exactly the threshold; level 57: `threshold − 2`). New in this pass: the same search was also run in the
 **real scene** (not lite) for 41–60 — all 20 are won with 3★ there too, four of them (44, 49, 50, 53) and 41, 57
@@ -13,7 +13,7 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Candy Works 61–80 (M1 part 1, 2026-11-30, IN PROGRESS — newest section)
+## Candy Works 61–80 (M1 part 1, 2026-11-30, DONE — newest section)
 Task: 20 hand-designed levels in world `candy_works` with the candy products and the new mechanics (iron weights, jelly,
 marshmallow, golden candy via `remove_tagged` on `golden`, protected item, level-granted balls). Lands in batches of five;
 after every batch the repo is consistent (recipes ⇔ level files ⇔ `index.json` ⇔ `solutions.json`, CI green).
@@ -43,6 +43,21 @@ Status table (lite / real = solver shots; 3★ = max(lite + 1, real)):
 | 63 | Macaron Shelf | pink pastries between, on and behind three weights | iron weights as shelter | `remove_tagged` macaron + cupcake, 11 of 12 | 10 | 5/7 | 4 | 4 |
 | 64 | Jelly Wobble | tower on jelly legs, jelly stools in front and behind | **jelly blocks** (first) | `remove_percent` 90 % = 17 of 18 | 10 | 5/7 | 4 | 4 |
 | 65 | Golden Ticket | five golden sweets: three on pedestals, two lying behind | **golden candy** (first) | `remove_tagged` `golden`, 5 of 5 | 10 | 5/7 | 4 | 3 |
+| 66 | Marshmallow Mountain | two hills of marshmallow bricks with jelly and sweets between, two weights as back stop | **marshmallow grip** (first) | remove 18 of 19 | 11 | 6/8 | 5 | 5 |
+| 67 | Heavy Delivery | three golden sweets behind a wall of three weights with boxes on it | **granted balls** (first): heavy on shots 2 and 4 | `remove_tagged` `golden`, 3 of 3 | 10 | 6/8 | 5 | 5 |
+| 68 | Candy Cane Bridge | two piers on weights, three cane spans, marshmallows under the arch; jars and a macaron stack peek from behind the weights | weights as shelter + marshmallow | remove 22 of 24 | 13 | 7/10 | 6 | 6 |
+| 69 | Gumball Twins | twin towers on wooden crates with golden tops, a jar hidden behind each crate, jelly stool and small crate between | classics (wood) + jelly + golden | `remove_percent` 95 % = 21 of 22 | 13 | 7/10 | 6 | 5 |
+| 70 | Sugar Factory | milestone: rack on three weights with jars in the niches, cane decks, tower on top, two weight pedestals + crate in front, two-high iron fence behind | iron rack / fence | remove 29 of 30 | 16 | 9/12 | 8 | 7 |
+| 71 | Cake Guard | tower on two weights (jars behind them), macarons on side pedestals, the protected cupcake tray on a weight right in front | **protected item** (first), breather | remove 12 of 14, cake must stay | 10 | 4/6 | 3 | 4 |
+| 72 | Bouncy Castle | six golden sweets on four jelly towers, on the keep and at the gate | jelly + golden | `remove_tagged` `golden`, 6 of 6 | 10 | 5/7 | 4 | 4 |
+| 73 | Ice Cream Parlour | ice lollies on a cane counter with ice-cube legs, freezer stack against an iron fence | classics (ice) + iron fence | `break_ice` 11 of 12 | 12 | 6/9 | 5 | 5 |
+| 74 | Wrecking Ball | wall of three weights with macarons / a jar right behind, tower on two wooden crates further back | granted balls: heavy on shots 2 and 4; iron wall | remove 10 of 12 | 12 | 6/9 | 5 | 6 |
+| 75 | Popping Candy | little stacks inside a horseshoe of weights, a small crate at each end | granted balls: burst on shots 2 and 4 | remove 21 of 22 | 12 | 6/9 | 5 | 6 |
+| 76 | Sugar Pyramid | two-deep pyramid of tubs, jars, marshmallows, tins and cupcakes in front of an iron fence | marshmallow + fence | `remove_percent` 95 % = 29 of 30 | 14 | 8/11 | 7 | 7 |
+| 77 | Stairway | four stacks rising on a row of weights, a gumball jar behind each weight, golden candy on a jelly stool at the back | granted balls: heavy on shots 4 and 6 | remove 21 of 22 | 13 | 7/10 | 6 | 4 |
+| 78 | Cage Match | iron pillars, iron gate and a weighted cane roof around jam and gumball jars | granted balls: heavy on shots 3 and 5; iron cage | remove 11 of 13 | 13 | 6/9 | 5 | 5 |
+| 79 | Chimney Stacks | three chimneys on wooden crates, two small crates with tubs in front, cola bottles and orange jars between and behind | granted balls: heavy on shots 3 and 5; classics (wood, cola, orange jar) | `remove_percent` 100 % = 27 of 27 | 14 | 7/10 | 6 | 5 |
+| 80 | Candy Works Finale | wall of three weights with golden sweets on it, cola / orange jar right behind, the tallest tower on three wooden crates further back | granted balls: heavy on shots 5 and 9; iron wall | remove 25 of 26 | 19 | 11/15 | 10 | 11 |
 
 Batch log:
 1. **61–65 landed.** `check_levels.sh solve` (incremental): 5 solved, merged; `status`: 65 up to date, 0 stale, 0 unsolved.
@@ -50,6 +65,65 @@ Batch log:
    declared 61–80 in `worlds.json`, so `max_level` is 80 as soon as level 61 exists — **between batches the levels
    after the last landed one are declared but have no file** (fine for tests; do not ship an APK from a partial chapter).
    `tools/ci/run_tests.sh` on sandbox `cw_ci`: all 15 suites PASS (`test_menus.gd` needed no change).
+2. **66–70 landed.** Lab batches c–i (`/tmp/cw2/lab`): bridge, twins and factory all cleared in 3–5 shots until they got
+   "sticky" pieces — glass peeking from behind a single weight with an open back (one shot each), counted wooden crates
+   (two hits), marshmallows. A jar *between* two weights (front and back) or behind two-high weights is practically
+   unreachable (lab 70I, 74A, 79A: stuck for 5–10 shots) — not used. `zs()` on tokens that already carry `x,z` appends a
+   third number that the parser ignores (draft `zs(FENCE3, -0.04)` did nothing); removed. Incremental solve: 5 solved,
+   merged; `status`: 70 up to date, 0 stale, 0 unsolved. The solver's line for 67 uses both granted heavy balls.
+3. **71–75 landed.** CI after batch 2 (sandbox `cw_ci`): all 15 suites PASS. Findings: the removal profile ignores
+   nothing but is misleading for a **protected** level — first 71 (`13 of 14`) had profile 5 shots but the solver found no
+   3★ line in 10 (real scene: 9 shots), because the last pieces sit next to the cake; `12 of 14` is 3 / 4 shots.
+   First 74 (`11 of 12`): lite 6 but no real-scene line in 11 shots → `10 of 12` (lite 5, real 6). A **front wall of
+   weights** is the strongest difficulty device of the chapter (the alpine bench again): 12 objects behind it take 8 shots.
+   A broken lab layout (overlapping footprints) can hang `test_stability.gd` for minutes — `run.sh` now uses `timeout 60`.
+   Incremental solve: 5 solved, merged; `status`: 75 up to date, 0 stale, 0 unsolved.
+4. **76–80 landed.** Lab batches k–q for the finale: every rack-style finale (70's structure plus crates, cola peeks, a
+   weight wall; 32–36 counting pieces) was fully cleared by shot 8 or had a piece that never comes out (niche jar behind
+   the wall); the wall + tower-on-crates layout of 74, scaled up, gives the long smooth tail
+   (profile 15,18,19,21,22,22,23,24,25 of 26). 78 as `remove_tagged: glass` was 4 shots for 5 of 6 and unsolvable for
+   6 of 6 → count goal; `12 of 13` had no real-scene line in 11 shots → `11 of 13`. 79 at 95 % was 5 shots → 100 %
+   (no iron weights in it, nothing can get stuck). Granted-ball shots were moved so that the 3★ line reaches all of them
+   (78: 3, 5; 79: 3, 5; 80: first 4, 8 — see step 6). Incremental solve: 5 solved, merged; `status`: **80 up to date, 0 stale, 0 unsolved**.
+5. **Final verification** (after the last edit of recipes / levels): `tools/sandbox.sh cw_ci import &&
+   tools/ci/run_tests.sh /tmp/ssbox/cw_ci` → **all 15 suites PASS**; `FORCE=1 SS_BOX=cw_replay check_levels.sh replay` →
+   **80 level(s) replayed, 0 skipped, 0 stale, 0 failures**; `status`: 80 up to date. Contact sheet of all 20 start poses
+   (Mobile renderer, 405x720 frames, 5 columns): `docs/screenshots/gameplay/levels_61-80.png` — looked at: pastel, colourful,
+   iron weights read as dark anchors; densest are 70 (40 pieces) and 75; 73 is a block of blue ice (the freezer stack is
+   partly hidden behind the lolly counter).
+
+6. **Finale re-timed.** With heavy balls on shots 4 and 8 the finale was lite 9 / real 9 (3★ 10). Same layout, other
+   timings (lab ids 9820–9833, lite): 5+8 → 12, 7 only → 12, 5+9 → **10**, 6+9 / 5+10 / 4+9 / 4 only / none → no line in
+   12 shots (24 of 25). Landed **5 and 9**: lite 10, real 11, 3★ 11 (level 60: 11 / 11 / 12). The spread shows that the
+   25th piece (of 26) is touchy — the timing of the heavy ball is a strong and cheap difficulty lever, but a chaotic one.
+   Re-solved (incremental: 1 level), merged, `status` 80 up to date. Re-run after this last edit: CI **15 / 15 suites PASS**,
+   forced replay **80 replayed, 0 failures**, real-scene solve of the landed level 80: 3★ in 11; level 80 re-rendered into the sheet.
+
+**Status: DONE.** Solver shots (lite) run 3,4,4,4,4,5,5,6,6,**8** | 3,4,5,5,5,7,6,5,6,**10**; 3★ thresholds
+4,5,5,5,5,6,6,7,7,**9** | 4,5,6,6,6,8,7,6,7,**11** (alpine ended at lite 11 / 3★ 12). Goal types: 11 × `remove_count`
+(71 with a protected item), 4 × `remove_percent` (90, 95, 95, 100), 4 × `remove_tagged` (pastry product ids, 3 × `golden`),
+1 × `break_ice`; never three of a kind in a row. Granted balls in 7 levels (67, 74, 77, 78, 79, 80 heavy; 75 burst); every
+granted shot lies inside the recorded 3★ line (80: shots 5 and 9 of 10). Wood in 69, 70, 74, 75, 79, 80 (2–5 pieces each); no `metal`-tag goal.
+
+Not changed: physics, `data/products.json`, `data/projectile.json`, any script, levels 1–60, `tools/ci/run_tests.sh`.
+Changed: `tools/gameplay/level_recipes.py` (+ `stacks()` helper and the candy blocks), `data/levels/level_61..80.json`,
+`data/levels/index.json`, `data/level_plan.json`, `tests/gameplay/solutions.json`, `docs/agents/gameplay_solutions.md`,
+`tests/unit/test_progression.gd`, `docs/screenshots/gameplay/levels_61-80.png`, this log.
+
+Gaps / notes of this pass:
+- **The chapter is easier than Alpine**: 16 of 20 levels are lite ≤ 6 (alpine ran 5–11), 61 opens at 3 (alpine at 6), 76–79 run
+  7, 6, 5, 6 instead of climbing, the finale is lite 10 vs 11. Candy goods are light and the towers
+  collapse; only iron walls, peeking glass and counted crates slow the solver. Raising it needs more wall / cage levels.
+- Zero real-scene margin (real = 3★): 71 (4 = 4, the protected level), 74, 75 (6 = 6), 80 (11 = 11). 78 and 74 have two pieces of slack because one more piece had no
+  real-scene line. Full clears: 62 (12 counting), 65, 67, 72 (golden: cannot get stuck, no fence), 79 (100 %, no weights).
+- Jelly levels (64, 72) showed no lite / real gap (4 / 4 both); the products note expected a larger one.
+- **Decision for the lead — level 71:** the protected cake has no in-scene marker and no HUD cue (the HUD shows only 0/12),
+  so the lose condition is invisible to the player. Either the ui / gameplay lanes add the cue (roadmap A1), or `^` is
+  dropped from the recipe and 71 is re-solved (one command). No `test_flow` case for a protected campaign level was added.
+- The jitter check of the roadmap was not run. The removal profile does not model "protected" well (see batch 3).
+- `70`: the two lower candy canes rest on the niche jars, not on the rack weights (`=` flag; layout warning "centre of mass
+  not over its supports" is expected; stability passes, 25 s long run not done).
+- Scratch files (`/tmp/cw2/…`, sandboxes `cw2_*`, `cw_land`, `cw_ci`, `cw_replay`, `cw_render`) are not in the repo.
 
 ## Harbor colour pass (2026-11-29 night, DONE)
 Task (owner-approved, HANDOVER §5 item 5): harbor towers 21–40 read too brown; rebalance toward colourful products,
