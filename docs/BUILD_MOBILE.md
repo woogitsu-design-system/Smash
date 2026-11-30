@@ -14,7 +14,7 @@ Install on a phone: `adb install -r build/android/SnackSmash.apk`.
 
 The build script exports into a private temporary project. It checks the APK archive, campaign index, world data and every indexed level against the current checkout before replacing the output. CI runs the same build command and verifies the APK signature before uploading its artifact.
 
-To verify the campaign in an existing APK against the current checkout, run:
+Run this command from the current checkout to verify the campaign in an existing APK.
 
 ```sh
 python3 tools/ci/check_android_apk.py build/android/SnackSmash.apk

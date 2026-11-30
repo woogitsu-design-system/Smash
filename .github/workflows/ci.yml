@@ -101,7 +101,8 @@ jobs:
       - name: Build and verify Android campaign payload
         run: PATH="$HOME/godot:$PATH" tools/build_android.sh
       - name: Verify APK signature
-        run: '"$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/android/SnackSmash.apk'
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/android/SnackSmash.apk
       - uses: actions/upload-artifact@v4
         with:
           name: SnackSmash-debug-apk
