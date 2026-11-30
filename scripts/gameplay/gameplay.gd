@@ -22,6 +22,7 @@ signal level_started(level_id: int)
 signal shot_fired(shots_left: int)
 signal goal_progress_changed(current: int, required: int)
 signal level_resolved(victory: bool, result: Dictionary)
+signal turntable_angle_changed(angle_radians: float)
 signal pause_changed(paused: bool)
 
 const PLATFORM_SCENE := "res://scenes/platform/Platform.tscn"
@@ -37,6 +38,9 @@ const MOTION_LINEAR := 0.12       ## m/s   — above this a body is "still movin
 const MOTION_ANGULAR := 0.35      ## rad/s
 const SLOWMO_SCALE := 0.35
 const SLOWMO_SECONDS := 0.8
+
+var turntable_steps: int = 0
+var _turn_bodies: Dictionary = {}  ## item_id -> pose and motion before the step
 
 var options: Dictionary = {}
 
@@ -376,6 +380,8 @@ func _build_products() -> void:
 
 
 func _configure() -> void:
+	if not lite and platform.has_method("set_turntable"):
+		platform.call("set_turntable", level.turn_step_degrees > 0, float(level.turn_step_degrees))
 	energy_multiplier = 1.0
 	if options.has("energy_multiplier"):
 		energy_multiplier = float(options["energy_multiplier"])
@@ -447,6 +453,8 @@ func _physics_process(delta: float) -> void:
 		GameFlow.State.RESOLVING:
 			if flow.tick_resolving(delta, _relevant_motion(), tracker.is_goal_reached()):
 				_verdict()
+		GameFlow.State.TURNING:
+			_tick_turn()
 	_cull_fallen()
 	if water != null:
 		_scan_water()
@@ -686,8 +694,71 @@ func _verdict() -> void:
 		_enter_victory()
 	elif shots_left <= 0:
 		_enter_defeat()
+	elif level.turn_step_degrees > 0:
+		_begin_turn()
 	else:
 		flow.transition(GameFlow.State.READY)
+
+
+## Carry the surviving products rigidly as one layout. Absolute starting poses prevent
+## drift within a step. Removed products and debris continue simulating independently.
+func _begin_turn() -> void:
+	_turn_bodies.clear()
+	for b in bodies:
+		if b.is_destroyed or b.is_queued_for_deletion() or tracker.is_gone(b.item_id):
+			continue
+		var offset := b.global_position - Arena.PLATFORM_CENTER
+		if Vector2(offset.x, offset.z).length() > level.platform_radius:
+			continue  # an airborne product beyond the rim keeps its own trajectory
+		_turn_bodies[b.item_id] = {"pose": b.global_transform, "linear": b.linear_velocity,
+			"angular": b.angular_velocity, "asleep": b.sleeping,
+			"layer": b.collision_layer, "mask": b.collision_mask}
+		b.damage_enabled = false
+		b.freeze = true
+		b.collision_layer = 0
+		b.collision_mask = 0
+	flow.transition(GameFlow.State.TURNING)
+
+
+func _tick_turn() -> void:
+	var t := clampf(flow.state_time / GameFlow.TURN_SECONDS, 0.0, 1.0)
+	var angle := deg_to_rad(level.turn_step_degrees) * smoothstep(0.0, 1.0, t)
+	var rotation_y := Basis(Vector3.UP, angle)
+	for item_id: String in _turn_bodies:
+		if not is_instance_valid(bodies_by_id.get(item_id)):
+			continue
+		var b: ProductBody = bodies_by_id[item_id]
+		if b.is_destroyed or b.is_queued_for_deletion() or tracker.is_gone(item_id):
+			continue
+		var st: Dictionary = _turn_bodies[item_id]
+		var pose: Transform3D = st.pose
+		var offset := pose.origin - Arena.PLATFORM_CENTER
+		b.global_transform = Transform3D(rotation_y * pose.basis, Arena.PLATFORM_CENTER + rotation_y * offset)
+		if t >= 1.0:
+			b.freeze = false
+			b.collision_layer = st.layer
+			b.collision_mask = st.mask
+			b.linear_velocity = rotation_y * (st.linear as Vector3)
+			b.angular_velocity = rotation_y * (st.angular as Vector3)
+			b.sleeping = st.asleep
+	_set_turn_angle(deg_to_rad(turntable_steps * level.turn_step_degrees) + angle)
+	if t >= 1.0:
+		turntable_steps += 1
+		_turn_bodies.clear()
+		# A product beyond the rim may have fallen while the table was turning.
+		tracker.final_update()
+		if tracker.protect_failed:
+			_enter_defeat()
+		elif tracker.is_goal_reached():
+			_enter_victory()
+		else:
+			flow.transition(GameFlow.State.READY)
+
+
+func _set_turn_angle(angle: float) -> void:
+	if not lite and platform.has_method("set_turntable_angle"):
+		platform.call("set_turntable_angle", rad_to_deg(angle))
+	turntable_angle_changed.emit(angle)
 
 
 func _enter_victory() -> void:
@@ -886,7 +957,7 @@ func _refresh_boosters() -> void:
 
 
 func _on_booster_selected(id: String) -> void:
-	if flow.is_terminal():
+	if flow.is_terminal() or flow.state == GameFlow.State.TURNING:
 		return
 	if id == "" or (BOOSTER_IDS.has(id) and _booster_count(id) > 0):
 		selected_booster = id
@@ -1087,7 +1158,10 @@ func get_snapshot() -> Dictionary:
 	for b in bodies:
 		if is_instance_valid(b) and not b.is_destroyed:
 			items[b.item_id] = {"t": b.global_transform, "damaged": b.is_damaged}
+			if level.turn_step_degrees > 0:
+				items[b.item_id].merge({"linear": b.linear_velocity, "angular": b.angular_velocity, "asleep": b.sleeping})
 	return {
+		"turntable_steps": turntable_steps,
 		"items": items,
 		"removed": tracker.removed_ids().duplicate(),
 		"gone": tracker._gone.keys(),
@@ -1109,8 +1183,10 @@ func apply_snapshot(snap: Dictionary) -> void:
 			continue
 		var st: Dictionary = items[b.item_id]
 		b.global_transform = st["t"]
-		b.linear_velocity = Vector3.ZERO
-		b.angular_velocity = Vector3.ZERO
+		b.linear_velocity = st.get("linear", Vector3.ZERO)
+		b.angular_velocity = st.get("angular", Vector3.ZERO)
+		if st.has("asleep"):
+			b.sleeping = st.asleep
 		if bool(st["damaged"]) and not b.is_damaged:
 			b.apply_dent()
 		b.reset_physics_interpolation()
@@ -1122,4 +1198,11 @@ func apply_snapshot(snap: Dictionary) -> void:
 	tracker.completed = tracker.is_goal_reached()
 	shots_left = int(snap["shots_left"])
 	shots_used = int(snap["shots_used"])
+	turntable_steps = int(snap.get("turntable_steps", 0))
+	if level.turn_step_degrees > 0:
+		_set_turn_angle(deg_to_rad(turntable_steps * level.turn_step_degrees))
+		# The solver captured READY. Running the initial settle again would advance the
+		# saved velocities in the branch while the original is already allowed to fire.
+		if flow.state == GameFlow.State.LOADING:
+			flow.transition(GameFlow.State.READY)
 	_refresh_next_ball()

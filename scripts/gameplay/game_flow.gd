@@ -8,7 +8,9 @@ extends Node
 signal state_changed(previous: int, current: int)
 signal pause_changed(paused: bool)
 
-enum State { LOADING, READY, AIMING, SHOT_IN_FLIGHT, RESOLVING, VICTORY, DEFEAT }
+enum State { LOADING, READY, AIMING, SHOT_IN_FLIGHT, RESOLVING, VICTORY, DEFEAT, TURNING }
+
+const TURN_SECONDS := 0.5
 
 const SETTLE_TIME := 0.35         ## s of calm needed before a verdict
 const MIN_RESOLVE_TIME := 0.25    ## never judge earlier than this after the flight ended
@@ -21,7 +23,8 @@ const _ALLOWED := {
 	State.READY: [State.AIMING],
 	State.AIMING: [State.READY, State.SHOT_IN_FLIGHT],
 	State.SHOT_IN_FLIGHT: [State.RESOLVING],
-	State.RESOLVING: [State.READY, State.VICTORY, State.DEFEAT],
+	State.RESOLVING: [State.READY, State.VICTORY, State.DEFEAT, State.TURNING],
+	State.TURNING: [State.READY, State.VICTORY, State.DEFEAT],
 	State.VICTORY: [],
 	State.DEFEAT: [],
 }

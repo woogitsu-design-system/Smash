@@ -8,13 +8,15 @@ validated by tests/gameplay (stability + automated 3-star search, base cannon).
 LEVELS = []
 
 
-def level(id, world, title, goal, shots, stars, layers, design="", balls=None):
+def level(id, world, title, goal, shots, stars, layers, design="", balls=None, turn_step_degrees=None):
     """`balls`: special balls the level grants free for fixed shots, e.g. {3: "heavy"} (shot numbers are
     1-based) or a list ["normal", "normal", "heavy"]; written to the level file as `ball_sequence`."""
     spec = {"id": id, "world": world, "title": title, "goal": goal, "shots": shots,
             "stars": stars, "layers": layers, "design": design}
     if balls:
         spec["balls"] = balls
+    if turn_step_degrees is not None:
+        spec["turn_step_degrees"] = turn_step_degrees
     LEVELS.append(spec)
 
 
