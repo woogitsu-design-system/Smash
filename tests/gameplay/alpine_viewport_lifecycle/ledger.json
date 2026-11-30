@@ -1,0 +1,286 @@
+{
+  "archive_schema": 1,
+  "study": "viewport lifecycle and factory origin",
+  "generator_seed": 117,
+  "fixture_arm": "ordinary",
+  "freeze_sha256": "118c369ea9d227e799896b998e47a0df4beab02b7f5c4c3e543bf07804fe6252",
+  "source_revision": "0573c20e84484c296fa13c3d30b42604faeba7b9",
+  "engine": "4.6.stable.official.89cea1439",
+  "engine_binary_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "support_sha256": "709898cc8a2193b64790a08a11e48618e6676151e5a0a44632d5e941eee65d8a",
+  "config": {
+    "level": 9108,
+    "goal": 12,
+    "three_star_cap": 6,
+    "beam": 1,
+    "offsets": 5,
+    "batch_size": 40,
+    "max_candidates": 150,
+    "jitter": 0,
+    "jitter_seed": 1,
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "base_cannon": true,
+    "hud": false,
+    "searches": 1
+  },
+  "code_sha256": {
+    "run.py": "8b21ee630debb3290c3de68341749a5b9cb7191e391f3caf8d5c2cabba3b7a16",
+    "prepare.py": "3aa78d18af34b10b4fdc4c4fb3933c2def7e9d3ecb7b6c86c7608f8682156f69",
+    "check_lifecycle.py": "3541d6a23de3f3521f43dd1807befa748a1f47b8cfb961cb9e41749e1432f9cc",
+    "protocol.md": "2da64239dd1cbc1df02f1d474a66f946500bd8fd070b91b300422bb9f77f34a0"
+  },
+  "input_sha256": {
+    "experiment.gd": "ab5269b8823684fbcb14a86b7613f16b032c773572727a3af487c7ed98751272",
+    "solver_observed.gd": "0381ae6278f02a6ad22d0e9dcd069abee1c9d27e42286feb6d66563a388fcabb",
+    "static-verification.json": "5966f702e9efe0c7da0e38754020864601ff2a0dfff89022da9b743a1e2a0b42",
+    "level_9108.json": "390689547a9c6d63af85cb1d0f9e88e2cdd9c5d3964f762bb7ed9d4e248b250f",
+    "solver.patch": "32dfd515a314dbe53097930968eef23a65df206240a82a439662c6c8240523e8"
+  },
+  "reverse_diff_equals_stock": true,
+  "archived_context_free_patch_sha256": "c2a3e4ef34606c19be64cde348ff28762697e220be5694b272bb4e7addae573c",
+  "stock_sha256": {
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/level_hash.gd": "e0deab741022def425f55b3daf7de3511e3bfd0b73f46cdfe99aa949e007ba5b"
+  },
+  "fixture": {
+    "path": "../alpine_search_repeatability/level_9108.json",
+    "sha256": "390689547a9c6d63af85cb1d0f9e88e2cdd9c5d3964f762bb7ed9d4e248b250f"
+  },
+  "preflight": {
+    "status": "parsed",
+    "freeze_sha256": "118c369ea9d227e799896b998e47a0df4beab02b7f5c4c3e543bf07804fe6252",
+    "runtime_files_verified": 885,
+    "parser_log_sha256": "6504a17e192d1f914e316b4591ed573d854d9ec87ef66132172d3dd42797868d",
+    "receipt_sha256": "13a072ac03216beb6cf4ea26db6589bb5219d54622da6f368a03c4bfd1b5908d",
+    "import": {
+      "exit": 0,
+      "wall_seconds": 12.87,
+      "log_sha256": "6e2a31b8985aaed85490feb4810d096a759a9e19758c607a03b1a21c4fac8ff0",
+      "process_receipt_sha256": "21b3d8c5450bca8ebdb7ef0b90e6a3118233212f23998022f7aaf7d29e736361",
+      "warnings": 0,
+      "jolt_job_limit_warnings": 0,
+      "script_errors": 0,
+      "cleanup_resource_messages": 0
+    },
+    "parser": {
+      "exit": 0,
+      "wall_seconds": 0.518,
+      "log_sha256": "6504a17e192d1f914e316b4591ed573d854d9ec87ef66132172d3dd42797868d",
+      "process_receipt_sha256": "55a2a9a48927d5dc93ad0ef9baa3907d2df95249b1f4c84846163e0dd1446b88",
+      "warnings": 0,
+      "jolt_job_limit_warnings": 0,
+      "script_errors": 0,
+      "cleanup_resource_messages": 0
+    },
+    "import_raw_log_sha256": "6478bbc5ee08fc8ee4707f6562b000d63b641874f47eedcd363d3bbb6113e8a0"
+  },
+  "observation": {
+    "search_status": "reported_three_star_win",
+    "observer_status": "complete",
+    "replay_status": "verified_win",
+    "sims": 406,
+    "fired": 5,
+    "listed": 5,
+    "playback": {
+      "removed": [
+        4,
+        9,
+        11,
+        11,
+        12
+      ],
+      "won": true
+    },
+    "native_receipt_sha256": "113a1770dd61177513fd29dedab9e0212f17e29c1e5a005dd4725acaf33ec7fd",
+    "search": {
+      "exit": 0,
+      "wall_seconds": 111.582,
+      "log_sha256": "66b6ee2b2c4d4429c9d94b872fb68bcdb82c2881fefcb2bccda50220a73b56fe",
+      "process_receipt_sha256": "2be21401eca9826864beaa3ee26864e7a6dece7658906b7339c9d56644e580ac",
+      "warnings": 2,
+      "jolt_job_limit_warnings": 1,
+      "script_errors": 0,
+      "cleanup_resource_messages": 1
+    },
+    "replay": {
+      "exit": 0,
+      "wall_seconds": 4.401,
+      "log_sha256": "03e927038185d0a6910befca75e54d8609e5ec36ee1efc85b7be7470d59c4ccd",
+      "process_receipt_sha256": "994c7338ffb526c9b1ad64146779e7aa6954f1875e446c1dfc20fd7cefebbfc8",
+      "warnings": 1,
+      "jolt_job_limit_warnings": 0,
+      "script_errors": 0,
+      "cleanup_resource_messages": 1
+    },
+    "independent_observer_readback": {
+      "status": "complete",
+      "observer_sha256": "b80dd957265b1d9a22adbb47caa0feb2e0e813642b788b1ef540a73ec45f2217",
+      "official_attribution_matches": true,
+      "origin_counts": {
+        "root_replay": 1,
+        "candidate_batch": 400,
+        "exact_recheck": 5
+      },
+      "event_maximum": 41,
+      "frame_counts": {
+        "physics_frame": {
+          "max_live": 40,
+          "over_batch": 0,
+          "total": 7529
+        },
+        "process_frame": {
+          "max_live": 40,
+          "over_batch": 0,
+          "total": 7530
+        }
+      },
+      "peaks": [
+        {
+          "physics_frame": 30,
+          "process_frame": 29,
+          "scale": 1.0,
+          "incoming": {
+            "batch_start": 0,
+            "candidate_index": 39,
+            "depth": 0,
+            "game_id": 789451926747,
+            "origin": "candidate_batch",
+            "viewport_id": 789384817877,
+            "world": 57105885167656
+          },
+          "live": 41,
+          "queued_at_peak": [
+            {
+              "batch_start": -1,
+              "candidate_index": -1,
+              "depth": -1,
+              "game_id": 49627006718,
+              "origin": "root_replay",
+              "viewport_id": 49559897850,
+              "world": 571230650369,
+              "exit_event": 41,
+              "same_physics_and_process_frame": true
+            }
+          ],
+          "live_origins": {
+            "root_replay": 1,
+            "candidate_batch": 40
+          }
+        },
+        {
+          "physics_frame": 1766,
+          "process_frame": 1765,
+          "scale": 1.0,
+          "incoming": {
+            "batch_start": 0,
+            "candidate_index": 39,
+            "depth": 1,
+            "game_id": 3682498251957,
+            "origin": "candidate_batch",
+            "viewport_id": 3682431142896,
+            "world": 271983098986497
+          },
+          "live": 41,
+          "queued_at_peak": [
+            {
+              "batch_start": -1,
+              "candidate_index": -1,
+              "depth": -1,
+              "game_id": 2934720968449,
+              "origin": "exact_recheck",
+              "viewport_id": 2934653859581,
+              "world": 215250875973648,
+              "exit_event": 333,
+              "same_physics_and_process_frame": true
+            }
+          ],
+          "live_origins": {
+            "exact_recheck": 1,
+            "candidate_batch": 40
+          }
+        },
+        {
+          "physics_frame": 3161,
+          "process_frame": 3160,
+          "scale": 1.0,
+          "incoming": {
+            "batch_start": 0,
+            "candidate_index": 39,
+            "depth": 2,
+            "game_id": 5866254243127,
+            "origin": "candidate_batch",
+            "viewport_id": 5866187134254,
+            "world": 434036510031888
+          },
+          "live": 41,
+          "queued_at_peak": [
+            {
+              "batch_start": -1,
+              "candidate_index": -1,
+              "depth": -1,
+              "game_id": 5115658382689,
+              "origin": "exact_recheck",
+              "viewport_id": 5115591273819,
+              "world": 377291402117130,
+              "exit_event": 555,
+              "same_physics_and_process_frame": true
+            }
+          ],
+          "live_origins": {
+            "exact_recheck": 1,
+            "candidate_batch": 40
+          }
+        },
+        {
+          "physics_frame": 4523,
+          "process_frame": 4522,
+          "scale": 1.0,
+          "incoming": {
+            "batch_start": 0,
+            "candidate_index": 39,
+            "depth": 3,
+            "game_id": 7271195093309,
+            "origin": "candidate_batch",
+            "viewport_id": 7271127984565,
+            "world": 537626826244106
+          },
+          "live": 41,
+          "queued_at_peak": [
+            {
+              "batch_start": -1,
+              "candidate_index": -1,
+              "depth": -1,
+              "game_id": 6517545784366,
+              "origin": "exact_recheck",
+              "viewport_id": 6517478666303,
+              "world": 480847358591011,
+              "exit_event": 697,
+              "same_physics_and_process_frame": true
+            }
+          ],
+          "live_origins": {
+            "exact_recheck": 1,
+            "candidate_batch": 40
+          }
+        }
+      ],
+      "queued_at_peak_counts": {
+        "root_replay": 1,
+        "exact_recheck": 3
+      }
+    },
+    "native_proof": {
+      "sims": 406,
+      "removed": 12,
+      "shots_used": 5,
+      "solved": true,
+      "stars": 3
+    },
+    "proof_sha256": "17aabb0f79b1779591aa5aefbc307e4a552e69f93c23a395ae95fa11371dc7cb",
+    "aims_sha256": "f6bf6c802a2c5ce12f5e00d3cf3e6c0d1f3c88b3c6cd830da702f2b42a41693d",
+    "replay_input": "../alpine_search_repeatability/beam1_offset5_historical_five_shots.json",
+    "replay_input_sha256": "b6c8475dfc410b38175758fba9c5e4672f51ecd376a8881f3366b5a221294fc8"
+  }
+}
