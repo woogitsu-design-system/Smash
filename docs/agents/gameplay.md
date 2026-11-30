@@ -1,17 +1,41 @@
 # Gameplay agent — status
 
-**Read "Candy Works 61–80" first, then "Harbor colour pass" and the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
-"Breakable-crate + lower-pivot pass": thresholds and solver numbers in this summary are from before it.**
+The campaign has 100 levels across five worlds. See the chapter notes below for measured difficulty, the validation method, and the remaining phone playtest.
 
-**Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
-Platform / Cannon / HUD / products. **All 80 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
-Alpine Station 41–60, Candy Works 61–80 — see the newest section for 61–80; the rest of this summary describes 1–60), all pass the no-shot stability test, and the automated solver (base cannon, energy 1.0, no bonus
-shots, no boosters) wins every one of them with 3★ inside the thresholds — in exactly `threshold − 1` shots everywhere
-(level 1: exactly the threshold; level 57: `threshold − 2`). New in this pass: the same search was also run in the
-**real scene** (not lite) for 41–60 — all 20 are won with 3★ there too, four of them (44, 49, 50, 53) and 41, 57
-with no shot to spare. Gameplay picks the environment, platform skin and music from `data/worlds.json`
-(verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
-last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
+## Rooftop Fair 81–100
+
+The fifth campaign world opens after level 80, including for players whose save had already finished Candy Works. Tin-can pyramids, striped fair planks and sandbag stands share the table with drinks, prizes and ice. Level 90 is the midway milestone and level 100 is the finale.
+
+Each row gives a verified three-star finish with the base cannon, ordinary energy and no boosters. Lite and full-scene runs can use different aim points. Shot counts describe the recorded reference routes, which establish an upper bound on the number of shots needed. Jitter runs search a different set of aim points. The three-star limit is the larger of lite plus one shot and the observed full-scene win.
+
+| Level | Title | Goal | Lite | Full scene | 3★ limit | Base shots |
+|---:|---|---|---:|---:|---:|---:|
+| 81 | Fair Welcome | remove_count | 5 | 6 | 6 | 12 |
+| 82 | Can Alley | remove_tagged | 5 | 6 | 6 | 12 |
+| 83 | Sandbag Wall | remove_count | 5 | 5 | 6 | 12 |
+| 84 | Plank Bridge | remove_percent | 5 | 6 | 6 | 12 |
+| 85 | Lemonade Stand | remove_tagged | 6 | 7 | 7 | 12 |
+| 86 | Strongman | remove_count | 6 | 6 | 7 | 13 |
+| 87 | Popcorn Towers | remove_percent | 6 | 6 | 7 | 13 |
+| 88 | Prize Shelf | remove_tagged | 7 | 7 | 8 | 12 |
+| 89 | Shooting Gallery | remove_count | 7 | 8 | 8 | 14 |
+| 90 | Midway Madness | remove_count | 8 | 9 | 9 | 16 |
+| 91 | Snow Cone Stand | break_ice | 6 | 7 | 7 | 12 |
+| 92 | Cotton Candy Clouds | remove_percent | 6 | 6 | 7 | 14 |
+| 93 | Ring Toss | remove_count | 7 | 7 | 8 | 14 |
+| 94 | Knock 'Em Down | remove_tagged | 8 | 8 | 9 | 14 |
+| 95 | Prize Booth | remove_count | 8 | 8 | 9 | 15 |
+| 96 | Grandstand | remove_percent | 8 | 9 | 9 | 15 |
+| 97 | High Striker | remove_count | 8 | 8 | 9 | 15 |
+| 98 | Prize Vault | remove_tagged | 9 | 11 | 11 | 15 |
+| 99 | Clean Sweep | remove_percent | 10 | 11 | 11 | 16 |
+| 100 | Rooftop Fair Finale | remove_count | 10 | 11 | 11 | 19 |
+
+Rebuild with `python3 tools/gameplay/layout_tool.py build`. The exact lite shot coordinates and content hashes are in `tests/gameplay/solutions.json`. The starting poses rendered with the Mobile renderer are in `docs/screenshots/gameplay/levels_81-100.png`.
+
+The full-scene reference uses the last three-star shot on 81, 82, 84, 85, 89, 90, 91, 96, 98, 99 and 100. In the finale the unseeded 3×5 beam reached 25 of 26 targets within 11 shots. A search continued from a previously measured line found the recorded 10-shot win, which also replayed from a fresh start. A separate full-scene route clears 26 in 11.
+
+All 100 campaign layouts passed the 3.5-second stability check and their recorded lite routes replayed with zero stale hashes. All 20 new full-scene routes were also replayed separately. The chapter uses every one of the 12 fair products. Goal types are 9 count, 5 tagged, 5 percentage and 1 ice, with at most two of the same type in a row. A structural comparison calibrated on levels 1–60 found no pair below the global 1st-percentile distance. Levels 86 and 98 were the closest pair within this chapter. Human timing, touch accuracy and performance still need a phone playtest.
 
 ## Candy Works 61–80 (M1 part 1, 2026-11-30, DONE — newest section)
 Task: 20 hand-designed levels in world `candy_works` with the candy products and the new mechanics (iron weights, jelly,

@@ -4,9 +4,10 @@
   "boardwalk",
   "harbor",
   "alpine",
-  "candy_works"
+  "candy_works",
+  "rooftop_fair"
  ],
- "level_count": 80,
+ "level_count": 100,
  "levels": [
   {
    "id": 1,
@@ -1299,6 +1300,365 @@
    "ball_sequence": {
     "5": "heavy",
     "9": "heavy"
+   }
+  },
+  {
+   "id": 81,
+   "world": "rooftop_fair",
+   "title": "Fair Welcome",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 15
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "A three-tier can pyramid crowns a prize counter. Knock away the two front prize boxes and the drink at the back.",
+   "file": "res://data/levels/level_81.json"
+  },
+  {
+   "id": 82,
+   "world": "rooftop_fair",
+   "title": "Can Alley",
+   "objects": 30,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 15,
+    "product_ids": [
+     "tin_can_red",
+     "tin_can_teal"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "A ten-can pyramid sits over an alley framed by sandbags. Seven more cans line the sides and the front of the alley.",
+   "file": "res://data/levels/level_82.json"
+  },
+  {
+   "id": 83,
+   "world": "rooftop_fair",
+   "title": "Sandbag Wall",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 13
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Clear the prize counter behind the sandbag wall. Its outer stalls and lemonade jugs can be picked off from the sides.",
+   "file": "res://data/levels/level_83.json"
+  },
+  {
+   "id": 84,
+   "world": "rooftop_fair",
+   "title": "Plank Bridge",
+   "objects": 19,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 75,
+    "required": 13
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Two crates support a bridge loaded with sandbags. The apple tray under the bridge and the front row count toward clearance.",
+   "file": "res://data/levels/level_84.json"
+  },
+  {
+   "id": 85,
+   "world": "rooftop_fair",
+   "title": "Lemonade Stand",
+   "objects": 24,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 15,
+    "product_ids": [
+     "lemonade_jug",
+     "soda_cup"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "A pair of cups stands in front of the sandbag counter. Clear fifteen of the seventeen drinks, including stock tucked behind the counter.",
+   "file": "res://data/levels/level_85.json"
+  },
+  {
+   "id": 86,
+   "world": "rooftop_fair",
+   "title": "Strongman",
+   "objects": 15,
+   "goal": {
+    "type": "remove_count",
+    "required": 11
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "Three crate stacks carry sandbags overhead. Heavy balls on shots 3 and 6 help dislodge the sheltered prizes.",
+   "file": "res://data/levels/level_86.json",
+   "ball_sequence": {
+    "3": "heavy",
+    "6": "heavy"
+   }
+  },
+  {
+   "id": 87,
+   "world": "rooftop_fair",
+   "title": "Popcorn Towers",
+   "objects": 20,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 95,
+    "required": 19
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "Five popcorn and prize towers and two separate cup stacks must be almost completely cleared.",
+   "file": "res://data/levels/level_87.json"
+  },
+  {
+   "id": 88,
+   "world": "rooftop_fair",
+   "title": "Prize Shelf",
+   "objects": 19,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 9,
+    "product_ids": [
+     "plush_box",
+     "ring_toss_crate"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 11,
+   "design": "Two rows of prize boxes share a canopy. Drop the shelf and clear the crates supporting the stand.",
+   "file": "res://data/levels/level_88.json"
+  },
+  {
+   "id": 89,
+   "world": "rooftop_fair",
+   "title": "Shooting Gallery",
+   "objects": 28,
+   "goal": {
+    "type": "remove_count",
+    "required": 18
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 12,
+   "design": "Three plank galleries frame a can pyramid between sandbag pillars. Heavy balls on shots 7 and 9 can break the supports.",
+   "file": "res://data/levels/level_89.json",
+   "ball_sequence": {
+    "7": "heavy",
+    "9": "heavy"
+   }
+  },
+  {
+   "id": 90,
+   "world": "rooftop_fair",
+   "title": "Midway Madness",
+   "objects": 25,
+   "goal": {
+    "type": "remove_count",
+    "required": 16
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "Milestone: a two-deck midway booth behind three sandbag bollards. Clear the drinks above and the low row of cans.",
+   "file": "res://data/levels/level_90.json"
+  },
+  {
+   "id": 91,
+   "world": "rooftop_fair",
+   "title": "Snow Cone Stand",
+   "objects": 21,
+   "goal": {
+    "type": "break_ice",
+    "required": 9
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 9,
+   "design": "An ice-block counter and a stepped ice display sit against a double sandbag wall.",
+   "file": "res://data/levels/level_91.json"
+  },
+  {
+   "id": 92,
+   "world": "rooftop_fair",
+   "title": "Cotton Candy Clouds",
+   "objects": 24,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 95,
+    "required": 20
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "Twin prize towers carry a canopy of cotton candy with cans perched on the tubs.",
+   "file": "res://data/levels/level_92.json"
+  },
+  {
+   "id": 93,
+   "world": "rooftop_fair",
+   "title": "Ring Toss",
+   "objects": 18,
+   "goal": {
+    "type": "remove_count",
+    "required": 12
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 11,
+   "design": "Three rows of ring-toss bottles stand on bulky crates. Heavy balls on shots five and seven move the remaining stands, with a burst between them.",
+   "file": "res://data/levels/level_93.json",
+   "ball_sequence": {
+    "5": "heavy",
+    "6": "burst",
+    "7": "heavy"
+   }
+  },
+  {
+   "id": 94,
+   "world": "rooftop_fair",
+   "title": "Knock 'Em Down",
+   "objects": 25,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 19,
+    "product_ids": [
+     "tin_can_red",
+     "tin_can_teal"
+    ]
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "Clear the red and teal cans from the pyramid and the sheltered rows behind the sandbags.",
+   "file": "res://data/levels/level_94.json",
+   "ball_sequence": {
+    "8": "burst",
+    "10": "burst"
+   }
+  },
+  {
+   "id": 95,
+   "world": "rooftop_fair",
+   "title": "Prize Booth",
+   "objects": 26,
+   "goal": {
+    "type": "remove_count",
+    "required": 17
+   },
+   "base_shots": 15,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "Dismantle the double-deck concession booth between sandbag walls and prize pedestals. Heavy balls on shots seven and nine shift the crate supports.",
+   "file": "res://data/levels/level_95.json",
+   "ball_sequence": {
+    "7": "heavy",
+    "9": "heavy"
+   }
+  },
+  {
+   "id": 96,
+   "world": "rooftop_fair",
+   "title": "Grandstand",
+   "objects": 26,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 95,
+    "required": 20
+   },
+   "base_shots": 15,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 13,
+   "design": "Three rising rows of grandstand seats, with tin cans on the two lower rows. A burst ball on shot eight clears the stands.",
+   "file": "res://data/levels/level_96.json",
+   "ball_sequence": {
+    "8": "burst"
+   }
+  },
+  {
+   "id": 97,
+   "world": "rooftop_fair",
+   "title": "High Striker",
+   "objects": 22,
+   "goal": {
+    "type": "remove_count",
+    "required": 15
+   },
+   "base_shots": 15,
+   "three_star_max_shots": 9,
+   "two_star_max_shots": 12,
+   "design": "A striped high-striker column between four prize stands.",
+   "file": "res://data/levels/level_97.json",
+   "ball_sequence": {
+    "2": "heavy",
+    "5": "heavy",
+    "8": "heavy"
+   }
+  },
+  {
+   "id": 98,
+   "world": "rooftop_fair",
+   "title": "Prize Vault",
+   "objects": 21,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 12,
+    "product_ids": [
+     "plush_box",
+     "ring_toss_crate"
+    ]
+   },
+   "base_shots": 15,
+   "three_star_max_shots": 11,
+   "two_star_max_shots": 14,
+   "design": "Crates and plush prizes stand at different heights behind sandbag pedestals.",
+   "file": "res://data/levels/level_98.json"
+  },
+  {
+   "id": 99,
+   "world": "rooftop_fair",
+   "title": "Clean Sweep",
+   "objects": 23,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 95,
+    "required": 22
+   },
+   "base_shots": 16,
+   "three_star_max_shots": 11,
+   "two_star_max_shots": 14,
+   "design": "Clear both gallery shelves, including the tin-can pyramid.",
+   "file": "res://data/levels/level_99.json"
+  },
+  {
+   "id": 100,
+   "world": "rooftop_fair",
+   "title": "Rooftop Fair Finale",
+   "objects": 32,
+   "goal": {
+    "type": "remove_count",
+    "required": 26
+   },
+   "base_shots": 19,
+   "three_star_max_shots": 11,
+   "two_star_max_shots": 16,
+   "design": "Final midway booth: topple the canopy, then clear the wing stalls and the front gallery.",
+   "file": "res://data/levels/level_100.json",
+   "ball_sequence": {
+    "4": "heavy",
+    "7": "burst",
+    "10": "heavy"
    }
   }
  ]

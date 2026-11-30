@@ -12,11 +12,14 @@ for id in $(seq "$FIRST" "$LAST"); do
   [[ -f "data/levels/level_$(printf %02d "$id").json" ]] || continue
   tools/gameplay/render_level.sh "$id" "$DIR/level_$(printf %02d "$id").png" "$RES" idle >/dev/null
 done
-python3 - "$DIR" "$OUT" "$COLS" "$TILE" <<'PY'
-import glob, sys
+python3 - "$DIR" "$OUT" "$COLS" "$TILE" "$FIRST" "$LAST" <<'PY'
+import sys
+from pathlib import Path
 from PIL import Image
 src, out, cols, tile = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
-files = sorted(glob.glob(src + "/level_*.png"))
+first, last = map(int, sys.argv[5:7])
+files = [Path(src) / f"level_{level:02d}.png" for level in range(first, last + 1)
+         if Path(f"data/levels/level_{level:02d}.json").is_file()]
 ims = [Image.open(f).convert("RGB") for f in files]
 w, h = ims[0].size
 th = round(h * tile / w)

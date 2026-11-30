@@ -1,0 +1,387 @@
+{
+ "schema_version": 2,
+ "id": 85,
+ "world": "rooftop_fair",
+ "title": "Lemonade Stand",
+ "design": "A pair of cups stands in front of the sandbag counter. Clear fifteen of the seventeen drinks, including stock tucked behind the counter.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_tagged",
+  "required": 15,
+  "product_ids": [
+   "lemonade_jug",
+   "soda_cup"
+  ]
+ },
+ "base_shots": 12,
+ "stars": {
+  "three_star_max_shots": 7,
+  "two_star_max_shots": 10
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "sandbag",
+   "position": [
+    -0.6,
+    0.91,
+    0.52
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p02",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    0.91,
+    0.52
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p03",
+   "product_id": "sandbag",
+   "position": [
+    0.6,
+    0.91,
+    0.52
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p04",
+   "product_id": "ring_toss_crate",
+   "position": [
+    -0.54,
+    1.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    1.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.54,
+    1.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "lemonade_jug",
+   "position": [
+    -0.3,
+    1.06,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "lemonade_jug",
+   "position": [
+    0.3,
+    1.06,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "soda_cup",
+   "position": [
+    -0.74,
+    1.08,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "soda_cup",
+   "position": [
+    0.74,
+    1.08,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "soda_cup",
+   "position": [
+    -0.29,
+    1.08,
+    0.88
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "soda_cup",
+   "position": [
+    0.29,
+    1.08,
+    0.88
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "lemonade_jug",
+   "position": [
+    -0.96,
+    1.06,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "lemonade_jug",
+   "position": [
+    0.96,
+    1.06,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "soda_cup",
+   "position": [
+    -0.6,
+    1.3,
+    0.52
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "soda_cup",
+   "position": [
+    0.0,
+    1.3,
+    0.52
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "soda_cup",
+   "position": [
+    0.6,
+    1.3,
+    0.52
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "lemonade_jug",
+   "position": [
+    -0.54,
+    1.5,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "lemonade_jug",
+   "position": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "lemonade_jug",
+   "position": [
+    0.54,
+    1.5,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "fair_plank",
+   "position": [
+    0.0,
+    1.86,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "soda_cup",
+   "position": [
+    -0.45,
+    2.24,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "soda_cup",
+   "position": [
+    0.0,
+    2.24,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "soda_cup",
+   "position": [
+    0.45,
+    2.24,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

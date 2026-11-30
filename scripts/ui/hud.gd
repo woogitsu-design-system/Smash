@@ -262,7 +262,7 @@ func set_aiming(active: bool) -> void:
 		_close_booster_tray()
 
 ## Optional (gameplay calls it `has_method`-guarded right after `setup`): what a `remove_tagged` goal counts.
-## Picks a jar / tin / cookie icon and tints it with the product colour so the pill shows what to knock off.
+## Uses the target’s catalog tags to choose the goal icon.
 func set_goal_hint(tags: Array, product_ids: Array) -> void:
 	if _goal_type != "remove_tagged":
 		return
@@ -273,7 +273,10 @@ func set_goal_hint(tags: Array, product_ids: Array) -> void:
 		product = _product_info(str(product_ids[0]))
 	var all_tags: Array = tags.duplicate()
 	all_tags.append_array(product.get("tags", []))
-	if all_tags.has("cookies"):
+	if all_tags.has("prize"):
+		shape = "gift"
+		tint = Color.WHITE
+	elif all_tags.has("cookies"):
 		shape = "goal_cookie"
 		tint = Color.WHITE
 	elif all_tags.has("metal") or all_tags.has("tin") or all_tags.has("can"):
@@ -281,7 +284,7 @@ func set_goal_hint(tags: Array, product_ids: Array) -> void:
 		tint = HINT_METAL
 	elif all_tags.has("glass"):
 		tint = HINT_GLASS
-	if shape != "goal_cookie" and product.has("tint"):
+	if shape not in ["gift", "goal_cookie"] and product.has("tint"):
 		var c := Color(str(product["tint"]))
 		tint = Color.from_hsv(c.h, minf(c.s, 0.78), maxf(c.v, 0.88))   # keep it readable on the navy pill
 	_set_goal_icon(shape, tint)

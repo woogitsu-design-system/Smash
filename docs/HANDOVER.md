@@ -6,7 +6,15 @@ environment, and what to do next. Written by the lead session that coordinated t
 Repository: https://github.com/woogitsugames/Snack-smash — `main` is the integration branch (every merge passed CI).
 Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main` via PRs #1–#9 and later).
 
-## 0. State on 2026-11-30 (read first)
+## 0. Rooftop Fair handover (2026-11-30)
+
+- The campaign now contains **100 levels in five worlds**. Clearing Candy Works unlocks Rooftop Fair at 81, including for a returning player who had completed level 80.
+- Rooftop Fair uses the 12 fair products, fixed granted balls, a midway milestone at 90 and a finale at 100. The recorded lite route takes 5 shots at the entrance, 8 at the midway and 10 at the finale. Level 91 is the chapter's breather.
+- Chapter evidence: `docs/agents/gameplay.md` contains separate lite and full-scene measurements. `tests/gameplay/solutions.json` records lite aim points and hashes, and `docs/screenshots/gameplay/levels_81-100.png` shows all 20 Mobile-renderer start poses. Levels 88 and 98 show the prize icon for the plush boxes and ring-toss crates.
+- The next owner playtest covers **61, 70, 80, 81, 90 and 100 on Android**. The generator v0 lab is the next development milestone in `docs/research/levels_1000.md`. The table-turn mechanic follows the between-shots decision in `docs/DECISIONS.md`.
+- Continue with the physics-freeze guard and APK rules below. Current session authorization permits Astra workers in parallel.
+
+### Earlier handover on 2026-11-30 (before level 81)
 
 - **main has levels 1–80** in 4 worlds plus 2 new: Boardwalk 1–20, Harbor 21–40, Alpine 41–60, Candy Works 61–80 (PR #13). The Rooftop Fair world (scene, skin, music, 12 products) exists but has **no levels yet**; it stays hidden until level 81 exists.
 - **Protected-item cue** (shield chip, "Keep it on the table!" hint, floating badge, defeat reason) is done for level 71, the first protected level. It is in the PR after #13. Details are in `docs/agents/ui.md`; the contract is in CONTRACTS.md.

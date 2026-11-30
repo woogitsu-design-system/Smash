@@ -1,4 +1,4 @@
-{"schema_version": 1, "lab_id_min": 9000, "level_count": 80, "levels": [
+{"schema_version": 1, "lab_id_min": 9000, "level_count": 100, "levels": [
  {"id": 1, "file": "level_01.json", "world": "boardwalk"},
  {"id": 2, "file": "level_02.json", "world": "boardwalk"},
  {"id": 3, "file": "level_03.json", "world": "boardwalk"},
@@ -78,5 +78,25 @@
  {"id": 77, "file": "level_77.json", "world": "candy_works"},
  {"id": 78, "file": "level_78.json", "world": "candy_works"},
  {"id": 79, "file": "level_79.json", "world": "candy_works"},
- {"id": 80, "file": "level_80.json", "world": "candy_works"}
+ {"id": 80, "file": "level_80.json", "world": "candy_works"},
+ {"id": 81, "file": "level_81.json", "world": "rooftop_fair"},
+ {"id": 82, "file": "level_82.json", "world": "rooftop_fair"},
+ {"id": 83, "file": "level_83.json", "world": "rooftop_fair"},
+ {"id": 84, "file": "level_84.json", "world": "rooftop_fair"},
+ {"id": 85, "file": "level_85.json", "world": "rooftop_fair"},
+ {"id": 86, "file": "level_86.json", "world": "rooftop_fair"},
+ {"id": 87, "file": "level_87.json", "world": "rooftop_fair"},
+ {"id": 88, "file": "level_88.json", "world": "rooftop_fair"},
+ {"id": 89, "file": "level_89.json", "world": "rooftop_fair"},
+ {"id": 90, "file": "level_90.json", "world": "rooftop_fair"},
+ {"id": 91, "file": "level_91.json", "world": "rooftop_fair"},
+ {"id": 92, "file": "level_92.json", "world": "rooftop_fair"},
+ {"id": 93, "file": "level_93.json", "world": "rooftop_fair"},
+ {"id": 94, "file": "level_94.json", "world": "rooftop_fair"},
+ {"id": 95, "file": "level_95.json", "world": "rooftop_fair"},
+ {"id": 96, "file": "level_96.json", "world": "rooftop_fair"},
+ {"id": 97, "file": "level_97.json", "world": "rooftop_fair"},
+ {"id": 98, "file": "level_98.json", "world": "rooftop_fair"},
+ {"id": 99, "file": "level_99.json", "world": "rooftop_fair"},
+ {"id": 100, "file": "level_100.json", "world": "rooftop_fair"}
 ]}

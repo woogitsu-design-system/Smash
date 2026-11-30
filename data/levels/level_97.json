@@ -1,0 +1,358 @@
+{
+ "schema_version": 2,
+ "id": 97,
+ "world": "rooftop_fair",
+ "title": "High Striker",
+ "design": "A striped high-striker column between four prize stands.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 15
+ },
+ "base_shots": 15,
+ "stars": {
+  "three_star_max_shots": 9,
+  "two_star_max_shots": 12
+ },
+ "ball_sequence": {
+  "2": "heavy",
+  "5": "heavy",
+  "8": "heavy"
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    1.02,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "sandbag",
+   "position": [
+    -0.6,
+    0.91,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p03",
+   "product_id": "sandbag",
+   "position": [
+    0.6,
+    0.91,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p04",
+   "product_id": "ring_toss_crate",
+   "position": [
+    -0.58,
+    1.02,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.58,
+    1.02,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "ring_toss_crate",
+   "position": [
+    -0.6,
+    1.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.6,
+    1.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    1.02,
+    0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    1.02,
+    -0.63
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    1.35,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "popcorn_bucket",
+   "position": [
+    -0.6,
+    1.26,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "popcorn_bucket",
+   "position": [
+    0.6,
+    1.26,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "plush_box",
+   "position": [
+    -0.58,
+    1.47,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "plush_box",
+   "position": [
+    0.58,
+    1.47,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    1.68,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "tin_can_red",
+   "position": [
+    -0.6,
+    1.66,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "tin_can_red",
+   "position": [
+    0.6,
+    1.66,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    2.01,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    2.34,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    2.67,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p21",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.0,
+    3.0,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "lemonade_jug",
+   "position": [
+    0.0,
+    3.48,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}
