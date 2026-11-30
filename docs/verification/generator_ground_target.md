@@ -2,6 +2,8 @@
 
 Adding one independently supported target changed the eight-gate lite result from **0/4 to 2/4** on four selected seed–level pairs. Seeds 17 and 42 passed. Seed 99 still reached its calibrated removal goal too early. On seed 2026 the first shot still removed too much. Both passing layouts have a three-shot lite route within a six-shot three-star limit.
 
+Three additional prospectively selected pairs measure how this rule behaves on new seeds. [Follow-up comparison](generator_ground_target_prospective.md)
+
 ## Selection and placement
 
 The first three pairs came from an earlier spread experiment. They were the first amended slots in seeds 17, 42 and 99, and their previous depth failures were known when this rule was chosen. Seed 2026 was a prospective check. Its first spread-amended slot was selected before its physics results were inspected. The retrospective result was **0/3 to 2/3** and the prospective result was **0/1 to 0/1**. Each seed contributed just one slot. Chapter-wide yield and human difficulty remain unmeasured. [Earlier spread experiment](generator_spread.md)
