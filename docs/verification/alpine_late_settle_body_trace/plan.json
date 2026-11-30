@@ -1,0 +1,62 @@
+{
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "case_order": [
+    {
+      "fixture": "../alpine_late_settle/seed_41_level_9102.json",
+      "fixture_sha256": "a58cd96069b01b7734a37f2e3b1d715bd7cb881bf28bd07edd5da4659e99e5f6",
+      "level": 9102,
+      "seed": 41
+    },
+    {
+      "fixture": "../alpine_late_settle/seed_41_level_9116.json",
+      "fixture_sha256": "ae67b51744d6432ce00aad2c9f4644060ac392f6971699cfcbf06e3792472113",
+      "level": 9116,
+      "seed": 41
+    }
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "<trace.gd>",
+    "--",
+    "<level>",
+    "<fresh-trace.json>"
+  ],
+  "correction_sha256": "8abda27c8b494a924e0259ad723beb1c8b8cbb43f795c361b4cc68f213b75d8f",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "fixed_fps": 60,
+  "launch_revision": "53e92cef3aee121998ca5bb3509e0aa36f5185ba",
+  "launcher_manifest_sha256": "70b554d34c204b79fab240eba595b3f43c0d9ea3c830c1ec58c01e5399cff263",
+  "measurement": {
+    "clock": "awaited physics_frame signals from creation; first signal is sample 1",
+    "mode": "unshot stock lite LevelSim.create defaults",
+    "raw_schema": "Exact native JSON includes authored roster, declared frame body fields, all 1200 frames, snapshots, endpoints and windows.",
+    "samples": 1200,
+    "stock_endpoints": [
+      210,
+      1200
+    ],
+    "windows": [
+      [
+        210,
+        1200
+      ],
+      [
+        1140,
+        1200
+      ]
+    ]
+  },
+  "observer_sha256": "3b06c48e82610a7dadc0951dcba4a6e3e8cc9a34f86c1bd4abaabb5c292ee93c",
+  "original_freeze_sha256": "8ef1c6145c98e7955ecb5d7f60c9d58a838103240d8bd230bdcc491f042fce13",
+  "original_inputs_sha256": "55bedd053880199746e1fe97a6aabd7e4b1c115eebe345ae2708862a62516151",
+  "original_plan_sha256": "b643a5d7cd2f26f239f9a916d83ab153c2757a2f9ed4c3bb196212a5e400d5c0",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "timeout_s": 120
+}

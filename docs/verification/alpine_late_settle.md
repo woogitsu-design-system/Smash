@@ -2,6 +2,8 @@
 
 All four archived F4 failures failed again at 210 samples and still failed after 1,200. The nearby stock pass passed at both durations. All five short remeasurements matched their archived verdict and maximum endpoint displacement to the printed 0.01 mm.
 
+Two fixtures were later traced across all 1,200 signals to measure individual body motion between the stock endpoints. [Body trace on 9102 and 9116](alpine_late_settle_body_trace.md)
+
 The frozen plan selected four distinct archived F4 failures and one nearby stock pass. The raw fixture for each row was identical between its historical v0 and spread arms. The two fixtures numbered 9118 came from different seeds and have different byte hashes. The 1,200-sample checks add a diagnostic after the historical early stop. The original filter results remain as recorded. [Seed 41 benchmark](generator_spread.md) · [Seed 104 benchmark](generator_seed104.md)
 
 ## Stock endpoint checks

@@ -1,0 +1,382 @@
+{
+  "archived_stock_ledger_sha256": "9cf70c33c32aa2527167db8a2e873c2405e167d1d706381585a48cb5fe7f9eae",
+  "cases": [
+    {
+      "archived_stock_ledger": "../alpine_late_settle/ledger.json",
+      "body_count": 22,
+      "endpoints": {
+        "1200": {
+          "recomputed": {
+            "damaged": 0,
+            "displacement_m": 0.01009361248066646,
+            "flow_state": "READY",
+            "horizontal_m": 0.010026331382701596,
+            "max_3d_item": "p12(jam_red)",
+            "missing": 0,
+            "removed": 0,
+            "removed_or_missing": 0,
+            "status": "fail",
+            "tilt_degrees": 0.25056242145287655,
+            "vertical_m": 0.001163482666015625,
+            "worst_component_axis": "horizontal",
+            "worst_component_item": "p12(jam_red)"
+          },
+          "stock_display": {
+            "damaged": 0,
+            "displacement_mm": "10.09",
+            "flow_state": "READY",
+            "horizontal_mm": "10.0",
+            "removed_or_missing": 0,
+            "status": "fail",
+            "tilt_degrees": "0.25",
+            "vertical_mm": "1.2",
+            "worst_component_item": "p12(jam_red)"
+          },
+          "trace_display": {
+            "damaged": 0,
+            "displacement_mm": "10.09",
+            "flow_state": "READY",
+            "horizontal_mm": "10.0",
+            "removed_or_missing": 0,
+            "status": "fail",
+            "tilt_degrees": "0.25",
+            "vertical_mm": "1.2",
+            "worst_component_item": "p12(jam_red)"
+          }
+        },
+        "210": {
+          "recomputed": {
+            "damaged": 0,
+            "displacement_m": 0.01009361248066646,
+            "flow_state": "READY",
+            "horizontal_m": 0.010026331382701596,
+            "max_3d_item": "p12(jam_red)",
+            "missing": 0,
+            "removed": 0,
+            "removed_or_missing": 0,
+            "status": "fail",
+            "tilt_degrees": 0.25056242145287655,
+            "vertical_m": 0.001163482666015625,
+            "worst_component_axis": "horizontal",
+            "worst_component_item": "p12(jam_red)"
+          },
+          "stock_display": {
+            "damaged": 0,
+            "displacement_mm": "10.09",
+            "flow_state": "READY",
+            "horizontal_mm": "10.0",
+            "removed_or_missing": 0,
+            "status": "fail",
+            "tilt_degrees": "0.25",
+            "vertical_mm": "1.2",
+            "worst_component_item": "p12(jam_red)"
+          },
+          "trace_display": {
+            "damaged": 0,
+            "displacement_mm": "10.09",
+            "flow_state": "READY",
+            "horizontal_mm": "10.0",
+            "removed_or_missing": 0,
+            "status": "fail",
+            "tilt_degrees": "0.25",
+            "vertical_mm": "1.2",
+            "worst_component_item": "p12(jam_red)"
+          }
+        }
+      },
+      "fixture": "../alpine_late_settle/seed_41_level_9102.json",
+      "fixture_sha256": "a58cd96069b01b7734a37f2e3b1d715bd7cb881bf28bd07edd5da4659e99e5f6",
+      "gzip_bytes": 123364,
+      "gzip_sha256": "d16ce516589cd523aad2f1f1159b899bdf8adf24120b2de2bff535838a4efff3",
+      "installed_fixture_receipt_sha256": "377bedfff2a67836d5a1fc6427284189b4b089e3e2e0084c8154ab1f86d423a9",
+      "level": 9102,
+      "native_exit": 0,
+      "native_log_sha256": "04a3b8a9c0a5558a040ed171861a72935129dd039bb2a11d3b6a5573bfe817d0",
+      "native_receipt_sha256": "04f06f3e094b7eb90f1c64a29f707e8b12930aeda5f0352c88116a4e51d16c59",
+      "raw_trace_bytes": 6011611,
+      "raw_trace_sha256": "cf9cd4b6ee71c17a85bcd23bf285f3a75d992196be2a0944822dfd5f44e571e3",
+      "samples": 1200,
+      "seed": 41,
+      "stock_mismatches": [],
+      "trace": "seed_41_level_9102_trace.json.gz",
+      "windows": {
+        "1140": {
+          "available": true,
+          "fixture_peak_distance_m": 0.0,
+          "fixture_peak_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p08",
+            "p09",
+            "p10",
+            "p11",
+            "p12",
+            "p13",
+            "p14",
+            "p15",
+            "p16",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p22"
+          ],
+          "start": 1140,
+          "stop": 1200,
+          "within_descriptive_0_10_mm_band": true
+        },
+        "210": {
+          "available": true,
+          "fixture_peak_distance_m": 0.0,
+          "fixture_peak_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p08",
+            "p09",
+            "p10",
+            "p11",
+            "p12",
+            "p13",
+            "p14",
+            "p15",
+            "p16",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p22"
+          ],
+          "start": 210,
+          "stop": 1200,
+          "within_descriptive_0_10_mm_band": null
+        }
+      }
+    },
+    {
+      "archived_stock_ledger": "../alpine_late_settle/ledger.json",
+      "body_count": 29,
+      "endpoints": {
+        "1200": {
+          "recomputed": {
+            "damaged": 0,
+            "displacement_m": 0.00899899920934383,
+            "flow_state": "READY",
+            "horizontal_m": 0.00874985718697073,
+            "max_3d_item": "p13(ice_cube)",
+            "missing": 0,
+            "removed": 0,
+            "removed_or_missing": 0,
+            "status": "pass",
+            "tilt_degrees": 0.2721983263093613,
+            "vertical_m": 0.0021028518676757812,
+            "worst_component_axis": "horizontal",
+            "worst_component_item": "p13(ice_cube)"
+          },
+          "stock_display": {
+            "damaged": 0,
+            "displacement_mm": "9.00",
+            "flow_state": "READY",
+            "horizontal_mm": "8.7",
+            "removed_or_missing": 0,
+            "status": "pass",
+            "tilt_degrees": "0.27",
+            "vertical_mm": "2.1",
+            "worst_component_item": null
+          },
+          "trace_display": {
+            "damaged": 0,
+            "displacement_mm": "9.00",
+            "flow_state": "READY",
+            "horizontal_mm": "8.7",
+            "removed_or_missing": 0,
+            "status": "pass",
+            "tilt_degrees": "0.27",
+            "vertical_mm": "2.1",
+            "worst_component_item": null
+          }
+        },
+        "210": {
+          "recomputed": {
+            "damaged": 0,
+            "displacement_m": 0.00899899920934383,
+            "flow_state": "READY",
+            "horizontal_m": 0.00874985718697073,
+            "max_3d_item": "p13(ice_cube)",
+            "missing": 0,
+            "removed": 0,
+            "removed_or_missing": 0,
+            "status": "pass",
+            "tilt_degrees": 0.2721983263093613,
+            "vertical_m": 0.0021028518676757812,
+            "worst_component_axis": "horizontal",
+            "worst_component_item": "p13(ice_cube)"
+          },
+          "stock_display": {
+            "damaged": 0,
+            "displacement_mm": "9.00",
+            "flow_state": "READY",
+            "horizontal_mm": "8.7",
+            "removed_or_missing": 0,
+            "status": "pass",
+            "tilt_degrees": "0.27",
+            "vertical_mm": "2.1",
+            "worst_component_item": null
+          },
+          "trace_display": {
+            "damaged": 0,
+            "displacement_mm": "9.00",
+            "flow_state": "READY",
+            "horizontal_mm": "8.7",
+            "removed_or_missing": 0,
+            "status": "pass",
+            "tilt_degrees": "0.27",
+            "vertical_mm": "2.1",
+            "worst_component_item": null
+          }
+        }
+      },
+      "fixture": "../alpine_late_settle/seed_41_level_9116.json",
+      "fixture_sha256": "ae67b51744d6432ce00aad2c9f4644060ac392f6971699cfcbf06e3792472113",
+      "gzip_bytes": 170572,
+      "gzip_sha256": "f0736a14ccefacb9b415f0980ff49c486e5e25baec5d027ec102b6c5ab2e1d73",
+      "installed_fixture_receipt_sha256": "c6a5a534ad8d22f712ee97c3261a3277914e614855635a567daa2ffbc87d1ff7",
+      "level": 9116,
+      "native_exit": 0,
+      "native_log_sha256": "2baa263fa4448a0926710a329769fcf908c85bf00ce31ee8c5a3dcd9329e2631",
+      "native_receipt_sha256": "68b3cd414946070e349b2cb80fe1aa22acdd75c1a62b0cc48a9f22080a650eb2",
+      "raw_trace_bytes": 7902842,
+      "raw_trace_sha256": "a090a708298fe5a7f096dfa1c88d824612f612db1cdb566e29738a8129eb1247",
+      "samples": 1200,
+      "seed": 41,
+      "stock_mismatches": [],
+      "trace": "seed_41_level_9116_trace.json.gz",
+      "windows": {
+        "1140": {
+          "available": true,
+          "fixture_peak_distance_m": 0.0,
+          "fixture_peak_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p08",
+            "p09",
+            "p10",
+            "p11",
+            "p12",
+            "p13",
+            "p14",
+            "p15",
+            "p16",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p22",
+            "p23",
+            "p24",
+            "p25",
+            "p26",
+            "p27",
+            "p28",
+            "p29"
+          ],
+          "start": 1140,
+          "stop": 1200,
+          "within_descriptive_0_10_mm_band": true
+        },
+        "210": {
+          "available": true,
+          "fixture_peak_distance_m": 0.0,
+          "fixture_peak_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p08",
+            "p09",
+            "p10",
+            "p11",
+            "p12",
+            "p13",
+            "p14",
+            "p15",
+            "p16",
+            "p17",
+            "p18",
+            "p19",
+            "p20",
+            "p21",
+            "p22",
+            "p23",
+            "p24",
+            "p25",
+            "p26",
+            "p27",
+            "p28",
+            "p29"
+          ],
+          "start": 210,
+          "stop": 1200,
+          "within_descriptive_0_10_mm_band": null
+        }
+      }
+    }
+  ],
+  "correction": "Capture the authored roster and axes after the first already-counted physics_frame signal, then sample that same signal as sample 1. Check readiness and exit explicitly if initialization still failed.",
+  "launch_revision": "53e92cef3aee121998ca5bb3509e0aa36f5185ba",
+  "offline_validation": {
+    "change": "The offline validator excludes each anchor from its subsequent comparison count; native traces are unchanged.",
+    "corrected_v2_verification_sha256": "8c511dcf256e2ce2cf5c7433ad1752435498c8c8745e010d589c877082fa28e1",
+    "initial_v2_verification_sha256": "c08ddddf382fc8f846510556fcd3f5c696fc454f6eb3b7bd28f2b36ebe04c303",
+    "native_preflight_sha256": "779ea17a1f8920352fe007480766d86feb178f740e0926644d76284181b9b424",
+    "native_summary_sha256": "480ddbbaf79f436cf1d84065000a61b073354bb6767ccc035270299b992121fc",
+    "observer_sha256": "3b06c48e82610a7dadc0951dcba4a6e3e8cc9a34f86c1bd4abaabb5c292ee93c",
+    "offline_auditor_sha256": "fb059a7b69ffab0449ce9de5b04773f395c31857f06bfc52168913b307ecac3d",
+    "original_validator_sha256": "896b2c541a2674cb79acec4a57bd74175636621b7158b97cda15bed681f8e4eb"
+  },
+  "prior_startup_failure": {
+    "artifact_sha256": {
+      "41-9102/fixture.json": "377bedfff2a67836d5a1fc6427284189b4b089e3e2e0084c8154ab1f86d423a9",
+      "41-9102/native.json": "ebc92ba4481c66e8458d4c708581171514d56e1f2589cf6093d7f38a75b6eccb",
+      "41-9102/trace.log": "e37c87af51b732a73da4186406c411697b3a1fdd84d943db8649db7cf2b684f3",
+      "preflight.json": "8bb69b51302367f8037ff851f7ca00c264f4cc57eaaf4d355c0703c680f06ca0",
+      "summary.json": "d703206bd9c5e7ae89b4c7f0580542509548cf326d91821aa1f094e47112fa07"
+    },
+    "attempted_cases": [
+      [
+        41,
+        9102
+      ]
+    ],
+    "completed_samples": 0,
+    "failure": "SCRIPT ERROR: Invalid access to property or key 'items' on a base object of type 'Nil'.",
+    "fixture_restored": true,
+    "launcher_manifest_sha256": "674f4148417de73c3e974c73208589732a91d92f024adb673403f7f9e27ee95f",
+    "observer_sha256": "1979e7f467183463863ecc4611c0db36c8026455cd9f5932db74c7df93448b70",
+    "status": "incomplete",
+    "stopped": "Interrupted before the second case. The first process has no recorded native exit code.",
+    "trace_emitted": false
+  },
+  "private_files_verified": 1159,
+  "status": "complete"
+}
