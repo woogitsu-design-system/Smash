@@ -107,8 +107,10 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
 
 
-def assess_layout(spec, catalog):
-    items = layout.build_layout(spec["layers"], catalog)
+def assess_layout(spec, catalog, *, skip_placement_after_warning=False):
+    items = layout.build_layout(
+        spec["layers"], catalog, skip_placement_after_warning=skip_placement_after_warning
+    )
     targets = {
         i.item_id for i in items if layout.counting_items(spec, [i], catalog)
     }
@@ -179,7 +181,7 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
             if not MIN_PIECES <= piece_count <= MAX_PIECES:
                 dropped[0] += 1
                 continue
-            gate, items, targets, fraction = assess_layout(spec, catalog)
+            gate, items, targets, fraction = assess_layout(spec, catalog, skip_placement_after_warning=True)
             if gate:
                 dropped[gate - 1] += 1
                 continue

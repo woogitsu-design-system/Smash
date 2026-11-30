@@ -183,8 +183,28 @@ def footprint_leaves_table(item: Placed, earlier=()) -> bool:
     )
 
 
-def build_layout(layers: list, products: dict):
+def _bounded_placement_geometry(item: Placed) -> bool:
+    # Keep the complete path for unusual numbers and collider radii.
+    return (
+        abs(item.x) <= MAX_TOWER_TOP_Y
+        and abs(item.z) <= MAX_TOWER_TOP_Y
+        and all(0 < half <= MAX_TOWER_TOP_Y for half in item.half)
+        and (
+            not item.is_round
+            or type(item.radius) in (float, int) and 0 < item.radius <= MAX_TOWER_TOP_Y
+        )
+    )
+
+
+def build_layout(layers: list, products: dict, *, skip_placement_after_warning=False):
+    """Place recipe items. The generator may skip positions after a fatal warning.
+
+    With the opt-in enabled, later items still carry their product and goal
+    metadata. Callers must discard the positions whenever validation finds a
+    warning. Ordinary builds collect all positions and warnings.
+    """
     placed: list[Placed] = []
+    skip_placement = False
     n = 0
     for li, layer in enumerate(layers):
         for tok in layer.split():
@@ -198,6 +218,11 @@ def build_layout(layers: list, products: dict):
                           rotation=rot, counts="!" not in flags, cracked="~" in flags, protected="^" in flags, layer=li)
             item.is_round = p["collider"] == "cylinder" and orient == "up"
             item.radius = p.get("collider_radius") or min(p["dimensions"][0], p["dimensions"][2]) * 0.5
+            if skip_placement:
+                if not _bounded_placement_geometry(item):
+                    return build_layout(layers, products)
+                placed.append(item)
+                continue
             # drop: rest on the highest overlapping top
             best_top = PLATFORM_TOP_Y
             overlaps = []
@@ -213,6 +238,10 @@ def build_layout(layers: list, products: dict):
             item.supports = [o.item_id for (o, _r) in supports]
             _check_support(item, supports, overlaps, on_table, best_top, "+" in flags, "=" in flags)
             placed.append(item)
+            if skip_placement_after_warning and item.warnings:
+                if not all(_bounded_placement_geometry(other) for other in placed):
+                    return build_layout(layers, products)
+                skip_placement = True
     return placed
 
 

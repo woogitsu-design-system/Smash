@@ -101,3 +101,19 @@ The generator was run with and without the check on `3a122b3`, with an empty out
 | 113 | `--grammar spread --relocate-target 9106 --relocation-budget 24` | 3,004 | 1,831 | 385 |
 
 These Linux Python runs counted calls to `assess_layout` during generation with no solver stages.
+
+## Skipping placement after a warning
+
+An initial recipe with a placement warning already fails filter 1. For those recipes, the generator can stop calculating positions after the first warning. It still reads every token and runs the goal, material and recipe checks. Geometry outside the shortcut's numeric bounds triggers a complete placement. Authored layout checks and amendment attempts use the complete builder.
+
+Five paired generation runs compared the implementation with baseline `0fb90c1`. The ordered proposal streams, filter counts and amendment assessment counts matched. All 110 output file pairs matched byte for byte. The two seed-41 modes share their initial proposal stream.
+
+| Seed | Generator options | Initial placement checks before → after | Initial overlap calls before → after |
+|---:|---|---:|---:|
+| 41 | Default `v0` | 39,189 → 24,536 | 537,488 → 269,395 |
+| 41 | `--grammar spread` | 39,189 → 24,536 | 537,488 → 269,395 |
+| 17 | `--grammar spread --ground-target 9103` | 52,973 → 35,275 | 721,317 → 395,207 |
+| 105 | `--grammar spread --relocate-target 9103` | 32,484 → 20,728 | 447,033 → 229,060 |
+| 113 | `--grammar spread --relocate-target 9106 --relocation-budget 24` | 50,331 → 32,883 | 682,721 → 363,241 |
+
+The counters record calls to `_check_support` and `_footprint_overlap` while the generator assesses an initial proposal. The runs used Python on Linux and skipped solver stages. Focused cases also checked that malformed tokens and catalog entries after an early warning still raised the same errors, including a collider radius that failed during an overlap check.
