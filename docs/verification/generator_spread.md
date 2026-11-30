@@ -36,7 +36,7 @@ For each seed below, the first amended ID was selected before its physics result
 | 42 / 9103 | 155 | 61 | 1, 3, 4 (3) | 3, 5, 7 (6) | 2 → 3 |
 | 99 / 9106 | 263 | 6 | 2, 4, 5 (4) | 5, 7, 8, 9 (8) | 2 → 3 |
 
-All three pairs reached the calibrated goal one shot later after the amendment. All six layouts still failed the depth gate. This sample covers one selected slot per seed. Chapter-wide acceptance was measured only for seed 41.
+All three pairs reached the calibrated goal one shot later after the amendment. All six layouts still failed the depth gate. This sample covers one selected slot per seed. A later whole-chapter comparison on seed 104 accepted the same five layouts with both grammars. [Seed-104 native results and full-scene replays](generator_seed104.md)
 
 ## Reproduce
 
