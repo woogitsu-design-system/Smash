@@ -1,15 +1,43 @@
 #!/usr/bin/env bash
-# Build a signed debug APK (arm64-v8a) into build/android/SnackSmash.apk.
-# Requires: Godot 4.6 + export templates, Android SDK (build-tools 35), JDK 17,
-# editor settings pointing at them (see docs/BUILD_MOBILE.md). Release: --release (needs release keystore env vars).
+# Build a signed APK (arm64-v8a) into build/android/SnackSmash.apk.
+# Requires Godot 4.6 and export templates, Android SDK, JDK 17, Python 3,
+# and Godot editor settings for Android. Release mode needs release signing credentials.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-MODE="--export-debug"; [[ "${1:-}" == "--release" ]] && MODE="--export-release"
-BOX=/tmp/ssbox/export
-mkdir -p "$BOX"
-rsync -a --delete --exclude '.git' --exclude '.godot' --exclude '*.import' --exclude 'build' "$REPO/" "$BOX/" >/dev/null
-timeout 900 godot --headless --path "$BOX" --import >/tmp/ssbox/export.import.log 2>&1 || true
-mkdir -p "$BOX/build/android" "$REPO/build/android"
-timeout 900 godot --headless --path "$BOX" $MODE "Android" build/android/SnackSmash.apk 2>&1 | grep -E "ERROR|WARNING|DONE|Signed" | grep -v ALSA || true
-cp "$BOX/build/android/SnackSmash.apk" "$REPO/build/android/SnackSmash.apk"
-ls -la "$REPO/build/android/SnackSmash.apk"
+MODE="--export-debug"
+[[ "${1:-}" == "--release" ]] && MODE="--export-release"
+
+BOX="$(mktemp -d "${TMPDIR:-/tmp}/snack-smash-export.XXXXXX")"
+staged=""
+cleanup() {
+    if [[ -n "$staged" ]]; then
+        rm -f -- "$staged"
+    fi
+    rm -rf -- "$BOX"
+}
+trap cleanup EXIT
+
+rsync -a --exclude '.git' --exclude '.godot' --exclude '*.import' --exclude 'build' "$REPO/" "$BOX/"
+if ! timeout 900 godot --headless --path "$BOX" --import >"$BOX/import.log" 2>&1; then
+    tail -30 "$BOX/import.log" >&2
+    exit 1
+fi
+if grep -E "SCRIPT ERROR|Parse Error" "$BOX/import.log" >&2; then
+    exit 1
+fi
+
+output="build/android/SnackSmash.apk"
+mkdir -p "$BOX/build/android"
+if ! timeout 900 godot --headless --path "$BOX" "$MODE" "Android" "$output" >"$BOX/export.log" 2>&1; then
+    tail -30 "$BOX/export.log" >&2
+    exit 1
+fi
+tail -15 "$BOX/export.log"
+python3 "$BOX/tools/ci/check_android_apk.py" "$BOX/$output"
+
+mkdir -p "$REPO/build/android"
+staged="$(mktemp "$REPO/build/android/.SnackSmash.XXXXXX")"
+cp "$BOX/$output" "$staged"
+mv -f -- "$staged" "$REPO/$output"
+staged=""
+ls -lh "$REPO/$output"
