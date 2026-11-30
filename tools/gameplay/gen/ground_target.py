@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from collections import Counter
+from dataclasses import replace
 
 import layout_tool as layout
 from geometry import distance, signature
@@ -28,7 +29,9 @@ def ranked_positions(targets):
     return sorted(points, key=lambda p: (-p[2], -p[1], abs(p[0]), p[0]))
 
 
-def add_ground_target(slot, recipes, entries, mutations, signatures, history, catalog, assess_layout, thresholds):
+def add_ground_target(slot, recipes, entries, mutations, signatures, history, catalog, assess_layout, thresholds,
+                      *, footprint_precheck=False):
+    """Try a ground target. Enable the precheck with the canonical layout gate."""
     spec = recipes[slot]
     entry = entries[slot]
     mutation = mutations[slot]
@@ -45,9 +48,17 @@ def add_ground_target(slot, recipes, entries, mutations, signatures, history, ca
         spread_fixture_sha256=spread_hash, fixture_sha256=spread_hash,
     )
     rejected = Counter()
+    template = layout.build_layout([product], catalog)[0] if footprint_precheck else None
     for x, z, d2 in points:
         report["attempts"] += 1
-        layers = [*spec["layers"], f"{product}@{x:.2f},{z:.2f}"]
+        x_text, z_text = f"{x:.2f}", f"{z:.2f}"
+        if template is not None:
+            # The appended product can rest on an earlier item instead of the deck.
+            placed_on_grid = replace(template, x=float(x_text), z=float(z_text))
+            if layout.footprint_leaves_table(placed_on_grid, items):
+                rejected["gate_1"] += 1
+                continue
+        layers = [*spec["layers"], f"{product}@{x_text},{z_text}"]
         trial = dict(spec, layers=layers, goal=spec["goal"].copy())
         gate, placed, target_ids, visible = assess_layout(trial, catalog)
         if gate:

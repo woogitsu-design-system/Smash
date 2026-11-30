@@ -10,7 +10,7 @@ import unittest
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 GENERATOR = Path(__file__).resolve().parents[2] / "tools/gameplay/gen"
 sys.path.insert(0, str(GENERATOR))
@@ -70,6 +70,35 @@ class GroundTargetTest(unittest.TestCase):
         self.assertEqual(report["fixture_sha256"], report["spread_fixture_sha256"])
         self.assertEqual(recipes, [spec])
         self.assertFalse(mutations[0]["accepted"])
+
+    def test_footprint_precheck_preserves_lifted_proposal_and_attempts(self):
+        spec = {"id": 9100, "world": "alpine", "title": "Lab", "shots": 4, "stars": [2, 4],
+                "layers": ["ice_cube@0.82"], "goal": {"type": "remove_count", "required": 1}}
+        points = [(-1.0, 0.0, 1.0), (0.95, 0.0, 0.5)]
+        catalog = lab.layout.load_products()
+        canonical = Mock(wraps=lab.assess_layout)
+        custom = Mock(wraps=lab.assess_layout)
+
+        def report(assessor, **options):
+            recipes = [spec]
+            entries = [{"id": 9100, "draw": 7}]
+            mutations = [{"id": 9100, "attempts": 11, "accepted": False}]
+            with patch("ground_target.ranked_positions", return_value=points):
+                result = add_ground_target(0, recipes, entries, mutations, [], [], catalog, assessor,
+                                           (0.3, 0.2, 0.1), **options)
+            self.assertEqual(mutations[0]["attempts"], 13)
+            self.assertIs(recipes[0], spec)
+            return result
+
+        prechecked = report(canonical, footprint_precheck=True)
+        self.assertEqual(prechecked, report(custom))
+        self.assertEqual(prechecked["attempts"], 2)
+        self.assertEqual(prechecked["total_proposals"], 20)
+        self.assertEqual(prechecked["rejected"], {"gate_1": 2})
+        self.assertEqual([call.args[0]["layers"][-1] for call in custom.call_args_list],
+                         ["ice_cube@-1.00,0.00", "ice_cube@0.95,0.00"])
+        canonical.assert_called_once()
+        self.assertEqual(canonical.call_args.args[0]["layers"][-1], "ice_cube@0.95,0.00")
 
     def test_cli_pins_resume_to_recorded_selection(self):
         with tempfile.TemporaryDirectory() as directory:
