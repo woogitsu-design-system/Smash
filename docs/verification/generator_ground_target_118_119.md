@@ -26,6 +26,8 @@ On 118, the addition raised the goal by one and moved the qualifying profile sho
 
 On 119, both first shots passed the first-shot share check. Both profiles reached the computed goal on shot three, earlier than the allowed range of shots four through six. The benchmark stopped at F6 before it wrote a calibrated fixture or entered the solver and replay.
 
+A later paired measurement selected seed 119’s level 9115 for its smaller counting supply. [Low-supply comparison](generator_ground_target_119_low_supply.md)
+
 The replay column records exact lite routes on Linux. Acceptance counts apply to one selected slot per seed.
 
 The seed-118 fixtures and exact lite aim lists were also tested in a separate full-scene comparison. [Full-scene replays and search results](generator_ground_target_118_full.md)

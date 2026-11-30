@@ -1,0 +1,262 @@
+{
+  "added_product": {
+    "counts_for_goal": true,
+    "id": "p27",
+    "position": [
+      -0.8,
+      0.97,
+      0.4
+    ],
+    "product_id": "jam_red",
+    "rotation_degrees": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "allowed_depth": [
+    5,
+    7
+  ],
+  "arms": [
+    {
+      "arm": "spread",
+      "calibrated_fixture_written": false,
+      "computed_goal": 2,
+      "counting_ids": [
+        "p03",
+        "p13",
+        "p14"
+      ],
+      "counting_supply": 3,
+      "depth_gate_status": "not_reached",
+      "failed_filter": 5,
+      "first_crossing_from_profile": 1,
+      "fixture": "seed_119_spread_level_9115.json",
+      "fixture_sha256": "6f90432ab027f4df56a0d37fd6ba55572f4fa5744bbe8fdbe9c33d19d0e9ce1d",
+      "independent_replay_status": "not_reached",
+      "measured_source_sha256": {
+        "benchmark.json": "b4bbaffd235707d574e11758f2ce6604e7af4bd547f23f85f16c7c22c46d40d1",
+        "import.log": "652bc1735c8bf585e257a3c6255d80c1ceec54c1713e1047ff7b0f0d89f38711",
+        "launcher.log": "bff5ee40c769b6bf28f8048a97c59f51a6acd5fb94e9a3401d671d4812833ec8",
+        "launcher_receipt.json": "444ff09a8306ebf98813c5377c79456540049904cd7217c6ded8143d8cc62bc9",
+        "profile.log": "1fc494b4d01b8b4957410df32da0e5d18cbabb1e3c674453d790b473f2cafe66",
+        "result.json": "7b8834ea44e3966a88cd2d4c827a58095522f2a790117d7ca5a9402bfa367e6b",
+        "run.json": "758c25b7f9631ab6a64aa9f50419eb2ee6daceaefcd1f7d5ed6b3f549a5b6849",
+        "settle.log": "1f7d49840d5b032553db5da37968588118fc39fbddf5166dac30c2ff4d3c0df0",
+        "settle20.log": "98a68dfbbbf9430c0847e6b6a7df7a91a453a557e05ba895f4bf2fd768fcc5a1"
+      },
+      "native_exit": 0,
+      "no_shot_stability": [
+        {
+          "damaged": 0,
+          "max_horizontal_mm": 1.2,
+          "max_tilt_deg": 0.05,
+          "max_vertical_mm": 0.2,
+          "removed": 0,
+          "seconds": 3.5,
+          "status": "passed",
+          "ticks": 210
+        },
+        {
+          "damaged": 0,
+          "max_horizontal_mm": 1.2,
+          "max_tilt_deg": 0.05,
+          "max_vertical_mm": 0.2,
+          "removed": 0,
+          "seconds": 20.0,
+          "status": "passed",
+          "ticks": 1200
+        }
+      ],
+      "objects": 26,
+      "opening": {
+        "max_fraction": 0.65,
+        "removed": 2,
+        "required": 2
+      },
+      "profile": [
+        2,
+        3
+      ],
+      "profile_budget": 7,
+      "profile_coverage": "saturated_short",
+      "profile_sims": 202,
+      "raw_goal": {
+        "product_ids": [
+          "soda_blue",
+          "apple_can",
+          "jam_red",
+          "jam_orange"
+        ],
+        "required": 2,
+        "type": "remove_tagged"
+      },
+      "run": {
+        "engine": "4.6.stable.official.89cea1439",
+        "fingerprint": "c1587350f70824aaf159b689a1c5e51b7e23557b986c6ca3aaa3394284d09b49"
+      },
+      "solver_status": "not_reached"
+    },
+    {
+      "arm": "ground",
+      "calibrated_fixture_written": false,
+      "computed_goal": 3,
+      "counting_ids": [
+        "p03",
+        "p13",
+        "p14",
+        "p27"
+      ],
+      "counting_supply": 4,
+      "depth_gate_status": "not_reached",
+      "failed_filter": 5,
+      "first_crossing_from_profile": 2,
+      "fixture": "seed_119_ground_level_9115.json",
+      "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+      "independent_replay_status": "not_reached",
+      "measured_source_sha256": {
+        "benchmark.json": "888abb71ae36e2ead29ae24a8a7ccd1e3de73c05211ab025cc9e900a55450c97",
+        "import.log": "652bc1735c8bf585e257a3c6255d80c1ceec54c1713e1047ff7b0f0d89f38711",
+        "launcher.log": "4cc4aa27c3eca1541301ae2be266d7b1e0a58a577f7baa845efd19a0d8e36bcd",
+        "launcher_receipt.json": "e15013df98398479385af6bcefd919e1f846286a19c4ed1ef8f198a4feaa8b08",
+        "profile.log": "8eaa7c542b1294072a909eb47d1807b2f8766e9d955ec143e8a4b236fc988212",
+        "result.json": "e60d359c8c473401f706fb144f71f8f941f6a2f45d84f784205952f0ca8e5988",
+        "run.json": "10fd03edebac10383d5907afa0236bddab0af6ba3976b5b5cee9fe7bf92006ec",
+        "settle.log": "adca92b42faaed7ba2f5c84ac44406cc4629d97fa0f9a7556ddaf89a02884d42",
+        "settle20.log": "322a90ef9f5cc66a2b58a7746b5742ee32cd2263a818406d98b17317d7b492e5"
+      },
+      "native_exit": 0,
+      "no_shot_stability": [
+        {
+          "damaged": 0,
+          "max_horizontal_mm": 1.2,
+          "max_tilt_deg": 0.05,
+          "max_vertical_mm": 0.2,
+          "removed": 0,
+          "seconds": 3.5,
+          "status": "passed",
+          "ticks": 210
+        },
+        {
+          "damaged": 0,
+          "max_horizontal_mm": 1.2,
+          "max_tilt_deg": 0.05,
+          "max_vertical_mm": 0.2,
+          "removed": 0,
+          "seconds": 20.0,
+          "status": "passed",
+          "ticks": 1200
+        }
+      ],
+      "objects": 27,
+      "opening": {
+        "max_fraction": 0.65,
+        "removed": 2,
+        "required": 3
+      },
+      "profile": [
+        2,
+        4
+      ],
+      "profile_budget": 7,
+      "profile_coverage": "saturated_short",
+      "profile_sims": 211,
+      "raw_goal": {
+        "product_ids": [
+          "soda_blue",
+          "apple_can",
+          "jam_red",
+          "jam_orange"
+        ],
+        "required": 3,
+        "type": "remove_tagged"
+      },
+      "run": {
+        "engine": "4.6.stable.official.89cea1439",
+        "fingerprint": "697588a628871ca032451977f28f2cba616f3f14e34fa64f9c51788927d54200"
+      },
+      "solver_status": "not_reached"
+    }
+  ],
+  "controls": {
+    "engine_mode": "lite",
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "jitter": 0,
+    "offsets": 5,
+    "profile_budget": 7,
+    "seed": 1,
+    "solver_beam": 3,
+    "stage_timeout_seconds": 600,
+    "strict_settle_ticks": [
+      210,
+      1200
+    ]
+  },
+  "engine": {
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "freeze_sha256": {
+    "native_pair_receipt.json": "d1c9650305590e9beade292b15ef5609568b082d87327164d97482e5554dd996",
+    "plan.json": "0cab607838a72cde142c5fb56928af71d30417ca01b41760ed8cf24ba2187436",
+    "preflight.sha256": "cb16e51201b2f5b24496fc2dbe731106eb026788756dfd575adc4bbab8eacb47",
+    "prior-inputs.sha256": "9d8ed40fbb5deb9799be1cc53511dc3617cd8476935b54fa4ad7f950111b5201",
+    "run_native.py": "62db5a044394b5be62b98516f3719ad33988c8f9e17c600b68da8a8c9e42d9f9",
+    "source.sha256": "c875ad11f1b9a1f7fef85c2c239059c0b87805730242d27e7ae881f0eb4eb890",
+    "static-ground.sha256": "85f2ba5480e2314b90a5bf7c3b7e1b6a29efd2fa5fea78ab640c54100747e328"
+  },
+  "level": 9115,
+  "non_docs_identical": true,
+  "original_source_revision": "81b3f981232e8953fc6069794c5b0763a9503a8b",
+  "runtime_revision": "d2f0aaefdc320beb8b1f6adbc4bdfcdbef734d05",
+  "seed": 119,
+  "source_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/gen/alpine_lab.py": "45033662da1861125016a2f067ebc9f5eb7a8c59bad372ac5a2f5da4452ca18d",
+    "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+    "tools/gameplay/gen/geometry.py": "2c47dc65ba1c842d9eefb0a3a9f455492f426913feb10bc7488d20547e049fdb",
+    "tools/gameplay/gen/ground_target.py": "997bd932a33cf405befe864f31b6573ba931385dc47413a56765de6018b006dd",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/gameplay/gen/spread.py": "eb4e37d25c7e51c1dcb6d8709a3ad2c4003fbc20834a07b8b918b8f5c8d356f5",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b",
+    "tools/gameplay/level_recipes.py": "bdee7e2e96375646aa5d62ce523e9ac926a4a571eaafd1cb928e3cc4a7365351",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tools/sandbox.sh": "28106863119ffef39923cc8f1bc7c92a538a5e32beae33438b9d0dfce13c99f9"
+  },
+  "static_ground": {
+    "accepted": true,
+    "attempts": 141,
+    "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+    "grid_points": 365,
+    "id": 9115,
+    "nearest_campaign": 0.3313492063492064,
+    "nearest_target_m": 0.6378871373526824,
+    "new_targets": 4,
+    "original_draws": 161,
+    "original_targets": 3,
+    "product": "jam_red",
+    "proposal_family": "maximin-ground-single",
+    "rejected": {
+      "gate_1": 111,
+      "gate_2": 12,
+      "ground_or_count": 17
+    },
+    "spread_accepted": false,
+    "spread_attempts": 64,
+    "spread_fixture_sha256": "6f90432ab027f4df56a0d37fd6ba55572f4fa5744bbe8fdbe9c33d19d0e9ce1d",
+    "total_proposals": 366,
+    "visibility": 0.8948570479107015,
+    "x": -0.8,
+    "z": 0.4
+  },
+  "static_revision": "d2f0aaefdc320beb8b1f6adbc4bdfcdbef734d05",
+  "target_depth": 6
+}
