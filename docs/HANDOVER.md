@@ -41,7 +41,7 @@ Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main
 
 **Środowisko.** Projekt i CI używają standardowego Godota 4.6 stable. W tej sesji zainstalowano również JDK 17, Android SDK 35, Build Tools 35.0.1, szablony eksportu 4.6 i narzędzia do renderowania pod Linuksem. Na tej samej maszynie środowisko włącza `source /workspace/work/toolchain/activate.sh`. Nowa maszyna wymaga instalacji według §4. Każdy agent uruchamia Godota na osobnej kopii projektu z własnym katalogiem `.godot`. Import wykonuje `tools/sandbox.sh NAZWA import`, a testy `tools/ci/run_tests.sh /tmp/ssbox/NAZWA`. iOS nadal wymaga macOS, Xcode i podpisu.
 
-**Ustalenia właściciela.** W tej sesji właściciel wskazał model Astra i maksymalną dostępną liczbę równoległych agentów. Uruchamiano sześciu agentów z osobnymi zakresami plików i jednego koordynatora. Kolejne zweryfikowane części trafiają przez PR oraz zielone CI do `main`. Standardowe CI samo sprawdza eksport Androida. Osobny build lub wysyłkę APK wykonuje się na życzenie właściciela. Szczegóły wcześniejszych decyzji są w [docs/DECISIONS.md](DECISIONS.md).
+**Ustalenia właściciela.** Właściciel polecił kontynuować na GPT‑6.2 Sol i wykorzystywać maksymalną dostępną liczbę równoległych agentów. Agenci pracują w odrębnych zakresach plików i prywatnych kopiach projektu. Kolejne zweryfikowane części trafiają przez PR oraz zielone CI do `main`. Standardowe CI samo sprawdza eksport Androida. Osobny build lub wysyłkę APK wykonuje się na życzenie właściciela. Szczegóły wcześniejszych decyzji są w [docs/DECISIONS.md](DECISIONS.md).
 
 Poniższe sekcje opisują również wcześniejsze etapy prac. Datowane wyniki i otwarte zadania z okresu przed Rooftop Fair są materiałem historycznym.
 
