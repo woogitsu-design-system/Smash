@@ -1,0 +1,139 @@
+{
+  "bounds": {
+    "max_independent_replays_per_policy": 3,
+    "max_searches_per_policy": 3,
+    "per_native_process_seconds": 600,
+    "policy_runs": 2,
+    "retries": 0
+  },
+  "controls": {
+    "base_cannon": true,
+    "candidate_cap_per_expansion": 150,
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "full_scene": true,
+    "hud": false,
+    "jitter": 0,
+    "solver_random_seed": 1
+  },
+  "engine": {
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "fixture": {
+    "archive_path": "../generator_ground_target_118_119/seed_118_ground_level_9107.json",
+    "arm": "ground",
+    "goal": 14,
+    "level": 9107,
+    "repo_path": "docs/verification/generator_ground_target_118_119/seed_118_ground_level_9107.json",
+    "seed": 118,
+    "sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+    "three_star_cap": 7
+  },
+  "historical_context": {
+    "charged_to_either_policy": false,
+    "removed": 12,
+    "search_simulations": 172,
+    "setting": [
+      1,
+      1
+    ],
+    "status": "bounded_miss"
+  },
+  "historical_receipt": {
+    "archive_path": "../generator_ground_target_118_full/ledger.json",
+    "archive_sha256": "57fa5e5ec26d0b115a9a006aeb9379873db1247a54730901fabd444d9a247794",
+    "original_frozen_sha256": "4245e0df77e7e8ab9a774d9d76754dba0f4f4964e0c771cb0896dbeaf1b87d93"
+  },
+  "order": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/verification/staged_full_solver.py",
+        "--fixture",
+        "<fixture>",
+        "--sandbox",
+        "<sandbox>",
+        "--out",
+        "<fresh-output>",
+        "--strategy",
+        "offsets-first",
+        "--stage-timeout",
+        "600"
+      ],
+      "stages_beam_offsets": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "strategy": "offsets-first"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "tools/verification/staged_full_solver.py",
+        "--fixture",
+        "<fixture>",
+        "--sandbox",
+        "<sandbox>",
+        "--out",
+        "<fresh-output>",
+        "--strategy",
+        "width-first",
+        "--stage-timeout",
+        "600"
+      ],
+      "stages_beam_offsets": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "strategy": "width-first"
+    }
+  ],
+  "original_input_manifest_sha256": "1ddaeef68e5b68e2eb85e2965fca3e7655ebd3a4aaddca241bd62321876c2961",
+  "original_plan_sha256": "d86468b5d80e839efb868e6c932e159d985c23c06a5d6aa04491e73f79719f75",
+  "preconditions": [
+    "Pinned clean runtime checkout and binaries; imported private sandbox matches runtime.",
+    "Install exact fixture as tests/gameplay/levels/level_9107.json and verify that no campaign file shadows it.",
+    "Fresh empty output locations; serial isolated processes; no competing local Godot."
+  ],
+  "runtime_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "source_revision": "3150fd998c689088454c90b8d1c2d864e43997c6",
+  "source_sha256": {
+    "docs/verification/generator_ground_target_118_119/seed_118_ground_level_9107.json": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/verification/staged_full_solver.py": "76916efd1896f5ca91d43a3e43385d2aff16abd25251f184cbdeffa99fafd39c"
+  },
+  "validation": {
+    "accounting": "Sum search_sims for every reached search, including misses or unverified routes; validate against summary.search_simulations and require search_simulations_complete for a cost comparison. This includes candidate and solver-internal replays. Count independent prefixes separately.",
+    "exhausted": "All declared stages complete without a verified win; keep early-terminal and unverified outcomes distinct.",
+    "incomplete": "Timeout, engine error, missing nonterminal stage or unusable proof/accounting. Preserve logs, no retry or promotion to exhausted.",
+    "interpretation": "One paired comparison on the frozen fixture. If both win at 1x1, this supplies no evidence about fallback order. No wall-time comparison or cross-fixture claim.",
+    "verified_win": "Independent full-scene replay of the exact JSON aims, all fired, with won:true, no unfired_prefix and final count at least 14."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+  "original_plan_sha256": "d86468b5d80e839efb868e6c932e159d985c23c06a5d6aa04491e73f79719f75",
+  "policies": [
+    {
+      "exit_code": 0,
+      "independent_prefix_replays": 6,
+      "launcher_log_sha256": "ba7296c721a0fe2bc682267dc50f304e9db13f394b0cfc63b0aed4745daf6e18",
+      "search_simulations": 729,
+      "search_simulations_complete": true,
+      "stages": [
+        {
+          "beam": 1,
+          "listed_aims": 7,
+          "offsets": 1,
+          "proof_sha256": "243e1ec4a08114af71c6b89d0389180308accd02bc21888a486c8829744aac34",
+          "removed": 12,
+          "result_sha256": "489a34c84ba3965dbc774b70d8986a4f15ce47d7b775cea58d9e21792fbfff9f",
+          "search_exit": 1,
+          "search_log_sha256": "11af76be927aece0a7e6679ef1017e97622120b6f41b6ad217891c7057dd9a2c",
+          "search_sims": 172,
+          "shots_fired": 7,
+          "status": "completed_miss"
+        },
+        {
+          "beam": 1,
+          "listed_aims": 6,
+          "offsets": 5,
+          "proof_sha256": "c51a53a67b211155014ff53c223ee8c2b90f3cf071dd33fc7c307a3d952b7e86",
+          "removed": 14,
+          "replay": {
+            "removed": [
+              1,
+              4,
+              6,
+              8,
+              12,
+              14
+            ],
+            "won": true
+          },
+          "replay_exit": 0,
+          "replay_log_sha256": "93a9d3cf4a13fc8ddd3ce6e4a5fdd39c2b8b89adb09371d8ee207505ecb665ef",
+          "replayed_prefixes": 6,
+          "result_sha256": "601ce65fec54bebe0177e88e826801b2e8b7e2a2cc62b7c715be5cd2ea85a658",
+          "search_exit": 0,
+          "search_log_sha256": "1f5da7c03200d4225880ee581e488e388ac2c591bd68d6678e282c562b74fa1e",
+          "search_sims": 557,
+          "shots_fired": 6,
+          "status": "verified_win",
+          "verified_proof": "seed_118_ground_offsets-first_solution_9107.json"
+        }
+      ],
+      "status": "verified_win",
+      "strategy": "offsets-first",
+      "summary_sha256": "4d37e39aa6aa71ee43af9834fb6dde912bd10e3825429cf7d717968c9ccf94e6"
+    },
+    {
+      "exit_code": 0,
+      "independent_prefix_replays": 6,
+      "launcher_log_sha256": "01430d3b0647e44762702446dd7f2b2da671eb21728f2f15fe7ca3c5a6d7e8f1",
+      "search_simulations": 493,
+      "search_simulations_complete": true,
+      "stages": [
+        {
+          "beam": 1,
+          "listed_aims": 7,
+          "offsets": 1,
+          "proof_sha256": "54b5c4a2350aa4ebd745035c84b74e7ce05d4d3605d5540914eb5c35fef26085",
+          "removed": 12,
+          "result_sha256": "835b106a79829a03d821e3f855ac4278a6886f82b948118701b47ff3f92ba547",
+          "search_exit": 1,
+          "search_log_sha256": "af89acb9808d3206615580f20e3991111846823d41ab9b94d428492f4220c6fe",
+          "search_sims": 172,
+          "shots_fired": 7,
+          "status": "completed_miss"
+        },
+        {
+          "beam": 3,
+          "listed_aims": 6,
+          "offsets": 1,
+          "proof_sha256": "c1a62c77e0ae6785270f21491d407c22cc46cdcef3aac04eb2ef60e8b2c673cc",
+          "removed": 15,
+          "replay": {
+            "removed": [
+              4,
+              5,
+              9,
+              12,
+              13,
+              15
+            ],
+            "won": true
+          },
+          "replay_exit": 0,
+          "replay_log_sha256": "e2e497f082928806a8088cfb7facf59647f40c8f8c3699f7ea929f1b5f3ebb2f",
+          "replayed_prefixes": 6,
+          "result_sha256": "9970e4eb728f9810d70281fbeaf7db12a113bdf63d27dea7079ffe7087537d3b",
+          "search_exit": 0,
+          "search_log_sha256": "0827d01d25ed701f2ea2d45db336bce36dc751ad409ce35d900895be58309408",
+          "search_sims": 321,
+          "shots_fired": 6,
+          "status": "verified_win",
+          "verified_proof": "seed_118_ground_width-first_solution_9107.json"
+        }
+      ],
+      "status": "verified_win",
+      "strategy": "width-first",
+      "summary_sha256": "c2293b4443639219efae6557cbf864b901e22748dfc6c03af91dc1a8483b2d7c"
+    }
+  ]
+}
