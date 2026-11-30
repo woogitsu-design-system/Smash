@@ -2,7 +2,7 @@
 
 The ground target improved one pair, left one pair rejected and preserved one pair that already passed. Across the three prospectively selected levels, spread passed all eight gates on **1/3** and the ground-target variant on **2/3**.
 
-For each of three new seeds, the selected lab level was the lowest numbered slot with an accepted ordinary spread amendment. Seed 101 selected 9112, seed 102 selected 9103 and seed 103 selected 9108. The seeds, selection rule and ground-placement code were fixed before native physics testing. The generator and benchmark source match commit `a4858f1`. Each selected spread layout was compared with a copy carrying one extra counting product directly on the deck. The benchmark calibrated the required removal count separately for each layout.
+For each of three new seeds, the selected lab level was the lowest numbered slot with an accepted ordinary spread amendment. Seed 101 selected 9112, seed 102 selected 9103 and seed 103 selected 9108. The seeds, selection rule and ground-placement code were fixed before native physics testing. The generator and benchmark source match commit `ad1d211`. Each selected spread layout was compared with a copy carrying one extra counting product directly on the deck. The benchmark calibrated the required removal count separately for each layout.
 
 ## How much generation work each slot took
 
