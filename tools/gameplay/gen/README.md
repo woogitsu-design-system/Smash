@@ -33,6 +33,17 @@ The benchmark synchronizes a dedicated, locked sandbox with the project's import
 
 For v0, `benchmark.json` records the first failed gate per candidate and two denominators: all seeded draws and the subset reaching physics validation. The limit selects the first N structural survivors. Each candidate's subdirectory contains stage logs and, upon calibration, its rebuildable `recipe.py` and matching level JSON. A successful solve also writes exact shot coordinates and hashes. Engine errors and timeouts are recorded separately. These lab measurements cover filters 1–8; the real-scene, jitter and phone checks belong to later validation.
 
+To measure one lab ID, use `--level` in place of `--limit`. Generation still writes the full chapter. For example, these commands measure 9107 and then add 9112 to the same report:
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --benchmark --grammar spread --seed 41 --level 9107 --out /tmp/alpine-selected
+python3 tools/gameplay/gen/alpine_lab.py --benchmark --resume --seed 41 --level 9112 --out /tmp/alpine-selected
+```
+
+A targeted level that passes the 3.5-second check also gets the 20-second check. If a prefix run already measured that level, a targeted resume runs just the missing long check and keeps the previous profile, solve and replay when it passes. A short or long stability failure rejects the layout at filter 4. `long_settle_passed: true` confirms the long check passed. A false value also covers a requested long check that the short rejection prevented from running. The stage logs distinguish the two cases. Prefix runs retain their original sampling rule (the first of every 20 slots).
+
+The summary counts each measured ID once, including draws and mutation attempts for just those IDs. Targeted resumes retain earlier measurements outside the requested ID. A prefix resume still requires a limit large enough to include all previous results. A stored engine error keeps the aggregate incomplete until its ID is retried.
+
 To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:
 
 ```sh
