@@ -1,5 +1,6 @@
 extends SceneTree
 ## Measure removal on each prefix of the solver's recorded, exact-float shot line.
+## SOLVE_REAL=1 uses the full gameplay scene with the HUD disabled.
 
 const Solver := preload("res://tests/gameplay/support/solver.gd")
 
@@ -8,6 +9,8 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var proof: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[1]))
 	var solver := Solver.new(self)
+	if OS.get_environment("SOLVE_REAL") == "1":
+		solver.extra_options = {"lite": false, "hud": false}
 	var shots: Array = []
 	var counts: Array[int] = []
 	var result: Dictionary = {}

@@ -1,12 +1,18 @@
 # Gameplay agent — status
 
-The campaign has 100 levels across five worlds. See the chapter notes below for measured difficulty, the validation method, and the remaining phone playtest.
+The campaign has 100 levels across five worlds. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine generator lab
+
+Six seed-41 `spread` layouts have full-scene 3★ routes with the base cannon. The routes take 2–7 shots and use calibrated lab fixtures outside the campaign. [Exact aim points, removal counts and replay commands](../../tests/gameplay/alpine_spread_real/README.md)
+
+[Mobile-renderer starting poses for 9107 (left, 9 tagged targets) and 9112 (right, 11 pieces).](../screenshots/gameplay/alpine_spread_lab.jpg)
 
 ## Stepped turntable
 
 Set `platform.turn_step_degrees` to 45 or 90 in a level to enable a positive world-Y turn. The camera and cannon stay fixed. After a nonterminal verdict, surviving products move together around the platform centre for 0.5 seconds of physics time. The collision slab is circular and stays fixed. A shot can start once the products regain their collision layers and their linear and angular velocities have rotated with the layout. Items already off the table continue falling independently.
 
-Lite simulations use the same physics ticks as the visible scene. A READY snapshot carries the completed step count, body poses, velocities and sleep flags. Restoring that snapshot into a fresh turntable simulation skips the initial tower settle.
+Lite simulations use the same physics ticks as the visible scene. A READY snapshot carries the completed step count, body poses, velocities and sleep flags. Restoring that snapshot into a fresh turntable simulation skips the initial tower settle. Fixture 9200 has 46 regression checks, including two-shot wins at both 45° and 90° in lite and full-scene runs. [Turntable lab results and reproduction](turntable_lab.md)
 
 ## Rooftop Fair 81–100
 
@@ -41,7 +47,7 @@ Rebuild with `python3 tools/gameplay/layout_tool.py build`. The exact lite shot 
 
 The full-scene reference uses the last three-star shot on 81, 82, 84, 85, 89, 90, 91, 96, 98, 99 and 100. In the finale the unseeded 3×5 beam reached 25 of 26 targets within 11 shots. A search continued from a previously measured line found the recorded 10-shot win, which also replayed from a fresh start. A separate full-scene route clears 26 in 11.
 
-All 100 campaign layouts passed the 3.5-second stability check and their recorded lite routes replayed with zero stale hashes. All 20 new full-scene routes were also replayed separately. The chapter uses every one of the 12 fair products. Goal types are 9 count, 5 tagged, 5 percentage and 1 ice, with at most two of the same type in a row. A structural comparison calibrated on levels 1–60 found no pair below the global 1st-percentile distance. Levels 86 and 98 were the closest pair within this chapter. Human timing, touch accuracy and performance still need a phone playtest.
+All 100 campaign layouts passed the 3.5-second stability check and their recorded lite routes replayed with zero stale hashes. All 20 new full-scene routes were also replayed separately. The chapter uses every one of the 12 fair products. Goal types are 9 count, 5 tagged, 5 percentage and 1 ice, with at most two of the same type in a row. A structural comparison calibrated on levels 1–60 found no pair below the global 1st-percentile distance. Levels 86 and 98 were the closest pair within this chapter. Fixed-aim replays measured how small changes to the aim point affect nine Rooftop Fair routes. Human timing, touch accuracy and on-device performance remain unmeasured in this review. [Fixed-aim results](../verification/rooftop_fixed_aim.md)
 
 ## Candy Works 61–80 (M1 part 1, 2026-11-30, DONE — newest section)
 Task: 20 hand-designed levels in world `candy_works` with the candy products and the new mechanics (iron weights, jelly,
