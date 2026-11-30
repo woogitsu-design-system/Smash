@@ -1,0 +1,17 @@
+{
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "ordinary_base_shots": 11,
+  "ordinary_goal": 3,
+  "ordinary_outcome": "strict_win",
+  "profile_sha256": "0cad72a1c76a483e6b545a0169ac1274952acf1f32ab35beb9ebcd19f967a69b",
+  "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "replay": {
+    "removed": [
+      3
+    ],
+    "won": true
+  },
+  "replay_log_sha256": "6833ac9919e9efc0e02b60f209830857a1e09e1c4f89b65a9a3e0dabebc7ab20",
+  "status": "complete",
+  "strict_all_fired_three_star_win": true
+}

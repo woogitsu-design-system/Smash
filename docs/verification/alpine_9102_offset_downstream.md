@@ -2,6 +2,8 @@
 
 The exact −2 mm variant of seed 41, level 9102, passed both stock stability checks at 9.95 mm and then failed the opener filter (F5). Its first profiled shot removed all three targets needed for the computed goal. The benchmark ended before applying the depth filter (F6), writing a calibrated fixture, or running the solver. [Stock result](alpine_9102_offset_downstream/result.json) · [Evidence ledger](alpine_9102_offset_downstream/ledger.json)
 
+A follow-up recorded the exact first-depth aim and replayed it under the ordinary goal. [Independent one-shot replay](alpine_9102_opener.md)
+
 The −2 mm variant was selected for this follow-up because it passed both stability endpoints in the previous comparison. The matched three-fixture comparison ends at F4. This run measures one selected lab fixture on headless Linux with Jolt at a fixed 60 fps. [Column-offset comparison](alpine_9102_column_offset.md) · [Frozen plan](alpine_9102_offset_downstream/plan.json)
 
 ## Stock benchmark outcome

@@ -1,0 +1,121 @@
+--- stock/solver.gd
++++ observer/solver_observer.gd
+@@ -27,6 +27,8 @@
+ var extra_options: Dictionary = {}  ## passed to every simulated Gameplay (e.g. {"goal_required": 99} for profiling)
+ var profile: Array = []            ## best exact removed count after each shot of the last solve()
+ var profile_left: Array = []       ## ... and what was still on the table in that state ("id:product")
++var depth_one_updates: Array[Dictionary] = []
++var _last_exact_one: Dictionary = {}
+ const CRACKED_CRATE_BONUS := 3.0   ## tie-break score for a cracked (first crumble stage) wooden crate, see _score()
+ 
+ 
+@@ -45,6 +47,19 @@
+ 	await sim.run_all([s])
+ 	sims_run += 1
+ 	var st := _state_of(s, shots)
++	if shots.size() == 1:
++		var game: Gameplay = s.game
++		var aim: Vector3 = shots[0]
++		var removed_ids: Array[String] = []
++		var gone_ids: Array[String] = []
++		for item in game.level.items:
++			if game.tracker.is_removed(item.id):
++				removed_ids.append(item.id)
++			if game.tracker.is_gone(item.id):
++				gone_ids.append(item.id)
++		_last_exact_one = {"aim": [aim.x, aim.y, aim.z], "fired": s.fired, "shots_used": st["shots_used"],
++				"all_fired": st["all_fired"], "removed": st["removed"], "required": st["required"],
++				"removed_ids": removed_ids, "gone_ids": gone_ids, "left": Array(st["left"])}
+ 	s.free_sim()
+ 	return st
+ 
+@@ -156,6 +171,8 @@
+ 	var best: Dictionary = root_state
+ 	profile = []
+ 	profile_left = []
++	depth_one_updates = []
++	_last_exact_one = {}
+ 	for depth in max_shots:
+ 		var children: Array = []
+ 		for st: Dictionary in beam:
+@@ -202,9 +219,13 @@
+ 			if profile.size() <= depth:
+ 				profile.append(exact["removed"])
+ 				profile_left.append(exact["left"])
++				if depth == 0:
++					depth_one_updates.append(_last_exact_one)
+ 			elif exact["removed"] > profile[depth]:
+ 				profile[depth] = exact["removed"]
+ 				profile_left[depth] = exact["left"]
++				if depth == 0:
++					depth_one_updates.append(_last_exact_one)
+ 			if exact["won"]:
+ 				exact["solved"] = true
+ 				exact["sims"] = sims_run
+--- stock/removal_profile.gd
++++ observer/profile_observer.gd
+@@ -6,11 +6,20 @@
+ ##   godot --headless --fixed-fps 60 -s res://tools/gameplay/removal_profile.gd -- <first> [last] [max_shots=6]
+ ## Env: SOLVE_BEAM (default 2), SOLVE_OFFSETS (default 3)
+ 
+-const Solver := preload("res://tests/gameplay/support/solver.gd")
++const Solver := preload("res://opener_trace/solver_observer.gd")
+ 
+ 
+ func _initialize() -> void:
+ 	var args := OS.get_cmdline_user_args()
++	if args.size() != 4 or args.slice(0, 3) != PackedStringArray(["9102", "9102", "5"]):
++		printerr("Usage: -- 9102 9102 5 NEW_PROOF_PATH")
++		quit(2)
++		return
++	var fixture_sha := FileAccess.get_sha256(LevelLoader.level_path(9102))
++	if fixture_sha != "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368" or FileAccess.file_exists(args[3]):
++		printerr("Expected frozen minus fixture and a new proof file")
++		quit(2)
++		return
+ 	var max_shots := int(args[2]) if args.size() > 2 else 6
+ 	var catalog := ProductCatalog.load_default()
+ 	for level_id in LevelLoader.ids_from_args(args.slice(0, 2)):
+@@ -23,6 +32,10 @@
+ 		solver.beam_width = int(_env("SOLVE_BEAM", "2"))
+ 		solver.offsets_per_body = int(_env("SOLVE_OFFSETS", "3"))
+ 		solver.extra_options = {"goal_required": 999, "base_shots_override": max_shots}
++		if solver.beam_width != 2 or solver.offsets_per_body != 3:
++			printerr("Expected the frozen stock-profile setting")
++			quit(2)
++			return
+ 		var t0 := Time.get_ticks_msec()
+ 		var res: Dictionary = await solver.solve(level_id, max_shots)
+ 		var parts := PackedStringArray()
+@@ -34,6 +47,31 @@
+ 		if _env("PROFILE_LEFT", "1") == "1":
+ 			for i in solver.profile_left.size():
+ 				print("     after shot %d left on the table: %s" % [i + 1, " ".join(solver.profile_left[i])])
++		var all_left: Array = []
++		for roster: PackedStringArray in solver.profile_left:
++			all_left.append(Array(roster))
++		var updates := solver.depth_one_updates
++		var witness: Dictionary = updates.back() if not updates.is_empty() else {}
++		var receipt := {"seed": 41, "level": level_id, "fixture_sha256": fixture_sha, "lite": true,
++				"profile_budget": max_shots, "expected_profile_override": solver.extra_options,
++				"beam": solver.beam_width, "offsets": solver.offsets_per_body, "batch_size": solver.batch_size,
++				"max_candidates": solver.max_candidates, "jitter": solver.jitter, "jitter_seed": solver.jitter_seed,
++				"counting_supply": level.counting_item_count(), "draft_required": level.goal_required,
++				"profile": solver.profile, "profile_left": all_left, "search_sims": res.get("sims", 0),
++				"depth_one_updates": updates, "witness": witness,
++				"shots": [witness["aim"]] if not witness.is_empty() else []}
++		var out := FileAccess.open(args[3], FileAccess.WRITE)
++		if out == null:
++			printerr("Cannot write opening witness")
++			quit(2)
++			return
++		out.store_string(JSON.stringify(receipt, " ", true, true) + "\n")
++		var written := out.get_error() == OK
++		out.close()
++		if not written:
++			printerr("Incomplete opening witness file")
++			quit(2)
++			return
+ 	quit(0)
+ 
+ 
