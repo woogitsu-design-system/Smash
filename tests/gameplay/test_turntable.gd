@@ -1,6 +1,7 @@
 extends SceneTree
 ## Replay two fixed base-cannon shots through the real flow in both scene modes.
 const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
+const FlowTests := preload("res://tests/gameplay/test_flow.gd")
 const LAB := 9200
 const FIRST := Vector3(-0.66, 1.11, 0.18)
 const SECOND := Vector3(-0.22, 1.11, -0.61)
@@ -38,6 +39,7 @@ func _initialize() -> void:
 	for lite in [true, false]:
 		await exercise(lite)
 		await check_45_degree_turn(lite)
+		await check_grant_after_turn(lite)
 	await check_second_turn_after_restore()
 	for protected in [false, true]:
 		await check_falling_product(protected)
@@ -121,6 +123,48 @@ func exercise(lite: bool) -> void:
 
 	if not lite:
 		await check_midturn_pause(control_pose)
+
+
+## The grant follows the absolute shot number across a completed turn and a READY restore.
+func check_grant_after_turn(lite: bool) -> void:
+	var mode := "lite" if lite else "full"
+	var profile := FlowTests.FakeProfile.new()
+	profile.boosters = {"heavy": 2, "bounce": 1}
+	var options := {"lite": lite, "hud": not lite, "profile": profile}
+	var live := sim.create(LAB, {}, options)
+	var game: Gameplay = live.game
+	game.level.ball_sequence = {2: "heavy"}
+	live.shots = [FIRST]
+	await sim.run_all([live])
+	check(game.is_ready_to_shoot() and game.turntable_steps == 1 and game.shots_used == 1
+			and game.granted_ball_for_next_shot() == "heavy", mode + " readies the shot-two heavy grant after one turn")
+	if not lite:
+		check(game.hud.get_next_ball() == "heavy", "full HUD shows the granted heavy ball after the turn")
+
+	var branch := sim.create(LAB, {}, options)
+	var restored: Gameplay = branch.game
+	restored.level.ball_sequence = game.level.ball_sequence.duplicate()
+	restored.apply_snapshot(game.get_snapshot())
+	live.free_sim()
+	check(restored.is_ready_to_shoot() and restored.shots_left == 1 and restored.turntable_steps == 1
+			and restored.granted_ball_for_next_shot() == "heavy", mode + " restores the turn with the same shot due")
+	if not lite:
+		check(restored.hud.get_next_ball() == "heavy", "restored full HUD shows the shot-two grant")
+		check(restored.hud._ammo_label.text == "1", "restored full HUD shows one remaining shot")
+		check(restored.hud._goal_label.text == "1/2", "restored full HUD shows the first bottle removed")
+	restored._on_booster_selected("bounce")
+	var fired := restored.fire_at(SECOND)
+	check(fired and is_instance_valid(restored.projectile) and restored.projectile.variant == "heavy"
+			and restored.selected_booster == "bounce" and profile.consumed.is_empty()
+			and profile.boosters == {"heavy": 2, "bounce": 1},
+			mode + " restored shot spawns the heavy ball and preserves the owned boosters")
+	await sim.run_all([branch])
+	check(restored.flow.state == GameFlow.State.VICTORY and restored.stars == 3
+			and restored.shots_used == 2 and restored.tracker.removed_count() == 2 and restored.turntable_steps == 1,
+			mode + " restored granted shot wins the rotated lane on shot two")
+	branch.free_sim()
+	await process_frame
+	profile.free()
 
 
 func check_midturn_pause(control_pose: Transform3D) -> void:

@@ -1205,4 +1205,6 @@ func apply_snapshot(snap: Dictionary) -> void:
 		# saved velocities in the branch while the original is already allowed to fire.
 		if flow.state == GameFlow.State.LOADING:
 			flow.transition(GameFlow.State.READY)
+	_hud_call("set_shots", [shots_left])
+	_hud_call("set_goal_progress", [tracker.removed_count(), tracker.required])
 	_refresh_next_ball()
