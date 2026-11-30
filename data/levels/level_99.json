@@ -1,0 +1,369 @@
+{
+ "schema_version": 2,
+ "id": 99,
+ "world": "rooftop_fair",
+ "title": "Clean Sweep",
+ "design": "Clear both gallery shelves, including the tin-can pyramid.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_percent",
+  "percent": 95,
+  "required": 22
+ },
+ "base_shots": 16,
+ "stars": {
+  "three_star_max_shots": 11,
+  "two_star_max_shots": 14
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "ring_toss_crate",
+   "position": [
+    -0.55,
+    1.02,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "tin_can_teal",
+   "position": [
+    0.0,
+    0.96,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.55,
+    1.02,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "ring_toss_crate",
+   "position": [
+    -0.55,
+    1.02,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "lemonade_jug",
+   "position": [
+    0.0,
+    1.06,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.55,
+    1.02,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "fair_plank",
+   "position": [
+    0.0,
+    1.34,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "ring_toss_crate",
+   "position": [
+    -0.55,
+    1.46,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "tin_can_red",
+   "position": [
+    0.0,
+    1.48,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "ring_toss_crate",
+   "position": [
+    0.55,
+    1.46,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "tin_can_teal",
+   "position": [
+    -0.28,
+    1.6,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "tin_can_red",
+   "position": [
+    0.0,
+    1.6,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "tin_can_teal",
+   "position": [
+    0.28,
+    1.6,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "fair_plank",
+   "position": [
+    0.0,
+    1.78,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "tin_can_red",
+   "position": [
+    -0.14,
+    1.92,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "tin_can_teal",
+   "position": [
+    0.14,
+    1.92,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "popcorn_bucket",
+   "position": [
+    -0.5,
+    2.12,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "popcorn_bucket",
+   "position": [
+    0.0,
+    2.12,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "popcorn_bucket",
+   "position": [
+    0.5,
+    2.12,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "tin_can_teal",
+   "position": [
+    0.0,
+    2.24,
+    0.4
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "tin_can_teal",
+   "position": [
+    -0.5,
+    2.52,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "tin_can_red",
+   "position": [
+    0.0,
+    2.52,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "tin_can_teal",
+   "position": [
+    0.5,
+    2.52,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

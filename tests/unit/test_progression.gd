@@ -81,36 +81,24 @@ func test_world_progress_summary() -> void:
 func test_last_level_has_no_next() -> void:
 	var p := new_profile()
 	var max_level: int = p.get_max_level()
-	eq(max_level, 80, "four playable worlds of twenty levels (Candy Works 61-80 is authored)")
+	eq(max_level, 100, "five playable worlds of twenty levels")
+	eq(LevelLoader.level_ids(), range(1, max_level + 1), "each unlocked campaign level has an indexed layout")
 	var r: Dictionary = p.commit_level_result("end", max_level, 3, 4)
 	eq(r.ok, true, "last level can be committed")
 	eq(r.next_level, 0, "no next level after the last one")
 	eq(p.get_highest_unlocked_level(), max_level, "unlock clamped to the last level")
 
 func test_declared_worlds_without_levels_stay_hidden() -> void:
-	# data/worlds.json declares candy_works (61-80) and rooftop_fair (81-100) ahead of their levels
-	var all: Array = JsonStore.read("res://data/worlds.json").data.worlds
-	check(all.size() >= 5, "worlds.json declares the next worlds")
-	var playable := ProgressionService.playable_worlds(all)
-	check(playable.size() >= 3 and playable.size() <= all.size(), "playable worlds are a prefix of the declared ones")
-	var last: Dictionary = playable[playable.size() - 1]
-	var any := false
-	for id in range(ProgressionService.first_level(last), ProgressionService.last_level(last) + 1):
-		any = any or LevelLoader.level_exists(id)
-	check(any, "the last playable world (%s) has an authored level" % last.id)
-	for i in range(playable.size(), all.size()):
-		var w: Dictionary = all[i]
-		for id in range(ProgressionService.first_level(w), ProgressionService.last_level(w) + 1):
-			check(not LevelLoader.level_exists(id), "hidden world %s has no level %d" % [w.id, id])
+	var worlds := ProgressionService.load_worlds()
+	var future_world := {"id": "future", "levels": [101, 120]}
+	worlds.append(future_world)
+	var playable := ProgressionService.playable_worlds(worlds)
+	eq(playable.size(), 5, "the empty sixth world stays hidden")
+	eq(playable.back().id, "rooftop_fair", "Rooftop Fair is the last playable world")
 	ProgressionService.include_unbuilt_worlds = true
-	var s := ProgressionService.new(ProgressionService.load_worlds())
+	var preview := ProgressionService.playable_worlds(worlds)
 	ProgressionService.include_unbuilt_worlds = false
-	eq(s.max_level, 100, "all declared worlds: 100 levels")
-	eq(s.world_of_level(61), "candy_works", "L61 is Candy Works")
-	eq(s.world_of_level(80), "candy_works", "L80 is Candy Works")
-	eq(s.world_of_level(81), "rooftop_fair", "L81 is Rooftop Fair")
-	eq(s.world_of_level(100), "rooftop_fair", "L100 is Rooftop Fair")
-	eq(s.world_of_level(101), "", "L101 is not declared")
+	eq(preview.back().id, "future", "the preview can include the unbuilt world")
 
 func test_save_that_finished_the_old_last_level_gets_the_new_world() -> void:
 	# a real save can only store highest_unlocked_level = 60 while 60 is the last level (it is clamped on write)
@@ -142,4 +130,18 @@ func test_world_of_level() -> void:
 	eq(p.get_world_of_level(60), "alpine", "L60")
 	eq(p.get_world_of_level(61), "candy_works", "L61")
 	eq(p.get_world_of_level(80), "candy_works", "L80")
-	eq(p.get_world_of_level(81), "", "L81 is declared (Rooftop Fair) but not playable yet")
+	eq(p.get_world_of_level(81), "rooftop_fair", "L81")
+	eq(p.get_world_of_level(100), "rooftop_fair", "L100")
+	eq(p.get_world_of_level(101), "", "L101 is outside the campaign")
+
+func test_save_that_finished_candy_works_unlocks_rooftop_fair() -> void:
+	var worlds := ProgressionService.load_worlds()
+	var old := ProgressionService.new(worlds.slice(0, 4))
+	var save := {"highest_unlocked_level": 1, "levels": {}}
+	for id in range(1, 81):
+		old.apply_win(save, id, 1, 8)
+	eq(int(save.highest_unlocked_level), 80, "the old campaign stored L80 as its last unlock")
+	var current := ProgressionService.new(worlds)
+	eq(current.current_level(save), 81, "Play resumes at the fair entrance")
+	eq(current.is_world_unlocked(save, "rooftop_fair"), true, "Rooftop Fair unlocked")
+	eq(current.is_unlocked(save, 82), false, "L82 still requires a win on L81")

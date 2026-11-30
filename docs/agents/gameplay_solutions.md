@@ -94,15 +94,53 @@ real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.
 | 78 | Cage Match | 20 | remove 11; balls 3: heavy, 5: heavy | 13 | 6 / 9 | 5 | 11/11 | 709 | `ef8d2bb179e1d4c0` | (0.13, 1.96, 0.00) → (0.00, 1.46, -0.44) → (0.10, 0.97, -0.01) → (-0.09, 0.97, -0.02) → (0.54, 1.34, -0.03) |
 | 79 | Chimney Stacks | 27 | remove 27 (100 %); balls 3: heavy, 5: heavy | 14 | 7 / 10 | 6 | 27/27 | 807 | `33c865789b9e312d` | (-0.24, 1.33, 0.60) → (0.35, 1.43, 0.60) → (-0.00, 1.14, -0.20) → (0.24, 0.98, 0.60) → (-0.71, 1.01, -0.22) → (0.56, 0.98, -0.85) |
 | 80 | Candy Works Finale | 29 | remove 25; balls 5: heavy, 9: heavy | 19 | 11 / 15 | 10 | 25/25 | 1324 | `be67de255684204b` | (0.36, 1.99, -0.40) → (-0.56, 1.35, 0.50) → (0.42, 1.28, 0.50) → (0.55, 1.35, 0.34) → (-0.43, 0.98, 0.50) → (0.00, 1.35, 0.50) → (-0.26, 1.05, -0.01) → (-0.01, 1.05, -0.09) → (-0.28, 1.05, -0.15) → (-0.53, 0.98, 0.04) |
+| 81 | Fair Welcome | 20 | remove 15 | 12 | 6 / 9 | 5 | 15/15 | 842 | `b94496a4241eb008` | (-0.61, 1.68, 0.00) → (-0.13, 1.53, -0.20) → (-0.00, 0.96, -0.00) → (0.78, 0.98, -0.73) → (0.91, 1.03, 0.52) |
+| 82 | Can Alley | 30 | remove 15 tagged (tin_can_red, tin_can_teal) | 12 | 6 / 9 | 5 | 16/15 | 53 | `9d5c2a51d24390e8` | (-0.28, 1.92, -0.10) → (0.30, 1.44, 0.50) → (-0.25, 1.60, -0.19) → (0.83, 0.96, 0.28) → (-0.91, 0.96, 0.28) |
+| 83 | Sandbag Wall | 20 | remove 13 | 12 | 6 / 9 | 5 | 13/13 | 62 | `ed878af5693f8dfb` | (-0.45, 1.54, -0.42) → (0.92, 1.47, 0.02) → (-0.12, 1.22, 0.22) → (0.20, 1.22, 0.22) → (0.46, 1.22, -0.43) |
+| 84 | Plank Bridge | 19 | remove 13 (75 %) | 12 | 6 / 9 | 5 | 13/13 | 927 | `2812526f70542d15` | (-0.50, 1.74, 0.00) → (-0.00, 1.40, -0.00) → (-0.00, 1.40, -0.01) → (0.00, 1.32, -0.38) → (-0.10, 0.94, 0.01) |
+| 85 | Lemonade Stand | 24 | remove 15 tagged (lemonade_jug, soda_cup) | 12 | 7 / 10 | 6 | 15/15 | 184 | `3c89bd0af208d008` | (0.56, 1.50, 0.00) → (-0.60, 1.13, 0.52) → (-0.29, 1.22, -0.45) → (0.41, 1.22, -0.47) → (-0.39, 1.50, -0.14) → (0.83, 1.33, -0.61) |
+| 86 | Strongman | 15 | remove 11; balls 3: heavy, 6: heavy | 13 | 7 / 10 | 6 | 11/11 | 637 | `8edeac63d5d17b19` | (0.24, 1.86, -0.40) → (-0.71, 1.70, 0.25) → (-0.16, 1.02, 0.25) → (0.48, 1.02, -0.40) → (0.64, 1.02, 0.07) → (-0.61, 1.02, 0.25) |
+| 87 | Popcorn Towers | 20 | remove 19 (95 %) | 13 | 7 / 10 | 6 | 19/19 | 642 | `2d376d3f477ae675` | (0.00, 1.56, -0.50) → (-0.88, 1.02, -0.15) → (0.88, 1.02, -0.15) → (0.27, 1.15, 0.35) → (0.40, 1.06, -0.41) → (0.15, 1.02, -0.66) |
+| 88 | Prize Shelf | 19 | remove 9 tagged (plush_box, ring_toss_crate) | 12 | 8 / 11 | 7 | 9/9 | 830 | `6fe1771deca289b1` | (-0.64, 1.69, 0.50) → (0.68, 1.67, -0.06) → (-0.14, 1.03, -0.86) → (-0.64, 1.35, 0.50) → (-0.38, 1.02, -0.13) → (0.65, 1.35, 0.50) → (0.43, 1.34, -0.12) |
+| 89 | Shooting Gallery | 28 | remove 18; balls 7: heavy, 9: heavy | 14 | 8 / 12 | 7 | 18/18 | 42 | `c905f8475ae14729` | (0.50, 2.12, 0.00) → (-0.02, 1.89, -0.20) → (-0.39, 1.02, 0.00) → (-0.14, 1.06, 0.60) → (-0.51, 2.08, -0.01) → (0.07, 0.96, -0.01) → (-0.56, 1.02, -0.01) |
+| 90 | Midway Madness | 25 | remove 16 | 16 | 9 / 12 | 8 | 16/16 | 1403 | `e30b36106f32aa11` | (0.00, 2.44, -0.35) → (-0.36, 1.55, -0.35) → (0.44, 1.34, -0.38) → (0.44, 1.34, -0.42) → (0.50, 1.42, -0.46) → (-0.50, 1.55, -0.31) → (0.22, 0.96, 0.30) → (-0.29, 0.96, 0.26) |
+| 91 | Snow Cone Stand | 21 | clear 9 ice | 12 | 7 / 9 | 6 | 9/9 | 1067 | `01e529f22e92df16` | (-0.10, 1.68, 0.30) → (-0.22, 1.44, -0.49) → (0.35, 1.13, -0.63) → (-0.50, 1.13, -0.63) → (-0.29, 1.00, -0.26) → (0.91, 1.12, -0.20) |
+| 92 | Cotton Candy Clouds | 24 | remove 20 (95 %) | 14 | 7 / 10 | 6 | 20/20 | 727 | `fe8ba331500e7e2d` | (0.55, 1.54, 0.00) → (-0.55, 1.42, -0.00) → (0.06, 1.44, 0.50) → (0.55, 0.98, -0.52) → (-0.71, 1.00, -0.41) → (0.57, 1.02, -0.17) |
+| 93 | Ring Toss | 18 | remove 12; balls 5: heavy, 6: burst, 7: heavy | 14 | 8 / 11 | 7 | 12/12 | 23 | `d2ac689c68fbebcd` | (-0.41, 1.48, -0.50) → (0.09, 1.33, 0.52) → (-0.41, 0.91, 0.52) → (-0.30, 1.02, -0.50) → (0.19, 1.02, -0.06) → (-0.13, 1.02, -0.34) → (-0.15, 1.02, -0.78) |
+| 94 | Knock 'Em Down | 25 | remove 19 tagged (tin_can_red, tin_can_teal); balls 8: burst, 10: burst | 14 | 9 / 12 | 8 | 19/19 | 94 | `7bcec2fadac497c0` | (-0.42, 1.50, -0.30) → (-0.08, 1.18, 0.62) → (0.42, 1.18, 0.62) → (0.38, 1.10, -0.55) → (0.53, 1.12, -0.76) → (0.70, 1.00, -0.76) → (0.56, 0.97, 0.20) → (0.55, 0.96, -0.47) |
+| 95 | Prize Booth | 26 | remove 17; balls 7: heavy, 9: heavy | 15 | 9 / 12 | 8 | 17/17 | 103 | `4fd9b59a2037483d` | (-0.00, 1.72, -0.10) → (0.19, 1.48, -0.12) → (-0.00, 0.91, -0.62) → (0.00, 1.13, -0.62) → (0.50, 0.91, 0.55) → (-0.71, 1.46, -0.12) → (-0.50, 0.91, -0.62) → (-0.52, 0.91, -0.68) |
+| 96 | Grandstand | 26 | remove 20 (95 %); balls 8: burst | 15 | 9 / 13 | 8 | 20/20 | 1283 | `175455142552288d` | (-0.08, 1.66, 0.55) → (-0.66, 1.26, 0.55) → (0.44, 1.35, -0.45) → (-0.16, 1.35, -0.46) → (0.30, 1.28, -0.45) → (-0.17, 1.35, -0.48) → (0.29, 1.35, -0.47) → (-0.31, 1.35, -0.48) |
+| 97 | High Striker | 22 | remove 15; balls 2: heavy, 5: heavy, 8: heavy | 15 | 9 / 12 | 8 | 15/15 | 113 | `22fad6246eeb31b1` | (0.00, 3.00, -0.10) → (-0.58, 1.47, -0.50) → (0.58, 1.47, -0.50) → (0.04, 1.68, -0.19) → (0.58, 1.02, -0.54) → (-0.00, 1.35, -0.11) → (-0.01, 1.02, -0.16) → (-0.01, 1.02, -0.16) |
+| 98 | Prize Vault | 21 | remove 12 tagged (plush_box, ring_toss_crate) | 15 | 11 / 14 | 9 | 12/12 | 1756 | `e6331f35e46a6d0c` | (0.16, 1.91, -0.45) → (0.00, 1.02, 0.10) → (-0.00, 1.28, 0.10) → (-0.00, 1.02, 0.09) → (0.16, 1.13, -0.45) → (0.56, 1.28, 0.10) → (0.57, 1.28, 0.10) → (-0.46, 1.23, 0.10) → (-0.46, 1.23, 0.10) |
+| 99 | Clean Sweep | 23 | remove 22 (95 %) | 16 | 11 / 14 | 10 | 22/22 | 491 | `a7090cb6b1d72732` | (-0.06, 1.92, 0.40) → (-0.34, 2.01, -0.29) → (0.71, 1.46, -0.35) → (-0.01, 0.96, 0.39) → (0.39, 1.02, -0.35) → (-0.55, 1.46, -0.35) → (-0.08, 1.34, -0.01) → (0.42, 1.02, -0.47) → (-0.67, 1.02, 0.37) → (-0.35, 1.02, -0.44) |
+| 100 | Rooftop Fair Finale | 32 | remove 26; balls 4: heavy, 7: burst, 10: heavy | 19 | 11 / 16 | 10 | 26/26 | 156 | `21dc79dd1edaf535` | (0.50, 2.12, -0.30) → (0.00, 1.28, -0.30) → (-0.02, 1.91, -0.53) → (-0.43, 1.34, -0.30) → (0.40, 1.02, -0.30) → (0.81, 0.96, 0.28) → (-0.68, 1.06, 0.28) → (0.22, 1.00, -0.78) → (0.55, 0.98, 0.48) → (-0.49, 1.07, 0.30) |
 
-## Raw solver output (last run: 1 level(s))
+## Raw solver output (last run: 20 level(s))
 ```
-PASS level 80 3★ in 10 shot(s) (limit 11, 25/25 removed, 1324 sims, 70.7s): (0.36, 1.99, -0.40) -> (-0.56, 1.35, 0.50) -> (0.42, 1.28, 0.50) -> (0.55, 1.35, 0.34) -> (-0.43, 0.98, 0.50) -> (0.00, 1.35, 0.50) -> (-0.26, 1.05, -0.01) -> (-0.01, 1.05, -0.09) -> (-0.28, 1.05, -0.15) -> (-0.53, 0.98, 0.04)
+PASS level 100 replay: VICTORY, 3★, 10 shot(s) (3★ limit 11), 26/26 removed
+PASS level 81 replay: VICTORY, 3★, 5 shot(s) (3★ limit 6), 15/15 removed
+PASS level 82 replay: VICTORY, 3★, 5 shot(s) (3★ limit 6), 16/15 removed
+PASS level 83 replay: VICTORY, 3★, 5 shot(s) (3★ limit 6), 13/13 removed
+PASS level 84 replay: VICTORY, 3★, 5 shot(s) (3★ limit 6), 13/13 removed
+PASS level 85 replay: VICTORY, 3★, 6 shot(s) (3★ limit 7), 15/15 removed
+PASS level 86 replay: VICTORY, 3★, 6 shot(s) (3★ limit 7), 11/11 removed
+PASS level 87 replay: VICTORY, 3★, 6 shot(s) (3★ limit 7), 19/19 removed
+PASS level 88 replay: VICTORY, 3★, 7 shot(s) (3★ limit 8), 9/9 removed
+PASS level 89 replay: VICTORY, 3★, 7 shot(s) (3★ limit 8), 18/18 removed
+PASS level 90 replay: VICTORY, 3★, 8 shot(s) (3★ limit 9), 16/16 removed
+PASS level 91 replay: VICTORY, 3★, 6 shot(s) (3★ limit 7), 9/9 removed
+PASS level 92 replay: VICTORY, 3★, 6 shot(s) (3★ limit 7), 20/20 removed
+PASS level 93 replay: VICTORY, 3★, 7 shot(s) (3★ limit 8), 12/12 removed
+PASS level 94 replay: VICTORY, 3★, 8 shot(s) (3★ limit 9), 19/19 removed
+PASS level 95 replay: VICTORY, 3★, 8 shot(s) (3★ limit 9), 17/17 removed
+PASS level 96 replay: VICTORY, 3★, 8 shot(s) (3★ limit 9), 20/20 removed
+PASS level 97 replay: VICTORY, 3★, 8 shot(s) (3★ limit 9), 15/15 removed
+PASS level 98 replay: VICTORY, 3★, 9 shot(s) (3★ limit 11), 12/12 removed
+PASS level 99 replay: VICTORY, 3★, 10 shot(s) (3★ limit 11), 22/22 removed
 ```
 
 ## Stability (no shot, 3.5 s) — last run
 ```
-PASS level index: 80 level(s), ids 1..80, files and worlds match
 PASS level 01 stability: 12 objects, 3.5 s, max move h=0.5 mm v=0.5 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
 PASS level 02 stability: 14 objects, 3.5 s, max move h=4.4 mm v=1.6 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
 PASS level 03 stability: 16 objects, 3.5 s, max move h=5.0 mm v=3.0 mm, max tilt 1.16 deg, removed=0 damaged=0 state=READY
@@ -183,5 +221,24 @@ PASS level 77 stability: 26 objects, 3.5 s, max move h=11.2 mm v=3.0 mm, max til
 PASS level 78 stability: 20 objects, 3.5 s, max move h=2.1 mm v=1.5 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
 PASS level 79 stability: 27 objects, 3.5 s, max move h=1.9 mm v=2.1 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY
 PASS level 80 stability: 29 objects, 3.5 s, max move h=3.9 mm v=4.7 mm, max tilt 0.16 deg, removed=0 damaged=0 state=READY
-stability: 80 level(s), 0 failure(s)
+PASS level 81 stability: 20 objects, 3.5 s, max move h=0.1 mm v=0.2 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 82 stability: 30 objects, 3.5 s, max move h=0.3 mm v=0.1 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 83 stability: 20 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 84 stability: 19 objects, 3.5 s, max move h=0.7 mm v=0.9 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 85 stability: 24 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 86 stability: 15 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 87 stability: 20 objects, 3.5 s, max move h=0.4 mm v=0.3 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 88 stability: 19 objects, 3.5 s, max move h=0.3 mm v=0.1 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 89 stability: 28 objects, 3.5 s, max move h=2.4 mm v=6.4 mm, max tilt 0.17 deg, removed=0 damaged=0 state=READY
+PASS level 90 stability: 25 objects, 3.5 s, max move h=0.7 mm v=1.1 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 91 stability: 21 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 92 stability: 24 objects, 3.5 s, max move h=0.9 mm v=0.9 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 93 stability: 18 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 94 stability: 25 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 95 stability: 26 objects, 3.5 s, max move h=0.3 mm v=0.2 mm, max tilt 0.02 deg, removed=0 damaged=0 state=READY
+PASS level 96 stability: 26 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 97 stability: 22 objects, 3.5 s, max move h=4.7 mm v=2.4 mm, max tilt 0.17 deg, removed=0 damaged=0 state=READY
+PASS level 98 stability: 21 objects, 3.5 s, max move h=0.2 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 99 stability: 23 objects, 3.5 s, max move h=0.1 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 100 stability: 32 objects, 3.5 s, max move h=1.7 mm v=2.9 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
 ```

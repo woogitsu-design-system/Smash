@@ -48,6 +48,13 @@ func _initialize() -> void:
 	hud.connect("pause_pressed", func() -> void: _events.append("pause"))
 	hud.connect("resume_pressed", func() -> void: _events.append("resume"))
 
+	var goal_icon: TextureRect = hud.get("_goal_icon")
+	for targets: Array in [["plush_box", "ring_toss_crate"], ["ring_toss_crate"]]:
+		hud.call("setup", 88, "remove_tagged", 9, 8)
+		hud.call("set_goal_hint", [], targets)
+		_check(goal_icon.texture.resource_path.ends_with("/gift.svg") and goal_icon.self_modulate == Color.WHITE,
+			"prize targets %s show the full-colour gift icon" % str(targets))
+
 	hud.call("setup", 7, "remove_count", 12, 8)
 	hud.call("set_goal_progress", 3, 12)
 	hud.call("set_shots", 5)
