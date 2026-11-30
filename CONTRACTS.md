@@ -172,6 +172,24 @@ portrait 1080×1920 reference (stretch `canvas_items`, aspect `expand`).
   func show_victory(result: Dictionary) -> void   # result = Profile.commit_level_result(...) return value
   func show_defeat(level_id: int, goal_current: int, goal_required: int) -> void
   ```
+  Optional HUD methods (gameplay calls them `has_method`-guarded, so a fallback / fake HUD may omit them):
+  ```gdscript
+  func set_goal_hint(tags: Array, product_ids: Array) -> void     # what a remove_tagged goal counts
+  func set_next_ball(variant: String, granted: bool) -> void      # level-granted special ball
+  func set_protected_items(items: Array, camera: Camera3D) -> void  # right after setup; [] = none
+  func show_protected_lost(item_id: String) -> void               # on GoalTracker.protected_lost
+  ```
+  **Protected items** (`"protected": true` on a product of a level file; first used by level 71): losing one is a
+  defeat at the next verdict. `Gameplay._configure` passes `Gameplay.protected_bodies()` (the `ProductBody` nodes with
+  `is_protected`) and the gameplay camera to `set_protected_items`; the HUD then shows a shield chip in the goal
+  pill, a "keep it on the table" hint until the first shot (`HUD_PROTECT_HINT`) and one `ProtectedMarker`
+  (`scripts/ui/protected_marker.gd`) per item - a 2D shield badge (`scripts/ui/shield_icon.gd`, drawn in code) that
+  follows the body's interpolated position through `Camera3D.unproject_position`. The marker is a child of the HUD,
+  never of the body, and only reads `item_id`, `half_extent_y`, `bounding_radius` and the transform: it cannot
+  change a simulation (no HUD exists in lite mode). `Gameplay` forwards `GoalTracker.protected_lost(item_id)` to
+  `show_protected_lost` (marker cracks and pops, chip turns coral, `MSG_PROTECTED_LOST`); the HUD remembers it until
+  the next `setup`, so `show_defeat` (signature unchanged) shows `DEFEAT_PROTECTED_TITLE` / `DEFEAT_PROTECTED_HINT`
+  instead of "Out of shots". None of the hashed physics scripts (`tests/gameplay/support/level_hash.gd`) is involved.
   Look: per concept — navy (#203A51/#24374D) rounded pills with white bold text and soft drop shadow, coral/orange
   round pause button, cream ammo pill bottom-left with a hand-drawn striped ball icon. No coins, no stars preview,
   no shop on the gameplay screen (UI_SPEC). Respect safe area, 48dp touch targets, `Settings.left_handed` mirrors HUD.

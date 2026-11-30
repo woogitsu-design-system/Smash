@@ -232,6 +232,7 @@ func _build_modules() -> void:
 	tracker.progress_changed.connect(_on_progress_changed)
 	tracker.item_removed.connect(_on_item_removed)
 	tracker.goal_completed.connect(_on_goal_completed)
+	tracker.protected_lost.connect(_on_protected_lost)
 	combo.combo.connect(_on_combo)
 	combo.mega.connect(_on_mega)
 	destruction.product_destroyed.connect(_on_product_destroyed)
@@ -396,6 +397,7 @@ func _configure() -> void:
 	_hud_call("set_goal_hint", [level.goal_tags, level.goal_product_ids])
 	_hud_call("set_goal_progress", [0, level.goal_required])
 	_hud_call("set_shots", [shots_left])
+	_hud_call("set_protected_items", [protected_bodies(), camera_rig.camera])
 	_refresh_next_ball()
 	_refresh_boosters()
 	if _audio != null and _audio.has_method("play_music"):
@@ -773,6 +775,22 @@ func _on_mega(_count: int) -> void:
 	_play_sfx("mega_smash")
 	camera_rig.add_trauma(0.45)
 	_vibrate(45)
+
+
+## Live products that must stay on the table (`"protected": true` in the level file).
+func protected_bodies() -> Array:
+	var out: Array = []
+	for b in bodies:
+		if is_instance_valid(b) and b.is_protected:
+			out.append(b)
+	return out
+
+
+## A protected item left the table: the level is lost at the next verdict (`_verdict`); tell the player now.
+func _on_protected_lost(item_id: String) -> void:
+	_hud_call("show_protected_lost", [item_id])
+	_play_ui("error")
+	_vibrate(80)
 
 
 func _on_goal_completed() -> void:
