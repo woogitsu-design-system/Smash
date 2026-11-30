@@ -1,0 +1,960 @@
+{
+  "attachment": "level_started",
+  "checkpoints": {
+    "loaded_while_loading": {
+      "attachment": "level_started",
+      "bodies": {
+        "p08": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "basis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "in_tree": true,
+          "item_id": "p08",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            -0.527999997138977,
+            2.5945000648498535,
+            -0.10199999809265137
+          ],
+          "product_id": "soda_blue",
+          "sleeping": false
+        },
+        "p10": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "basis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "in_tree": true,
+          "item_id": "p10",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            -0.527999997138977,
+            3.1389999389648438,
+            -0.10199999809265137
+          ],
+          "product_id": "ice_pillar",
+          "sleeping": false
+        },
+        "p12": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "basis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "in_tree": true,
+          "item_id": "p12",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            -0.527999997138977,
+            3.61899995803833,
+            -0.10199999809265137
+          ],
+          "product_id": "jam_red",
+          "sleeping": false
+        }
+      },
+      "flow_state": "LOADING",
+      "physics_frame": 0,
+      "process_frame": 0,
+      "projectile_present": false,
+      "removed": 0,
+      "shots_used": 0,
+      "time_scale": 1.0
+    },
+    "loading_to_ready": {
+      "attachment": "level_started",
+      "bodies": {
+        "p08": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "basis_columns": [
+            [
+              0.9999909400939941,
+              0.0042589521035552025,
+              -5.299159238347784e-05
+            ],
+            [
+              -0.00425886083394289,
+              0.9999896287918091,
+              0.0016243330901488662
+            ],
+            [
+              5.990899808239192e-05,
+              -0.0016240925760939717,
+              0.9999986886978149
+            ]
+          ],
+          "in_tree": true,
+          "item_id": "p08",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            -0.5317894220352173,
+            2.593412160873413,
+            -0.0986492782831192
+          ],
+          "product_id": "soda_blue",
+          "sleeping": true
+        },
+        "p10": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "basis_columns": [
+            [
+              0.9999897480010986,
+              0.004520276561379433,
+              -0.00015589829126838595
+            ],
+            [
+              -0.004520030692219734,
+              0.9999886155128479,
+              0.0015426946338266134
+            ],
+            [
+              0.0001628699101274833,
+              -0.0015419742558151484,
+              0.9999988079071045
+            ]
+          ],
+          "in_tree": true,
+          "item_id": "p10",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "product_id": "ice_pillar",
+          "sleeping": true
+        },
+        "p12": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "basis_columns": [
+            [
+              0.9999896883964539,
+              0.004541568923741579,
+              -0.00019803254690486938
+            ],
+            [
+              -0.00454130070284009,
+              0.9999887943267822,
+              0.0013345929328352213
+            ],
+            [
+              0.00020409146964084357,
+              -0.0013336797710508108,
+              0.9999991059303284
+            ]
+          ],
+          "in_tree": true,
+          "item_id": "p12",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "origin_m": [
+            -0.5360199809074402,
+            3.6177735328674316,
+            -0.09701991081237793
+          ],
+          "product_id": "jam_red",
+          "sleeping": true
+        }
+      },
+      "flow_state": "READY",
+      "physics_frame": 31,
+      "process_frame": 30,
+      "projectile_present": false,
+      "removed": 0,
+      "shots_used": 0,
+      "time_scale": 1.0
+    }
+  },
+  "driver_sha256": "f9645c6555cde452a2455d24ffc8a159e4b4a641cf8c3f267ca5a2739153f8c7",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "load_to_ready_callback_frame_delta": {
+    "physics_frame": 31,
+    "process_frame": 30
+  },
+  "loaded_origins_match_authored_f32": true,
+  "mode": "full",
+  "native_exit": 0,
+  "native_log_sha256": "a4e687fc2dbf6f6af92a9db4c3d25ca32d845075af55a10e7a186976d35a5855",
+  "ready_callback": {
+    "current": "READY",
+    "kind": "flow_changed",
+    "physics_frame": 31,
+    "previous": "LOADING",
+    "process_frame": 30,
+    "seq": 1,
+    "time_scale": 1.0
+  },
+  "ready_comparison": {
+    "archived_selected": {
+      "callback_clocks": {
+        "full": {
+          "physics_frame": 31,
+          "process_frame": 30,
+          "time_scale": 1.0
+        },
+        "lite": {
+          "physics_frame": 31,
+          "process_frame": 30,
+          "time_scale": 1.0
+        }
+      },
+      "origins": {
+        "p08": {
+          "full_origin_m": [
+            -0.5317894220352173,
+            2.593412160873413,
+            -0.0986492782831192
+          ],
+          "lite_origin_m": [
+            -0.528208315372467,
+            2.5934970378875732,
+            -0.09645617753267288
+          ],
+          "separation_mm": 4.200145228338556,
+          "signed_lite_minus_full_mm": [
+            3.581106662750244,
+            0.08487701416015625,
+            2.1931007504463196
+          ]
+        },
+        "p10": {
+          "full_origin_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "lite_origin_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "separation_mm": 6.907537663584243,
+          "signed_lite_minus_full_mm": [
+            5.865633487701416,
+            0.05841255187988281,
+            3.6476030945777893
+          ]
+        },
+        "p12": {
+          "full_origin_m": [
+            -0.5360199809074402,
+            3.6177735328674316,
+            -0.09701991081237793
+          ],
+          "lite_origin_m": [
+            -0.528396725654602,
+            3.6178364753723145,
+            -0.09212511032819748
+          ],
+          "separation_mm": 9.059638744937807,
+          "signed_lite_minus_full_mm": [
+            7.623255252838135,
+            0.0629425048828125,
+            4.89480048418045
+          ]
+        }
+      },
+      "p10_meets_reporting_threshold": true,
+      "relative_edges": {
+        "full": {
+          "p10_minus_p08": {
+            "support_local_mm": [
+              -0.0353335940349757,
+              544.4810504257391,
+              -0.03939801165034299
+            ],
+            "world_mm": [
+              -2.3542046546936035,
+              544.4753170013428,
+              0.8450224995613098
+            ]
+          },
+          "p12_minus_p10": {
+            "support_local_mm": [
+              0.2927603238930848,
+              479.8902628890344,
+              0.04406653116105065
+            ],
+            "world_mm": [
+              -1.8763542175292969,
+              479.8860549926758,
+              0.7843449711799622
+            ]
+          }
+        },
+        "lite": {
+          "p10_minus_p08": {
+            "support_local_mm": [
+              -0.09799405774192196,
+              544.4537059490248,
+              0.03679556519029494
+            ],
+            "world_mm": [
+              -0.06967782974243164,
+              544.4488525390625,
+              2.2995248436927795
+            ]
+          },
+          "p12_minus_p10": {
+            "support_local_mm": [
+              -0.0054540870759868096,
+              479.89490658194114,
+              -0.03297777484559328
+            ],
+            "world_mm": [
+              -0.11873245239257812,
+              479.8905849456787,
+              2.0315423607826233
+            ]
+          }
+        }
+      },
+      "signed_relative_lite_minus_full_mm": {
+        "p10_minus_p08": {
+          "support_local_mm": [
+            -0.06266046370694626,
+            -0.027344476714347365,
+            0.07619357684063793
+          ],
+          "world_mm": [
+            2.284526824951172,
+            -0.026464462280273438,
+            1.4545023441314697
+          ]
+        },
+        "p12_minus_p10": {
+          "support_local_mm": [
+            -0.29821441096907164,
+            0.004643692906768138,
+            -0.07704430600664393
+          ],
+          "world_mm": [
+            1.7576217651367188,
+            0.0045299530029296875,
+            1.2471973896026611
+          ]
+        }
+      },
+      "sleeping": {
+        "full": {
+          "p08": true,
+          "p10": true,
+          "p12": true
+        },
+        "lite": {
+          "p08": true,
+          "p10": true,
+          "p12": true
+        }
+      }
+    },
+    "observed_vs_selected_ready_per_mode": {
+      "full": {
+        "p08": {
+          "angular_velocity_radps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "basis_original_minus_selected_columns": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "linear_velocity_mps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "origin_original_minus_selected_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sleeping": {
+            "original": true,
+            "selected": true
+          }
+        },
+        "p10": {
+          "angular_velocity_radps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "basis_original_minus_selected_columns": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "linear_velocity_mps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "origin_original_minus_selected_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sleeping": {
+            "original": true,
+            "selected": true
+          }
+        },
+        "p12": {
+          "angular_velocity_radps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "basis_original_minus_selected_columns": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "linear_velocity_mps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "origin_original_minus_selected_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sleeping": {
+            "original": true,
+            "selected": true
+          }
+        }
+      },
+      "lite": {
+        "p08": {
+          "angular_velocity_radps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "basis_original_minus_selected_columns": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "linear_velocity_mps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "origin_original_minus_selected_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sleeping": {
+            "original": true,
+            "selected": true
+          }
+        },
+        "p10": {
+          "angular_velocity_radps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "basis_original_minus_selected_columns": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "linear_velocity_mps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "origin_original_minus_selected_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sleeping": {
+            "original": true,
+            "selected": true
+          }
+        },
+        "p12": {
+          "angular_velocity_radps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "basis_original_minus_selected_columns": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "linear_velocity_mps": {
+            "original": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "selected": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "origin_original_minus_selected_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sleeping": {
+            "original": true,
+            "selected": true
+          }
+        }
+      }
+    },
+    "original": {
+      "callback_clocks": {
+        "full": {
+          "physics_frame": 31,
+          "process_frame": 30,
+          "time_scale": 1.0
+        },
+        "lite": {
+          "physics_frame": 31,
+          "process_frame": 30,
+          "time_scale": 1.0
+        }
+      },
+      "origins": {
+        "p08": {
+          "full_origin_m": [
+            -0.5317894220352173,
+            2.593412160873413,
+            -0.0986492782831192
+          ],
+          "lite_origin_m": [
+            -0.528208315372467,
+            2.5934970378875732,
+            -0.09645617753267288
+          ],
+          "separation_mm": 4.200145228338556,
+          "signed_lite_minus_full_mm": [
+            3.581106662750244,
+            0.08487701416015625,
+            2.1931007504463196
+          ]
+        },
+        "p10": {
+          "full_origin_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "lite_origin_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "separation_mm": 6.907537663584243,
+          "signed_lite_minus_full_mm": [
+            5.865633487701416,
+            0.05841255187988281,
+            3.6476030945777893
+          ]
+        },
+        "p12": {
+          "full_origin_m": [
+            -0.5360199809074402,
+            3.6177735328674316,
+            -0.09701991081237793
+          ],
+          "lite_origin_m": [
+            -0.528396725654602,
+            3.6178364753723145,
+            -0.09212511032819748
+          ],
+          "separation_mm": 9.059638744937807,
+          "signed_lite_minus_full_mm": [
+            7.623255252838135,
+            0.0629425048828125,
+            4.89480048418045
+          ]
+        }
+      },
+      "p10_meets_reporting_threshold": true,
+      "relative_edges": {
+        "full": {
+          "p10_minus_p08": {
+            "support_local_mm": [
+              -0.0353335940349757,
+              544.4810504257391,
+              -0.03939801165034299
+            ],
+            "world_mm": [
+              -2.3542046546936035,
+              544.4753170013428,
+              0.8450224995613098
+            ]
+          },
+          "p12_minus_p10": {
+            "support_local_mm": [
+              0.2927603238930848,
+              479.8902628890344,
+              0.04406653116105065
+            ],
+            "world_mm": [
+              -1.8763542175292969,
+              479.8860549926758,
+              0.7843449711799622
+            ]
+          }
+        },
+        "lite": {
+          "p10_minus_p08": {
+            "support_local_mm": [
+              -0.09799405774192196,
+              544.4537059490248,
+              0.03679556519029494
+            ],
+            "world_mm": [
+              -0.06967782974243164,
+              544.4488525390625,
+              2.2995248436927795
+            ]
+          },
+          "p12_minus_p10": {
+            "support_local_mm": [
+              -0.0054540870759868096,
+              479.89490658194114,
+              -0.03297777484559328
+            ],
+            "world_mm": [
+              -0.11873245239257812,
+              479.8905849456787,
+              2.0315423607826233
+            ]
+          }
+        }
+      },
+      "signed_relative_lite_minus_full_mm": {
+        "p10_minus_p08": {
+          "support_local_mm": [
+            -0.06266046370694626,
+            -0.027344476714347365,
+            0.07619357684063793
+          ],
+          "world_mm": [
+            2.284526824951172,
+            -0.026464462280273438,
+            1.4545023441314697
+          ]
+        },
+        "p12_minus_p10": {
+          "support_local_mm": [
+            -0.29821441096907164,
+            0.004643692906768138,
+            -0.07704430600664393
+          ],
+          "world_mm": [
+            1.7576217651367188,
+            0.0045299530029296875,
+            1.2471973896026611
+          ]
+        }
+      },
+      "sleeping": {
+        "full": {
+          "p08": true,
+          "p10": true,
+          "p12": true
+        },
+        "lite": {
+          "p08": true,
+          "p10": true,
+          "p12": true
+        }
+      }
+    },
+    "original_minus_selected_p10_separation_mm": 0.0,
+    "original_minus_selected_p10_signed_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "reporting_threshold_mm": 1.0
+  },
+  "revision": "38e6a920e6c45e4c99c520fb6fb608d9aee5be64",
+  "selected_comparator_trace_sha256": "b2ea27ea9729ba3076b08235dd7ff9e6c5ca4ebd63e2775f7cf9f7e95d2ac228",
+  "status": "complete",
+  "terminal": {
+    "ball_grants": false,
+    "base_shots": 11,
+    "energy_multiplier": 1.0,
+    "flow_state": "READY",
+    "gone_ids": [],
+    "hud_enabled": false,
+    "lite": false,
+    "load_ok": true,
+    "physics_frame": 32,
+    "physics_waits": 32,
+    "process_frame": 31,
+    "projectile_present": false,
+    "queued_aims_count": 0,
+    "queued_aims_fired": 0,
+    "removed": 0,
+    "removed_ids": [],
+    "required": 3,
+    "shots_left": 11,
+    "shots_used": 0,
+    "stars": 0,
+    "three_star_cap": 5,
+    "time_scale": 1.0,
+    "total_shots": 11,
+    "tracked_bodies_valid": true,
+    "world": "alpine"
+  },
+  "trace_sha256": "41ec0f908dc46da2a1c085157792d0782dba7e9516ad56433edf8785fed7e70b"
+}
