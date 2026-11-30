@@ -1,0 +1,29 @@
+# Alpine generator v0
+
+Run from the repository root with Python 3.10+; choose an empty output directory outside the checkout.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41
+python3 tools/gameplay/layout_tool.py build --recipes tools/gameplay/gen/chapter_03.py --out /tmp/alpine-rebuild
+```
+
+The first command generates 20 lab layouts with IDs 9100–9119, their editable chapter recipe, and `generation.json`. The second rebuilds the checked-in seed-41 recipes. The generator uses Alpine products in towers with 22–40 pieces, including ice structures, stacked luggage, foreground singles and counting or non-counting freight. Each recipe identifies its seed, grammar draw and solver-shot target.
+
+Filters 1–3 check the layout-tool warnings, size, wood and goal slack, projected goal visibility, and structural diversity. Visibility uses the reference 9:16 Alpine gameplay camera and nearer projected bounding rectangles. The novelty signature compares the 12×16 front material grid, 8×8 footprint, material-by-height histogram and structural features. Distance weights are 40%, 25%, 25% and 10% respectively. The recent, chapter and global thresholds are the 20th percentile of consecutive human layouts, the 5th percentile of within-chapter pairs and the 1st percentile of all pairs in levels 1–60. The global reference stays at levels 1–80 so adding chapters preserves the seeded experiment. The lab chapter's lower-triangular distance matrix is in each entry's `chapter_distances`.
+
+## Measure pass rate with Godot 4.6
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41-full --benchmark
+python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41-smoke --benchmark --limit 1
+```
+
+The benchmark synchronizes a dedicated, locked sandbox with the project's import helper and runs one Godot process at a time. Repeated runs reuse its import cache. The benchmark checks 3.5 seconds of no-shot stability with 10 mm maximum travel and repeats one level per 20 for 20 seconds. A removal profile supplies the required count at the target depth with one piece of slack. The first shot must remove at most 65% of the requirement and the earliest qualifying profile shot must fall within one shot of target. The benchmark solves the calibrated level with the base cannon and verifies the 3-star result by replaying the recorded line. Replaying every prefix measures consecutive zero-progress shots on that line.
+
+`benchmark.json` records the first failed gate per candidate and two denominators: all seeded draws and the subset reaching physics validation. The limit selects the first N structural survivors. Each candidate's subdirectory contains stage logs and, upon calibration, its rebuildable `recipe.py` and matching level JSON. A successful solve also writes exact shot coordinates and hashes. Engine errors and timeouts are recorded separately. These lab measurements cover filters 1–8; the real-scene, jitter and phone checks belong to later validation.
+
+To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:
+
+```sh
+nice -n 15 python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41-full --benchmark --resume --stage-timeout 21600
+```

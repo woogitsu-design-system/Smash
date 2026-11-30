@@ -389,12 +389,17 @@ class Atlas:
         self.size = size
         self.gutter = gutter
         self.sheets = {}
+        self.extra_sheets = {}
+        self.extra = False
         self.late = False          # while True, added sheets are "late": packed after (never among) the others
         self.late_names = set()
         self.late2_names = set()   # late == 2: a third pass (Rooftop Fair) placed after the candy pass, same rule
 
     def add(self, sheet):
-        assert sheet.name not in self.sheets, sheet.name
+        assert sheet.name not in self.sheets and sheet.name not in self.extra_sheets, sheet.name
+        if self.extra:
+            self.extra_sheets[sheet.name] = sheet
+            return sheet
         self.sheets[sheet.name] = sheet
         if self.late == 2:
             self.late2_names.add(sheet.name)
@@ -474,3 +479,55 @@ class Atlas:
         self.fill = used / (self.size * self.size)
         self.height_used = max([y + shelf_h] + [st[1] + st[2] for st in state])
         return A, O, rects
+
+
+class ProductPages:
+    """Append complete products in catalogue order. Page 1 is the released atlas."""
+    def __init__(self, atlas, released, sheets):
+        self.size = atlas.size
+        self.gutter = atlas.gutter
+        self.sheets = sheets
+        self.images = [released[:2]]
+        self.rects = [released[2]]
+        self.cursor = (0, 0, 0)
+
+    def _layout(self, names, cursor):
+        x, y, shelf = cursor
+        positions = []
+        g = self.gutter
+        # The name breaks size ties independently of Python hash order.
+        for s in sorted((self.sheets[n] for n in names), key=lambda s: (-s.H, -s.W, s.name)):
+            w, h = s.W // SS + 2 * g, s.H // SS + 2 * g
+            if x + w > self.size:
+                x, y, shelf = 0, y + shelf, 0
+            if w > self.size or y + h > self.size:
+                return None
+            positions.append((s, x, y))
+            x += w
+            shelf = max(shelf, h)
+        return positions, (x, y, shelf)
+
+    def assign(self, names):
+        names = set(names)
+        for i, rects in enumerate(self.rects):
+            if names.issubset(rects):
+                return i
+        layout = None
+        if len(self.images) > 1:
+            layout = self._layout(names.difference(self.rects[-1]), self.cursor)
+        if layout is None:
+            layout = self._layout(names, (0, 0, 0))
+            if layout is None:
+                raise ValueError(f"Product sheets cannot fit together on an empty page: {sorted(names)}")
+            dims = (self.size, self.size)
+            self.images.append((Image.new("RGB", dims, (128, 128, 128)), Image.new("RGB", dims, (0, 180, 0))))
+            self.rects.append({})
+        positions, self.cursor = layout
+        g = self.gutter
+        for s, x, y in positions:
+            a, o = s.final()
+            for out, source in zip(self.images[-1], (a, o)):
+                padded = np.pad(np.asarray(source), ((g, g), (g, g), (0, 0)), mode="edge")
+                out.paste(Image.fromarray(padded), (x, y))
+            self.rects[-1][s.name] = tuple(v / self.size for v in (x + g, y + g, a.width, a.height))
+        return len(self.images) - 1

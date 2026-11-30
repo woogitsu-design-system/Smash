@@ -13,6 +13,7 @@ const MESH_DIR := "res://assets/products/meshes/"
 const VIS_DIR := "res://scenes/products/visual/"
 const DEB_DIR := "res://scenes/products/debris/"
 
+var _materials: Dictionary
 var _material: ShaderMaterial
 var _fail := 0
 
@@ -20,9 +21,12 @@ var _fail := 0
 func _initialize() -> void:
 	for d: String in [MESH_DIR, VIS_DIR, DEB_DIR]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
-	_build_textures()
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(BUILD + "manifest.json"))
 	for entry: Dictionary in manifest["products"]:
+		var page := int(entry.get("page", 1))
+		if not _materials.has(page):
+			_materials[page] = _build_material(page)
+		_material = _materials[page]
 		_build_product(str(entry["id"]))
 	print("build_products: done, failures=%d" % _fail)
 	quit(1 if _fail > 0 else 0)
@@ -46,15 +50,19 @@ func _tex(png: String, out: String) -> Texture2D:
 	return load(out) as Texture2D
 
 
-func _build_textures() -> void:
-	var alb := _tex("products_albedo.png", "res://assets/products/products_albedo.res")
-	var mask := _tex("products_mask.png", "res://assets/products/products_mask.res")
-	_material = ShaderMaterial.new()
-	_material.shader = load("res://assets/products/product.gdshader")
-	_material.set_shader_parameter("albedo_tex", alb)
-	_material.set_shader_parameter("mask_tex", mask)
-	ResourceSaver.save(_material, MAT_PATH)
-	_material = load(MAT_PATH)
+func _build_material(page: int) -> ShaderMaterial:
+	var suffix := "" if page == 1 else "_%d" % page
+	var path := MAT_PATH.replace(".tres", suffix + ".tres")
+	var material := ShaderMaterial.new()
+	material.shader = load("res://assets/products/product.gdshader")
+	for kind: String in ["albedo", "mask"]:
+		var stem := "products_" + kind + suffix
+		var tex := _tex(stem + ".png", "res://assets/products/" + stem + ".res")
+		material.set_shader_parameter(kind + "_tex", tex)
+	if ResourceSaver.save(material, path) != OK:
+		push_error("save failed " + path)
+		_fail += 1
+	return load(path) as ShaderMaterial
 
 
 func _f32(b64: String) -> PackedFloat32Array:

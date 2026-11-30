@@ -16,7 +16,8 @@ extends RefCounted
 ##                    engine      Godot version (Jolt is deterministic per build only)
 ##                    code        the gameplay scripts that decide a simulation (CODE_FILES)
 ##
-## Not covered: `gameplay.gd` itself (it changes for UI / flow reasons all the time), the Jolt build inside the
+## Stepped turntable levels also hash gameplay.gd, which carries the surviving products between shots.
+## Fixed tables exclude gameplay.gd (it changes for UI / flow reasons all the time). Other exclusions are the Jolt build inside the
 ## engine binary beyond its version string, and the CPU family (cross-machine determinism is a separate question).
 ##
 ## There is exactly ONE implementation (this file). Python tools never recompute a hash: the solver writes it into
@@ -191,7 +192,11 @@ func level_hash(level_id: int) -> String:
 	var prod := PackedStringArray()
 	for id: String in ids:
 		prod.append("%s=%s" % [id, _products.get(id, "missing")])
-	return short("%s\n--\n%s\n--\n%s" % [canonical(d), "\n".join(prod), _physics_text])
+	var physics_text := _physics_text
+	if d.get("platform", {}).has("turn_step_degrees"):
+		var flow_code := FileAccess.get_file_as_string("res://scripts/gameplay/gameplay.gd")
+		physics_text += "\nturntable=" + short(flow_code.replace("\r", ""))
+	return short("%s\n--\n%s\n--\n%s" % [canonical(d), "\n".join(prod), physics_text])
 
 
 ## Recorded solutions: {level id (int) -> entry Dictionary}, plus the header under the key "__header".

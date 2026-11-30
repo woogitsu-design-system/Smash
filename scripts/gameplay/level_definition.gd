@@ -9,6 +9,7 @@ var id: int = 1
 var world: String = "boardwalk"
 var title: String = ""
 var platform_radius: float = Arena.PLATFORM_RADIUS
+var turn_step_degrees: int = 0             ## optional positive yaw between shots
 var platform_top_y: float = Arena.PLATFORM_TOP_Y
 var goal_type: String = "remove_count"
 var goal_required: int = 1

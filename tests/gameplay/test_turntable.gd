@@ -1,0 +1,148 @@
+extends SceneTree
+## Replay two fixed base-cannon shots through the real flow in both scene modes.
+const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
+const LAB := 9200
+const FIRST := Vector3(-0.66, 1.11, 0.18)
+const SECOND := Vector3(-0.22, 1.11, -0.61)
+const MISS := Vector3(1.9, 4.4, 0.0)
+var failures := 0
+var sim: LevelSim
+
+
+func check(ok: bool, label: String) -> void:
+	if not ok:
+		failures += 1
+	print(("PASS " if ok else "FAIL ") + label)
+
+
+func close_pose(a: Transform3D, b: Transform3D) -> bool:
+	return (a.origin.distance_to(b.origin) < 0.003
+			and a.basis.x.distance_to(b.basis.x) < 0.003
+			and a.basis.y.distance_to(b.basis.y) < 0.003
+			and a.basis.z.distance_to(b.basis.z) < 0.003)
+
+
+func _initialize() -> void:
+	await process_frame
+	sim = LevelSim.new(self)
+	var catalog := ProductCatalog.load_default()
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(LevelLoader.level_path(LAB)))
+	check(not LevelLoader.level_ids().has(LAB), "turntable lab stays outside campaign")
+	for degrees: Variant in [45, 90, -45, 0, 45.5, "90"]:
+		data.platform.turn_step_degrees = degrees
+		var result := LevelLoader.from_dict(data, catalog)
+		check(result.ok == (degrees in [45, 90]), "loader handles turn step %s (%s)" % [degrees, type_string(typeof(degrees))])
+	data.platform.erase("turn_step_degrees")
+	var legacy := LevelLoader.from_dict(data, catalog)
+	check(legacy.ok and legacy.level.turn_step_degrees == 0, "legacy table stays static")
+	for lite in [true, false]:
+		await exercise(lite)
+	for protected in [false, true]:
+		await check_falling_product(protected)
+	print("turntable: %d failure(s)" % failures)
+	quit(1 if failures else 0)
+
+
+func exercise(lite: bool) -> void:
+	var s := sim.create(LAB, {}, {"lite": lite, "hud": false})
+	var g: Gameplay = s.game
+	var states: Array[int] = []
+	var angles: Array[float] = []
+	var mode := "lite" if lite else "full"
+	if not lite:
+		check(g.environment.scene_file_path == "res://scenes/world/alpine/Alpine.tscn"
+				and g.platform is ToyPlatform, "full scene uses Alpine and the toy platform")
+	g.flow.state_changed.connect(func(_from: int, to: int): states.append(to))
+	g.turntable_angle_changed.connect(func(radians: float): angles.append(radians))
+	await sim.run_all([s])
+	check(g.is_ready_to_shoot() and g.turntable_steps == 0 and angles.is_empty(), mode + " starts stationary")
+	if not g.is_ready_to_shoot():
+		s.free_sim()
+		return
+	var survivor: ProductBody = g.bodies_by_id["right"]
+	var initial := survivor.global_transform
+	check(g.fire_at(FIRST), mode + " fires first normal shot")
+	for tick in 900:
+		if g.flow.state == GameFlow.State.TURNING or g.is_finished():
+			break
+		await physics_frame
+	check(g.flow.state == GameFlow.State.TURNING and states == [GameFlow.State.READY,
+			GameFlow.State.AIMING, GameFlow.State.SHOT_IN_FLIGHT, GameFlow.State.RESOLVING,
+			GameFlow.State.TURNING], mode + " starts turn only after resolution")
+	if g.flow.state != GameFlow.State.TURNING:
+		s.free_sim()
+		return
+	check(angles.is_empty() and close_pose(initial, survivor.global_transform), mode + " survivor stays still before turn")
+	var anchor := g.platform.global_transform
+	var start := survivor.global_transform
+	var touch := InputEventScreenTouch.new()
+	touch.position = Vector2(270, 400)
+	touch.pressed = true
+	g.aim._unhandled_input(touch)
+	touch.pressed = false
+	g.aim._unhandled_input(touch)
+	check(not g.aim.aiming and not g.flow.can_aim() and not g.fire_at(SECOND)
+			and g.shots_left == 1, mode + " rejects touch and scripted fire during turn")
+	await sim.run_all([s])
+	var rot := Basis(Vector3.UP, PI / 2)
+	var expected := Transform3D(rot * start.basis, Arena.PLATFORM_CENTER + rot * (start.origin - Arena.PLATFORM_CENTER))
+	check(g.turntable_steps == 1 and close_pose(expected, survivor.global_transform), mode + " rotates pose around platform center")
+	check(angles.size() > 2 and angles[angles.size() / 2] > 0.0
+			and angles[angles.size() / 2] < PI / 2 and is_equal_approx(angles.back(), PI / 2),
+			mode + " animates to a quarter turn")
+	check(close_pose(anchor, g.platform.global_transform), mode + " keeps the platform anchor fixed")
+	var snapshot := g.get_snapshot()
+	var branch := sim.create(LAB, snapshot, {"lite": lite, "hud": false})
+	await sim.run_all([branch])
+	var win_branch := sim.create(LAB, snapshot, {"lite": lite, "hud": false})
+	var restored: Gameplay = branch.game
+	check(restored.turntable_steps == 1 and restored.shots_left == 1 and restored.tracker.removed_count() == 1
+			and close_pose(expected, restored.bodies_by_id["right"].global_transform), mode + " restores rotated survivor, goal and ammo")
+	var count := angles.size()
+	var branch_angles: Array[float] = []
+	restored.turntable_angle_changed.connect(func(radians: float): branch_angles.append(radians))
+	s.shots = [SECOND]
+	branch.shots = [MISS]
+	win_branch.shots = [SECOND]
+	await sim.run_all([s, branch, win_branch])
+	check(win_branch.game.flow.state == GameFlow.State.VICTORY and win_branch.game.stars == 3
+			and win_branch.game.turntable_steps == 1, mode + " restored solver branch replays winning second shot")
+	check(g.flow.state == GameFlow.State.VICTORY and g.stars == 3 and g.shots_used == 2
+			and g.turntable_steps == 1 and angles.size() == count, mode + " two fixed shots win three stars without a final rotation")
+	check(restored.flow.state == GameFlow.State.DEFEAT and restored.turntable_steps == 1
+			and branch_angles.is_empty(), mode + " final miss loses without rotating")
+	s.free_sim()
+	branch.free_sim()
+	win_branch.free_sim()
+	await process_frame
+
+## Reproduce a timeout verdict while a product is still airborne beyond the rim.
+func check_falling_product(protected: bool) -> void:
+	var s := sim.create(LAB)
+	await sim.run_all([s])
+	var g: Gameplay = s.game
+	var body: ProductBody = g.bodies_by_id["right"]
+	g.fire_at(MISS)
+	for tick in 900:
+		if g.flow.state == GameFlow.State.RESOLVING:
+			break
+		await physics_frame
+	if g.flow.state != GameFlow.State.RESOLVING:
+		check(false, "airborne fixture reaches resolution")
+		s.free_sim()
+		return
+	g.tracker.required = 1
+	body.is_protected = protected
+	body.global_position = Vector3(g.level.platform_radius + 0.5, g.level.platform_top_y + 0.4, 0.1)
+	body.sleeping = false
+	body.linear_velocity = Vector3.DOWN
+	g._verdict()
+	check(g.flow.state == GameFlow.State.TURNING and not body.freeze, "airborne product keeps simulating beyond rim")
+	var seen: Array[int] = []
+	g.flow.state_changed.connect(func(_from: int, to: int): seen.append(to))
+	await sim.run_all([s])
+	var terminal := GameFlow.State.DEFEAT if protected else GameFlow.State.VICTORY
+	check(seen == [terminal] and g.shots_left == 1 and g.turntable_steps == 1,
+			"off-rim fall resolves directly from turn to " + GameFlow.state_name(terminal))
+	s.free_sim()
+	await process_frame

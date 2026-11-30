@@ -6,7 +6,7 @@ extends SceneTree
 ## Hero products must be built; any other product without a visual scene prints SKIP.
 
 const CATALOG := "res://data/products.json"
-const MATERIAL := "res://assets/products/product_material.tres"
+const MAT_STEM := "res://assets/products/product_material"
 const HERO: PackedStringArray = ["cola_glass", "soda_blue", "chips_tube", "cookie_pack", "jam_red", "jam_blue",
 		"cereal_box", "milk_carton", "ice_beam"]
 const DEVKIT: PackedStringArray = ["cola_glass", "orange_bottle", "soda_blue", "soda_lime", "jam_red", "jam_orange",
@@ -230,7 +230,24 @@ func _check_meshes(n: Node3D, label: String) -> void:
 			_ok((fmt & Mesh.ARRAY_FORMAT_NORMAL) != 0 and (fmt & Mesh.ARRAY_FORMAT_TEX_UV) != 0,
 					"%s: surface has normals + UVs" % label)
 			var mat := mi.get_active_material(s)
-			_ok(mat != null and mat.resource_path == MATERIAL, "%s: uses the shared product material" % label)
+			_ok(_shared_material(mat), "%s: uses the shared product material" % label)
+
+
+func _shared_material(mat: Material) -> bool:
+	if not mat is ShaderMaterial:
+		return false
+	var suffix := mat.resource_path.trim_prefix(MAT_STEM).trim_suffix(".tres")
+	if mat.resource_path != MAT_STEM + suffix + ".tres":
+		return false
+	if not suffix.is_empty():
+		var number := suffix.trim_prefix("_").to_int()
+		if number < 2 or suffix != "_%d" % number:
+			return false
+	for kind: String in ["albedo", "mask"]:
+		var tex := (mat as ShaderMaterial).get_shader_parameter(kind + "_tex") as Texture2D
+		if tex == null or tex.resource_path != "res://assets/products/products_" + kind + suffix + ".res":
+			return false
+	return true
 
 
 func _count_physics(n: Node) -> int:

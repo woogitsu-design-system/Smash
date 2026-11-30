@@ -161,6 +161,12 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 	if platform is Dictionary:
 		lv.platform_radius = float((platform as Dictionary).get("radius", Arena.PLATFORM_RADIUS))
 		lv.platform_top_y = float((platform as Dictionary).get("top_y", Arena.PLATFORM_TOP_Y))
+		if platform.has("turn_step_degrees"):
+			var step: Variant = platform["turn_step_degrees"]
+			if (step is float or step is int) and (step == 45 or step == 90):
+				lv.turn_step_degrees = int(step)
+			else:
+				errors.append("platform.turn_step_degrees must be 45 or 90")
 	if lv.platform_radius <= 0.1:
 		errors.append("platform.radius too small")
 
