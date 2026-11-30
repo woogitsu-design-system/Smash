@@ -1,0 +1,98 @@
+{
+  "actual_shots_used": 1,
+  "cleanup": {
+    "fixture_absent": true,
+    "original_proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+    "private_files_verified": 1159,
+    "quiet": true,
+    "shadow_absent": true,
+    "user_data_removed": true
+  },
+  "cleanup_receipt_sha256": "1f2f9f5ba4ef038ecdef5213303b7817042ae9130cde930ce8ad08b2f4485a1a",
+  "counted_ids": [
+    "p01",
+    "p02",
+    "p10"
+  ],
+  "counted_removals": 3,
+  "event_counts": {
+    "first_contact": 1,
+    "item_removed": 3,
+    "product_dented": 2,
+    "product_destroyed": 2,
+    "shot_fired": 1
+  },
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "58737035343",
+      "item_id": "p02",
+      "kind": "product",
+      "node_name": "P_p02",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p02",
+      "product_id": "ice_cube",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 44,
+    "position_m": [
+      0.5438406467437744,
+      1.083144187927246,
+      0.1001141220331192
+    ],
+    "process_frame": 43,
+    "projectile_id": "75749132611",
+    "seq": 3
+  },
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_receipt_sha256": "c2255b47992b2680f86ff517aa3a239a693e0625f1d84512d89f9c16ee687b45",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "gone_ids": [
+    "p01",
+    "p02",
+    "p05",
+    "p07",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p18"
+  ],
+  "item_removed_signal_ids": [
+    "p02",
+    "p01",
+    "p10"
+  ],
+  "launch_revision": "6d25d7306ee76b1f686ba14492b78427942e7f78",
+  "native_exit": 0,
+  "native_log": "trace.log",
+  "native_log_sha256": "b6eb62728dbe9dd4fcec0d47f982044a79fe92c3199ab673b45b0881f9f6b09d",
+  "native_receipt_sha256": "39c7ea42c097361657dbe8f4a3bea8cb56802fc27d4ee602eb51bdeea3cfa254",
+  "preflight_sha256": "e7c945dfd2fe82382b05f96ed73954e51dbf1bf310a2b9d9aaeba0fccd8c92cd",
+  "proof": "../alpine_9102_opener/one-aim.json",
+  "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "raw_tape": "trace.json",
+  "raw_tape_sha256": "a1b47beb8a0aaafa8daf00e74ac3c5d8390f36c4ed8583a7d284eb24779252b2",
+  "separate_benchmark": {
+    "first_failed_gate": 5,
+    "ledger": "../alpine_9102_offset_downstream/ledger.json"
+  },
+  "stars": 3,
+  "status": "complete",
+  "stock_aggregate_comparator": {
+    "ledger": "../alpine_9102_opener_full/ledger.json",
+    "log_sha256": "81d539091f42e7d9bd4f413c0d150bacc2c8e3303931b91d3f8d1e872c564ca0",
+    "result": {
+      "removed": [
+        3
+      ],
+      "won": true
+    }
+  },
+  "terminal_sha256": "6ae58b4857fb75c72d60a992390d829eaf9b2c64416d42bb35a6d30c414d6efa",
+  "validator_sha256": "7bc84d9877ef1e879e51f3d257d7f95de15faac0d04abf16c5b768885953ca0c",
+  "verification": "verification.json",
+  "verification_receipt_sha256": "a41ca59f50e65212e15b183e3db49e900d57244197e31968038f22ceb4556cf3",
+  "verification_sha256": "02504ba32ff76a156ead9019f9a088af5cb7874e338634998895ff976a93c4fd"
+}

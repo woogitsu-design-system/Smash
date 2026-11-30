@@ -2,6 +2,8 @@
 
 The exact aim that won the ordinary lite replay of seed 41, level 9102, also won in the full Alpine scene. One shot fired, removed three counting targets, and earned three stars. Both ordinary replays used the same −2 mm fixture, the same full-precision aim, a goal of three out of four counting targets, and 11 base shots with a five-shot cap for three stars. [Prior lite replay](alpine_9102_opener.md) · [Full replay record](alpine_9102_opener_full/result.json)
 
+A follow-up recorded the first contact reported by the projectile and the counted-removal callbacks for that aim. [Contact trace](alpine_9102_opener_contact.md)
+
 The fresh full-scene process used the stock replay driver with `SOLVE_REAL=1`, the HUD disabled, base cannon energy, and no profiling overrides. It exited zero and emitted one `REPLAY {"removed":[3],"won":true}` record without an unfired prefix. The stock driver requires a fully fired sequence and three stars for this verdict. Godot reported object and resource diagnostics at shutdown. Checks confirmed the fixture and proof bytes stayed unchanged during replay and that the lab overlay and campaign shadow were absent after cleanup. [Native log](alpine_9102_opener_full/replay.log) · [Evidence ledger](alpine_9102_opener_full/ledger.json)
 
 The stock lite and full replays report aggregate counts and victory flags. The three IDs came from the separate instrumented profile. This result measures transfer of one fixed aim on one fixture under headless Linux with Jolt at a fixed 60 fps. The earlier benchmark rejected the opening at F5 because its share exceeded the 65% limit. [Frozen plan](alpine_9102_opener_full/plan.json) · [F5 benchmark](alpine_9102_offset_downstream.md)
