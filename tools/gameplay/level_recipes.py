@@ -890,3 +890,94 @@ level(60, "alpine", "Summit Express", count(38), 20, (12, 16), [
     "ice_beam",
     "wood_crate@0 jam_red@-0.5 jam_orange@0.5",
 ], design="grand finale: sleepers and a buffer stop form a vault with jars and ice locked inside, a two-row ice tower above it and crates all the way to the summit")
+
+
+# ============================================================ CANDY WORKS 61-80 ====
+# New candy products (all tagged `candy`) and the chapter's mechanics, one at a time:
+#   62 iron weights (6 kg, unbreakable; always `!` = never counted: anchors, shields, cage walls)
+#   64 jelly blocks (the ball bounces off)        65 golden candy (`remove_tagged` on the tag `golden`)
+#   66 marshmallow (grippy tiers: nothing slides) 67 level-granted special balls (`balls=`)
+#   71 protected item (`^`: the cake must stay on the table)
+# Same-height groups: 0.18 candy_cane_beam | 0.22 choco_stack | 0.24 cupcake_tray / golden_candy | 0.26 toffee_tin |
+#   0.30 marshmallow | 0.32 jelly | 0.34 gummy_tub / jam | 0.36 iron_weight / peanut_tin | 0.46 gumball_jar |
+#   0.50 lollipop_box / macaron_stack / cookie_box
+def stacks(specs):
+    """Like masts(), but a product may carry an orientation and flags: "iron_weight!", "lollipop_box/90"."""
+    n = max(len(m[2]) for m in specs)
+    out = []
+    for i in range(n):
+        toks = []
+        for (x, z, prods) in specs:
+            if i >= len(prods):
+                continue
+            p = prods[i]
+            flags = ""
+            while p[-1] in "!~^+=":
+                flags = p[-1] + flags
+                p = p[:-1]
+            yaw = ""
+            if "/" in p:
+                p, yaw = p.split("/", 1)
+                yaw = "/" + yaw
+            toks.append("%s@%s,%s%s%s" % (p, x, z, yaw, flags))
+        out.append(" ".join(toks))
+    return out
+
+
+CANE = "candy_cane_beam"
+LOLLI3 = "lollipop_box@-0.45 macaron_stack@0 lollipop_box@0.45"
+TUBS3 = "gummy_tub@-0.4 jam_red@0 gummy_tub@0.4"
+GUM3 = "gumball_jar@-0.4 gumball_jar@0 gumball_jar@0.4"
+
+FENCE3 = "iron_weight@-0.46,-0.62! iron_weight@0,-0.62! iron_weight@0.46,-0.62!"     # back fence: what falls stays on the table
+FENCE_TOP2 = "iron_weight@-0.23,-0.62! iron_weight@0.23,-0.62!"
+
+level(61, "candy_works", "Sweet Welcome", count(16), 9, (4, 6), [
+    LOLLI3 + " toffee_tin@-0.8,0.3 toffee_tin@0.8,0.3 gummy_tub@0,0.72 gumball_jar@-0.55,-0.55 gumball_jar@0.55,-0.55",
+    CANE,
+    TUBS3,
+    CANE,
+    "cupcake_tray@-0.28 cupcake_tray@0.28",
+    "choco_stack@0",
+    "gumball_jar@0",
+], design="new world breather: a small tower of sweets on candy-cane decks; toffee tins, a tub of gummy bears and two gumball jars around it")
+
+level(62, "candy_works", "Paperweights", count(12), 10, (5, 7), [
+    "iron_weight@-0.5! peanut_tin@0 iron_weight@0.5! gumball_jar@-0.5,-0.45 gumball_jar@0.5,-0.45 iron_weight@0,-0.55!",
+    CANE,
+    LOLLI3,
+    CANE,
+    "toffee_tin@-0.3 toffee_tin@0.3",
+    "choco_stack@0",
+    "gumball_jar@0",
+], design="iron weights (first level): two unbreakable weights carry the tower and shield a gumball jar each, a third one is a back stop - they never count")
+
+PASTRY = ["macaron_stack", "cupcake_tray"]
+level(63, "candy_works", "Macaron Shelf", tagged(11, product_ids=PASTRY), 10, (5, 7), [
+    "iron_weight@-0.8! macaron_stack@-0.4 iron_weight@0! macaron_stack@0.4 iron_weight@0.8! "
+    "macaron_stack@-0.6,-0.5 macaron_stack@0.6,-0.5 macaron_stack@0,-0.5 cupcake_tray@0,0.6",
+    "cupcake_tray@-0.8 lollipop_box@0 cupcake_tray@0.8",
+    "macaron_stack@-0.8 cupcake_tray@0 macaron_stack@0.8",
+    "macaron_stack@0",
+], design="tagged goal: the pink pastries (11 of 12) - macarons between, on and behind three iron weights, trays of cupcakes among them")
+
+level(64, "candy_works", "Jelly Wobble", percent(90), 10, (5, 7), [
+    "jelly_block@-0.45 jelly_block@0 jelly_block@0.45 jelly_block@-0.6,0.6 jelly_block@0.6,0.6 "
+    "jelly_block@-0.72,-0.4 jelly_block@0.72,-0.4 iron_weight@-0.25,-0.6! iron_weight@0.25,-0.6!",
+    "candy_cane_beam toffee_tin@-0.6,0.6 toffee_tin@0.6,0.6",
+    "gummy_tub@-0.4 gummy_tub@0 gummy_tub@0.4",
+    CANE,
+    "jelly_block@-0.3 jelly_block@0.3",
+    "choco_stack@0",
+    "lollipop_box@0",
+], design="jelly blocks (first level): the tower stands on bouncy jelly legs, jelly stools in front and behind - the ball springs back from them; two weights as a back stop")
+
+level(65, "candy_works", "Golden Ticket", tagged(5, tags=["golden"]), 10, (5, 7), stacks([
+    (-0.62, 0.1, ["gumball_jar", "choco_stack", "golden_candy"]),
+    (0.0, 0.0, ["lollipop_box/90", "cupcake_tray", "toffee_tin", "golden_candy"]),
+    (0.62, 0.1, ["gumball_jar", "choco_stack", "golden_candy"]),
+    (-0.5, -0.5, ["golden_candy"]),
+    (0.5, -0.5, ["golden_candy"]),
+    (-0.3, 0.6, ["gummy_tub"]),
+    (0.3, 0.6, ["gummy_tub"]),
+]), design="golden candy (first level): only the five golden sweets count - three on pedestals, two lying behind them")

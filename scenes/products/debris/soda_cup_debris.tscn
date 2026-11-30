@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup_debris_0.res" id="1_jy8eu"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup_debris_1.res" id="2_psfqd"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup_debris_2.res" id="3_hdtch"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup_debris_3.res" id="4_p5jfj"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup_debris_4.res" id="5_n2aeh"]
+
+[node name="SodaCupDebris" type="Node3D" unique_id=1929230063]
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=1412757674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09505574, 0.08772372)
+mesh = ExtResource("1_jy8eu")
+
+[node name="Straw" type="MeshInstance3D" parent="." unique_id=1179714972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09396926, 0.13420202, 0.02)
+mesh = ExtResource("2_psfqd")
+
+[node name="Ice1" type="MeshInstance3D" parent="." unique_id=746988707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.02, 0.03)
+mesh = ExtResource("3_hdtch")
+
+[node name="Ice2" type="MeshInstance3D" parent="." unique_id=1240599489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, -0.05, 0)
+mesh = ExtResource("4_p5jfj")
+
+[node name="Ice3" type="MeshInstance3D" parent="." unique_id=911205495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.04)
+mesh = ExtResource("5_n2aeh")

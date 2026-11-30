@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cotton_candy_tub_debris_0.res" id="1_tfch2"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cotton_candy_tub_debris_1.res" id="2_vdgww"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cotton_candy_tub_debris_2.res" id="3_u4cwy"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cotton_candy_tub_debris_3.res" id="4_yfcku"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cotton_candy_tub_debris_4.res" id="5_ufj68"]
+
+[node name="CottonCandyTubDebris" type="Node3D" unique_id=811995726]
+
+[node name="Tub" type="MeshInstance3D" parent="." unique_id=1850805079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13206136, -0.030799069)
+mesh = ExtResource("1_tfch2")
+
+[node name="Floss1" type="MeshInstance3D" parent="." unique_id=1329939158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.049082577, 0.11754568, 0.047758754)
+mesh = ExtResource("2_vdgww")
+
+[node name="Floss2" type="MeshInstance3D" parent="." unique_id=865334126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.058681715, 0.10174412, -0.028947482)
+mesh = ExtResource("3_u4cwy")
+
+[node name="Floss3" type="MeshInstance3D" parent="." unique_id=1540736179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0012057378, 0.17967418, -0.00793986)
+mesh = ExtResource("4_yfcku")
+
+[node name="Floss4" type="MeshInstance3D" parent="." unique_id=584030315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011895132, 0.02508257, -0.06678303)
+mesh = ExtResource("5_ufj68")

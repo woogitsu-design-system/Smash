@@ -1,6 +1,6 @@
 # Gameplay agent — status
 
-**Read "Harbor colour pass" and the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
+**Read "Candy Works 61–80" first, then "Harbor colour pass" and the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
 "Breakable-crate + lower-pivot pass": thresholds and solver numbers in this summary are from before it.**
 
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
@@ -13,7 +13,45 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Harbor colour pass (2026-11-29 night, DONE — newest section)
+## Candy Works 61–80 (M1 part 1, 2026-11-30, IN PROGRESS — newest section)
+Task: 20 hand-designed levels in world `candy_works` with the candy products and the new mechanics (iron weights, jelly,
+marshmallow, golden candy via `remove_tagged` on `golden`, protected item, level-granted balls). Lands in batches of five;
+after every batch the repo is consistent (recipes ⇔ level files ⇔ `index.json` ⇔ `solutions.json`, CI green).
+
+Work mode: drafts are iterated in a private copy (`/tmp/cw2/work`, sandboxes `cw2_*`; lab layouts with ids ≥ 9000 in
+`/tmp/cw2/lab/*.py` + `run.sh`), `/tmp/cw2/land.sh <last id>` copies the finished recipes into the repo and builds.
+A first agent left 20 draft recipes and two profile runs in `/tmp/cw` (nothing landed); they were the starting point.
+Per batch: removal profile → `required` → lite solve + `SOLVE_REAL=1` solve (separate boxes) → stars = max(lite + 1, real)
+→ land → incremental `check_levels.sh solve` in the repo → `merge_solutions.py` → `status` → CI.
+
+Design findings (profiles at solver settings):
+- **Iron weights really are immovable** for the normal ball and nearly so for the heavy one. Anything *unbreakable or
+  dent-only* (tubs, tins, golden candy, jelly, boxes) that ends up in a niche between weights with a fence behind can
+  never be removed (draft 70: stuck at 23 of 26 for 11 shots; draft 74: 7 of 11; draft 72: one golden candy took 5 extra
+  shots). Only `shatter` / `crumble` goods (gumball / jam jars, macarons, candy canes, ice, wood) may stand in such cages.
+- Macarons shatter at once: as tagged targets they need shelter (between / behind weights) to cost a shot each.
+- Jelly blocks on the table are not costly (they are pushed off like tubs); marshmallow tiers and separate stacks on
+  weight pedestals are what gives a smooth one-to-three-per-shot curve.
+- Real-scene searches of these small levels take 30–70 s each (alpine: 2–6 min).
+
+Status table (lite / real = solver shots; 3★ = max(lite + 1, real)):
+
+| L | Title | Idea | Mechanic | Goal | Shots | 3★/2★ | lite | real |
+|---:|---|---|---|---|---:|---:|---:|---:|
+| 61 | Sweet Welcome | small tower of sweets on candy-cane decks, tins / tub / jars around it | breather, candy products only | remove 16 of 17 | 9 | 4/6 | 3 | 3 |
+| 62 | Paperweights | tower on two iron weights, a gumball jar hidden behind each, third weight as back stop | **iron weights** (first) | remove 12 (all counting) | 10 | 5/7 | 4 | 4 |
+| 63 | Macaron Shelf | pink pastries between, on and behind three weights | iron weights as shelter | `remove_tagged` macaron + cupcake, 11 of 12 | 10 | 5/7 | 4 | 4 |
+| 64 | Jelly Wobble | tower on jelly legs, jelly stools in front and behind | **jelly blocks** (first) | `remove_percent` 90 % = 17 of 18 | 10 | 5/7 | 4 | 4 |
+| 65 | Golden Ticket | five golden sweets: three on pedestals, two lying behind | **golden candy** (first) | `remove_tagged` `golden`, 5 of 5 | 10 | 5/7 | 4 | 3 |
+
+Batch log:
+1. **61–65 landed.** `check_levels.sh solve` (incremental): 5 solved, merged; `status`: 65 up to date, 0 stale, 0 unsolved.
+   `tests/unit/test_progression.gd` updated (`max_level == 80`, L61 / L80 → `candy_works`, L81 → `""`): the world is
+   declared 61–80 in `worlds.json`, so `max_level` is 80 as soon as level 61 exists — **between batches the levels
+   after the last landed one are declared but have no file** (fine for tests; do not ship an APK from a partial chapter).
+   `tools/ci/run_tests.sh` on sandbox `cw_ci`: all 15 suites PASS (`test_menus.gd` needed no change).
+
+## Harbor colour pass (2026-11-29 night, DONE)
 Task (owner-approved, HANDOVER §5 item 5): harbor towers 21–40 read too brown; rebalance toward colourful products,
 keep each level's identity and difficulty slot, no physics change, only existing products.
 

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box_debris_0.res" id="1_qujyl"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box_debris_1.res" id="2_yvcip"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box_debris_2.res" id="3_hxl4y"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box_debris_3.res" id="4_wxneh"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box_debris_4.res" id="5_76hly"]
+
+[node name="PretzelBoxDebris" type="Node3D" unique_id=1094438353]
+
+[node name="Flap" type="MeshInstance3D" parent="." unique_id=1779314588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4626584e-05, 0.1743086, 0.023464149)
+mesh = ExtResource("1_qujyl")
+
+[node name="Pretzel1" type="MeshInstance3D" parent="." unique_id=1457101459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.079142064, 0.039959356)
+mesh = ExtResource("2_yvcip")
+
+[node name="Pretzel2" type="MeshInstance3D" parent="." unique_id=1611307686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.119732395, 0.060751244, 0.031005878)
+mesh = ExtResource("3_hxl4y")
+
+[node name="Pretzel3" type="MeshInstance3D" parent="." unique_id=1854258358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00072597736, -0.040143903, -0.020650595)
+mesh = ExtResource("4_wxneh")
+
+[node name="Pretzel4" type="MeshInstance3D" parent="." unique_id=1922726953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048949584, -0.09985609, 0.04068667)
+mesh = ExtResource("5_76hly")

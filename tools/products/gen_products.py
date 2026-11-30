@@ -1806,6 +1806,7 @@ PAINTERS = [_paint_cola, _paint_orange_bottle, _paint_soda_blue, _paint_soda_lim
 
 
 import candy  # noqa: E402  (Candy Works products; registers builders in PRODUCTS and appends its painters)
+import fair  # noqa: E402  (Rooftop Fair products; third atlas pass, see fair.py)
 
 
 def main():

@@ -1020,6 +1020,337 @@
         "sweet",
         "candy"
       ]
+    },
+    {
+      "id": "popcorn_bucket",
+      "visual_scene": "res://scenes/products/visual/popcorn_bucket.tscn",
+      "dimensions": [
+        0.36,
+        0.48,
+        0.36
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.2,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 1.4,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/popcorn_bucket_debris.tscn",
+      "tint": "#e8323c",
+      "tags": [
+        "red",
+        "white",
+        "bucket",
+        "cardboard",
+        "snack",
+        "popcorn",
+        "fair"
+      ]
+    },
+    {
+      "id": "cotton_candy_tub",
+      "visual_scene": "res://scenes/products/visual/cotton_candy_tub.tscn",
+      "dimensions": [
+        0.36,
+        0.52,
+        0.36
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.18,
+      "collider_height": 0.52,
+      "material": "plastic",
+      "mass": 0.15,
+      "friction": 0.45,
+      "bounce": 0.1,
+      "break_impulse": 1.2,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/cotton_candy_tub_debris.tscn",
+      "tint": "#ff8fc8",
+      "tags": [
+        "pink",
+        "blue",
+        "tub",
+        "soft",
+        "light",
+        "sweet",
+        "fair"
+      ]
+    },
+    {
+      "id": "candy_apple_tray",
+      "visual_scene": "res://scenes/products/visual/candy_apple_tray.tscn",
+      "dimensions": [
+        0.52,
+        0.28,
+        0.36
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.55,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 1.6,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/candy_apple_tray_debris.tscn",
+      "tint": "#e3172c",
+      "tags": [
+        "red",
+        "green",
+        "tray",
+        "cardboard",
+        "apple",
+        "sweet",
+        "fair"
+      ]
+    },
+    {
+      "id": "soda_cup",
+      "visual_scene": "res://scenes/products/visual/soda_cup.tscn",
+      "dimensions": [
+        0.28,
+        0.56,
+        0.28
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.14,
+      "collider_height": 0.56,
+      "material": "plastic",
+      "mass": 0.3,
+      "friction": 0.35,
+      "bounce": 0.25,
+      "break_impulse": 2.0,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/soda_cup_debris.tscn",
+      "tint": "#14b0a6",
+      "tags": [
+        "teal",
+        "cup",
+        "plastic",
+        "drink",
+        "fair"
+      ]
+    },
+    {
+      "id": "pretzel_box",
+      "visual_scene": "res://scenes/products/visual/pretzel_box.tscn",
+      "dimensions": [
+        0.5,
+        0.4,
+        0.3
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.25,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 1.6,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/pretzel_box_debris.tscn",
+      "tint": "#22386e",
+      "tags": [
+        "navy",
+        "box",
+        "cardboard",
+        "snack",
+        "pretzel",
+        "fair"
+      ]
+    },
+    {
+      "id": "lemonade_jug",
+      "visual_scene": "res://scenes/products/visual/lemonade_jug.tscn",
+      "dimensions": [
+        0.32,
+        0.52,
+        0.32
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.16,
+      "collider_height": 0.52,
+      "material": "glass",
+      "mass": 0.95,
+      "friction": 0.45,
+      "bounce": 0.1,
+      "break_impulse": 3.5,
+      "damage_mode": "shatter",
+      "debris_scene": "res://scenes/products/debris/lemonade_jug_debris.tscn",
+      "tint": "#ffd23a",
+      "tags": [
+        "yellow",
+        "jug",
+        "glass",
+        "drink",
+        "fragile",
+        "fair"
+      ]
+    },
+    {
+      "id": "plush_box",
+      "visual_scene": "res://scenes/products/visual/plush_box.tscn",
+      "dimensions": [
+        0.46,
+        0.46,
+        0.4
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.15,
+      "friction": 0.6,
+      "bounce": 0.05,
+      "break_impulse": 1.2,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/plush_box_debris.tscn",
+      "tint": "#ff5fa2",
+      "tags": [
+        "pink",
+        "box",
+        "cardboard",
+        "prize",
+        "soft",
+        "light",
+        "fair"
+      ]
+    },
+    {
+      "id": "ring_toss_crate",
+      "visual_scene": "res://scenes/products/visual/ring_toss_crate.tscn",
+      "dimensions": [
+        0.52,
+        0.44,
+        0.4
+      ],
+      "collider": "box",
+      "material": "wood",
+      "mass": 2.0,
+      "friction": 0.65,
+      "bounce": 0.05,
+      "break_impulse": 5.0,
+      "damage_mode": "crumble",
+      "debris_scene": "res://scenes/products/debris/ring_toss_crate_debris.tscn",
+      "tint": "#ffc021",
+      "tags": [
+        "yellow",
+        "crate",
+        "wood",
+        "heavy",
+        "structural",
+        "prize",
+        "fair"
+      ]
+    },
+    {
+      "id": "tin_can_red",
+      "visual_scene": "res://scenes/products/visual/tin_can_red.tscn",
+      "dimensions": [
+        0.26,
+        0.32,
+        0.26
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.13,
+      "collider_height": 0.32,
+      "material": "metal",
+      "mass": 0.2,
+      "friction": 0.35,
+      "bounce": 0.15,
+      "break_impulse": 1.4,
+      "damage_mode": "dent",
+      "debris_scene": null,
+      "tint": "#e8323c",
+      "tags": [
+        "red",
+        "can",
+        "tin",
+        "metal",
+        "light",
+        "pyramid",
+        "fair"
+      ]
+    },
+    {
+      "id": "tin_can_teal",
+      "visual_scene": "res://scenes/products/visual/tin_can_teal.tscn",
+      "dimensions": [
+        0.26,
+        0.32,
+        0.26
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.13,
+      "collider_height": 0.32,
+      "material": "metal",
+      "mass": 0.2,
+      "friction": 0.35,
+      "bounce": 0.15,
+      "break_impulse": 1.4,
+      "damage_mode": "dent",
+      "debris_scene": null,
+      "tint": "#12b5b0",
+      "tags": [
+        "teal",
+        "can",
+        "tin",
+        "metal",
+        "light",
+        "pyramid",
+        "fair"
+      ]
+    },
+    {
+      "id": "sandbag",
+      "visual_scene": "res://scenes/products/visual/sandbag.tscn",
+      "dimensions": [
+        0.48,
+        0.22,
+        0.34
+      ],
+      "collider": "box",
+      "material": "rubber",
+      "mass": 4.0,
+      "friction": 0.9,
+      "bounce": 0.0,
+      "break_impulse": null,
+      "damage_mode": "none",
+      "debris_scene": null,
+      "tint": "#c9a26b",
+      "tags": [
+        "tan",
+        "sandbag",
+        "heavy",
+        "unbreakable",
+        "soft",
+        "grippy",
+        "structural",
+        "fair"
+      ]
+    },
+    {
+      "id": "fair_plank",
+      "visual_scene": "res://scenes/products/visual/fair_plank.tscn",
+      "dimensions": [
+        1.44,
+        0.2,
+        0.4
+      ],
+      "collider": "box",
+      "material": "wood",
+      "mass": 1.4,
+      "friction": 0.6,
+      "bounce": 0.05,
+      "break_impulse": 4.5,
+      "damage_mode": "crumble",
+      "debris_scene": "res://scenes/products/debris/fair_plank_debris.tscn",
+      "tint": "#7b3fd0",
+      "tags": [
+        "purple",
+        "yellow",
+        "plank",
+        "beam",
+        "wood",
+        "structural",
+        "fair"
+      ]
     }
   ]
 }

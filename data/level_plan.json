@@ -3,9 +3,10 @@
  "worlds": [
   "boardwalk",
   "harbor",
-  "alpine"
+  "alpine",
+  "candy_works"
  ],
- "level_count": 60,
+ "level_count": 65,
  "levels": [
   {
    "id": 1,
@@ -954,6 +955,89 @@
    "two_star_max_shots": 16,
    "design": "grand finale: sleepers and a buffer stop form a vault with jars and ice locked inside, a two-row ice tower above it and crates all the way to the summit",
    "file": "res://data/levels/level_60.json"
+  },
+  {
+   "id": 61,
+   "world": "candy_works",
+   "title": "Sweet Welcome",
+   "objects": 17,
+   "goal": {
+    "type": "remove_count",
+    "required": 16
+   },
+   "base_shots": 9,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "new world breather: a small tower of sweets on candy-cane decks; toffee tins, a tub of gummy bears and two gumball jars around it",
+   "file": "res://data/levels/level_61.json"
+  },
+  {
+   "id": 62,
+   "world": "candy_works",
+   "title": "Paperweights",
+   "objects": 15,
+   "goal": {
+    "type": "remove_count",
+    "required": 12
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "iron weights (first level): two unbreakable weights carry the tower and shield a gumball jar each, a third one is a back stop - they never count",
+   "file": "res://data/levels/level_62.json"
+  },
+  {
+   "id": 63,
+   "world": "candy_works",
+   "title": "Macaron Shelf",
+   "objects": 16,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 11,
+    "product_ids": [
+     "macaron_stack",
+     "cupcake_tray"
+    ]
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "tagged goal: the pink pastries (11 of 12) - macarons between, on and behind three iron weights, trays of cupcakes among them",
+   "file": "res://data/levels/level_63.json"
+  },
+  {
+   "id": 64,
+   "world": "candy_works",
+   "title": "Jelly Wobble",
+   "objects": 20,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 90,
+    "required": 17
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "jelly blocks (first level): the tower stands on bouncy jelly legs, jelly stools in front and behind - the ball springs back from them; two weights as a back stop",
+   "file": "res://data/levels/level_64.json"
+  },
+  {
+   "id": 65,
+   "world": "candy_works",
+   "title": "Golden Ticket",
+   "objects": 14,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 5,
+    "tags": [
+     "golden"
+    ]
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "golden candy (first level): only the five golden sweets count - three on pedestals, two lying behind them",
+   "file": "res://data/levels/level_65.json"
   }
  ]
 }

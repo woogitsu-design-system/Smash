@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup.res" id="1_mgvkw"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/soda_cup_damaged.res" id="2_ucn8o"]
+
+[node name="SodaCup" type="Node3D" unique_id=2030208349]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=668916991]
+mesh = ExtResource("1_mgvkw")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1338272176]
+visible = false
+mesh = ExtResource("2_ucn8o")

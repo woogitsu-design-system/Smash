@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box.res" id="1_jb3dp"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/pretzel_box_damaged.res" id="2_1mi35"]
+
+[node name="PretzelBox" type="Node3D" unique_id=2146103330]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1993962540]
+mesh = ExtResource("1_jb3dp")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=416950889]
+visible = false
+mesh = ExtResource("2_1mi35")

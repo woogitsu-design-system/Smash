@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_debris_0.res" id="1_wnv3a"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_debris_1.res" id="2_q5q12"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_debris_2.res" id="3_3thxk"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_debris_3.res" id="4_vakkw"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_debris_4.res" id="5_ha7ns"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_debris_5.res" id="6_x4q8g"]
+
+[node name="PopcornBucketDebris" type="Node3D" unique_id=1113984990]
+
+[node name="Popcorn1" type="MeshInstance3D" parent="." unique_id=1801201101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.050662134, 0.18111205, 0.029356958)
+mesh = ExtResource("1_wnv3a")
+
+[node name="Popcorn2" type="MeshInstance3D" parent="." unique_id=182454055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05780783, 0.17725551, 0.012826215)
+mesh = ExtResource("2_q5q12")
+
+[node name="Popcorn3" type="MeshInstance3D" parent="." unique_id=2056188862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0072902865, 0.19486864, -0.095353834)
+mesh = ExtResource("3_3thxk")
+
+[node name="Popcorn4" type="MeshInstance3D" parent="." unique_id=833845905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0831864, 0.107243836, -0.07639585)
+mesh = ExtResource("4_vakkw")
+
+[node name="Popcorn5" type="MeshInstance3D" parent="." unique_id=364848364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06522421, 0.085959435, -0.015169347)
+mesh = ExtResource("5_ha7ns")
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=1535758912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4029801e-05, -0.088910244, 0.08517124)
+mesh = ExtResource("6_x4q8g")

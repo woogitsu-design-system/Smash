@@ -2,6 +2,7 @@ extends Node3D
 ## Close-up product review scene (art iteration only, not shipped gameplay).
 ## Env: SHOWCASE_IDS=id,id,... (default: the 9 hero products; "all" = whole catalogue)
 ##      SHOWCASE_MODE=intact|damaged|debris|tower (tower = concept-like stack seen by the gameplay camera)   SHOWCASE_YAW=<deg>   SHOWCASE_ROW=<max row width m>   SHOWCASE_WORLD=<world scene, default Boardwalk>
+##      SHOWCASE_TOWER=fair (tower mode: the Rooftop Fair products instead of the boardwalk stack)   SHOWCASE_SKIN=<platform skin / world id>
 
 const HERO: PackedStringArray = ["cola_glass", "soda_blue", "chips_tube", "cookie_pack", "jam_red", "jam_blue",
 		"cereal_box", "milk_carton", "ice_beam"]
@@ -136,7 +137,11 @@ func _plain_light() -> void:
 func _tower(by_id: Dictionary) -> void:
 	var platform := "res://scenes/platform/Platform.tscn"
 	if ResourceLoader.exists(platform):
-		add_child((load(platform) as PackedScene).instantiate())
+		var pl := (load(platform) as PackedScene).instantiate()
+		add_child(pl)
+		var skin := OS.get_environment("SHOWCASE_SKIN")
+		if skin != "" and pl.has_method("set_skin"):
+			pl.call("set_skin", skin)
 	# [id, x, yaw_deg] per layer; every layer rests on the tallest item of the previous one
 	var layers: Array = [
 		[["ice_pillar", -0.72, 0], ["chips_tube", -0.36, 10], ["milk_carton", 0.02, -8], ["soda_blue", 0.36, 20], ["ice_pillar", 0.72, 0]],
@@ -147,6 +152,18 @@ func _tower(by_id: Dictionary) -> void:
 		[["ice_beam", -0.02, 0]],
 		[["cola_glass", -0.52, 30], ["cola_glass", -0.2, -20], ["chips_tube", 0.14, 5], ["cola_glass", 0.5, 160]],
 	]
+	if OS.get_environment("SHOWCASE_TOWER") == "fair":
+		layers = [
+			[["ring_toss_crate", -0.46, 0], ["sandbag", 0.02, 4], ["plush_box", 0.48, -6]],
+			[["fair_plank", 0.0, 0]],
+			[["lemonade_jug", -0.55, 20], ["cotton_candy_tub", -0.19, 0], ["popcorn_bucket", 0.19, 8], ["soda_cup", 0.54, -15]],
+			[["fair_plank", 0.02, 0]],
+			[["candy_apple_tray", -0.42, 0], ["pretzel_box", 0.13, 5], ["tin_can_teal", 0.56, 30]],
+			[["fair_plank", -0.02, 0]],
+			[["tin_can_red", -0.27, 10], ["tin_can_teal", 0.0, -20], ["tin_can_red", 0.27, 35]],
+			[["tin_can_teal", -0.135, 40], ["tin_can_red", 0.135, -10]],
+			[["tin_can_teal", 0.0, 15]],
+		]
 	var y := 0.8
 	for layer: Array in layers:
 		var top := 0.0

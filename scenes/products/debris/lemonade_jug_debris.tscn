@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_0.res" id="1_apopo"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_1.res" id="2_vwl15"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_2.res" id="3_jy1tl"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_3.res" id="4_qtk3n"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_4.res" id="5_n3bd5"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_5.res" id="6_787e0"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_6.res" id="7_13lh7"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug_debris_7.res" id="8_cvmhj"]
+
+[node name="LemonadeJugDebris" type="Node3D" unique_id=1430104536]
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=1351184359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.228, 0)
+mesh = ExtResource("1_apopo")
+
+[node name="Handle" type="MeshInstance3D" parent="." unique_id=2101390156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1278226, 0.035, 0)
+mesh = ExtResource("2_vwl15")
+
+[node name="Shard1" type="MeshInstance3D" parent="." unique_id=884476502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050913665, -0.07, -0.049091365)
+mesh = ExtResource("3_jy1tl")
+
+[node name="Shard2" type="MeshInstance3D" parent="." unique_id=1855060784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.058585558, -0.021428572, 0.026378673)
+mesh = ExtResource("4_qtk3n")
+
+[node name="Shard3" type="MeshInstance3D" parent="." unique_id=692729884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0060533895, -0.09428571, 0.07952381)
+mesh = ExtResource("5_n3bd5")
+
+[node name="Shard4" type="MeshInstance3D" parent="." unique_id=1568014146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07678571, -0.021428572, 0.019797418)
+mesh = ExtResource("6_787e0")
+
+[node name="Shard5" type="MeshInstance3D" parent="." unique_id=1067760527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07950007, -0.07, -0.049091365)
+mesh = ExtResource("7_13lh7")
+
+[node name="Lemon" type="MeshInstance3D" parent="." unique_id=1758163206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, -0.08, 0.03)
+mesh = ExtResource("8_cvmhj")

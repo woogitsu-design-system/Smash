@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/tin_can_teal.res" id="1_fpcwt"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/tin_can_teal_damaged.res" id="2_iwa4x"]
+
+[node name="TinCanTeal" type="Node3D" unique_id=816453879]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1005057845]
+mesh = ExtResource("1_fpcwt")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=859136580]
+visible = false
+mesh = ExtResource("2_iwa4x")

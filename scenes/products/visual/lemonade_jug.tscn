@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lemonade_jug.res" id="1_b75p7"]
+
+[node name="LemonadeJug" type="Node3D" unique_id=1295017496]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=564879747]
+mesh = ExtResource("1_b75p7")

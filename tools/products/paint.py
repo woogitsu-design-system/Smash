@@ -391,11 +391,14 @@ class Atlas:
         self.sheets = {}
         self.late = False          # while True, added sheets are "late": packed after (never among) the others
         self.late_names = set()
+        self.late2_names = set()   # late == 2: a third pass (Rooftop Fair) placed after the candy pass, same rule
 
     def add(self, sheet):
         assert sheet.name not in self.sheets, sheet.name
         self.sheets[sheet.name] = sheet
-        if self.late:
+        if self.late == 2:
+            self.late2_names.add(sheet.name)
+        elif self.late:
             self.late_names.add(sheet.name)
         return sheet
 
@@ -404,7 +407,7 @@ class Atlas:
         g = self.gutter
         items = []
         for s in self.sheets.values():
-            if s.name in self.late_names:
+            if s.name in self.late_names or s.name in self.late2_names:
                 continue
             a, o = s.final()
             items.append((s, a, o))
@@ -438,31 +441,36 @@ class Atlas:
         free.append((0, y + shelf_h, self.size, self.size - y - shelf_h))
         # late sheets (added while self.late was True) only use the space the first pass left over, so the
         # rects of the earlier sheets - and every mesh that references them - stay byte-identical
-        late = [self.sheets[n] for n in self.sheets if n in self.late_names]
-        late = [(s,) + s.final() for s in late]
-        late.sort(key=lambda it: (-it[1].size[1], -it[1].size[0]))
         free.sort(key=lambda r: r[2] * r[3])
         state = [[fx, fy, 0] for fx, fy, _, _ in free]     # cursor x, shelf y, shelf height per free rect
-        for s, a, o in late:
-            w, h = a.size
-            for (fx, fy, fw, fh), st in zip(free, state):
-                if st[0] + w + 2 * g > fx + fw:             # next shelf inside this free rect
-                    nx, ny, nh = fx, st[1] + st[2], 0
+        # each later pass (candy, then fair) is sorted on its own and continues on the cursors the previous pass
+        # left, so adding a pass never moves the sheets of an earlier one
+        for names in (self.late_names, self.late2_names):
+            late = [self.sheets[n] for n in self.sheets if n in names]
+            late = [(s,) + s.final() for s in late]
+            late.sort(key=lambda it: (-it[1].size[1], -it[1].size[0]))
+            for s, a, o in late:
+                w, h = a.size
+                for (fx, fy, fw, fh), st in zip(free, state):
+                    if st[0] + w + 2 * g > fx + fw:             # next shelf inside this free rect
+                        nx, ny, nh = fx, st[1] + st[2], 0
+                    else:
+                        nx, ny, nh = st
+                    if nx + w + 2 * g > fx + fw or ny + h + 2 * g > fy + fh:
+                        continue
+                    pa = np.pad(np.asarray(a), ((g, g), (g, g), (0, 0)), mode="edge")
+                    po = np.pad(np.asarray(o), ((g, g), (g, g), (0, 0)), mode="edge")
+                    A.paste(Image.fromarray(pa), (nx, ny))
+                    O.paste(Image.fromarray(po), (nx, ny))
+                    s.rect = (nx + g, ny + g, w, h)
+                    rects[s.name] = ((nx + g) / self.size, (ny + g) / self.size, w / self.size, h / self.size)
+                    used += (w + 2 * g) * (h + 2 * g)
+                    st[0], st[1], st[2] = nx + w + 2 * g, ny, max(nh, h + 2 * g)
+                    break
                 else:
-                    nx, ny, nh = st
-                if nx + w + 2 * g > fx + fw or ny + h + 2 * g > fy + fh:
-                    continue
-                pa = np.pad(np.asarray(a), ((g, g), (g, g), (0, 0)), mode="edge")
-                po = np.pad(np.asarray(o), ((g, g), (g, g), (0, 0)), mode="edge")
-                A.paste(Image.fromarray(pa), (nx, ny))
-                O.paste(Image.fromarray(po), (nx, ny))
-                s.rect = (nx + g, ny + g, w, h)
-                rects[s.name] = ((nx + g) / self.size, (ny + g) / self.size, w / self.size, h / self.size)
-                used += (w + 2 * g) * (h + 2 * g)
-                st[0], st[1], st[2] = nx + w + 2 * g, ny, max(nh, h + 2 * g)
-                break
-            else:
-                raise RuntimeError(f"atlas overflow while placing late sheet {s.name} ({w}x{h})")
+                    raise RuntimeError(f"atlas overflow while placing late sheet {s.name} ({w}x{h})")
+        self.free_left = [(st[0], st[1], fx + fw - st[0], st[2], fy + fh - st[1] - st[2])
+                          for (fx, fy, fw, fh), st in zip(free, state)]   # (x, y, w left on shelf, shelf h, h below)
         self.fill = used / (self.size * self.size)
         self.height_used = max([y + shelf_h] + [st[1] + st[2] for st in state])
         return A, O, rects

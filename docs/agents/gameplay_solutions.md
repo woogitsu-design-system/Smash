@@ -74,32 +74,44 @@ real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.
 | 58 | Frozen Vault | 22 | clear 13 ice | 16 | 11 / 12 | 10 | 13/13 | 964 | `c52e531822d0fb73` | (-0.62, 1.54, 0.00) → (0.30, 1.00, 0.05) → (0.98, 1.01, -0.01) → (-0.20, 1.46, -0.05) → (0.43, 1.12, -0.05) → (0.11, 1.01, -0.01) → (-0.04, 1.01, -0.32) → (0.35, 1.01, -0.89) → (-0.41, 1.00, -0.19) → (-0.55, 1.12, -0.19) |
 | 59 | The Viaduct | 35 | remove 35 | 19 | 11 / 15 | 9 | 35/35 | 1206 | `6e9ad9c4128c4c71` | (0.00, 1.94, 0.00) → (0.27, 1.62, 0.22) → (-0.29, 1.40, -0.29) → (-0.41, 0.97, 0.10) → (-0.52, 0.97, 0.10) → (0.12, 1.01, -0.00) → (0.60, 0.97, 0.02) → (0.59, 1.00, -0.51) → (-0.04, 1.01, -0.32) |
 | 60 | Summit Express | 39 | remove 38 | 20 | 12 / 16 | 11 | 38/38 | 1502 | `2e4fc8a7cd137122` | (0.36, 2.32, 0.00) → (-0.18, 1.73, 0.54) → (-0.42, 1.38, 0.30) → (0.31, 1.01, -0.78) → (-0.20, 0.87, 0.32) → (-0.18, 0.97, -0.02) → (-0.02, 1.01, -1.05) → (-0.01, 1.01, -1.06) → (-0.01, 0.88, -1.07) → (-0.71, 1.14, 0.03) → (-0.77, 1.01, -0.30) |
+| 61 | Sweet Welcome | 17 | remove 16 | 9 | 4 / 6 | 3 | 16/16 | 318 | `0e20ef462507dfd0` | (0.28, 2.12, -0.00) → (-0.32, 1.08, -0.11) → (0.45, 1.03, -0.58) |
+| 62 | Paperweights | 15 | remove 12 | 10 | 5 / 7 | 4 | 12/12 | 391 | `67d1e2f364e4e712` | (0.30, 2.15, 0.00) → (0.17, 1.19, -0.49) → (0.20, 1.25, -0.71) → (-0.10, 1.19, -0.73) |
+| 63 | Macaron Shelf | 16 | remove 11 tagged (macaron_stack, cupcake_tray) | 10 | 5 / 7 | 4 | 11/11 | 531 | `17a76d7117dbd58d` | (-0.60, 1.20, -0.50) → (0.60, 1.20, -0.50) → (0.00, 1.78, -0.00) → (-0.35, 0.94, -0.89) |
+| 64 | Jelly Wobble | 20 | remove 17 (90 %) | 10 | 5 / 7 | 4 | 17/17 | 491 | `425663a3fc9602db` | (0.25, 1.09, -0.60) → (0.38, 0.98, -0.60) → (-0.25, 1.09, -0.60) → (-0.60, 0.96, 0.60) |
+| 65 | Golden Ticket | 14 | remove 5 tagged (golden) | 10 | 5 / 7 | 4 | 5/5 | 421 | `1e3dadf9b253e0b9` | (0.30, 1.07, 0.60) → (-0.62, 1.03, 0.10) → (0.54, 1.06, -0.18) → (-0.96, 0.99, 0.33) |
 
-## Raw solver output (last run: 19 level(s))
+## Raw solver output (last run: 5 level(s))
 ```
-PASS level 21 3★ in 5 shot(s) (limit 6, 23/23 removed, 369 sims, 30.0s): (-0.39, 1.01, 0.00) -> (-0.31, 1.00, 0.54) -> (0.75, 1.40, -0.01) -> (0.58, 1.01, -0.02) -> (-0.24, 1.00, 0.35)
-PASS level 22 3★ in 6 shot(s) (limit 7, 27/27 removed, 542 sims, 51.2s): (-0.29, 2.65, 0.00) -> (-0.09, 0.98, 0.83) -> (-0.22, 0.96, 0.38) -> (0.82, 1.14, -0.00) -> (-0.73, 1.01, -0.06) -> (-0.02, 1.01, -0.13)
-PASS level 23 3★ in 5 shot(s) (limit 6, 25/25 removed, 579 sims, 50.5s): (0.55, 1.14, 0.00) -> (-0.71, 1.01, 0.00) -> (-0.10, 1.05, 0.00) -> (-0.41, 1.01, -0.28) -> (0.31, 1.20, 0.23)
-PASS level 24 3★ in 5 shot(s) (limit 6, 13/13 removed, 734 sims, 70.2s): (-0.43, 2.21, 0.00) -> (-0.33, 0.94, -1.07) -> (-0.52, 1.30, -0.00) -> (0.34, 1.71, -0.01) -> (-0.47, 1.09, -0.18)
-PASS level 25 3★ in 5 shot(s) (limit 7, 22/22 removed, 619 sims, 39.2s): (0.26, 2.74, 0.00) -> (0.00, 1.56, -0.00) -> (0.05, 1.20, -0.94) -> (0.86, 1.01, -0.07) -> (0.29, 1.01, -0.32)
-PASS level 26 3★ in 5 shot(s) (limit 6, 14/14 removed, 574 sims, 37.6s): (-0.46, 1.43, 0.00) -> (0.26, 0.97, 0.64) -> (0.18, 1.07, 0.00) -> (-0.07, 0.97, -0.00) -> (-0.36, 1.07, 0.64)
-PASS level 27 3★ in 4 shot(s) (limit 5, 11/11 removed, 691 sims, 65.7s): (-0.42, 2.25, -0.00) -> (0.35, 1.72, 0.02) -> (0.49, 1.10, 0.73) -> (-0.42, 1.00, -0.01)
-PASS level 28 3★ in 6 shot(s) (limit 7, 24/24 removed, 637 sims, 49.9s): (-0.43, 2.93, -0.00) -> (-0.01, 2.63, -0.00) -> (-0.17, 0.97, 0.33) -> (0.35, 1.05, 0.64) -> (0.76, 1.01, 0.00) -> (-0.45, 1.20, 0.64)
-PASS level 29 3★ in 6 shot(s) (limit 7, 22/22 removed, 682 sims, 55.9s): (0.30, 1.14, -0.00) -> (0.36, 0.96, 1.28) -> (1.11, 1.01, -0.11) -> (-0.47, 1.20, -0.61) -> (0.45, 1.01, -0.04) -> (0.35, 1.29, -0.29)
-PASS level 30 3★ in 7 shot(s) (limit 8, 35/35 removed, 830 sims, 87.0s): (-0.72, 1.43, -0.00) -> (0.18, 2.13, 0.00) -> (0.00, 1.56, -0.01) -> (-0.72, 1.01, -0.00) -> (0.53, 1.05, 0.00) -> (0.10, 0.97, 0.80) -> (0.96, 1.14, -0.08)
-PASS level 31 3★ in 4 shot(s) (limit 5, 19/19 removed, 756 sims, 104.6s): (-0.46, 1.81, -0.00) -> (0.96, 1.01, -0.00) -> (0.36, 1.81, -0.01) -> (-0.42, 0.97, -0.00)
-PASS level 32 3★ in 5 shot(s) (limit 6, 14/14 removed, 884 sims, 67.0s): (-0.84, 1.56, -0.00) -> (0.72, 1.43, 0.00) -> (-0.44, 1.34, -0.02) -> (0.40, 0.92, -0.56) -> (0.49, 0.96, -0.61)
-PASS level 34 3★ in 5 shot(s) (limit 6, 15/15 removed, 884 sims, 76.4s): (-0.45, 2.10, 0.00) -> (0.22, 2.16, 0.00) -> (-0.50, 1.00, 0.59) -> (0.42, 1.12, -0.00) -> (0.42, 1.12, -0.00)
-PASS level 35 3★ in 5 shot(s) (limit 6, 13/13 removed, 789 sims, 79.0s): (-0.72, 1.43, -0.00) -> (0.83, 1.84, 0.00) -> (0.19, 0.97, 0.51) -> (0.42, 1.30, 0.00) -> (-0.62, 1.07, 0.60)
-PASS level 36 3★ in 7 shot(s) (limit 8, 27/27 removed, 1660 sims, 158.9s): (0.24, 2.99, 0.00) -> (-0.26, 1.82, 0.20) -> (0.32, 1.82, 0.22) -> (-0.00, 1.30, -0.21) -> (0.31, 1.43, -0.22) -> (-0.84, 1.37, 0.01) -> (0.83, 0.98, -0.36)
-PASS level 37 3★ in 8 shot(s) (limit 9, 31/31 removed, 1298 sims, 126.0s): (0.42, 2.71, -0.00) -> (-0.43, 1.87, 0.00) -> (0.12, 1.01, -0.00) -> (-0.83, 1.43, -0.00) -> (-0.00, 1.01, -0.00) -> (-0.52, 0.97, -0.57) -> (0.54, 1.55, -0.02) -> (0.74, 1.01, -0.02)
-PASS level 38 3★ in 7 shot(s) (limit 8, 27/27 removed, 915 sims, 87.5s): (-0.16, 1.43, -0.00) -> (0.21, 1.39, 0.11) -> (0.16, 1.01, -0.00) -> (-0.27, 1.11, 0.51) -> (-0.87, 1.01, -0.07) -> (0.57, 1.01, -0.00) -> (0.04, 1.22, 0.13)
-PASS level 39 3★ in 8 shot(s) (limit 9, 32/32 removed, 808 sims, 73.2s): (0.60, 3.47, 0.00) -> (0.31, 0.97, -0.00) -> (0.52, 0.97, -0.00) -> (0.84, 1.43, -0.01) -> (-0.85, 1.43, -0.00) -> (-0.42, 1.07, 0.00) -> (0.01, 1.14, -0.90) -> (0.04, 1.14, -1.00)
-PASS level 40 3★ in 8 shot(s) (limit 9, 39/39 removed, 1128 sims, 168.9s): (0.72, 1.43, 0.00) -> (-0.84, 1.56, -0.00) -> (-0.42, 0.97, -0.62) -> (0.00, 1.30, 0.00) -> (-0.77, 0.97, -0.61) -> (-0.06, 1.01, -0.08) -> (0.61, 1.05, -0.06) -> (0.06, 1.01, -0.76)
+PASS level 61 3★ in 3 shot(s) (limit 4, 16/16 removed, 318 sims, 18.0s): (0.28, 2.12, -0.00) -> (-0.32, 1.08, -0.11) -> (0.45, 1.03, -0.58)
+PASS level 62 3★ in 4 shot(s) (limit 5, 12/12 removed, 391 sims, 14.9s): (0.30, 2.15, 0.00) -> (0.17, 1.19, -0.49) -> (0.20, 1.25, -0.71) -> (-0.10, 1.19, -0.73)
+PASS level 63 3★ in 4 shot(s) (limit 5, 11/11 removed, 531 sims, 20.9s): (-0.60, 1.20, -0.50) -> (0.60, 1.20, -0.50) -> (0.00, 1.78, -0.00) -> (-0.35, 0.94, -0.89)
+PASS level 64 3★ in 4 shot(s) (limit 5, 17/17 removed, 491 sims, 31.9s): (0.25, 1.09, -0.60) -> (0.38, 0.98, -0.60) -> (-0.25, 1.09, -0.60) -> (-0.60, 0.96, 0.60)
+PASS level 65 3★ in 4 shot(s) (limit 5, 5/5 removed, 421 sims, 18.6s): (0.30, 1.07, 0.60) -> (-0.62, 1.03, 0.10) -> (0.54, 1.06, -0.18) -> (-0.96, 0.99, 0.33)
 ```
 
 ## Stability (no shot, 3.5 s) — last run
 ```
+PASS level index: 65 level(s), ids 1..65, files and worlds match
+PASS level 01 stability: 12 objects, 3.5 s, max move h=0.5 mm v=0.5 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 02 stability: 14 objects, 3.5 s, max move h=4.4 mm v=1.6 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
+PASS level 03 stability: 16 objects, 3.5 s, max move h=5.0 mm v=3.0 mm, max tilt 1.16 deg, removed=0 damaged=0 state=READY
+PASS level 04 stability: 18 objects, 3.5 s, max move h=6.5 mm v=4.3 mm, max tilt 0.18 deg, removed=0 damaged=0 state=READY
+PASS level 05 stability: 20 objects, 3.5 s, max move h=0.2 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 06 stability: 20 objects, 3.5 s, max move h=0.6 mm v=3.0 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
+PASS level 07 stability: 23 objects, 3.5 s, max move h=3.7 mm v=2.6 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
+PASS level 08 stability: 24 objects, 3.5 s, max move h=0.7 mm v=1.5 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 09 stability: 25 objects, 3.5 s, max move h=0.9 mm v=0.7 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 10 stability: 28 objects, 3.5 s, max move h=1.0 mm v=1.7 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 11 stability: 25 objects, 3.5 s, max move h=0.9 mm v=2.1 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
+PASS level 12 stability: 32 objects, 3.5 s, max move h=0.4 mm v=1.0 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 13 stability: 24 objects, 3.5 s, max move h=1.1 mm v=2.4 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
+PASS level 14 stability: 24 objects, 3.5 s, max move h=5.1 mm v=3.9 mm, max tilt 0.99 deg, removed=0 damaged=0 state=READY
+PASS level 15 stability: 30 objects, 3.5 s, max move h=0.7 mm v=2.5 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 16 stability: 27 objects, 3.5 s, max move h=2.4 mm v=3.6 mm, max tilt 0.11 deg, removed=0 damaged=0 state=READY
+PASS level 17 stability: 31 objects, 3.5 s, max move h=2.9 mm v=2.1 mm, max tilt 0.11 deg, removed=0 damaged=0 state=READY
+PASS level 18 stability: 33 objects, 3.5 s, max move h=1.6 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 19 stability: 35 objects, 3.5 s, max move h=3.2 mm v=2.5 mm, max tilt 0.14 deg, removed=0 damaged=0 state=READY
+PASS level 20 stability: 36 objects, 3.5 s, max move h=0.7 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
 PASS level 21 stability: 23 objects, 3.5 s, max move h=7.9 mm v=4.6 mm, max tilt 0.20 deg, removed=0 damaged=0 state=READY
 PASS level 22 stability: 27 objects, 3.5 s, max move h=1.3 mm v=4.5 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
 PASS level 23 stability: 25 objects, 3.5 s, max move h=8.7 mm v=3.2 mm, max tilt 0.22 deg, removed=0 damaged=0 state=READY
@@ -112,6 +124,7 @@ PASS level 29 stability: 23 objects, 3.5 s, max move h=3.3 mm v=3.2 mm, max tilt
 PASS level 30 stability: 36 objects, 3.5 s, max move h=1.3 mm v=4.6 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
 PASS level 31 stability: 33 objects, 3.5 s, max move h=3.0 mm v=1.4 mm, max tilt 0.75 deg, removed=0 damaged=0 state=READY
 PASS level 32 stability: 27 objects, 3.5 s, max move h=1.8 mm v=1.8 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY
+PASS level 33 stability: 31 objects, 3.5 s, max move h=0.3 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
 PASS level 34 stability: 27 objects, 3.5 s, max move h=1.1 mm v=2.0 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
 PASS level 35 stability: 29 objects, 3.5 s, max move h=1.4 mm v=3.5 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
 PASS level 36 stability: 34 objects, 3.5 s, max move h=0.7 mm v=0.6 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
@@ -119,4 +132,30 @@ PASS level 37 stability: 34 objects, 3.5 s, max move h=1.1 mm v=1.0 mm, max tilt
 PASS level 38 stability: 28 objects, 3.5 s, max move h=13.8 mm v=2.9 mm, max tilt 0.46 deg, removed=0 damaged=0 state=READY
 PASS level 39 stability: 33 objects, 3.5 s, max move h=4.4 mm v=3.4 mm, max tilt 0.23 deg, removed=0 damaged=0 state=READY
 PASS level 40 stability: 39 objects, 3.5 s, max move h=6.4 mm v=3.9 mm, max tilt 0.56 deg, removed=0 damaged=0 state=READY
+PASS level 41 stability: 26 objects, 3.5 s, max move h=2.5 mm v=2.5 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY
+PASS level 42 stability: 26 objects, 3.5 s, max move h=1.1 mm v=1.0 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 43 stability: 30 objects, 3.5 s, max move h=0.2 mm v=0.3 mm, max tilt 0.01 deg, removed=0 damaged=0 state=READY
+PASS level 44 stability: 27 objects, 3.5 s, max move h=1.9 mm v=1.9 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
+PASS level 45 stability: 29 objects, 3.5 s, max move h=0.8 mm v=0.7 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 46 stability: 29 objects, 3.5 s, max move h=1.1 mm v=1.2 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 47 stability: 27 objects, 3.5 s, max move h=0.9 mm v=0.6 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 48 stability: 25 objects, 3.5 s, max move h=1.2 mm v=1.1 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
+PASS level 49 stability: 25 objects, 3.5 s, max move h=0.7 mm v=0.9 mm, max tilt 0.05 deg, removed=0 damaged=0 state=READY
+PASS level 50 stability: 33 objects, 3.5 s, max move h=4.7 mm v=2.1 mm, max tilt 0.13 deg, removed=0 damaged=0 state=READY
+PASS level 51 stability: 30 objects, 3.5 s, max move h=0.6 mm v=0.3 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 52 stability: 29 objects, 3.5 s, max move h=3.7 mm v=2.4 mm, max tilt 0.12 deg, removed=0 damaged=0 state=READY
+PASS level 53 stability: 36 objects, 3.5 s, max move h=0.9 mm v=0.4 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 54 stability: 24 objects, 3.5 s, max move h=0.4 mm v=0.4 mm, max tilt 0.02 deg, removed=0 damaged=0 state=READY
+PASS level 55 stability: 33 objects, 3.5 s, max move h=0.4 mm v=0.2 mm, max tilt 0.02 deg, removed=0 damaged=0 state=READY
+PASS level 56 stability: 36 objects, 3.5 s, max move h=1.9 mm v=1.5 mm, max tilt 0.07 deg, removed=0 damaged=0 state=READY
+PASS level 57 stability: 26 objects, 3.5 s, max move h=0.9 mm v=0.9 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 58 stability: 22 objects, 3.5 s, max move h=1.3 mm v=0.4 mm, max tilt 0.04 deg, removed=0 damaged=0 state=READY
+PASS level 59 stability: 35 objects, 3.5 s, max move h=1.7 mm v=2.8 mm, max tilt 0.08 deg, removed=0 damaged=0 state=READY
+PASS level 60 stability: 39 objects, 3.5 s, max move h=0.7 mm v=2.1 mm, max tilt 0.10 deg, removed=0 damaged=0 state=READY
+PASS level 61 stability: 17 objects, 3.5 s, max move h=0.3 mm v=0.6 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 62 stability: 15 objects, 3.5 s, max move h=0.4 mm v=0.4 mm, max tilt 0.02 deg, removed=0 damaged=0 state=READY
+PASS level 63 stability: 16 objects, 3.5 s, max move h=0.0 mm v=0.0 mm, max tilt 0.00 deg, removed=0 damaged=0 state=READY
+PASS level 64 stability: 20 objects, 3.5 s, max move h=0.8 mm v=0.4 mm, max tilt 0.03 deg, removed=0 damaged=0 state=READY
+PASS level 65 stability: 14 objects, 3.5 s, max move h=0.8 mm v=0.4 mm, max tilt 0.06 deg, removed=0 damaged=0 state=READY
+stability: 65 level(s), 0 failure(s)
 ```
