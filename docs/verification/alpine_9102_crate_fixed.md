@@ -4,6 +4,8 @@ The selected placement of `p14` (`wood_crate_small`) passed both no-shot stabili
 
 The later stock lite benchmark repeated the stability checks and tested the selected fixture with its own search. [Downstream benchmark](alpine_9102_crate_downstream.md)
 
+A follow-up recorded first reported contact with the relocated crate for the original fixed aim. [Selected-fixture contact trace](alpine_9102_crate_original_aim_contact.md)
+
 ## Static selection
 
 The control keeps the crate at XZ `[-0.180, 0.550]` m on the published −2 mm column fixture. The frozen sequence tested candidate X positions at Z `+0.600` m and stopped at its first eligible placement. In all three evaluated candidates, all 22 support lists and every non-crate placement matched the control. There was no projected crate-footprint overlap, the crate stayed within the deck, and the decoded fixture changed only the crate’s authored X and Z. The stock minimum target visibility was `0.703000` in the control. G2 requires at least `0.30`. [Static plan](alpine_9102_crate_fixed/static-plan.json) · [Selection receipt](alpine_9102_crate_fixed/selection.json)

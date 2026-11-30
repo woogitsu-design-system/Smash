@@ -1,0 +1,105 @@
+{
+ "aim_m": [
+  0.6870537400245667,
+  1.1099960803985596,
+  -0.6699391603469849
+ ],
+ "attachment": "level_started",
+ "errors": [],
+ "events": [
+  {
+   "body_listeners_installed": true,
+   "contact_listener_installed": true,
+   "kind": "shot_fired",
+   "physics_frame": 32,
+   "process_frame": 31,
+   "projectile_id": "75749132611",
+   "seq": 1,
+   "shots_left": 10,
+   "shots_used": 1,
+   "variant": "normal"
+  },
+  {
+   "body": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "63283660969",
+    "item_id": "p14",
+    "kind": "product",
+    "node_name": "P_p14",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+    "product_id": "wood_crate_small",
+    "status": "resolved"
+   },
+   "kind": "product_dented",
+   "physics_frame": 41,
+   "position_m": [
+    0.43444299697875977,
+    1.0540642738342285,
+    0.7800000309944153
+   ],
+   "process_frame": 40,
+   "seq": 2
+  },
+  {
+   "collider": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "63283660969",
+    "item_id": "p14",
+    "kind": "product",
+    "node_name": "P_p14",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+    "product_id": "wood_crate_small",
+    "status": "resolved"
+   },
+   "kind": "first_contact",
+   "physics_frame": 41,
+   "position_m": [
+    0.43444299697875977,
+    1.0540642738342285,
+    0.7800000309944153
+   ],
+   "process_frame": 40,
+   "projectile_id": "75749132611",
+   "seq": 3
+  }
+ ],
+ "first_contact_callbacks": 1,
+ "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+ "level": 9102,
+ "listeners": {
+  "first_contact": true,
+  "item_removed": true,
+  "product_dented": true,
+  "product_destroyed": true,
+  "shot_fired": true
+ },
+ "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+ "resolved_first_contacts": 1,
+ "seed": 41,
+ "shot_fired_callbacks": 1,
+ "status": "complete",
+ "terminal": {
+  "ball_grants": false,
+  "base_shots": 11,
+  "energy_multiplier": 1.0,
+  "flow_state": "READY",
+  "gone_ids": [],
+  "hud_enabled": false,
+  "item_removed_signal_ids": [],
+  "lite": false,
+  "load_ok": true,
+  "physics_waits": 283,
+  "projectile_variant": "normal",
+  "queued_aims_fired": 1,
+  "removed": 0,
+  "removed_ids": [],
+  "required": 3,
+  "shots_left": 10,
+  "shots_used": 1,
+  "signal_mask_matches": true,
+  "stars": 0,
+  "three_star_cap": 5,
+  "total_shots": 11,
+  "world": "alpine"
+ }
+}
