@@ -1,0 +1,54 @@
+{
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "cleanup": {
+    "fixture_absent": true,
+    "private_files_verified": 1159,
+    "quiet": true,
+    "shadow_absent": true,
+    "user_data_removed": true
+  },
+  "control_recipe": "../alpine_9102_offset_downstream/chapter_03.py",
+  "native_replay_exit": 0,
+  "original_launcher_manifest_sha256": "d06cb1c737421da9709e58afd8fb5c8714f48fde1fd20caeff7e8007c1b30772",
+  "original_launcher_sha256": "df06b92d35312550acb672eb82b22c7a540fc3d0c76c474bc8c7cb74301c6a64",
+  "original_receipt_sha256": {
+    "preflight.json": "6b97ff16ad9f324c973d16dfcd9e669a6733f51d938ee0f8368dc9e605e3be06",
+    "replay.gate.json": "003b4c167662bd1cd55c89629b12e15b74b480f7e527c942ffbbc57bc947f915",
+    "stability.gate.json": "c8fd6ff1f863a8bdfd1c7878a6f3135ec32ab88e8966dd249f69204d3fbf77b0",
+    "terminal.json": "39ae243e0c92a9c1e14d76edd17a5ff4e566d1a60e2dee5fa0123bad17b32605"
+  },
+  "original_static_manifest_sha256": {
+    "frozen-inputs.sha256": "9c4554f8ecd5735dfd9eee63722dab96daaa74e226d42961568d6d96d8464476",
+    "plan.sha256": "b5706bf2c84440166b5a479eccaac9d4f3b4f557743a77adc8963ac69e4657bd",
+    "selection.sha256": "c9934ef5d527d305457a5be77fcdc0d33f01836fdf091aa00e8d00ae04e17bc5"
+  },
+  "original_static_selector_sha256": "fa9a4ce533192efd2616a5ff4dc1656cd071dc9affc2edf2ce6a1c0742fa9ce1",
+  "original_validator_sha256": "5e6d02a26de7b9a2bcd85e465de81c8ca7ca526cc5d54731c9ba1434b09b456f",
+  "outcome": "complete_nonwin",
+  "plan": "plan.json",
+  "plan_sha256": "04423109234a17fbb3167c55cf10eca428ed00dbdb7d85bce790478c685d0c22",
+  "previous_neutral_replay": "../alpine_9102_opener_full/ledger.json",
+  "replay": "replay.json",
+  "replay_log": "replay.log",
+  "replay_sha256": "80cf851e5643929aeb9a35f1060252adafa43529bf4fd1b7c303f8420add7e29",
+  "result": {
+    "removed": [
+      0
+    ],
+    "won": false
+  },
+  "selection": "selection.json",
+  "selection_sha256": "5e18bca5c9adfb6810672cb91482ed5c3305dbbfd0f8856e617b71093fab3c6e",
+  "shutdown_warnings": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 10 resources still in use at exit (run with --verbose for details)."
+  ],
+  "stability": "stability.json",
+  "stability_logs": {
+    "1200": "stability-long.log",
+    "210": "stability-short.log"
+  },
+  "stability_sha256": "af5b25a48b4caef8dd0da87381e7f1daf444c56a12abcb391aa30258e605c1a6",
+  "status": "complete",
+  "strict_all_fired_three_star_win": false
+}

@@ -1,0 +1,15 @@
+{
+  "study": "Static stock eligibility of a shifted p14 crate on the minus 41/9102 fixture",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "control_fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "control_recipe_sha256": "2b04782316dc65740550eb45c0a2bab0f91ca2255b9c846b99dd0985d18d6d9f",
+  "seed": 41,
+  "level": 9102,
+  "item": "p14",
+  "product": "wood_crate_small",
+  "original_xz_m": ["-0.180", "0.550"],
+  "candidate_z_m": "0.600",
+  "candidate_x_m": ["0.480", "0.500", "0.520", "0.540", "0.560"],
+  "selection": "Evaluate in the declared order only until first passing candidate. Require canonical unmodified G1/G2 pass, all 22 supports lists and every non-p14 placement unchanged, no projected p14 overlap, the full p14 footprint within the circular deck, and raw changes limited to p14 X and Z. If none pass, record no selection. Preserve the unreached candidates without evaluating them.",
+  "scope": "Static generation of this one recipe only. No native/Godot, geometry changes other than one pose, or tracked files. Nominal path proximity is descriptive and is not a gate or proof of contact."
+}

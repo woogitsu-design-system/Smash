@@ -1,0 +1,69 @@
+{
+  "baseline_matches_archived": true,
+  "endpoints": {
+    "neutral": [
+      {
+        "damaged": 0,
+        "displacement_mm": "9.95",
+        "exit": 0,
+        "flow_state": "READY",
+        "horizontal_mm": "9.9",
+        "log_sha256": "d08566099b828a8a462c3acad12953c2b7f3dfc34b3981b4fd728848a9e44a8c",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "ticks": 210,
+        "tilt_degrees": "0.25",
+        "vertical_mm": "1.2",
+        "worst_component_item": null
+      },
+      {
+        "damaged": 0,
+        "displacement_mm": "9.95",
+        "exit": 0,
+        "flow_state": "READY",
+        "horizontal_mm": "9.9",
+        "log_sha256": "f5a94bd033b341e913790d48ba9763121ff5b935564ffafb8d31c84caf91de7e",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "ticks": 1200,
+        "tilt_degrees": "0.25",
+        "vertical_mm": "1.2",
+        "worst_component_item": null
+      }
+    ],
+    "selected": [
+      {
+        "damaged": 0,
+        "displacement_mm": "9.95",
+        "exit": 0,
+        "flow_state": "READY",
+        "horizontal_mm": "9.9",
+        "log_sha256": "f5a94bd033b341e913790d48ba9763121ff5b935564ffafb8d31c84caf91de7e",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "ticks": 1200,
+        "tilt_degrees": "0.25",
+        "vertical_mm": "1.2",
+        "worst_component_item": null
+      },
+      {
+        "damaged": 0,
+        "displacement_mm": "9.95",
+        "exit": 0,
+        "flow_state": "READY",
+        "horizontal_mm": "9.9",
+        "log_sha256": "d08566099b828a8a462c3acad12953c2b7f3dfc34b3981b4fd728848a9e44a8c",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "ticks": 210,
+        "tilt_degrees": "0.25",
+        "vertical_mm": "1.2",
+        "worst_component_item": null
+      }
+    ]
+  },
+  "neutral_fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "selected_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "selected_passed_both": true,
+  "status": "eligible"
+}

@@ -1,0 +1,21 @@
+{
+  "ordinary": {
+    "base_shots": 11,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "ordinary_outcome": "complete_nonwin",
+  "proof_original_fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "replay": {
+    "removed": [
+      0
+    ],
+    "won": false
+  },
+  "replay_log_sha256": "c9f187574651c236461d40074186079087d7e44f57d8d016865fa9f8160317fc",
+  "selected_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "stability_gate_sha256": "c8fd6ff1f863a8bdfd1c7878a6f3135ec32ab88e8966dd249f69204d3fbf77b0",
+  "status": "complete",
+  "strict_all_fired_three_star_win": false
+}

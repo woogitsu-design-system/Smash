@@ -2,6 +2,8 @@
 
 In one instrumented full-scene replay of the exact −2 mm fixture for seed 41, level 9102, the projectile first reported contact with `p02` (`ice_cube`). The reported world point was approximately `[0.543841, 1.083144, 0.100114]` m. The instrumented run matched the archived stock full replay on the aggregate outcome of one fired shot, three counted removals, and a three-star victory. Both used the same exact aim and fixture bytes, ordinary goal three, 11 base shots, and a five-shot three-star cap. The body IDs below come from the instrumented run. [Verified trace](alpine_9102_opener_contact/verification.json) · [Stock full replay](alpine_9102_opener_full.md) · [Exact aim](alpine_9102_opener/one-aim.json)
 
+A follow-up moved the existing floor crate `p14`, measured the same stability endpoints, and replayed the fixed aim on the selected fixture. [Crate relocation diagnostic](alpine_9102_crate_fixed.md)
+
 ## Callback delivery
 
 | Delivery | Physics / process frame | Event |
