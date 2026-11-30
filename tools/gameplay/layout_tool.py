@@ -174,6 +174,15 @@ def _footprint_overlap(a: Placed, b: Placed):
             max(a.z - a.half[2], b.z - b.half[2]), min(a.z + a.half[2], b.z + b.half[2]))
 
 
+def footprint_leaves_table(item: Placed, earlier=()) -> bool:
+    """Whether a placement exceeds the deck limit while resting on the table."""
+    radius = math.hypot(abs(item.x) + item.half[0] * 0.7, abs(item.z) + item.half[2] * 0.7)
+    return radius > PLATFORM_RADIUS and not any(
+        other.top > PLATFORM_TOP_Y + EPS and _footprint_overlap(item, other) is not None
+        for other in earlier
+    )
+
+
 def build_layout(layers: list, products: dict):
     placed: list[Placed] = []
     n = 0
@@ -209,9 +218,8 @@ def build_layout(layers: list, products: dict):
 
 def _check_support(item: Placed, supports, overlaps, on_table: bool, best_top: float, stacked_ok: bool, uneven_ok: bool = False):
     w = item.warnings
-    r = math.hypot(abs(item.x) + item.half[0] * 0.7, abs(item.z) + item.half[2] * 0.7)
     if on_table:
-        if r > PLATFORM_RADIUS:
+        if footprint_leaves_table(item):
             w.append("footprint leaves the table")
         return
     for (o, _r) in supports:
