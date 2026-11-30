@@ -236,3 +236,35 @@ the explosive variant (catalogue B4) still needs gameplay code (request §8).
 environment ×5, gameplay flow / level hashes (65 levels, every recorded solution matches today's level / product /
 physics content) / stability / water, integration playable, products catalogue (4578 passed, 0 failed, 0 skipped),
 ui hud / menus. Run with the gameplay agent's in-progress levels 61–65 in the tree. `RUN_SLOW=1` not run.
+
+## Additional atlas pages
+
+The released 50 products keep their original UVs and page-one material. To add artwork, append the
+new collection's painter to `gen_products.EXTRA_PAINTERS`, give it its own swatches and append its
+products to the catalogue. Existing `Sheet`, `BoxSheet` and wrap helpers work as before. Build just
+the new product scenes with `tools/products/build.sh --only id,id`. The complete catalogue is always
+laid out in catalogue order so a partial build generates the same UVs as a full build.
+
+Page one is sealed, including its fragmented free space. A product using only sheets already present
+on one page reuses that page. Otherwise, intact, damaged and debris sheets are placed together on
+the current additional page, copying any referenced earlier sheets. If the complete set cannot fit,
+packing retries it on a fresh page. A product that exceeds an empty page fails generation.
+Each additional material references only its own 2048² albedo and 1024² mask. Loading a product scene
+loads that material through its single-surface meshes. With the current catalogue the release
+adds zero textures, materials or bytes of atlas data. Each populated extra page costs approximately
+3.33 MiB of ETC2 RGB texture data including mips on a compatible phone. Desktop Vulkan may
+expand ETC2 to RGBA8. Each visible mesh still submits one surface per rendering pass.
+
+Run `tests/products/verify_atlas_pages.sh /absolute/path/overflow.png` for exact-fit, oversized,
+atomic spill, resource-dependency and Mobile-render checks. The script builds a temporary green
+variant of the real pretzel box with a new label and a shared Rooftop Fair swatch, then deletes its
+project copy. The fixture is absent from the shipping catalogue.
+
+The before/after generator check matched SHA-256 for all 50 mesh JSON files and both page-one
+PNG sources. The build manifest now records each product's one-based page. The shipping catalogue
+passed all 4,578 checks with zero skips.
+The fixture catalogue passed 4,675 checks with zero skips. In the Godot 4.6 Forward Mobile run on
+llvmpipe, loading the original pretzel box left both page-two textures absent from the resource
+cache. The generated intact mesh, damaged mesh and five debris meshes each used one surface and
+the page-two material. The two serialized textures measured 3,496,092 bytes combined.
+The render is saved at `docs/screenshots/products/atlas_page_2_fixture.png`.
