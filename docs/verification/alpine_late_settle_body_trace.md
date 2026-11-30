@@ -2,6 +2,8 @@
 
 Every recorded body position matched its sample-210 position through sample 1,200 on both fixtures. Seed-41 level 9102 still exceeded the strict 10 mm endpoint limit because its farthest body remained 10.09 mm from its authored position. The passing control, seed-41 level 9116, remained at 9.00 mm. Both instrumented traces matched the separate stock endpoint checks at their printed precision. [Stock endpoint comparison](alpine_late_settle.md)
 
+A follow-up moved the left column on 9102 by ±2 mm along Z and repeated the stock stability checks. [Column offset comparison](alpine_9102_column_offset.md)
+
 ## Two body traces
 
 The frozen cases were the closest stock reject, 9102, and the same-seed passing control, 9116. Each trace ran in a fresh unshot lite Gameplay world with Godot `4.6.stable.official.89cea1439`, Jolt and fixed 60 fps on Linux. The source pin was `0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42`. The actual launch revision was `53e92cef3aee121998ca5bb3509e0aa36f5185ba`, with identical tracked files outside documentation. Both runs recorded all 1,200 SceneTree physics-frame signals after world creation and the authored roster at sample 1. [Frozen plan](alpine_late_settle_body_trace/plan.json) · [Evidence ledger](alpine_late_settle_body_trace/ledger.json)

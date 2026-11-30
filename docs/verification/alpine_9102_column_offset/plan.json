@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "counting_targets": [
+        "p01",
+        "p02",
+        "p03",
+        "p10"
+      ],
+      "fixture": "../alpine_late_settle/seed_41_level_9102.json",
+      "fixture_sha256": "a58cd96069b01b7734a37f2e3b1d715bd7cb881bf28bd07edd5da4659e99e5f6",
+      "g1_g2": "pass",
+      "initial_visibility": 0.7030000199584285,
+      "label": "neutral",
+      "level": 9102,
+      "objects": 22,
+      "order": [
+        210,
+        1200
+      ],
+      "seed": 41,
+      "z_m": "-0.100",
+      "z_offset_mm": 0
+    },
+    {
+      "counting_targets": [
+        "p01",
+        "p02",
+        "p03",
+        "p10"
+      ],
+      "fixture": "seed_41_level_9102_minus.json",
+      "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+      "g1_g2": "pass",
+      "initial_visibility": 0.7030000199584285,
+      "label": "minus",
+      "level": 9102,
+      "objects": 22,
+      "order": [
+        1200,
+        210
+      ],
+      "seed": 41,
+      "z_m": "-0.102",
+      "z_offset_mm": -2
+    },
+    {
+      "counting_targets": [
+        "p01",
+        "p02",
+        "p03",
+        "p10"
+      ],
+      "fixture": "seed_41_level_9102_plus.json",
+      "fixture_sha256": "77af641527fd51e9b158d981c90b262fc7ef0faecebeee1ccc14f9ca88e4360a",
+      "g1_g2": "pass",
+      "initial_visibility": 0.7030000199584285,
+      "label": "plus",
+      "level": 9102,
+      "objects": 22,
+      "order": [
+        210,
+        1200
+      ],
+      "seed": 41,
+      "z_m": "-0.098",
+      "z_offset_mm": 2
+    }
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tests/gameplay/test_stability.gd",
+    "--",
+    "9102"
+  ],
+  "draft_goal": {
+    "required": 3,
+    "type": "break_ice"
+  },
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "environment": {
+    "LAB_LONG_SETTLE": {
+      "1200": "1",
+      "210": "0"
+    },
+    "LAB_STRICT_SETTLE": "1"
+  },
+  "fixed_fps": 60,
+  "fixed_support_boundary": {
+    "item_id": "p03",
+    "supported_moving_item": "p04"
+  },
+  "launch_revision": "c16f44d10fadfb104326906126ec7c5cb2f34319",
+  "launcher_manifest_sha256": "d0173149e5f3fef2240ce80611eb176ea161c676a4a453027519452e825ad553",
+  "measurement": "Fresh unshot stock strict endpoint per case and duration; fixed 10 mm rule; no later gates or replacement variants.",
+  "moved_ids": [
+    "p04",
+    "p06",
+    "p08",
+    "p10",
+    "p12"
+  ],
+  "original_fixture": "docs/verification/alpine_late_settle/seed_41_level_9102.json",
+  "original_inputs_sha256": "9ce9cd2968232eff19a3831e44cbdb748dee66bcf877fbddcc5d5483c383620b",
+  "original_plan_sha256": "f03aad3b53212ecf67d7a481ff20e7f868f02772fc7788f74fb97fcb1a567559",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "source_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/gen/alpine_lab.py": "45033662da1861125016a2f067ebc9f5eb7a8c59bad372ac5a2f5da4452ca18d",
+    "tools/gameplay/gen/chapter_03.py": "e710ba0346a893070b3c5ac7538fd499b359aef39ab57cc1c48f1ad23b40280c",
+    "tools/gameplay/gen/geometry.py": "2c47dc65ba1c842d9eefb0a3a9f455492f426913feb10bc7488d20547e049fdb",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b",
+    "tools/gameplay/level_recipes.py": "bdee7e2e96375646aa5d62ce523e9ac926a4a571eaafd1cb928e3cc4a7365351"
+  },
+  "star_limits": {
+    "three_star_max_shots": 5,
+    "two_star_max_shots": 8
+  },
+  "supports": {
+    "p01": [],
+    "p02": [],
+    "p03": [
+      "p01",
+      "p02"
+    ],
+    "p04": [
+      "p03"
+    ],
+    "p05": [
+      "p03"
+    ],
+    "p06": [
+      "p04"
+    ],
+    "p07": [
+      "p05"
+    ],
+    "p08": [
+      "p06"
+    ],
+    "p09": [
+      "p07"
+    ],
+    "p10": [
+      "p08"
+    ],
+    "p11": [
+      "p09"
+    ],
+    "p12": [
+      "p10"
+    ],
+    "p13": [
+      "p11"
+    ],
+    "p14": [],
+    "p15": [],
+    "p16": [],
+    "p17": [],
+    "p18": [],
+    "p19": [
+      "p15"
+    ],
+    "p20": [
+      "p16"
+    ],
+    "p21": [
+      "p17"
+    ],
+    "p22": [
+      "p18"
+    ]
+  },
+  "timeout_s": 120
+}
