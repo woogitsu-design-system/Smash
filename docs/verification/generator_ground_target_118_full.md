@@ -2,6 +2,8 @@
 
 All four fixed replays fired all four archived lite aims and fell short in the full Alpine scene. On the ground fixture, the spread-origin aims removed three more targets than on spread. The ground-origin aims removed nine on either fixture. The one conditional search per fixture produced a verified six-shot win on spread and a bounded miss on ground.
 
+A later comparison used the same calibrated ground fixture to test two staged search orders. [Staged search results](generator_ground_target_118_staged.md)
+
 Both calibrated fixtures had passed the lite benchmark and won their own four-shot lite replays. The spread fixture requires 13 removals from 14 counting items. Its ground counterpart adds one counting orange jam jar and requires 14 from 15. Both allow seven shots for three stars. The comparison kept each list’s world-space aim coordinates and firing order fixed across both fixtures. [Original pair and exact lite proofs](generator_ground_target_118_119.md)
 
 The frozen plan used source `3150fd998c689088454c90b8d1c2d864e43997c6` and Godot `4.6.stable.official.89cea1439` on Linux, Jolt and fixed 60 fps. The plan SHA-256 was `1f5cb2566c924b6a83af02de627720d9f03b6c0cf2ba01a76505abe5442f3065`. Each fixed cell used a fresh process, full Alpine Gameplay with HUD disabled and stock prefix replay. Each cumulative count comes from an independent scene replayed with that shot prefix. A strict win requires three stars and every listed aim fired. [Frozen plan](generator_ground_target_118_full/plan.json) · [Evidence ledger](generator_ground_target_118_full/ledger.json)
