@@ -37,6 +37,7 @@ func _initialize() -> void:
 	check(legacy.ok and legacy.level.turn_step_degrees == 0, "legacy table stays static")
 	for lite in [true, false]:
 		await exercise(lite)
+	await check_second_turn_after_restore()
 	for protected in [false, true]:
 		await check_falling_product(protected)
 	print("turntable: %d failure(s)" % failures)
@@ -115,6 +116,40 @@ func exercise(lite: bool) -> void:
 	branch.free_sim()
 	win_branch.free_sim()
 	await process_frame
+
+## A bonus shot permits two complete turns on the two-shot lab fixture.
+func check_second_turn_after_restore() -> void:
+	var opts := {"lite": false, "hud": false, "bonus_shots": 1}
+	var first := sim.create(LAB, {}, opts)
+	first.shots = [FIRST]
+	await sim.run_all([first])
+	var snapshot: Dictionary = first.game.get_snapshot()
+	first.free_sim()
+	var branch := sim.create(LAB, snapshot, opts)
+	var g: Gameplay = branch.game
+	var survivor: ProductBody = g.bodies_by_id["right"]
+	var start := survivor.global_transform
+	var ring := g.platform.get_node_or_null("TurntableRing") as Node3D
+	var quarter := Basis(Vector3.UP, PI / 2)
+	check(ring != null and ring.basis.is_equal_approx(quarter), "full scene restores ring at 90 degrees")
+	var angles: Array[float] = []
+	g.turntable_angle_changed.connect(func(angle: float): angles.append(angle))
+	branch.shots = [MISS]
+	await sim.run_all([branch])
+	var expected := Transform3D(quarter * start.basis,
+			Arena.PLATFORM_CENTER + quarter * (start.origin - Arena.PLATFORM_CENTER))
+	check(g.is_ready_to_shoot() and g.shots_left == 1 and g.turntable_steps == 2
+			and close_pose(expected, survivor.global_transform), "restored second turn carries survivor another quarter turn")
+	var previous := PI / 2
+	var cumulative := angles.size() > 2
+	for angle: float in angles:
+		cumulative = cumulative and angle >= previous - 0.00001
+		previous = angle
+	check(cumulative and is_equal_approx(previous, PI), "restored angle advances from 90 to 180 degrees")
+	check(ring != null and ring.basis.is_equal_approx(Basis(Vector3.UP, PI)), "full scene displays ring at 180 degrees")
+	branch.free_sim()
+	await process_frame
+
 
 ## Reproduce a timeout verdict while a product is still airborne beyond the rim.
 func check_falling_product(protected: bool) -> void:
