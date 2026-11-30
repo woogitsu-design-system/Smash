@@ -263,3 +263,8 @@ project copy. The fixture is absent from the shipping catalogue.
 The before/after generator check matched SHA-256 for all 50 mesh JSON files and both page-one
 PNG sources. The build manifest now records each product's one-based page. The shipping catalogue
 passed all 4,578 checks with zero skips.
+The fixture catalogue passed 4,675 checks with zero skips. In the Godot 4.6 Forward Mobile run on
+llvmpipe, loading the original pretzel box left both page-two textures absent from the resource
+cache. The generated intact mesh, damaged mesh and five debris meshes each used one surface and
+the page-two material. The two serialized textures measured 3,496,092 bytes combined.
+The render is saved at `docs/screenshots/products/atlas_page_2_fixture.png`.
