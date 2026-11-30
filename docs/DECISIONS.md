@@ -1,5 +1,10 @@
 # Owner decisions (newest first)
 
+## 2026-11-30 — Codex sessions
+
+- The owner selected Astra for parallel workers and explicitly requested the maximum number of agents for independent development work. This supersedes the earlier Fable/two-worker preference for Codex sessions.
+- Publish the current project work to GitHub and leave a handover and a copyable start prompt for the next Codex session. See `docs/HANDOVER.md` §0 and `docs/CODEX_START.md`.
+
 ## 2026-11-29 (evening) — levels 61–1000 (plan: docs/research/levels_1000.md)
 - **Worlds 61–100: new worlds right away** — Candy Works 61–80, Rooftop Fair 81–100 (as in the GDD), not variants.
 - **Special balls granted by levels**: yes, a fixed free sequence defined by the level (e.g. heavy ball as shot 3).

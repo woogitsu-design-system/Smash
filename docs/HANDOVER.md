@@ -1,4 +1,4 @@
-# Snack Smash — handover (2026-11-29)
+# Snack Smash — handover (2026-11-30)
 
 Status of the project at hand-over to a new machine/session, how it is organised, how to set up a new
 environment, and what to do next. Written by the lead session that coordinated the agents.
@@ -6,13 +6,30 @@ environment, and what to do next. Written by the lead session that coordinated t
 Repository: https://github.com/woogitsugames/Snack-smash — `main` is the integration branch (every merge passed CI).
 Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main` via PRs #1–#9 and later).
 
-## 0. Rooftop Fair handover (2026-11-30)
+## 0. Przekazanie projektu do nowej sesji Codex — 30.11.2026
 
-- The campaign now contains **100 levels in five worlds**. Clearing Candy Works unlocks Rooftop Fair at 81, including for a returning player who had completed level 80.
-- Rooftop Fair uses the 12 fair products, fixed granted balls, a midway milestone at 90 and a finale at 100. The recorded lite route takes 5 shots at the entrance, 8 at the midway and 10 at the finale. Level 91 is the chapter's breather.
-- Chapter evidence: `docs/agents/gameplay.md` contains separate lite and full-scene measurements. `tests/gameplay/solutions.json` records lite aim points and hashes, and `docs/screenshots/gameplay/levels_81-100.png` shows all 20 Mobile-renderer start poses. Levels 88 and 98 show the prize icon for the plush boxes and ring-toss crates.
-- The next owner playtest covers **61, 70, 80, 81, 90 and 100 on Android**. The generator v0 lab is the next development milestone in `docs/research/levels_1000.md`. The table-turn mechanic follows the between-shots decision in `docs/DECISIONS.md`.
-- Continue with the physics-freeze guard and APK rules below. Current session authorization permits Astra workers in parallel.
+**Gałąź integracyjna to `main`.** GitHub może nadal wskazywać historyczną gałąź jako domyślną. Przy klonowaniu użyj `--branch main`, a przy otwieraniu PR ustaw bazę `main`. Gotowy prompt dla nowej sesji jest w [docs/CODEX_START.md](CODEX_START.md).
+
+| Część | Co można uruchomić | Dowód lub instrukcja |
+|---|---|---|
+| Kampania | 100 poziomów w pięciu światach. Stary zapis po poziomie 80 otwiera Rooftop Fair na 81. | [PR #15](https://github.com/woogitsugames/Snack-smash/pull/15), [tabela wyników](agents/gameplay.md), [20 kadrów mobilnych](screenshots/gameplay/levels_81-100.png) |
+| Generator v0 | 20 odtwarzalnych plansz laboratoryjnych Alpine, ID 9100–9119. Generator zapisuje receptury, a benchmark mierzy osiem filtrów. | [PR #16](https://github.com/woogitsugames/Snack-smash/pull/16), [komendy](../tools/gameplay/gen/README.md), [wyniki 20 plansz](verification/generator_v0.md) |
+| Obrotnica | Poziom laboratoryjny 9200 sprawdza skok o 90°. Format obsługuje też 45°. Celowanie wraca po zakończeniu ruchu, a migawka solwera zachowuje krok obrotu. | [PR #18](https://github.com/woogitsugames/Snack-smash/pull/18), [test i instrukcja laboratoryjna](agents/turntable_lab.md), [obrót po strzale](screenshots/cannon/turntable_lab_9200.jpg) |
+| Atlas produktów | Generator potrafi rozmieścić kolejne produkty na następnej stronie. Test przekracza granicę pojemności i sprawdza wygląd produktu. | [PR #17](https://github.com/woogitsugames/Snack-smash/pull/17), [opis atlasu](agents/products.md), [render testowy](screenshots/products/atlas_page_2_fixture.png) |
+
+**Stan weryfikacji.** Po dodaniu obrotnicy ponownie odtworzono wszystkie 100 dotychczasowych tras. Ich nowe hashe zapisano dopiero po 100 zwycięstwach na trzy gwiazdki. Lokalnie przeszło 16 zestawów testów. PR-y #15–#18 przeszły testy GitHuba i eksport Androida.
+
+**Rooftop Fair.** Zapisane rozwiązania lite wymagają kolejno 5, 5, 5, 5, 6, 6, 6, 7, 7, 8 oraz 6, 6, 7, 8, 8, 8, 8, 9, 10, 10 strzałów. W pełnej scenie początek wymagał 6 strzałów, poziom 90 wymagał 9, a finał 11. Celem finału jest 26 z 27 przedmiotów. To wyniki konkretnych tras. Inne punkty trafienia mogą dać krótsze zwycięstwo. Zapisano próby z odchyleniem celowania oraz trasy dla pełnej sceny. [Weryfikacja Rooftop Fair](verification/rooftop.md)
+
+**Generator v0.** Dla ziarna 41 powstały 2282 propozycje. Do testów fizycznych zakwalifikowano 20 plansz. Cztery przeszły wszystkie osiem filtrów i powtórkę na trzy gwiazdki. Trzy odpadły na stabilności, sześć przez zbyt łatwy pierwszy strzał, siedem przez niedopasowanie krzywej trudności. Następna iteracja generatora powinna skoncentrować się na tych dwóch ostatnich grupach, a wynik porównać z tym samym ziarnem.
+
+**Najbliższa decyzja dotycząca trudności.** Na fizycznym Androidzie sprawdzić 61, 70, 80, 81, 90 i 100. Dołóż poziomy 83 i 96. Przy odchyleniu celowania na poziomie 83 jeden przebieg przeszukiwania zatrzymał się na 12 z 13 celów, a na 96 obie próby zatrzymały się na 18 i 17 z 20. Zanotować model telefonu, czytelność celu, liczbę prób, odczuwalną płynność i zachowanie po pauzie/wznowieniu. W całym rozdziale 35 z 40 prób z odchyleniem zakończyło się wygraną w dopuszczalnym budżecie. Osobnego obejrzenia wymaga też poziom 98: jedna próba zakończyła się na 11 z 12 nagród. Wynik nowej kampanii na fizycznym urządzeniu pozostaje do potwierdzenia przez właściciela. Roadmapa umieszcza go przed strojeniem następnych rozdziałów. [Plan 1000 poziomów](research/levels_1000.md)
+
+**Środowisko.** Projekt i CI używają standardowego Godota 4.6 stable. W tej sesji zainstalowano również JDK 17, Android SDK 35, Build Tools 35.0.1, szablony eksportu 4.6 i narzędzia do renderowania pod Linuksem. Na tej samej maszynie środowisko włącza `source /workspace/work/toolchain/activate.sh`. Nowa maszyna wymaga instalacji według §4. Każdy agent uruchamia Godota na osobnej kopii projektu z własnym katalogiem `.godot`. Import wykonuje `tools/sandbox.sh NAZWA import`, a testy `tools/ci/run_tests.sh /tmp/ssbox/NAZWA`. iOS nadal wymaga macOS, Xcode i podpisu.
+
+**Ustalenia właściciela.** W tej sesji właściciel wskazał model Astra i maksymalną dostępną liczbę równoległych agentów. Uruchamiano sześciu agentów z osobnymi zakresami plików i jednego koordynatora. Kolejne zweryfikowane części trafiają przez PR oraz zielone CI do `main`. Standardowe CI samo sprawdza eksport Androida. Osobny build lub wysyłkę APK wykonuje się na życzenie właściciela. Szczegóły wcześniejszych decyzji są w [docs/DECISIONS.md](DECISIONS.md).
+
+Poniższe sekcje opisują również wcześniejsze etapy prac. Datowane wyniki i otwarte zadania z okresu przed Rooftop Fair są materiałem historycznym.
 
 ### Earlier handover on 2026-11-30 (before level 81)
 
@@ -37,7 +54,7 @@ Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main
   - a direct hit on 71's tray does not knock it off, so the cake is only lost through collateral.
 - **Model rule:** the owner wants all agents on Fable.
 
-## 1. What the game is today
+## 1. Game overview from the earlier handover
 
 Portrait mobile 3D physics puzzle (Godot 4.6, Mobile renderer, Jolt Physics): shoot a toy cannon at towers of
 original, brand-free snack products standing on a toy table, in a colourful toy-diorama world.
@@ -76,7 +93,7 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
 - Generators (assets are generated, edit the generator not the output): `tools/environment/`, `tools/products/`,
   `tools/cannon/`, `tools/ui/`, `tools/audio/`, `tools/gameplay/` (layout tool, recipes, solver helpers).
 
-## 3. How the work was run
+## 3. How the earlier sessions were run
 
 - **Agents:** the lead session briefed fresh sub-agents (Claude Fable, effort high), each owning one area per the
   `CONTRACTS.md` ownership table, never committing; the lead committed, ran CI and merged. Agents were never
@@ -145,7 +162,7 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
 - ElevenLabs (sound effects + music) was used through Composio; prompts are in `tools/audio/ELEVENLABS.md`.
   Confirm the ElevenLabs plan covers commercial use before release (`docs/ASSET_LICENSES.md`).
 
-## 5. Known gaps and prioritized TODO
+## 5. Open issues recorded in the earlier handover
 
 1. **Solver lite vs real scene**: recorded solutions are exact only in the solver's lite mode; in the full scene the same shots can end differently (extra bodies reorder Jolt contacts). 41–60 were checked in the real scene; levels 1–40 were not (≈1.5 h run: `RUN_SLOW=1 SOLVE_REAL=1`). Six alpine levels have zero margin in the real scene (41, 44, 49, 50, 53, 57). See `docs/agents/gameplay.md` gaps.
    (Alpine street lamp overlap fixed 2026-11-29.)
@@ -161,18 +178,6 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
    working title "Snack Smash", ElevenLabs commercial licence check.
 10. iOS build (after Android validation).
 
-## 6. Start prompt for the next session
+## 6. Start nowej sesji
 
-See the end of the lead session's final chat message (also copied here):
-
-```
-Kontynuujesz projekt gry mobilnej "Snack Smash" (Godot 4.6, Android → iOS).
-Repo: https://github.com/woogitsugames/Snack-smash (gałąź main). Zacznij od przeczytania
-docs/HANDOVER.md, potem CONTRACTS.md i docs/agents/*.md. Najpierw przygotuj środowisko według
-docs/HANDOVER.md §4 i sprawdź, że `tools/ci/run_tests.sh` przechodzi.
-Zasady: pracuj autonomicznie; max 2 agentów Fable naraz (effort medium), każdy agent z jasnym
-zakresem plików wg CONTRACTS.md, nie wznawiaj zakończonych agentów – nowy agent kontynuuje z
-docs/agents/<obszar>.md; pilnuj limitu 5-godzinnego i tygodniowego; każdą gotową część: testy
-lokalnie → PR do main → zielone CI → merge; APK buduj i wysyłaj tylko gdy o to poproszę.
-Grafika ma wyglądać jak wizualizacje z design/01_CONCEPT_ART. Priorytety: §5 w HANDOVER.md.
-```
+Skopiuj treść z [docs/CODEX_START.md](CODEX_START.md). Stan przekazania i bieżące priorytety są w §0 powyżej.
