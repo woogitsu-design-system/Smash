@@ -1,0 +1,162 @@
+{
+  "actual_shots_used": 1,
+  "comparator": {
+    "removed": [
+      0
+    ],
+    "won": false
+  },
+  "comparator_log_sha256": "c9f187574651c236461d40074186079087d7e44f57d8d016865fa9f8160317fc",
+  "contact_comparison": {
+    "callback_frames": {
+      "original": {
+        "contact": {
+          "physics_frame": 44,
+          "process_frame": 43
+        },
+        "contact_after_shot": {
+          "physics_frame": 12,
+          "process_frame": 12
+        },
+        "shot": {
+          "physics_frame": 32,
+          "process_frame": 31
+        }
+      },
+      "selected": {
+        "contact": {
+          "physics_frame": 41,
+          "process_frame": 40
+        },
+        "contact_after_shot": {
+          "physics_frame": 9,
+          "process_frame": 9
+        },
+        "shot": {
+          "physics_frame": 32,
+          "process_frame": 31
+        }
+      }
+    },
+    "distance_between_reported_world_points_m": 0.6892447579647552,
+    "original_first_reported_collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "58737035343",
+      "item_id": "p02",
+      "kind": "product",
+      "node_name": "P_p02",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p02",
+      "product_id": "ice_cube",
+      "status": "resolved"
+    },
+    "same_authored_product": false,
+    "selected_first_reported_collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "63283660969",
+      "item_id": "p14",
+      "kind": "product",
+      "node_name": "P_p14",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+      "product_id": "wood_crate_small",
+      "status": "resolved"
+    },
+    "world_point_selected_minus_original_m": [
+      -0.10939764976501465,
+      -0.029079914093017578,
+      0.6798859089612961
+    ],
+    "world_points_m": {
+      "original": [
+        0.5438406467437744,
+        1.083144187927246,
+        0.1001141220331192
+      ],
+      "selected": [
+        0.43444299697875977,
+        1.0540642738342285,
+        0.7800000309944153
+      ]
+    }
+  },
+  "counted_removals": 0,
+  "delivery_order": [
+    {
+      "kind": "shot_fired",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 1,
+      "subject": "75749132611"
+    },
+    {
+      "kind": "product_dented",
+      "physics_frame": 41,
+      "process_frame": 40,
+      "seq": 2,
+      "subject": "p14"
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 41,
+      "process_frame": 40,
+      "seq": 3,
+      "subject": "p14"
+    }
+  ],
+  "driver_sha256": "fbecf5a638a7ba70c42e9efef26f9a365842bfbdcb60e110cbd10233289f71a6",
+  "event_counts": {
+    "first_contact": 1,
+    "item_removed": 0,
+    "product_dented": 1,
+    "product_destroyed": 0,
+    "shot_fired": 1
+  },
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "63283660969",
+      "item_id": "p14",
+      "kind": "product",
+      "node_name": "P_p14",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+      "product_id": "wood_crate_small",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 41,
+    "position_m": [
+      0.43444299697875977,
+      1.0540642738342285,
+      0.7800000309944153
+    ],
+    "process_frame": 40,
+    "projectile_id": "75749132611",
+    "seq": 3
+  },
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "flow_state": "READY",
+  "gone_ids": [],
+  "item_removed_signal_ids": [],
+  "native_exit": 0,
+  "native_log_sha256": "f0ee9cea34fd112c72deb5212e9e12e73bd067f267d09791f63c49ee36f9ad6a",
+  "original_contact_trace_sha256": "a1b47beb8a0aaafa8daf00e74ac3c5d8390f36c4ed8583a7d284eb24779252b2",
+  "proof_original_fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "removed_ids": [],
+  "revision": "725b6bcb649526ba109ccb9491c9cdc7f938b229",
+  "shot": {
+    "body_listeners_installed": true,
+    "contact_listener_installed": true,
+    "kind": "shot_fired",
+    "physics_frame": 32,
+    "process_frame": 31,
+    "projectile_id": "75749132611",
+    "seq": 1,
+    "shots_left": 10,
+    "shots_used": 1,
+    "variant": "normal"
+  },
+  "stars": 0,
+  "status": "complete",
+  "strict_win": false,
+  "trace_sha256": "9125fcee04f441a2c49cc11186c6f44051a1528f8baf3ddb3d5f43e71b5d44e1"
+}
