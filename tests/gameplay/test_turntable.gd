@@ -5,6 +5,8 @@ const FlowTests := preload("res://tests/gameplay/test_flow.gd")
 const LAB := 9200
 const FIRST := Vector3(-0.66, 1.11, 0.18)
 const SECOND := Vector3(-0.22, 1.11, -0.61)
+const FIRST_45 := Vector3(0.61, 1.11, -0.22)
+const SECOND_45 := Vector3(-0.339416, 1.11, 0.593970)
 const MISS := Vector3(1.9, 4.4, 0.0)
 var failures := 0
 var sim: LevelSim
@@ -122,7 +124,7 @@ func exercise(lite: bool) -> void:
 	await process_frame
 
 	if not lite:
-		await check_midturn_pause(control_pose)
+		await check_midturn_pause(90, "right", FIRST, SECOND, control_pose)
 
 
 ## The grant follows the absolute shot number across a completed turn and a READY restore.
@@ -167,59 +169,82 @@ func check_grant_after_turn(lite: bool) -> void:
 	profile.free()
 
 
-func check_midturn_pause(control_pose: Transform3D) -> void:
+func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, second_aim: Vector3,
+		control_pose: Transform3D) -> void:
 	var paused_run := sim.create(LAB, {}, {"lite": false, "hud": true})
 	var game: Gameplay = paused_run.game
-	var survivor: ProductBody = game.bodies_by_id["right"]
+	game.level.turn_step_degrees = degrees
+	var survivor: ProductBody = game.bodies_by_id[survivor_id]
 	var ring := game.platform.get_node("TurntableRing") as Node3D
+	var radians := deg_to_rad(degrees)
+	var label := "full scene %d-degree turn" % degrees
 	await sim.run_all([paused_run])
-	game.fire_at(FIRST)
+	var fired := game.fire_at(first_aim)
+	check(fired, label + " fires first shot before pause")
+	if not fired:
+		paused_run.free_sim()
+		await process_frame
+		return
 	for tick in 900:
-		if game.flow.state == GameFlow.State.TURNING and ring.rotation.y >= PI / 4:
+		if game.is_finished() or (game.flow.state == GameFlow.State.TURNING and ring.rotation.y >= radians / 2.0):
 			break
 		await physics_frame
-	if game.flow.state != GameFlow.State.TURNING or ring.rotation.y < PI / 4:
-		check(false, "full scene reaches the middle of the turn before pausing")
+	var halfway := game.flow.state == GameFlow.State.TURNING and ring.rotation.y >= radians / 2.0 \
+			and ring.rotation.y < radians and is_instance_valid(survivor)
+	check(halfway, label + " reaches the middle before pausing")
+	if not halfway:
 		paused_run.free_sim()
+		await process_frame
 		return
 	var held_pose := survivor.global_transform
 	var held_ring := ring.basis
-	game.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
-	await sim.wait_ticks(60)
-	game.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
-	await sim.wait_ticks(5)
-	check(game.is_paused() and game.flow.state == GameFlow.State.TURNING
-			and game.turntable_steps == 0 and held_pose.is_equal_approx(survivor.global_transform)
-			and held_ring.is_equal_approx(ring.basis), "background and foreground notifications hold the ring and bottle mid-turn")
-	check(not game.fire_at(SECOND) and game.shots_left == 1,
-			"the held turn rejects a shot while the pause panel is open")
+	for background: bool in [true, false]:
+		var notification := (Node.NOTIFICATION_APPLICATION_PAUSED if background
+				else Node.NOTIFICATION_APPLICATION_RESUMED)
+		game.notification(notification)
+		var held := true
+		var ticks := 60 if background else 5
+		for tick in ticks:
+			await physics_frame
+			held = held and game.is_paused() and game.flow.state == GameFlow.State.TURNING \
+					and game.turntable_steps == 0 and is_instance_valid(survivor) \
+					and held_pose.is_equal_approx(survivor.global_transform) \
+					and held_ring.is_equal_approx(ring.basis)
+		check(held, label + (" holds the ring and bottle in background" if background
+				else " holds the ring and bottle after returning to foreground"))
+	var aim_locked := not game.flow.can_aim()
+	var shot_blocked := not game.fire_at(second_aim)
+	check(aim_locked and shot_blocked and game.shots_left == 1,
+			label + " rejects the second shot while the pause panel is open")
 	var resume_button: Button
 	for button: Button in game.hud.find_children("*", "Button", true, false):
 		if button.text == "BTN_RESUME" and button.is_visible_in_tree():
 			resume_button = button
 			break
-	check(resume_button != null, "the pause panel offers Resume after returning to the app")
+	check(resume_button != null, label + " offers Resume after returning to the app")
 	if resume_button == null:
 		paused_run.free_sim()
 		await process_frame
 		return
 	resume_button.pressed.emit()
+	check(not game.is_paused() and (not is_instance_valid(resume_button) or not resume_button.is_visible_in_tree()),
+			label + " closes the pause panel on Resume")
 	await sim.run_all([paused_run])
 	check(game.is_ready_to_shoot() and game.turntable_steps == 1 and game.shots_left == 1
-			and close_pose(control_pose, survivor.global_transform)
-			and ring.basis.is_equal_approx(Basis(Vector3.UP, PI / 2)),
-			"Resume finishes the same quarter-turn pose as the uninterrupted route")
-	paused_run.shots = [SECOND]
+			and is_instance_valid(survivor) and close_pose(control_pose, survivor.global_transform)
+			and ring.basis.is_equal_approx(Basis(Vector3.UP, radians)),
+			label + " finishes in the uninterrupted pose after Resume")
+	paused_run.shots = [second_aim]
 	await sim.run_all([paused_run])
 	check(game.flow.state == GameFlow.State.VICTORY and game.shots_used == 2 and game.stars == 3
 			and game.tracker.removed_count() == 2 and game.turntable_steps == 1,
-			"the resumed full scene wins on the same second shot")
+			label + " wins on the same second shot after Resume")
 	paused_run.free_sim()
 	await process_frame
 
 
 func check_45_degree_turn(lite: bool) -> void:
-	var s := sim.create(LAB, {}, {"lite": lite, "hud": false})
+	var s := sim.create(LAB, {}, {"lite": lite, "hud": not lite})
 	var g: Gameplay = s.game
 	g.level.turn_step_degrees = 45
 	await sim.run_all([s])
@@ -229,20 +254,28 @@ func check_45_degree_turn(lite: bool) -> void:
 	var turn := Basis(Vector3.UP, deg_to_rad(45.0))
 	var expected := Transform3D(turn * initial.basis,
 			Arena.PLATFORM_CENTER + turn * (initial.origin - Arena.PLATFORM_CENTER))
-	s.shots = [Vector3(0.61, 1.11, -0.22)]
+	s.shots = [FIRST_45]
 	await sim.run_all([s])
-	check(g.is_ready_to_shoot() and g.turntable_steps == 1 and is_instance_valid(survivor)
-			and close_pose(expected, survivor.global_transform),
+	var ready := g.is_ready_to_shoot() and g.turntable_steps == 1 and is_instance_valid(survivor)
+	check(ready and close_pose(expected, survivor.global_transform),
 			mode + " 45-degree step carries the surviving bottle to the new lane")
+	if not ready:
+		s.free_sim()
+		await process_frame
+		return
+	var control_pose := survivor.global_transform
 	if not lite:
 		var ring := g.platform.get_node_or_null("TurntableRing") as Node3D
 		check(ring != null and ring.basis.is_equal_approx(turn), "full scene shows the ring at 45 degrees")
-	s.shots.append(Vector3(-0.339416, 1.11, 0.593970))
+	s.shots.append(SECOND_45)
 	await sim.run_all([s])
 	check(g.flow.state == GameFlow.State.VICTORY and g.stars == 3 and g.shots_used == 2
 			and g.turntable_steps == 1, mode + " 45-degree route wins on shot two without another turn")
 	s.free_sim()
 	await process_frame
+
+	if not lite:
+		await check_midturn_pause(45, "left", FIRST_45, SECOND_45, control_pose)
 
 
 ## A bonus shot permits two complete turns on the two-shot lab fixture.
