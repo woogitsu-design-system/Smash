@@ -37,6 +37,7 @@ func _initialize() -> void:
 	check(legacy.ok and legacy.level.turn_step_degrees == 0, "legacy table stays static")
 	for lite in [true, false]:
 		await exercise(lite)
+		await check_45_degree_turn(lite)
 	await check_second_turn_after_restore()
 	for protected in [false, true]:
 		await check_falling_product(protected)
@@ -116,6 +117,33 @@ func exercise(lite: bool) -> void:
 	branch.free_sim()
 	win_branch.free_sim()
 	await process_frame
+
+func check_45_degree_turn(lite: bool) -> void:
+	var s := sim.create(LAB, {}, {"lite": lite, "hud": false})
+	var g: Gameplay = s.game
+	g.level.turn_step_degrees = 45
+	await sim.run_all([s])
+	var mode := "lite" if lite else "full"
+	var survivor: ProductBody = g.bodies_by_id["left"]
+	var initial := survivor.global_transform
+	var turn := Basis(Vector3.UP, deg_to_rad(45.0))
+	var expected := Transform3D(turn * initial.basis,
+			Arena.PLATFORM_CENTER + turn * (initial.origin - Arena.PLATFORM_CENTER))
+	s.shots = [Vector3(0.61, 1.11, -0.22)]
+	await sim.run_all([s])
+	check(g.is_ready_to_shoot() and g.turntable_steps == 1 and is_instance_valid(survivor)
+			and close_pose(expected, survivor.global_transform),
+			mode + " 45-degree step carries the surviving bottle to the new lane")
+	if not lite:
+		var ring := g.platform.get_node_or_null("TurntableRing") as Node3D
+		check(ring != null and ring.basis.is_equal_approx(turn), "full scene shows the ring at 45 degrees")
+	s.shots.append(Vector3(-0.339416, 1.11, 0.593970))
+	await sim.run_all([s])
+	check(g.flow.state == GameFlow.State.VICTORY and g.stars == 3 and g.shots_used == 2
+			and g.turntable_steps == 1, mode + " 45-degree route wins on shot two without another turn")
+	s.free_sim()
+	await process_frame
+
 
 ## A bonus shot permits two complete turns on the two-shot lab fixture.
 func check_second_turn_after_restore() -> void:
