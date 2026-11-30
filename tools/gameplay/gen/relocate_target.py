@@ -2,6 +2,7 @@
 
 import math
 from collections import Counter
+from dataclasses import replace
 
 import layout_tool as layout
 from geometry import distance, signature
@@ -53,6 +54,7 @@ def relocate_target(slot, recipes, entries, mutations, signatures, history, cata
 
     donor = min(leaves, key=lambda p: (nearest_squared(p), p.item_id))
     index = items.index(donor)
+    earlier = items[:index]
     original_position = original["products"][index]["position"]
     old_dist = nearest_squared(donor)
     points = [point for point in ranked_positions([p for p in targets if p is not donor])
@@ -62,6 +64,11 @@ def relocate_target(slot, recipes, entries, mutations, signatures, history, cata
     rejected = Counter()
     for x, z, d2 in points:
         report["attempts"] += 1
+        # Only earlier items can lift the donor, and moving it cannot change their poses.
+        moved = replace(donor, x=round(x, 2), z=round(z, 2))
+        if layout.footprint_leaves_table(moved, earlier):
+            rejected["gate_1"] += 1
+            continue
         trial = dict(spec, layers=moved_layers(spec["layers"], donor, index, x, z),
                      goal=spec["goal"].copy())
         gate, placed, ids, visible = assess_layout(trial, catalog)

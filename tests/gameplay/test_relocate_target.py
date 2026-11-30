@@ -44,6 +44,19 @@ class RelocateTargetTest(unittest.TestCase):
                 self.assertEqual(moved, ["ice_cube", "soda_blue jam_red:sx@-0.75,0.50/+15~+="])
                 self.assertEqual(layers[1], f"soda_blue {token}")
 
+    def test_outside_deck_footprint_respects_earlier_support(self):
+        catalog = lab.layout.load_products()
+        unsupported, = lab.layout.build_layout(["ice_cube@0.95"], catalog)
+        support, supported = lab.layout.build_layout(
+            ["ice_cube@0.82", "ice_cube@0.95"], catalog,
+        )
+
+        self.assertTrue(lab.layout.footprint_leaves_table(unsupported))
+        self.assertIn("footprint leaves the table", unsupported.warnings)
+        self.assertFalse(lab.layout.footprint_leaves_table(supported, [support]))
+        self.assertEqual(supported.supports, [support.item_id])
+        self.assertEqual(supported.warnings, [])
+
     def test_only_donor_moves_and_only_measured_slot_pays(self):
         with tempfile.TemporaryDirectory() as directory:
             control, trial = Path(directory) / "spread", Path(directory) / "moved"
