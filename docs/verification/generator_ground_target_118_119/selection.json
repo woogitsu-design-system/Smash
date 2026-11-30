@@ -1,0 +1,326 @@
+{
+  "source_revision": "81b3f981232e8953fc6069794c5b0763a9503a8b",
+  "plan_sha256": "d9551ce33e1fbf42450971cb0ba5527dec6947db637c1d8a7796a8c5b3cb1081",
+  "historical_comparison": {
+    "available_rows": 75,
+    "unavailable_rows": [],
+    "identity": "exact platform and products, including poses and flags",
+    "matching_new_arms": 0
+  },
+  "cases": [
+    {
+      "seed": 118,
+      "level": 9107,
+      "slot_ledger": [
+        {
+          "level": 9100,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9101,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9102,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9103,
+          "spread_attempts": 64,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9104,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9105,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9106,
+          "spread_attempts": 32,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9107,
+          "spread_attempts": 1,
+          "status": "selected"
+        },
+        {
+          "level": 9108,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9109,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9110,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9111,
+          "spread_attempts": 64,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9112,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9113,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9114,
+          "spread_attempts": 32,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9115,
+          "spread_attempts": 64,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9116,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9117,
+          "spread_attempts": 16,
+          "spread_accepted": true,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9118,
+          "spread_attempts": 32,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9119,
+          "spread_attempts": 1,
+          "spread_accepted": true,
+          "status": "not_reached_after_selection"
+        }
+      ],
+      "spread": {
+        "fixture": "118/spread/level_9107.json",
+        "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+        "generation_sha256": "eff16a64c29ecbf89201bd2fe92c3736e652081ad585bc1feaf8649569e38f03",
+        "recipes_sha256": "e8473057653506f34aa087e0df6f645818397ba0abf47cd8f6d396bb50a7dccf"
+      },
+      "ground": {
+        "fixture": "118/ground/level_9107.json",
+        "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+        "generation_sha256": "0f5ea58c88cd869119784ec8c0c4f7ff930f5da2ae05b125e9b37ea142d9b65f",
+        "recipes_sha256": "5aee2e2f9cf6a54a1d8e23c32dd25b5256cebae9586d39f46dc6215eaec8e450"
+      },
+      "status": "distinct_ground_pair",
+      "target_depth": 6,
+      "ground_report": {
+        "id": 9107,
+        "proposal_family": "maximin-ground-single",
+        "product": "jam_orange",
+        "original_draws": 91,
+        "spread_attempts": 1,
+        "spread_accepted": true,
+        "original_targets": 14,
+        "grid_points": 365,
+        "attempts": 9,
+        "accepted": true,
+        "spread_fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+        "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+        "x": 0.4,
+        "z": 0.8,
+        "nearest_target_m": 0.6685057965343307,
+        "new_targets": 15,
+        "visibility": 0.32844262027921534,
+        "nearest_campaign": 0.30003720238095244,
+        "total_proposals": 101,
+        "rejected": {
+          "gate_1": 8
+        }
+      }
+    },
+    {
+      "seed": 119,
+      "level": 9105,
+      "slot_ledger": [
+        {
+          "level": 9100,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9101,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9102,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9103,
+          "spread_attempts": 64,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9104,
+          "spread_attempts": 0,
+          "status": "skipped_no_spread_mutation"
+        },
+        {
+          "level": 9105,
+          "spread_attempts": 1,
+          "status": "selected"
+        },
+        {
+          "level": 9106,
+          "spread_attempts": 2,
+          "spread_accepted": true,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9107,
+          "spread_attempts": 64,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9108,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9109,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9110,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9111,
+          "spread_attempts": 64,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9112,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9113,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9114,
+          "spread_attempts": 2,
+          "spread_accepted": true,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9115,
+          "spread_attempts": 64,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9116,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9117,
+          "spread_attempts": 0,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9118,
+          "spread_attempts": 3,
+          "spread_accepted": true,
+          "status": "not_reached_after_selection"
+        },
+        {
+          "level": 9119,
+          "spread_attempts": 64,
+          "spread_accepted": false,
+          "status": "not_reached_after_selection"
+        }
+      ],
+      "spread": {
+        "fixture": "119/spread/level_9105.json",
+        "fixture_sha256": "2cfc024f32db292cee5a03b4747f61f5584690d0dc16ccff648632139a7f6862",
+        "generation_sha256": "aa7fb3516114136437173a438da822606d9e877f2e1ed60f2cc0e4b2ed304bd6",
+        "recipes_sha256": "9ba51b68d513d735f930d1bb7dab5a2f768cabb89b1fc99e0495e130ad58c45f"
+      },
+      "ground": {
+        "fixture": "119/ground/level_9105.json",
+        "fixture_sha256": "1f0e2e048db6f21931f068a32b73c047f09dbb4d1de03b5dc31465705ecf1a42",
+        "generation_sha256": "92d65d91e01486ea78b0c376d05e9a561050b26b54941e54e3340535dd65a6cc",
+        "recipes_sha256": "00f4eb4a106b8ff566b8545f993a7a7a5b9a69523c413d6cfffb8595d5d87ad0"
+      },
+      "status": "distinct_ground_pair",
+      "target_depth": 5,
+      "ground_report": {
+        "id": 9105,
+        "proposal_family": "maximin-ground-single",
+        "product": "jam_red",
+        "original_draws": 184,
+        "spread_attempts": 1,
+        "spread_accepted": true,
+        "original_targets": 12,
+        "grid_points": 365,
+        "attempts": 5,
+        "accepted": true,
+        "spread_fixture_sha256": "2cfc024f32db292cee5a03b4747f61f5584690d0dc16ccff648632139a7f6862",
+        "fixture_sha256": "1f0e2e048db6f21931f068a32b73c047f09dbb4d1de03b5dc31465705ecf1a42",
+        "x": 0.0,
+        "z": 0.0,
+        "nearest_target_m": 0.5787054518492114,
+        "new_targets": 13,
+        "visibility": 0.4039217108152423,
+        "nearest_campaign": 0.3318696120689656,
+        "total_proposals": 190,
+        "rejected": {
+          "gate_1": 4
+        }
+      }
+    }
+  ]
+}
