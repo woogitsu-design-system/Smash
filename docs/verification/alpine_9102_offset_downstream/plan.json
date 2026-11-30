@@ -1,0 +1,65 @@
+{
+  "benchmark_call": {
+    "api": "tools/gameplay/gen/benchmark.py:benchmark_output \u2192 run_benchmark",
+    "entries": [
+      {
+        "draw": 7,
+        "id": 9102,
+        "target": 4
+      }
+    ],
+    "output": "<fresh-output>",
+    "resume": false,
+    "sandbox": "<private-imported-sandbox>",
+    "targeted": true,
+    "timeout": 1200
+  },
+  "benchmark_fingerprint": "358eae4ae646656ff9ded88589001114bc43062de2dc813def36fe05e0937349",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "fixture": {
+    "counting_targets": [
+      "p01",
+      "p02",
+      "p03",
+      "p10"
+    ],
+    "draft_required": 3,
+    "historical_draw_metadata": 7,
+    "level": 9102,
+    "objects": 22,
+    "seed": 41,
+    "target_depth": 4,
+    "three_star_cap": 5,
+    "variant": "minus-z-2-mm"
+  },
+  "inputs_sha256": {
+    "chapter_03.py": "2b04782316dc65740550eb45c0a2bab0f91ca2255b9c846b99dd0985d18d6d9f",
+    "generation.json": "7f496f1d9dad7215b891ae19482cc949eaa1dc79fbf7619f672cd5bdf31cc5b0",
+    "level_9102.json": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368"
+  },
+  "launcher_manifest_sha256": "5cfcd2a9df82a2766c9f34fb32ebe91ee36a31b75a6cf224d185d8e35b61e67e",
+  "original_inputs_manifest_sha256": "7a16aa8ea47d0579cec0d8f512088e50ac21a1b7baa875606dd9f3cce39e6f77",
+  "original_plan_sha256": "2e9a5c758752298ed99af34176d834e255a5e7fcd4acfaa7f126dae05e7e5d24",
+  "prior_stability_ledger": "../alpine_9102_column_offset/ledger.json",
+  "profile_budget": 5,
+  "raw_fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "runtime_condition": "Exact clean merged #73 checkout and origin/main, byte-identical outside docs to pinned references.",
+  "runtime_reference_revision": "c16f44d10fadfb104326906126ec7c5cb2f34319",
+  "runtime_revision": "226e3b0dfb81336441636783b43c51ff1cfb73a1",
+  "selection": "One follow-up on the fixed \u22122 mm variant after its two stock endpoints passed. Original generator yield and original fixtures are separate.",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "source_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tools/sandbox.sh": "28106863119ffef39923cc8f1bc7c92a538a5e32beae33438b9d0dfce13c99f9"
+  },
+  "stop": "One stock benchmark invocation, first failing gate or terminal pass. No other arm, retries or continuation after incomplete evidence."
+}

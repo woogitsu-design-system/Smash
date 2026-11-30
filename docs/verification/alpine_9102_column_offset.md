@@ -2,6 +2,8 @@
 
 Moving the left stack −2 mm along world Z passed both stock endpoint checks at 9.95 mm. The neutral fixture failed both at 10.09 mm, and the +2 mm fixture failed both at 10.24 mm. This comparison covers one generated lab fixture.
 
+A follow-up ran the stock benchmark on the exact −2 mm fixture after its stability passes. [Downstream benchmark](alpine_9102_offset_downstream.md)
+
 ## Matched fixtures
 
 The predeclared pair translated `p04`, `p06`, `p08`, `p10` and `p12` by −2 mm or +2 mm along Z. Their authored Z coordinate moved from −0.100 m to −0.102 m or −0.098 m. The ice beam `p03` and every other product kept their authored positions. Within the moved stack, the authored relative positions and orientations stayed the same. Static regeneration verified the full authored support map, including `p03` supporting `p04`, and exactly five changed Z values per variant. Static checks G1 and G2 passed for all three fixtures with the same four counting targets and initial visibility of 0.703000. The platform, draft goal and shot limits stayed the same. The static support map describes authored geometry. [Frozen plan](alpine_9102_column_offset/plan.json)
