@@ -18,6 +18,10 @@ A full-scene branch uses one bonus shot to exercise consecutive turns. It restor
 
 Both independent beam searches (lite and full scene) found the reverse order in 30 simulated candidates each. Shooting (0.61, 1.11, −0.22) then (0.18, 1.11, 0.66) removed 2/2 for 3★.
 
+## A 28-product Alpine layout
+
+A separate study fitted the static, calibrated Alpine lab level 9100 with 45° and 90° steps. The same opening left 24 bodies on the table. Fresh lite and full-scene searches won each rotating variant in three of four allowed shots. All four exact lines fell short when transferred to the other angle in the same mode. [Full results, fixture checksums and exact aim points](../verification/alpine_turntable_9100.md)
+
 ## Reproduction
 
 Use Godot 4.6 stable with the project's 60 Hz Jolt settings. From the checkout:
