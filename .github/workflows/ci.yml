@@ -46,6 +46,8 @@ jobs:
           python3 tests/gameplay/benchmark_isolation.py
           python3 -m unittest discover -s tests/gameplay -p "test_*.py"
           PATH="$HOME/godot:$PATH" python3 tests/gameplay/check_benchmark_replay.py .
+      - name: Test Android campaign package checks
+        run: python3 -m unittest discover -s tests/ci -p "test_*.py"
 
   android:
     name: Android debug APK
@@ -96,12 +98,11 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOT
           sed -i 's/^ *//' ~/.config/godot/editor_settings-${GODOT_VERSION}.tres
-      - name: Import + export APK
+      - name: Build and verify Android campaign payload
+        run: PATH="$HOME/godot:$PATH" tools/build_android.sh
+      - name: Verify APK signature
         run: |
-          ~/godot/godot --headless --path . --import > import.log 2>&1 || true
-          mkdir -p build/android
-          ~/godot/godot --headless --path . --export-debug "Android" build/android/SnackSmash.apk 2>&1 | tail -30
-          ls -la build/android/SnackSmash.apk
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/android/SnackSmash.apk
       - uses: actions/upload-artifact@v4
         with:
           name: SnackSmash-debug-apk
