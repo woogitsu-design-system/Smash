@@ -40,6 +40,24 @@ def read_object(raw):
     return value
 
 
+def index_id_matches(value, level):
+    if type(value) is int:
+        return value == level
+    if type(value) is float:
+        return math.isfinite(value) and int(value) == level
+    if not isinstance(value, str):
+        return False
+    # Godot's String.to_int collects ASCII digits up to the decimal point
+    # and toggles its sign on '-' while the accumulated value is still zero.
+    whole = value.partition(".")[0]
+    first = re.search(r"[1-9]", whole)
+    return (
+        first is not None
+        and whole[:first.start()].count("-") % 2 == 0
+        and re.sub(r"[^0-9]", "", whole[first.start():]) == str(level)
+    )
+
+
 def check_fixture(sandbox, level, expected):
     name = f"level_{level}.json"
     installed = sandbox / "tests/gameplay/levels" / name
@@ -51,7 +69,7 @@ def check_fixture(sandbox, level, expected):
     if index.is_file():
         indexed = read_object(index.read_bytes()).get("levels", [])
         if isinstance(indexed, list) and any(
-            isinstance(row, dict) and row.get("id") in (level, str(level)) for row in indexed
+            isinstance(row, dict) and index_id_matches(row.get("id"), level) for row in indexed
         ):
             raise ValueError(f"sandbox campaign index already contains lab level {level}")
     shadow = data / name
