@@ -38,6 +38,11 @@ python3 "$BOX/tools/ci/check_android_apk.py" "$BOX/$output" --repo "$REPO"
 mkdir -p "$REPO/build/android"
 staged="$(mktemp "$REPO/build/android/.SnackSmash.XXXXXX")"
 cp "$BOX/$output" "$staged"
-mv -f -- "$staged" "$REPO/$output"
+python3 - "$staged" "$REPO/$output" <<'PY'
+import os
+import sys
+
+os.replace(sys.argv[1], sys.argv[2])
+PY
 staged=""
 ls -lh "$REPO/$output"
