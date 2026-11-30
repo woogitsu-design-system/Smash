@@ -80,7 +80,8 @@ for setting in 1/5 3/1 3/1 1/5 1/5 3/1 3/1 1/5; do
   proof="$out/solution_9108.json"
   case "$search_status" in
     0|1)
-      if [ -s "$proof" ] && python3 -c         'import json, sys; sys.exit(not json.load(open(sys.argv[1])).get("shots"))' "$proof"; then
+      if [ -s "$proof" ] && python3 -c \
+        'import json, sys; sys.exit(not json.load(open(sys.argv[1])).get("shots"))' "$proof"; then
         replay_status=0
         SOLVE_REAL=1 timeout 3600 godot --headless --path "$box" --fixed-fps 60 \
           -s res://tools/gameplay/gen/replay_progress.gd -- 9108 "$proof" \
