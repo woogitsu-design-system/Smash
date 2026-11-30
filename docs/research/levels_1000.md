@@ -384,8 +384,12 @@ modifiers := mirror | rotate(0/45/90) | cracked_legs | ammo(list) | surface | wi
   by hand in the same file (owner question 2).
 
 **Calibration loop** (what the gameplay agent did by hand, automated):
-1. Run the removal profile. `required = profile[S_target]` makes the solver need exactly `S_target` shots; this
-   held for all 40 harbor and alpine levels.
+1. Run the removal profile and use its count at `S_target` to calibrate the requirement. The measured
+   harbor and alpine campaign routes followed the authoring profile. The Alpine lab uses a bounded
+   profile and a separate solver. On seed 105, the calibrated profile reached the goal on shot four
+   and the verified lite route reached it on shot two. Compare both depths before interpreting the
+   generator’s difficulty window. [Seed-105 result](../verification/alpine_relocation_105.md) ·
+   [Archive diagnostic](../../tools/gameplay/gen/README.md#compare-a-verified-lite-route-with-its-target-window)
 2. If the profile cannot reach the target: apply a hardening operator (add a bench, corner singles, a back wall,
    an unbreakable weight; raise `required`) or a loosening one (one piece of slack, remove a shelter), and retry
    at most 3 times.
