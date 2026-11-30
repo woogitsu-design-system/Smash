@@ -222,7 +222,10 @@ def main():
     parser.add_argument(
         "--stage-timeout", type=int, default=1200, help="wall seconds per Godot stage"
     )
-    parser.add_argument("--limit", type=int, choices=range(1, 21), default=20)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--limit", type=int, choices=range(1, 21), default=20)
+    selection.add_argument("--level", type=int, choices=range(9100, 9120), metavar="ID",
+                           help="benchmark one lab level (9100–9119)")
     args = parser.parse_args()
     out = args.out.resolve()
     root = Path(layout.REPO).resolve()
@@ -230,6 +233,8 @@ def main():
         parser.error("--out must be outside the checkout")
     if args.stage_timeout <= 0:
         parser.error("--stage-timeout must be positive")
+    if args.level is not None and not args.benchmark:
+        parser.error("--level requires --benchmark")
     if args.benchmark:
         from benchmark import benchmark_output, sandbox_path
 
@@ -264,7 +269,14 @@ def run(args, parser, out, box):
     if args.benchmark:
         from benchmark import run_benchmark
 
-        run_benchmark(out, entries[: args.limit], args.stage_timeout, args.resume, box)
+        if args.level is None:
+            selected = entries[:args.limit]
+        else:
+            selected = [entry for entry in entries if entry["id"] == args.level]
+            if not selected:
+                parser.error("--level is absent from this generation")
+        run_benchmark(out, selected, args.stage_timeout, args.resume, box,
+                      targeted=args.level is not None)
 
 
 if __name__ == "__main__":

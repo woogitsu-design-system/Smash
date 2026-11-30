@@ -138,7 +138,7 @@ def benchmark(out, entries, timeout, resume):
         run_benchmark(out, entries, timeout, resume, box)
 
 
-def run_benchmark(out, entries, timeout, resume, box):
+def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
     root = Path(layout.REPO)
     parent = box.parent
     parent.mkdir(exist_ok=True)
@@ -155,9 +155,12 @@ def run_benchmark(out, entries, timeout, resume, box):
             )
         if resume:
             requested = {e["id"] for e in entries}
+            generated = {e["id"] for e in generation["levels"]}
             for result_path in out.glob("*/result.json"):
                 previous = json.loads(result_path.read_text())
-                if previous["id"] not in requested:
+                if previous["id"] not in generated:
+                    raise ValueError("Previously measured candidate is absent from this generation")
+                if not targeted and previous["id"] not in requested:
                     raise ValueError(
                         "Requested limit excludes previously measured candidates"
                     )
@@ -175,7 +178,9 @@ def run_benchmark(out, entries, timeout, resume, box):
             logs = out / uid
             outcome = logs / "result.json"
             old = completed.get(entry["id"])
-            if old is not None and "error" not in old:
+            cached = old is not None and "error" not in old
+            long_settle = targeted or index % 20 == 0 or (old is not None and "long_settle_passed" in old)
+            if cached and (not long_settle or old.get("long_settle_passed") or old["failed_filter"] == 4):
                 print(f"Lab {uid}: reused completed validation", flush=True)
                 continue
             logs.mkdir(exist_ok=resume)
@@ -214,7 +219,11 @@ def run_benchmark(out, entries, timeout, resume, box):
                 return output
 
             def evaluate():
-                for long in ([False, True] if index % 20 == 0 else [False]):
+                stages = [] if cached else [False]
+                if long_settle:
+                    stages.append(True)
+                    record["long_settle_passed"] = False
+                for long in stages:
                     log = run(
                         "settle20" if long else "settle",
                         "tests/gameplay/test_stability.gd",
@@ -226,6 +235,11 @@ def run_benchmark(out, entries, timeout, resume, box):
                         return 4
                     if f"PASS level {uid} stability" not in log:
                         raise RuntimeError(f"Missing stability result: {logs}")
+                    if long:
+                        record["long_settle_passed"] = True
+                if cached:
+                    record.update(old, long_settle_passed=True)
+                    return old["failed_filter"]
                 target = entry["target"]
                 log = run(
                     "profile",
@@ -306,13 +320,13 @@ def run_benchmark(out, entries, timeout, resume, box):
             save_json(outcome, record)
             completed[entry["id"]] = record
             results = [completed[i] for i in sorted(completed)]
-            passed, draws = write_summary(out, entries, generation, results)
+            passed, draws = write_summary(out, generation["levels"], generation, results)
             status = record.get("error") or record.get("failed_filter") or "pass"
             print(
                 f"Lab {uid}: {status} ({passed}/{len(results)} passed; {draws} initial draws)",
                 flush=True,
             )
         results = [completed[i] for i in sorted(completed)]
-        write_summary(out, entries, generation, results)
+        write_summary(out, generation["levels"], generation, results)
         if any("error" in r for r in results):
             raise RuntimeError(f"Benchmark incomplete; see {out / 'benchmark.json'}")
