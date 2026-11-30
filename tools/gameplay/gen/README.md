@@ -87,6 +87,22 @@ The read-only command prints JSON for the measured levels in one completed bench
 
 On the measured runs for seeds 41 and 104, the selected seed-105 pair, and the three selected pairs for seeds 106–108, the tool found 14 distinct calibrated winners by fixture SHA-256. The verified routes for 41/9107, 41/9112, 104/9102 and 105/9103 fell below their profile windows. This count covers those recorded measurements. [Seed 41](../../../docs/verification/generator_spread.md) · [Seed 104](../../../docs/verification/generator_seed104.md) · [Seed 105](../../../docs/verification/alpine_relocation_105.md)
 
+## Search full scenery in stages
+
+Prepare a private imported sandbox for the calibrated board. Put its JSON under `tests/gameplay/levels/level_ID.json` inside that sandbox. Keep a separate copy as the reference for the launcher. The command checks that both files match.
+
+```sh
+python3 tools/verification/staged_full_solver.py \
+  --fixture /tmp/alpine-115/9103/level_9103.json \
+  --sandbox /tmp/ssbox/alpine-full \
+  --out /tmp/alpine-115-full-search \
+  --strategy width-first
+```
+
+Both strategies start with beam width 1 and one center aim per product. `width-first` widens the beam to 3, while `offsets-first` adds candidate aim points to reach 5 per product. Both end at beam 3 with five aims if needed. The launcher uses the fixture’s three-star shot limit and stops at the first independently replayed three-star win.
+
+Use a new output directory for each run. It stores stage logs, exact solver proofs and a summary with the total number of search simulations across attempted stages. A completed search without a verified win exits with status 1. An invalid input or incomplete native stage exits with status 2. [Measured full-scene solver comparison](../../../docs/verification/alpine_full_solver_matrix.md)
+
 ## Resume a benchmark
 
 To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:
