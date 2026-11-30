@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "archived_short": {
+        "displacement_mm": "10.09",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "fail"
+      },
+      "fixture": "seed_41_level_9102.json",
+      "fixture_sha256": "a58cd96069b01b7734a37f2e3b1d715bd7cb881bf28bd07edd5da4659e99e5f6",
+      "level": 9102,
+      "order": [
+        210,
+        1200
+      ],
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "10.36",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "fail"
+      },
+      "fixture": "seed_41_level_9105.json",
+      "fixture_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+      "level": 9105,
+      "order": [
+        1200,
+        210
+      ],
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "9.00",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "pass"
+      },
+      "fixture": "seed_41_level_9116.json",
+      "fixture_sha256": "ae67b51744d6432ce00aad2c9f4644060ac392f6971699cfcbf06e3792472113",
+      "level": 9116,
+      "order": [
+        210,
+        1200
+      ],
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "11.93",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "fail"
+      },
+      "fixture": "seed_41_level_9118.json",
+      "fixture_sha256": "b1e89b998dd157731edccdc4a69770cd24a74e8d7e2e2d1a0f9af1e2d40336e7",
+      "level": 9118,
+      "order": [
+        1200,
+        210
+      ],
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "12.55",
+        "reference": "../generator_seed104.md",
+        "source_log_sha256": "92f3ffe08a93b328b191ebd9f0712cbfae9ba5f057bdd05c75e92e8c61063ffa",
+        "status": "fail"
+      },
+      "fixture": "seed_104_level_9118.json",
+      "fixture_sha256": "d87e4b5f921e1f0b4e45b42ca6d25b663be176b9e1b2f80070e93c6f879d5882",
+      "level": 9118,
+      "order": [
+        210,
+        1200
+      ],
+      "seed": 104
+    }
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tests/gameplay/test_stability.gd",
+    "--",
+    "<level>"
+  ],
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "environment": {
+    "LAB_LONG_SETTLE": {
+      "1200": "1",
+      "210": "0"
+    },
+    "LAB_STRICT_SETTLE": "1"
+  },
+  "fixed_fps": 60,
+  "frozen_input_manifest_sha256": "6b55dfe7603a24a255e5fb5580a7368df9b5b7da383b2494178ace4161ffa104",
+  "launch_revision": "721fe9f99e9c21c43aa066750d3fe2e7954ee27e",
+  "launcher_manifest_sha256": "1133e56afaafa36637eaf652200c1cec4cd8925f224826ee411a5e9c4a6330bb",
+  "launcher_sha256": "11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a",
+  "measurement": "Stock strict no-shot endpoint on each fresh process; no trajectory or later gates",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "source_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/product_body.gd": "3e15cefcc28ef52ca35f9f4d1cf25d09c275f83a08a1da2fe38ec49cbea84dcc",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/measure_settle_trajectory.gd": "a48d47d2d5936b76d2a4388fba15826162110bc404cebe80372b57b190911e53",
+    "tools/sandbox.sh": "28106863119ffef39923cc8f1bc7c92a538a5e32beae33438b9d0dfce13c99f9"
+  },
+  "stock_plan_sha256": "64fcc7e773c1f5bea219f05a9ba3e4113f5fd5f18f6e82c99f292fe9b72449c7",
+  "timeout_s": 120
+}

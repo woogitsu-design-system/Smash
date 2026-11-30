@@ -1,0 +1,253 @@
+{
+  "cases": [
+    {
+      "archived_short": {
+        "displacement_mm": "10.09",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "fail"
+      },
+      "endpoints": [
+        {
+          "damaged": 0,
+          "displacement_mm": "10.09",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "10.0",
+          "log_sha256": "b44091697ce57c30626c6b1f89165c168f56137947fd700bc8f7b93a52960c7e",
+          "matches_archived_short": true,
+          "receipt_sha256": "ac856e17b0aff8d6f7348857227f97e001a749e00435f0cd15a4865a6a0c9f85",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 210,
+          "tilt_degrees": "0.25",
+          "vertical_mm": "1.2",
+          "worst_component_item": "p12(jam_red)"
+        },
+        {
+          "damaged": 0,
+          "displacement_mm": "10.09",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "10.0",
+          "log_sha256": "084d50e599f310778f174ce343be431ccc47719896bdda44d7df77fb94db21ce",
+          "receipt_sha256": "4f41fd6a02c6f364c9c6bcf47edfdb257ffbee6a2f55f06b48fa1f500332eb87",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 1200,
+          "tilt_degrees": "0.25",
+          "vertical_mm": "1.2",
+          "worst_component_item": "p12(jam_red)"
+        }
+      ],
+      "fixture": "seed_41_level_9102.json",
+      "fixture_receipt_sha256": "377bedfff2a67836d5a1fc6427284189b4b089e3e2e0084c8154ab1f86d423a9",
+      "fixture_sha256": "a58cd96069b01b7734a37f2e3b1d715bd7cb881bf28bd07edd5da4659e99e5f6",
+      "level": 9102,
+      "long_minus_short_mm": "0.00",
+      "objects": 22,
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "10.36",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "fail"
+      },
+      "endpoints": [
+        {
+          "damaged": 0,
+          "displacement_mm": "10.36",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "10.3",
+          "log_sha256": "0d6d4c208ea2e0e556cc8fccd8aef723d6a0d8c4dafac7ae27cbff19c9c5cb7d",
+          "receipt_sha256": "2a0d5789935d31a734289c0888e6bc06eea34c5e7487a2d9d21f7625adc78005",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 1200,
+          "tilt_degrees": "0.32",
+          "vertical_mm": "1.1",
+          "worst_component_item": "p19(soda_blue)"
+        },
+        {
+          "damaged": 0,
+          "displacement_mm": "10.36",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "10.3",
+          "log_sha256": "6887c16b9d96cf84e238325dad289b474e6e8e280ef73a025f686239da9b8edb",
+          "matches_archived_short": true,
+          "receipt_sha256": "88b62438ce63c32d6eb538a0c90bee4ef78be604e3f59965cbf877506ea98f15",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 210,
+          "tilt_degrees": "0.32",
+          "vertical_mm": "1.1",
+          "worst_component_item": "p19(soda_blue)"
+        }
+      ],
+      "fixture": "seed_41_level_9105.json",
+      "fixture_receipt_sha256": "7bb4773c2970a35de3f4c2d691df36ff575acdfaa690bef4bc5e736375cbfd9d",
+      "fixture_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+      "level": 9105,
+      "long_minus_short_mm": "0.00",
+      "objects": 32,
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "9.00",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "pass"
+      },
+      "endpoints": [
+        {
+          "damaged": 0,
+          "displacement_mm": "9.00",
+          "exit": 0,
+          "flow_state": "READY",
+          "horizontal_mm": "8.7",
+          "log_sha256": "cc476928a9c4cd283dd662ae5cfd028f33cd7aa48be5073ac34273760c5132aa",
+          "matches_archived_short": true,
+          "receipt_sha256": "4c3fa22b19a28cbff35d9e880f614e52e592acf7f193eaf6718a029269d90274",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "ticks": 210,
+          "tilt_degrees": "0.27",
+          "vertical_mm": "2.1",
+          "worst_component_item": null
+        },
+        {
+          "damaged": 0,
+          "displacement_mm": "9.00",
+          "exit": 0,
+          "flow_state": "READY",
+          "horizontal_mm": "8.7",
+          "log_sha256": "24e737ea2da930ac7e479f7fdd55556ee78276a3c72558a83161c14f42ceeae9",
+          "receipt_sha256": "5e39caa66ff307ce485e35a8b3f00b2a820a192eaf230680139cdd8fbd05e1c4",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "ticks": 1200,
+          "tilt_degrees": "0.27",
+          "vertical_mm": "2.1",
+          "worst_component_item": null
+        }
+      ],
+      "fixture": "seed_41_level_9116.json",
+      "fixture_receipt_sha256": "c6a5a534ad8d22f712ee97c3261a3277914e614855635a567daa2ffbc87d1ff7",
+      "fixture_sha256": "ae67b51744d6432ce00aad2c9f4644060ac392f6971699cfcbf06e3792472113",
+      "level": 9116,
+      "long_minus_short_mm": "0.00",
+      "objects": 29,
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "11.93",
+        "reference": "../settle_trajectory.md",
+        "source_log_sha256": "d43dd57567d4461de4fae8aec777eaff99f746a409f692b901c75ff4b4ae40f2",
+        "status": "fail"
+      },
+      "endpoints": [
+        {
+          "damaged": 0,
+          "displacement_mm": "11.93",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "11.9",
+          "log_sha256": "a729785cccd7498ded96c44e745bd24e28d0047a12f8f20741ddd10fdcbf9bc6",
+          "receipt_sha256": "b9eac214153efd6975ef8d2382c778b3de7cc43ef51c6625ac14bd24ef2b019d",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 1200,
+          "tilt_degrees": "0.32",
+          "vertical_mm": "1.3",
+          "worst_component_item": "p12(jam_orange)"
+        },
+        {
+          "damaged": 0,
+          "displacement_mm": "11.93",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "11.9",
+          "log_sha256": "1cb7da56abf4f31ea03c3519e61d505a92b72f17933152f565235e3ebf67f78c",
+          "matches_archived_short": true,
+          "receipt_sha256": "e34ae9bc255e246dfcc41802b0a8701c13a0d21bb1baf032d6b8a0bfd3ac33c8",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 210,
+          "tilt_degrees": "0.32",
+          "vertical_mm": "1.3",
+          "worst_component_item": "p12(jam_orange)"
+        }
+      ],
+      "fixture": "seed_41_level_9118.json",
+      "fixture_receipt_sha256": "fa42f2bbfa723b5dabf61765732abdeb50a09ee06b32ce1dfa51e9125a6796bd",
+      "fixture_sha256": "b1e89b998dd157731edccdc4a69770cd24a74e8d7e2e2d1a0f9af1e2d40336e7",
+      "level": 9118,
+      "long_minus_short_mm": "0.00",
+      "objects": 34,
+      "seed": 41
+    },
+    {
+      "archived_short": {
+        "displacement_mm": "12.55",
+        "reference": "../generator_seed104.md",
+        "source_log_sha256": "92f3ffe08a93b328b191ebd9f0712cbfae9ba5f057bdd05c75e92e8c61063ffa",
+        "status": "fail"
+      },
+      "endpoints": [
+        {
+          "damaged": 0,
+          "displacement_mm": "12.55",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "12.4",
+          "log_sha256": "92f3ffe08a93b328b191ebd9f0712cbfae9ba5f057bdd05c75e92e8c61063ffa",
+          "matches_archived_short": true,
+          "receipt_sha256": "76937c422b610128947b1ff39e813f03d5438dcc9b110d3dc099f104e4a1b62f",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 210,
+          "tilt_degrees": "0.40",
+          "vertical_mm": "1.7",
+          "worst_component_item": "p13(ice_pillar)"
+        },
+        {
+          "damaged": 0,
+          "displacement_mm": "12.55",
+          "exit": 1,
+          "flow_state": "READY",
+          "horizontal_mm": "12.4",
+          "log_sha256": "12708e5bdc509f730f5729bae8d68731e9f3ef3ec393936018ef373011dbf500",
+          "receipt_sha256": "19a8d72aeacbadddfc732abc3a53b79aea7e6a0adf87762269bafda38523bd95",
+          "removed_or_missing": 0,
+          "status": "fail",
+          "ticks": 1200,
+          "tilt_degrees": "0.40",
+          "vertical_mm": "1.7",
+          "worst_component_item": "p13(ice_pillar)"
+        }
+      ],
+      "fixture": "seed_104_level_9118.json",
+      "fixture_receipt_sha256": "f334a10cd38175f7e5988b788a2113348edad6b80a38d9799704e47a647e5a5a",
+      "fixture_sha256": "d87e4b5f921e1f0b4e45b42ca6d25b663be176b9e1b2f80070e93c6f879d5882",
+      "level": 9118,
+      "long_minus_short_mm": "0.00",
+      "objects": 32,
+      "seed": 104
+    }
+  ],
+  "confirmed_archived_short_failures": 4,
+  "confirmed_short_failures_long_fail": 4,
+  "confirmed_short_failures_long_pass": 0,
+  "launch_revision": "721fe9f99e9c21c43aa066750d3fe2e7954ee27e",
+  "private_files_verified": 1159,
+  "short_archive_matches": 5,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "status": "complete",
+  "study_summary_sha256": "18725d30f4bd9a9a035c44d998382289d8ee9f37a558a5e7ed24e592c653491d"
+}

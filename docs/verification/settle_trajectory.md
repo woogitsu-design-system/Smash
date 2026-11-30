@@ -17,6 +17,8 @@ The inputs were all 20 raw generated Alpine fixtures (9100–9119) for each gram
 
 The official gate additionally checks tilt, damage, removals and game state. The alternative verdicts above keep those official checks and add the sampled peak to the displacement criterion. This comparison covers the 3.5-second test.
 
+A later study repeated the stock endpoint check on five archived fixtures and added an independent 1,200-sample check for each. [Short and extended settling](alpine_late_settle.md)
+
 ## Reproduce
 
 Run from the repository root with Godot 4.6 stable on the path. The output directory and the sandbox name below are private to this run.
