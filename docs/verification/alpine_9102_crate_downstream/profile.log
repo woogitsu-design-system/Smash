@@ -1,0 +1,13 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PROFILE L9102 objects=22 counting=4 required=3 stars=5/8  removed-after-shot=[3, 3, 3, 4]  (263 sims, 28s)  (-0.41,1.00,-0.10) (0.60,1.11,-0.67) (0.71,1.11,-0.82) (-0.57,0.97,-0.03)
+     after shot 1 left on the table: p03:ice_beam p05:jam_red p12:jam_red p13:cola_glass p14:wood_crate_small p16:jam_red p17:jam_orange p18:cola_glass p19:jam_orange p20:jam_red p21:apple_can p22:jam_orange
+     after shot 2 left on the table: p03:ice_beam p05:jam_red p12:jam_red p13:cola_glass p14:wood_crate_small p16:jam_red p17:jam_orange p18:cola_glass p20:jam_red p21:apple_can p22:jam_orange
+     after shot 3 left on the table: p03:ice_beam p05:jam_red p12:jam_red p13:cola_glass p16:jam_red p17:jam_orange p20:jam_red p21:apple_can
+     after shot 4 left on the table: p12:jam_red p13:cola_glass p16:jam_red p17:jam_orange p20:jam_red p21:apple_can
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

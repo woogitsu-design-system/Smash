@@ -2,6 +2,8 @@
 
 The selected placement of `p14` (`wood_crate_small`) passed both no-shot stability checks on the −2 mm fixture for seed 41, level 9102. Its full replay reported zero counted removals and `won:false` for the one fixed aim. The archived full replay on the control reported three counted removals and a win for that same aim. [Stock control replay](alpine_9102_opener_full.md) · [Selected replay](alpine_9102_crate_fixed/replay.json) · [Evidence ledger](alpine_9102_crate_fixed/ledger.json)
 
+The later stock lite benchmark repeated the stability checks and tested the selected fixture with its own search. [Downstream benchmark](alpine_9102_crate_downstream.md)
+
 ## Static selection
 
 The control keeps the crate at XZ `[-0.180, 0.550]` m on the published −2 mm column fixture. The frozen sequence tested candidate X positions at Z `+0.600` m and stopped at its first eligible placement. In all three evaluated candidates, all 22 support lists and every non-crate placement matched the control. There was no projected crate-footprint overlap, the crate stayed within the deck, and the decoded fixture changed only the crate’s authored X and Z. The stock minimum target visibility was `0.703000` in the control. G2 requires at least `0.30`. [Static plan](alpine_9102_crate_fixed/static-plan.json) · [Selection receipt](alpine_9102_crate_fixed/selection.json)
