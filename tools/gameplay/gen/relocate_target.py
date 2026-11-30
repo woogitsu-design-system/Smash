@@ -26,7 +26,7 @@ def moved_layers(layers, donor, index, x, z):
 
 
 def relocate_target(slot, recipes, entries, mutations, signatures, history, catalog,
-                    assess_layout, thresholds):
+                    assess_layout, thresholds, *, budget=None):
     spec = recipes[slot]
     entry = entries[slot]
     mutation = mutations[slot]
@@ -46,6 +46,8 @@ def relocate_target(slot, recipes, entries, mutations, signatures, history, cata
         total_proposals=entry["draw"] + mutation["attempts"],
         spread_fixture_sha256=spread_hash, fixture_sha256=spread_hash,
     )
+    if budget is not None:
+        report.update(budget=budget, budget_exhausted=False)
     if len(targets) < 2 or not leaves:
         return report
 
@@ -63,6 +65,10 @@ def relocate_target(slot, recipes, entries, mutations, signatures, history, cata
                   old_min_distance=math.sqrt(old_dist), eligible_points=len(points))
     rejected = Counter()
     for x, z, d2 in points:
+        # Reaching the cap only exhausts the budget if another proposal exists.
+        if report["attempts"] == budget:
+            report["budget_exhausted"] = True
+            break
         report["attempts"] += 1
         # Only earlier items can lift the donor, and moving it cannot change their poses.
         moved = replace(donor, x=round(x, 2), z=round(z, 2))

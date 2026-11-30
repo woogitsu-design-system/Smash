@@ -136,9 +136,19 @@ def validate_target(name, target, grammar):
         raise ValueError(f"{name} requires --grammar spread")
 
 
-def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None):
+def validate_relocation_budget(budget, target, *, resume=False):
+    if budget is None:
+        return
+    if type(budget) is not int or budget < 1:
+        raise ValueError("--relocation-budget must be a positive integer")
+    if target is None and not resume:
+        raise ValueError("--relocation-budget requires --relocate-target")
+
+
+def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, *, relocation_budget=None):
     if ground_target is not None and relocate_target is not None:
         raise ValueError("--ground-target and --relocate-target are mutually exclusive")
+    validate_relocation_budget(relocation_budget, relocate_target)
     for name, target in (("--ground-target", ground_target), ("--relocate-target", relocate_target)):
         if target is not None:
             validate_target(name, target, grammar)
@@ -211,16 +221,22 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None):
             recent, chapter, global_min,
         )
         if ground_target is not None or relocate_target is not None:
-            if ground_target is not None:
-                from ground_target import add_ground_target as amend
-                target_key, target_id = "ground_target", ground_target
-            else:
-                from relocate_target import relocate_target as amend
-                target_key, target_id = "relocate_target", relocate_target
-            target_report = amend(
-                LAB_IDS.index(target_id), recipes, entries, mutation_report, signatures,
-                history, catalog, assess_layout, (recent, chapter, global_min),
+            amend_args = (
+                recipes, entries, mutation_report, signatures, history, catalog,
+                assess_layout, (recent, chapter, global_min),
             )
+            if ground_target is not None:
+                from ground_target import add_ground_target
+
+                target_key = "ground_target"
+                target_report = add_ground_target(LAB_IDS.index(ground_target), *amend_args)
+            else:
+                from relocate_target import relocate_target as apply_relocation
+
+                target_key = "relocate_target"
+                target_report = apply_relocation(
+                    LAB_IDS.index(relocate_target), *amend_args, budget=relocation_budget,
+                )
         for spec, change in zip(recipes, mutation_report):
             if change["accepted"]:
                 items = layout.build_layout(spec["layers"], catalog)
@@ -249,6 +265,9 @@ def main():
     amendment.add_argument("--relocate-target", type=int, metavar="ID",
                            help="move one existing counting target to an isolated deck position "
                                 "on this spread lab ID; resume inherits the saved amendment")
+    parser.add_argument("--relocation-budget", type=int, metavar="N",
+                        help="try at most N ranked proposals for --relocate-target; "
+                             "resume inherits the saved budget")
     parser.add_argument("--benchmark", action="store_true")
     parser.add_argument("--sandbox", help="use a named benchmark import cache")
     parser.add_argument(
@@ -262,12 +281,13 @@ def main():
     selection.add_argument("--level", type=int, choices=range(9100, 9120), metavar="ID",
                            help="benchmark one lab level (9100–9119)")
     args = parser.parse_args()
-    for name, target in (("--ground-target", args.ground_target), ("--relocate-target", args.relocate_target)):
-        if target is not None:
-            try:
+    try:
+        validate_relocation_budget(args.relocation_budget, args.relocate_target, resume=args.resume)
+        for name, target in (("--ground-target", args.ground_target), ("--relocate-target", args.relocate_target)):
+            if target is not None:
                 validate_target(name, target, args.grammar or ("spread" if args.resume else "v0"))
-            except ValueError as exc:
-                parser.error(str(exc))
+    except ValueError as exc:
+        parser.error(str(exc))
     out = args.out.resolve()
     root = Path(layout.REPO).resolve()
     if root == out or root in out.parents or out in root.parents:
@@ -305,11 +325,17 @@ def run(args, parser, out, box):
             requested = getattr(args, key)
             if requested is not None and requested != generation.get(key, {}).get("id"):
                 parser.error(f"--{key.replace('_', '-')} differs from the existing benchmark")
+        saved_budget = generation.get("relocate_target", {}).get("budget")
+        if args.relocation_budget is not None and args.relocation_budget != saved_budget:
+            parser.error("--relocation-budget differs from the existing benchmark")
         entries = generation["levels"]
     else:
         if any(out.iterdir()):
             parser.error("--out must be empty for a new run")
-        entries = generate(args.seed, out, args.grammar or "v0", args.ground_target, args.relocate_target)
+        entries = generate(
+            args.seed, out, args.grammar or "v0", args.ground_target, args.relocate_target,
+            relocation_budget=args.relocation_budget,
+        )
         print(f"Generated {len(entries)} lab levels in {out}", flush=True)
     if args.benchmark:
         from benchmark import run_benchmark

@@ -42,6 +42,15 @@ python3 tools/gameplay/gen/alpine_lab.py --seed 105 --grammar spread --relocate-
 
 The `relocate_target` record in `generation.json` includes the donor, both raw fixture hashes, attempts and rejection counts. The benchmark charges each attempted move to its selected slot. A resumed run inherits the saved amendment. [Paired seed-105 benchmark](../../../docs/verification/alpine_relocation_105.md)
 
+Add `--relocation-budget N` to `--relocate-target` to try at most N ranked positions for that one board. Every position counts, including one rejected by the footprint precheck. The generator keeps the first legal move. When the limit expires before a legal move, the ordinary spread fixture is used.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 113 --grammar spread --relocate-target 9106 \
+  --relocation-budget 24 --benchmark --level 9106 --out /tmp/alpine-113-cap24
+```
+
+The `relocate_target` entry records the requested `budget`. Its `budget_exhausted` flag is true when the limit leaves ranked positions untried and no move was accepted. An unsuccessful search that examines the entire candidate list has `budget_exhausted: false`. A resumed benchmark inherits the stored budget. If the command supplies a budget on resume, it must match the stored value.
+
 The optional first-shot probe fires every opening point from the bounded profile search in its own fresh simulation. It can also replay known aim points at full precision. [Audit of 11 accepted boards and three comparison fixtures](../../../docs/verification/generator_first_shot_sweep.md)
 
 ## Measure pass rate with Godot 4.6
