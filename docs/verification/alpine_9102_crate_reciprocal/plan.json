@@ -1,0 +1,61 @@
+{
+  "alternate_archive_manifest_sha256": "673f621625b11eb0201326ae2f2adf5580064f77a5b9cb5e6836294fc53980b2",
+  "alternate_measurement_revision": "301423230f40849977d954285997ff435f08094f",
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9102",
+    "<alternate-one-aim.json>"
+  ],
+  "driver": "tools/gameplay/gen/replay_progress.gd",
+  "driver_sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "environment": {
+    "SOLVE_REAL": "1"
+  },
+  "fixed_fps": 60,
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "freeze_manifest_sha256": "ea3a7ba50ee92f82e1d267e67c54fe65a9055e3b8011bbdf93e45f5af9256ad8",
+  "frozen_plan_sha256": "e4ada4991dfb72cbdb617b23b93c1f6af56b022f41b21c5c201d217188acccf3",
+  "installed_fixture": "tests/gameplay/levels/level_9102.json",
+  "isolated_user_data": true,
+  "launch_revision": "3384f867641d6855ecca2cdd8e844e4050a3f1d1",
+  "launcher_manifest_sha256": "8882d049e133612f38b36731c6d78fbefcd1cd13d0dad19e21d24e9a34c7083c",
+  "level": 9102,
+  "ordinary": {
+    "base_shots": 11,
+    "full_scene": true,
+    "hud": false,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "original_comparator_aim": "../alpine_9102_opener/one-aim.json",
+  "original_comparator_aim_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "proof": "../alpine_9102_crate_opener/one-aim.json",
+  "proof_original_fixture": "../alpine_9102_crate_fixed/seed_41_level_9102_crate.json",
+  "proof_original_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "stop": "One stock full replay of the archived alternate aim on the original fixture.",
+  "timeout_s": 1200
+}

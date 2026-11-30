@@ -2,6 +2,8 @@
 
 The exact first-depth aim recovered from the selected crate’s lite profile removed two counting targets in an ordinary full-scene replay and fell one short of the goal. The stock driver recorded `REPLAY {"removed":[2],"won":false}` with one prefix and no unfired-prefix flag. The previously archived original-placement aim recorded zero counted removals when it was applied to the same selected fixture. [Alternate replay](alpine_9102_crate_opener/replay.json) · [Earlier fixed-aim replay](alpine_9102_crate_fixed/replay.json) · [Evidence ledger](alpine_9102_crate_opener/ledger.json)
 
+A follow-up applied this same alternate aim to the original crate placement and recorded the fourth comparison result. [Reciprocal replay](alpine_9102_crate_reciprocal.md)
+
 ## Exact witness and transfer
 
 The instrumented stock lite profile reproduced `[3, 3, 3, 4]` in 263 search simulations and matched all four ordered in-play rosters from the archived profile. The observer retains the exact recheck that first supplies or strictly increases the depth-one result and preserves the earlier witness on a tie. Its five-shot profile uses a goal override of 999 that gameplay clamps to the four counting targets. The exact witness fired once and counted `p01`, `p02`, and `p10`; the tracker marked 10 bodies gone. These IDs and masks come from the lite profile. [Profile receipt](alpine_9102_crate_opener/profile.json) · [Parity receipt](alpine_9102_crate_opener/profile-verification.json) · [Stock profile](alpine_9102_crate_downstream/profile.log)
