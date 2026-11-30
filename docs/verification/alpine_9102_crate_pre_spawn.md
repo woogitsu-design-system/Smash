@@ -14,6 +14,8 @@ At both later checkpoints the signed lite-minus-full `p10` origin difference in 
 
 Both native stages and independent gates exited zero. Lite passed its gate and restored the overlay before full started. The traces reproduced the one-shot stock outcomes, first reported collider `p01`, and exact per-mode `p10` shot-checkpoint origins. Lite won with three stars and counted `p01`, `p02`, and `p10`. Full counted `p01` and `p02` and returned to `READY`. The logs matched the archived mode trace byte for byte, including the Godot shutdown diagnostics. Cleanup confirmed the lab fixture, campaign shadow and temporary user data were absent. [Lite verification](alpine_9102_crate_pre_spawn/lite/verification.json) · [Lite log](alpine_9102_crate_mode_trace/lite/trace.log) · [Full log](alpine_9102_crate_mode_trace/full/trace.log) · [Prior mode trace](alpine_9102_crate_mode_trace.md)
 
+A no-shot control measured the original crate placement at load and first `READY`. [Original-placement control](alpine_9102_original_ready.md)
+
 ## Reproduction
 
 The measurement ran at `262244efe88f003904372d868ab27af135277c71`, matching pinned source `0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42` outside `docs/`. Run from the report checkout with Godot `4.6.stable.official.89cea1439` on `PATH` and no other Godot process running. The command keeps separate user data and overlay lifetimes and starts full only after validating the reproduced lite trace. Both use a fixed 60 FPS and a 1,200-second deadline per process. Absolute global frame bases remain in the native archive. [Archive checksums](alpine_9102_crate_pre_spawn/SHA256SUMS) · [Selected fixture](alpine_9102_crate_fixed/seed_41_level_9102_crate.json) · [Exact alternate aim](alpine_9102_crate_opener/one-aim.json)

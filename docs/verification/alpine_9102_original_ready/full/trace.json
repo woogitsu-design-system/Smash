@@ -1,0 +1,308 @@
+{
+ "attachment": "level_started",
+ "errors": [],
+ "events": [
+  {
+   "current": "READY",
+   "kind": "flow_changed",
+   "physics_frame": 31,
+   "previous": "LOADING",
+   "process_frame": 30,
+   "seq": 1,
+   "time_scale": 1.0
+  }
+ ],
+ "fixture_path": "res://tests/gameplay/levels/level_9102.json",
+ "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+ "level": 9102,
+ "listeners": {
+  "flow_changed": true,
+  "shot_fired": true
+ },
+ "mode": "full",
+ "pre_spawn": {
+  "loaded_while_loading": {
+   "attachment": "level_started",
+   "bodies": {
+    "p08": {
+     "angular_velocity_radps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis_columns": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "in_tree": true,
+     "item_id": "p08",
+     "linear_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_m": [
+      -0.527999997138977,
+      2.5945000648498535,
+      -0.10199999809265137
+     ],
+     "product_id": "soda_blue",
+     "sleeping": false
+    },
+    "p10": {
+     "angular_velocity_radps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis_columns": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "in_tree": true,
+     "item_id": "p10",
+     "linear_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_m": [
+      -0.527999997138977,
+      3.1389999389648438,
+      -0.10199999809265137
+     ],
+     "product_id": "ice_pillar",
+     "sleeping": false
+    },
+    "p12": {
+     "angular_velocity_radps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis_columns": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "in_tree": true,
+     "item_id": "p12",
+     "linear_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_m": [
+      -0.527999997138977,
+      3.61899995803833,
+      -0.10199999809265137
+     ],
+     "product_id": "jam_red",
+     "sleeping": false
+    }
+   },
+   "flow_state": "LOADING",
+   "physics_frame": 0,
+   "process_frame": 0,
+   "projectile_present": false,
+   "removed": 0,
+   "shots_used": 0,
+   "time_scale": 1.0
+  },
+  "loading_to_ready": {
+   "attachment": "level_started",
+   "bodies": {
+    "p08": {
+     "angular_velocity_radps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis_columns": [
+      [
+       0.9999909400939941,
+       0.0042589521035552025,
+       -5.299159238347784e-05
+      ],
+      [
+       -0.00425886083394289,
+       0.9999896287918091,
+       0.0016243330901488662
+      ],
+      [
+       5.990899808239192e-05,
+       -0.0016240925760939717,
+       0.9999986886978149
+      ]
+     ],
+     "in_tree": true,
+     "item_id": "p08",
+     "linear_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_m": [
+      -0.5317894220352173,
+      2.593412160873413,
+      -0.0986492782831192
+     ],
+     "product_id": "soda_blue",
+     "sleeping": true
+    },
+    "p10": {
+     "angular_velocity_radps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis_columns": [
+      [
+       0.9999897480010986,
+       0.004520276561379433,
+       -0.00015589829126838595
+      ],
+      [
+       -0.004520030692219734,
+       0.9999886155128479,
+       0.0015426946338266134
+      ],
+      [
+       0.0001628699101274833,
+       -0.0015419742558151484,
+       0.9999988079071045
+      ]
+     ],
+     "in_tree": true,
+     "item_id": "p10",
+     "linear_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_m": [
+      -0.5341436266899109,
+      3.137887477874756,
+      -0.09780425578355789
+     ],
+     "product_id": "ice_pillar",
+     "sleeping": true
+    },
+    "p12": {
+     "angular_velocity_radps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "basis_columns": [
+      [
+       0.9999896883964539,
+       0.004541568923741579,
+       -0.00019803254690486938
+      ],
+      [
+       -0.00454130070284009,
+       0.9999887943267822,
+       0.0013345929328352213
+      ],
+      [
+       0.00020409146964084357,
+       -0.0013336797710508108,
+       0.9999991059303284
+      ]
+     ],
+     "in_tree": true,
+     "item_id": "p12",
+     "linear_velocity_mps": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_m": [
+      -0.5360199809074402,
+      3.6177735328674316,
+      -0.09701991081237793
+     ],
+     "product_id": "jam_red",
+     "sleeping": true
+    }
+   },
+   "flow_state": "READY",
+   "physics_frame": 31,
+   "process_frame": 30,
+   "projectile_present": false,
+   "removed": 0,
+   "shots_used": 0,
+   "time_scale": 1.0
+  }
+ },
+ "schema_version": 1,
+ "seed": 41,
+ "shot_fired_callbacks": 0,
+ "status": "complete",
+ "terminal": {
+  "ball_grants": false,
+  "base_shots": 11,
+  "energy_multiplier": 1.0,
+  "flow_state": "READY",
+  "gone_ids": [],
+  "hud_enabled": false,
+  "lite": false,
+  "load_ok": true,
+  "physics_frame": 32,
+  "physics_waits": 32,
+  "process_frame": 31,
+  "projectile_present": false,
+  "queued_aims_count": 0,
+  "queued_aims_fired": 0,
+  "removed": 0,
+  "removed_ids": [],
+  "required": 3,
+  "shots_left": 11,
+  "shots_used": 0,
+  "stars": 0,
+  "three_star_cap": 5,
+  "time_scale": 1.0,
+  "total_shots": 11,
+  "tracked_bodies_valid": true,
+  "world": "alpine"
+ }
+}

@@ -1,0 +1,257 @@
+{
+  "full_pair_verification": "full/verification.json",
+  "original_preflight_sha256": "cf4003bf87498d52f2b4e10b56f9fef2aed9a9dae875fcc2881dd41b519c3798",
+  "original_terminal_sha256": "f5eb81ed73f68b913e33c05627d568ec6748724f582bb25477eec535258ff0d5",
+  "plan": "plan.json",
+  "plan_sha256": "61819f1441a92350a666838c9cd55247f5258cf164d47201b8ffa3ad23602a72",
+  "ready_comparison": {
+    "original_minus_selected_p10_separation_mm": 0.0,
+    "original_minus_selected_p10_signed_delta_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "per_fixture_origin_comparison": {
+      "archived_selected": {
+        "p08": {
+          "full_origin_m": [
+            -0.5317894220352173,
+            2.593412160873413,
+            -0.0986492782831192
+          ],
+          "lite_origin_m": [
+            -0.528208315372467,
+            2.5934970378875732,
+            -0.09645617753267288
+          ],
+          "separation_mm": 4.200145228338556,
+          "signed_lite_minus_full_mm": [
+            3.581106662750244,
+            0.08487701416015625,
+            2.1931007504463196
+          ]
+        },
+        "p10": {
+          "full_origin_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "lite_origin_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "separation_mm": 6.907537663584243,
+          "signed_lite_minus_full_mm": [
+            5.865633487701416,
+            0.05841255187988281,
+            3.6476030945777893
+          ]
+        },
+        "p12": {
+          "full_origin_m": [
+            -0.5360199809074402,
+            3.6177735328674316,
+            -0.09701991081237793
+          ],
+          "lite_origin_m": [
+            -0.528396725654602,
+            3.6178364753723145,
+            -0.09212511032819748
+          ],
+          "separation_mm": 9.059638744937807,
+          "signed_lite_minus_full_mm": [
+            7.623255252838135,
+            0.0629425048828125,
+            4.89480048418045
+          ]
+        }
+      },
+      "original": {
+        "p08": {
+          "full_origin_m": [
+            -0.5317894220352173,
+            2.593412160873413,
+            -0.0986492782831192
+          ],
+          "lite_origin_m": [
+            -0.528208315372467,
+            2.5934970378875732,
+            -0.09645617753267288
+          ],
+          "separation_mm": 4.200145228338556,
+          "signed_lite_minus_full_mm": [
+            3.581106662750244,
+            0.08487701416015625,
+            2.1931007504463196
+          ]
+        },
+        "p10": {
+          "full_origin_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "lite_origin_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "separation_mm": 6.907537663584243,
+          "signed_lite_minus_full_mm": [
+            5.865633487701416,
+            0.05841255187988281,
+            3.6476030945777893
+          ]
+        },
+        "p12": {
+          "full_origin_m": [
+            -0.5360199809074402,
+            3.6177735328674316,
+            -0.09701991081237793
+          ],
+          "lite_origin_m": [
+            -0.528396725654602,
+            3.6178364753723145,
+            -0.09212511032819748
+          ],
+          "separation_mm": 9.059638744937807,
+          "signed_lite_minus_full_mm": [
+            7.623255252838135,
+            0.0629425048828125,
+            4.89480048418045
+          ]
+        }
+      }
+    },
+    "reporting_threshold_mm": 1.0
+  },
+  "stages": {
+    "full": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "exact_body_measurements_match_selected": {
+        "loaded_while_loading": true,
+        "loading_to_ready": true
+      },
+      "loaded_origins_match_authored_f32": true,
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "9ecebf8420b28a734e71c0ea2adfb34257b0a45bec409082501c79c8cc5d5abe",
+        "cleanup.json": "11a4f88a8c371304fde30ca1c8a2d4f7881e0a1b08e581705f4a78eb8de51b66",
+        "fixture.json": "6b49d7123861a8fc0fc7d4558a0aec30e0016f5876ba3d7329cb557e08d0c7c6",
+        "trace.native.json": "21eff5abf765541cf7c14cac42eceebeeedc22dd924918b7ee15e839e6e9eb7d"
+      },
+      "parity": true,
+      "ready_callback": {
+        "current": "READY",
+        "kind": "flow_changed",
+        "physics_frame": 31,
+        "previous": "LOADING",
+        "process_frame": 30,
+        "seq": 1,
+        "time_scale": 1.0
+      },
+      "terminal": {
+        "ball_grants": false,
+        "base_shots": 11,
+        "energy_multiplier": 1.0,
+        "flow_state": "READY",
+        "gone_ids": [],
+        "hud_enabled": false,
+        "lite": false,
+        "load_ok": true,
+        "physics_frame": 32,
+        "physics_waits": 32,
+        "process_frame": 31,
+        "projectile_present": false,
+        "queued_aims_count": 0,
+        "queued_aims_fired": 0,
+        "removed": 0,
+        "removed_ids": [],
+        "required": 3,
+        "shots_left": 11,
+        "shots_used": 0,
+        "stars": 0,
+        "three_star_cap": 5,
+        "time_scale": 1.0,
+        "total_shots": 11,
+        "tracked_bodies_valid": true,
+        "world": "alpine"
+      },
+      "trace": "full/trace.json",
+      "trace_log": "full/trace.log",
+      "verification": "full/verification.json"
+    },
+    "lite": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "exact_body_measurements_match_selected": {
+        "loaded_while_loading": true,
+        "loading_to_ready": true
+      },
+      "loaded_origins_match_authored_f32": true,
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "5790af51dee55e3a12d0ee8095f04e693fd38f9c144d10efa86cf057c895b070",
+        "cleanup.json": "11a4f88a8c371304fde30ca1c8a2d4f7881e0a1b08e581705f4a78eb8de51b66",
+        "fixture.json": "6b49d7123861a8fc0fc7d4558a0aec30e0016f5876ba3d7329cb557e08d0c7c6",
+        "trace.native.json": "96c12517318e4f1c00512528b6f7f78ef0032b6a57895d909bcaf4f78d3c27e9"
+      },
+      "parity": true,
+      "ready_callback": {
+        "current": "READY",
+        "kind": "flow_changed",
+        "physics_frame": 31,
+        "previous": "LOADING",
+        "process_frame": 30,
+        "seq": 1,
+        "time_scale": 1.0
+      },
+      "terminal": {
+        "ball_grants": false,
+        "base_shots": 11,
+        "energy_multiplier": 1.0,
+        "flow_state": "READY",
+        "gone_ids": [],
+        "hud_enabled": false,
+        "lite": true,
+        "load_ok": true,
+        "physics_frame": 32,
+        "physics_waits": 32,
+        "process_frame": 31,
+        "projectile_present": false,
+        "queued_aims_count": 0,
+        "queued_aims_fired": 0,
+        "removed": 0,
+        "removed_ids": [],
+        "required": 3,
+        "shots_left": 11,
+        "shots_used": 0,
+        "stars": 0,
+        "three_star_cap": 5,
+        "time_scale": 1.0,
+        "total_shots": 11,
+        "tracked_bodies_valid": true,
+        "world": "alpine"
+      },
+      "trace": "lite/trace.json",
+      "trace_log": "lite/trace.log",
+      "verification": "lite/verification.json"
+    }
+  },
+  "status": "complete"
+}
