@@ -1,0 +1,60 @@
+{
+  "cleanup": {
+    "fixture_absent": true,
+    "private_files_verified": 1159,
+    "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+    "quiet": true,
+    "shadow_absent": true,
+    "user_data_removed": true
+  },
+  "comparators": {
+    "instrumented_lite_profile_count": {
+      "receipt": "../alpine_9102_crate_opener/profile.json",
+      "result": 3,
+      "sha256": "5d830f887ed60282c7a8c886ab3d738e963759a453cd0f91fb21471c360d143f"
+    },
+    "matched_ordinary_full": {
+      "receipt": "../alpine_9102_crate_opener/replay.json",
+      "result": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "sha256": "8e07a00c1d3b4925295b6e54a09610ca27027bb11775e720784850e3ffad00e4"
+    },
+    "reciprocal_full_other_fixture": {
+      "receipt": "../alpine_9102_crate_reciprocal/ledger.json",
+      "result": {
+        "removed": [
+          0
+        ],
+        "won": false
+      },
+      "sha256": "9d43c70cb05ac05a288d51c0d92e3bc6faa1b439284842504341e201ce1b19bc"
+    }
+  },
+  "native_exit": 0,
+  "native_log": "replay.log",
+  "native_log_sha256": "6833ac9919e9efc0e02b60f209830857a1e09e1c4f89b65a9a3e0dabebc7ab20",
+  "original_receipt_sha256": {
+    "fixture.json": "7f3324efd0827322204e7b72e5b31450e9820dd519fcfaec72a0731f726343ea",
+    "preflight.json": "5be43cf62bc6aac9be438d30e431999390e12f5b79841ca6e8743b351038a372"
+  },
+  "original_terminal_sha256": "b291cbadcbbf22934a9711727313d9ef064e63ba05086d6b7f8237d8bac5698b",
+  "outcome": "strict_win",
+  "plan": "plan.json",
+  "plan_sha256": "b72c1d2c373b9618f4cd6b24f6305d09924813a47970ba38a0c2f2674ad2a2e1",
+  "result": {
+    "removed": [
+      3
+    ],
+    "won": true
+  },
+  "shutdown_warnings": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+  ],
+  "status": "complete",
+  "strict_all_fired_three_star_win": true
+}

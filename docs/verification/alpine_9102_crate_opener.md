@@ -2,7 +2,7 @@
 
 The exact first-depth aim recovered from the selected crate’s lite profile removed two counting targets in an ordinary full-scene replay and fell one short of the goal. The stock driver recorded `REPLAY {"removed":[2],"won":false}` with one prefix and no unfired-prefix flag. The previously archived original-placement aim recorded zero counted removals when it was applied to the same selected fixture. [Alternate replay](alpine_9102_crate_opener/replay.json) · [Earlier fixed-aim replay](alpine_9102_crate_fixed/replay.json) · [Evidence ledger](alpine_9102_crate_opener/ledger.json)
 
-A follow-up applied this same alternate aim to the original crate placement and recorded the fourth comparison result. [Reciprocal replay](alpine_9102_crate_reciprocal.md)
+A follow-up applied this same alternate aim to the original crate placement and recorded the fourth comparison result. Another replay used ordinary lite mode on the selected placement. [Reciprocal replay](alpine_9102_crate_reciprocal.md) · [Ordinary lite replay](alpine_9102_crate_opener_lite.md)
 
 ## Exact witness and transfer
 
