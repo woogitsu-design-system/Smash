@@ -1,0 +1,111 @@
+{
+  "cleanup": {
+    "fixture_absent": true,
+    "observer_absent": true,
+    "prior_proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+    "private_files_verified": 1159,
+    "quiet": true,
+    "shadow_absent": true,
+    "user_data_removed": true
+  },
+  "independent_binding_audit_sha256": "4237e122fbe7fb2e66558806ae244b421e9385ede77e8f985eed445031c03eab",
+  "ordinary_full_replay": {
+    "log": "replay.log",
+    "native_exit": 0,
+    "proof": "one-aim.json",
+    "receipt": "replay.json",
+    "result": {
+      "removed": [
+        2
+      ],
+      "won": false
+    },
+    "strict_all_fired_three_star_win": false
+  },
+  "original_receipt_sha256": {
+    "preflight.json": "cdec8a7918178fbfc925d7ce64b977c1a5c837918e90211967f1a4fa1a1e6b46",
+    "profile.cleanup.json": "95542b0d23490230ade41939cf7a2717bbf463751faf540ffb0ebb3b661a0759",
+    "profile.gate.json": "7963a897273e3af3ab40f3f7009e1967411cba685ad1bb0892048628b029e191",
+    "profile.native.json": "5bb431e0ebb12187d970299f5d1ee37e13f19e7800cbc23415b19bc3a2ccf404",
+    "replay.cleanup.json": "95542b0d23490230ade41939cf7a2717bbf463751faf540ffb0ebb3b661a0759",
+    "replay.gate.json": "140b1a1378b3b52429ec5f623586fc1f5897204557d9dcea31d62cb710ad622e",
+    "replay.native.json": "537a4d02e5c15431a6a21d8d151cac56c8e2cdb902260674c58f5f6e33f75a2c"
+  },
+  "original_terminal_sha256": "26499e1f3d3ba0beddc34e6a5801c2b43bf2b0665fbf0864a29ca1ebee01c1bb",
+  "outcome": "complete_nonwin",
+  "plan": "plan.json",
+  "prior_full_replay_same_fixture": {
+    "proof": "../alpine_9102_opener/one-aim.json",
+    "receipt": "../alpine_9102_crate_fixed/replay.json",
+    "result": {
+      "removed": [
+        0
+      ],
+      "won": false
+    }
+  },
+  "prior_stock_benchmark": {
+    "failed_filter": 5,
+    "result": "../alpine_9102_crate_downstream/result.json"
+  },
+  "profile": {
+    "distinct_from_prior_aim": true,
+    "log": "../alpine_9102_crate_downstream/profile.log",
+    "native_exit": 0,
+    "raw": "profile.json",
+    "receipt": "profile-verification.json",
+    "removed_after_shot": [
+      3,
+      3,
+      3,
+      4
+    ],
+    "search_sims": 263,
+    "stock_ordered_roster_parity": true,
+    "witness": {
+      "aim": [
+        -0.40791788697242737,
+        0.9997453689575195,
+        -0.09978555887937546
+      ],
+      "all_fired": true,
+      "fired": 1,
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p11",
+        "p15"
+      ],
+      "left": [
+        "p03:ice_beam",
+        "p05:jam_red",
+        "p12:jam_red",
+        "p13:cola_glass",
+        "p14:wood_crate_small",
+        "p16:jam_red",
+        "p17:jam_orange",
+        "p18:cola_glass",
+        "p19:jam_orange",
+        "p20:jam_red",
+        "p21:apple_can",
+        "p22:jam_orange"
+      ],
+      "removed": 3,
+      "removed_ids": [
+        "p01",
+        "p02",
+        "p10"
+      ],
+      "required": 4,
+      "shots_used": 1
+    }
+  },
+  "status": "complete",
+  "stock_roster_lines_sha256": "b71526d7b7bc05bb52992a93f262ff706332890f584b47dd0f6d746fde56deb0"
+}

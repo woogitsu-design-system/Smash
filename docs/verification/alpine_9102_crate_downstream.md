@@ -4,6 +4,8 @@ The selected crate fixture passed both stock stability checks at 9.95 mm and the
 
 This follow-up used seed 41, level 9102, with `p14` at authored XZ `[+0.520, +0.600]` m on the −2 mm column fixture. The frozen selection passed G1/G2. An earlier full-scene replay of the saved control aim on this fixture scored zero removals. The stock lite benchmark searched for its own aims. [Prior crate diagnostic](alpine_9102_crate_fixed.md) · [Frozen plan](alpine_9102_crate_downstream/plan.json)
 
+A follow-up recorded the exact first-depth aim from this profile and replayed it once in the full scene. [Alternate opener replay](alpine_9102_crate_opener.md)
+
 ## Stock outcome
 
 | Stage | Observed result |
