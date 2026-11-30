@@ -1,0 +1,55 @@
+{
+  "corrected_attempt": {
+    "full_trigger": "Independent lite parity complete and cleanup verified",
+    "maximum_processes": 2,
+    "order": [
+      "lite",
+      "full"
+    ],
+    "output": "run-2",
+    "stop": "One corrected lite attempt then one conditional full attempt. Preserve V1 without replay or alteration."
+  },
+  "driver_correction": {
+    "observer_manifest_sha256": "54c805a34ae8a6c309035e3ae311a132de27dd03db71c40f021afbf6b8dcbe0c",
+    "path": "trace.gd",
+    "scope": "Explicitly assign terminal load_ok=true after assembling valid readout. Leave invalid readout false. No change to inputs, shot queue, measurement clocks, checkpoint schedule, or stock parity criteria.",
+    "sha256": "241ed28a0f0c3d7a79146119c0ade995044ac9bfd62caa6484156ff9984676e7"
+  },
+  "original_freeze_sha256": "0eb6d5e059f3d0c8f06547a169bcdee71c26da5c8368bd7359784516407f4130",
+  "prior_attempt": {
+    "artifact_sha256": {
+      "fixture.input.json": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+      "lite/check.gate.json": "43f62d4be68708abbe1d1905bbc42e779592fa0b7a5e25ae111bb7e57265e332",
+      "lite/check.gate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lite/check.gate.stdout": "e1d5d4612ed76c20a9779fe396b42993b8518e298c4e06ecea5da9121ab57877",
+      "lite/cleanup.json": "409d15f0fc0fc44314974746f4924f4fe40f77464cdf2881b7c00b3dc146b01f",
+      "lite/fixture.json": "b22119a2ef7222287770eba25231b3c350cdd202f806dadabe62cd9732537ac5",
+      "lite/trace.json": "a6c5c7f32847509995959ebd5d1842a4fca0a7aabc0d6553bdcd814182550bba",
+      "lite/trace.log": "e104e372d6f749297d67f9f074510ad7e0f4ba4b79ecd155158fd385d543f9be",
+      "lite/trace.native.json": "dcd4947a6678cf2e8b36b030390bb8d199a1b82c9d17b0443704c052917bf315",
+      "one-aim.json": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+      "preflight.json": "e028be91d38d0d90273050ce9c98f5b270ad71abc92e11c98f4c2d1f1f70e591",
+      "terminal.json": "ced731c5dba292612cafa5051682d0e52e1cc9bdc96b19550d4fd6dd3fac7d29"
+    },
+    "checker_error": "ordinary terminal: disagreement in load_ok",
+    "checker_exit": 2,
+    "full_started": false,
+    "gate_receipt": "v1-rejected.json",
+    "launcher_manifest_sha256": "4a32a816f46e34322dd2cb8a79a1177495aa0e15f29e6de0e77b791c8451c0f4",
+    "native_exit": 0,
+    "observer_manifest_sha256": "edd6cb390c2bc8a4b33976c4214ef120ad0dabf36a676ebc3e1c148de8b2de77",
+    "observer_sha256": "d6ba3e83a3df59afd8fe7f93f454031bd8b9d05e05c87836515de53754a5c170",
+    "status": "incomplete",
+    "stock_record": {
+      "removed": [
+        3
+      ],
+      "won": true
+    },
+    "stopped_after": "lite",
+    "terminal_error": "Independent lite trace parity did not complete",
+    "terminal_sha256": "ced731c5dba292612cafa5051682d0e52e1cc9bdc96b19550d4fd6dd3fac7d29"
+  },
+  "revision": "41c78f7a2b7136656e7bf17d273a2d7421ed1acb",
+  "technical_cause": "V1 initializes load_ok=false then uses Dictionary.merge without overwrite on the valid terminal branch. The existing false is retained and the native parity guard returns early. The independent checker rejected this contradictory metadata."
+}

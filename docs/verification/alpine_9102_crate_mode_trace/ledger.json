@@ -1,0 +1,127 @@
+{
+  "amendment": "amendment.json",
+  "amendment_sha256": "b5ae80787310593ba9bfc2295720be1c0b6d44041c9e88d7c1ddb1ac7e6a00a1",
+  "full_pair_verification": "full/verification.json",
+  "original_preflight_sha256": "8e82f823dd00ee0f8d130da6237a58c3a1f341e1e37950760bcac17ec6bad227",
+  "original_terminal_sha256": "e0a41da991a3da9e2d7afd664566f90d992d734571da0a61cd468dc416a36a76",
+  "paired_observations": {
+    "counted_in_both": [
+      "p01",
+      "p02"
+    ],
+    "counted_only_full": [],
+    "counted_only_lite": [
+      "p10"
+    ],
+    "first_reported_contact_is_same_authored_product": true,
+    "first_reported_contact_point_equal": false,
+    "initial_projectile_position_equal": true,
+    "initial_projectile_velocity_equal": true,
+    "shot_delivery_frames_and_contact_offsets": {
+      "full": {
+        "contact_physics_frames_after_shot": 12,
+        "contact_process_frames_after_shot": 12,
+        "shot_physics_frame": 32,
+        "shot_process_frame": 31
+      },
+      "lite": {
+        "contact_physics_frames_after_shot": 12,
+        "contact_process_frames_after_shot": 12,
+        "shot_physics_frame": 32,
+        "shot_process_frame": 31
+      }
+    }
+  },
+  "plan": "plan.json",
+  "plan_sha256": "aa2aac3b93763e5635c1656c7cc98bfa2b8c9d0ffb8c96123df3a89dd361ceb9",
+  "stages": {
+    "full": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p12",
+        "p15"
+      ],
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "7a12b9226fc6f8c723d54e48b9926a0cd7ce2018092561e375564377b45fff28",
+        "cleanup.json": "409d15f0fc0fc44314974746f4924f4fe40f77464cdf2881b7c00b3dc146b01f",
+        "fixture.json": "3cc4f02c4e1cf5a66f9196ec58a20813ee2115fd2ccb9331b92479fc244ddf90",
+        "trace.native.json": "8dd18acde6a33913f89baa70e2711972e2b3c1b10dc53e15592d729e0d2e7830"
+      },
+      "removed_ids": [
+        "p01",
+        "p02"
+      ],
+      "result": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "stock_parity": true,
+      "trace": "full/trace.json",
+      "trace_log": "full/trace.log",
+      "verification": "full/verification.json"
+    },
+    "lite": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p15"
+      ],
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "fca75415260e94eef73ed11f2eaf3508cc2d7a01d909296bd4f5ce8b5a555ab0",
+        "cleanup.json": "409d15f0fc0fc44314974746f4924f4fe40f77464cdf2881b7c00b3dc146b01f",
+        "fixture.json": "3cc4f02c4e1cf5a66f9196ec58a20813ee2115fd2ccb9331b92479fc244ddf90",
+        "trace.native.json": "ef19112c9078942d9758a7ea5fd5cc1ba415e38c60402c1f9de48d7e86de4495"
+      },
+      "removed_ids": [
+        "p01",
+        "p02",
+        "p10"
+      ],
+      "result": {
+        "removed": [
+          3
+        ],
+        "won": true
+      },
+      "stock_parity": true,
+      "trace": "lite/trace.json",
+      "trace_log": "lite/trace.log",
+      "verification": "lite/verification.json"
+    }
+  },
+  "status": "complete",
+  "successful_attempt": "run-2"
+}
