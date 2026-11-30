@@ -75,3 +75,19 @@ SOLVE_REAL=1 godot --headless --path "$box" --fixed-fps 60 \
   -s res://tools/gameplay/gen/replay_progress.gd -- 9103 \
   "$box/tests/gameplay/alpine_ground_target_real/seed_17_9103.json"
 ```
+
+## Sensitivity of the two full-scene routes
+
+Both exact lines earned three stars. In the 16 runs with perturbed aim, only seed 42's first perturbation won. All other runs exhausted the prescribed line with the game ready for another shot. This measures a fixed route's tolerance to aim errors in the Linux simulation.
+
+| Layout seed / lab ID | Exact targets / shots | Targets removed for perturbation seeds 1–8 | Three-star wins |
+| --- | --- | --- | ---: |
+| 17 / 9103 | 8 / 4 | 6, 7, 6, 7, 7, 6, 5, 4 | 0/8 |
+| 42 / 9103 | 7 / 3 | 7, 6, 3, 4, 4, 5, 5, 4 | 1/8 |
+
+With the matching calibrated fixture in the sandbox from the command above, run one exact control and eight deterministic variations of the same line. Each variation adds a fresh uniform offset of up to 3 cm on world X and then Y at each shot. The game receives no further inputs after the route ends. Use the matching seed-42 fixture and proof to reproduce the second row. [Fixed-route probe protocol](rooftop_fixed_aim.md)
+
+```sh
+godot --headless --path "$box" --fixed-fps 60 -s res://tests/gameplay/probe_rooftop_aim.gd \
+  -- 9103 res://tests/gameplay/alpine_ground_target_real/seed_17_9103.json
+```
