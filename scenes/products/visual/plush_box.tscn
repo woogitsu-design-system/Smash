@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box.res" id="1_55v3h"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box_damaged.res" id="2_waoo8"]
+
+[node name="PlushBox" type="Node3D" unique_id=912955600]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1705447027]
+mesh = ExtResource("1_55v3h")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=76790810]
+visible = false
+mesh = ExtResource("2_waoo8")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket.res" id="1_edlvt"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/popcorn_bucket_damaged.res" id="2_u1tyd"]
+
+[node name="PopcornBucket" type="Node3D" unique_id=1534696890]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=298306835]
+mesh = ExtResource("1_edlvt")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=2004086476]
+visible = false
+mesh = ExtResource("2_u1tyd")

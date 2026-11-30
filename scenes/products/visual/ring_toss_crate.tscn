@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate.res" id="1_fs8l7"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_damaged.res" id="2_tsq2r"]
+
+[node name="RingTossCrate" type="Node3D" unique_id=799216987]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=16343259]
+mesh = ExtResource("1_fs8l7")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=449008031]
+visible = false
+mesh = ExtResource("2_tsq2r")

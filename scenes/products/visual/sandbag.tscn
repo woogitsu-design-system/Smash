@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/sandbag.res" id="1_85jqa"]
+
+[node name="Sandbag" type="Node3D" unique_id=957272876]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1797706290]
+mesh = ExtResource("1_85jqa")

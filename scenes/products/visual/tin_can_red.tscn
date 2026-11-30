@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/tin_can_red.res" id="1_mgl82"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/tin_can_red_damaged.res" id="2_g7aex"]
+
+[node name="TinCanRed" type="Node3D" unique_id=571411320]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1481236157]
+mesh = ExtResource("1_mgl82")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=688559221]
+visible = false
+mesh = ExtResource("2_g7aex")

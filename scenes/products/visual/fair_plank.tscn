@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank.res" id="1_43wds"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank_damaged.res" id="2_y2csc"]
+
+[node name="FairPlank" type="Node3D" unique_id=53645699]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=784539378]
+mesh = ExtResource("1_43wds")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=612417500]
+visible = false
+mesh = ExtResource("2_y2csc")

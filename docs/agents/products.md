@@ -1,4 +1,4 @@
-# products agent — status: all 38 products built and tested (26 in levels 1–60, 12 new for Candy Works)
+# products agent — status: all 50 products built and tested (26 in levels 1–60, 12 Candy Works, 12 new for Rooftop Fair)
 
 ## What exists
 - `data/products.json` — schema v2, 26 products (14 DevKit ids with unchanged dimensions + `jam_blue`, `orange_jar`,
@@ -166,3 +166,73 @@ Not done / limits: stability bench is a flat static floor, not the real platform
 the Candy Works world; slow solver not run (no existing level uses the new ids); the weight was not tested under a
 falling load (only resting); gummy-tub dent is subtle; no explosive product (B4 needs gameplay code — see requests).
 - In-world render (Candy Works scene, `SHOWCASE_WORLD=res://scenes/world/candy_works/CandyWorks.tscn`, new env switch in the showcase script): `docs/screenshots/products/candy_products_in_world.png`. Pastel items (marshmallow, macarons) are the closest to the pink/mint walls; not checked on the real table through the gameplay camera.
+
+## Rooftop Fair products (session 5 — levels 81–100) — 50 products total
+Status: **done** — 12 new products built, benched, rendered. The 38 older products are untouched (additions only).
+
+Step 1 (done) — pipeline proof. `paint.Atlas` got a third pass: sheets added while `ATLAS.late == 2` are sorted on
+their own and placed after the candy pass on the same free-space cursors. New builders live in
+`tools/products/fair.py` (imported after `candy` in `gen_products.py`), own swatch sheet `swatches_fair`, local
+random generators only. Proof: all 38 older `tools/products/build/<id>.json` byte-identical to a baseline taken before
+the change; no older `assets/products/meshes/*.res` or scene changed; albedo atlas: 0 previously used pixels changed;
+mask atlas: 0 changed pixels inside older sheet rects; `data/products.json` diff = 331 added lines, none removed.
+Atlas 2048² fill 70 % → 80 %. **Almost full**: what is left is one strip of about 594×196 px (+ a 35 px band); a
+next product set needs a second atlas or a re-pack (which would change every mesh).
+`build.sh` rewrites `unique_id`s — the 69 older scenes were restored with `git checkout HEAD -- <explicit paths>`.
+
+Step 2 (done) — products (all tagged `fair`; tris = intact / damaged / debris pieces × max):
+| id | collider (m) | material | mass | friction / bounce | damage | break | tris |
+|---|---|---|---|---|---|---|---|
+| `popcorn_bucket` | box 0.36×0.48×0.36 | cardboard | 0.20 | 0.55 / 0.05 | dent | 1.4 | 848 / 872 / 6×≤108 |
+| `cotton_candy_tub` | cylinder 0.36×0.52 | plastic | 0.15 | 0.45 / 0.10 | dent | 1.2 | 600 / 792 / 5×≤132 |
+| `candy_apple_tray` | box 0.52×0.28×0.36 | cardboard | 0.55 | 0.55 / 0.05 | dent | 1.6 | 1062 / 798 / 6×≤115 |
+| `soda_cup` | cylinder 0.28×0.56 | plastic | 0.30 | 0.35 / 0.25 | dent | 2.0 | 582 / 862 / 5×≤182 |
+| `pretzel_box` | box 0.50×0.40×0.30 | cardboard | 0.25 | 0.55 / 0.05 | dent | 1.6 | 588 / 900 / 5×≤140 |
+| `lemonade_jug` | cylinder 0.32×0.52 | glass | 0.95 | 0.45 / 0.10 | shatter | 3.5 | 1164 / – / 8×≤240 |
+| `plush_box` | box 0.46×0.46×0.40 | cardboard | 0.15 | 0.60 / 0.05 | dent | 1.2 | 588 / 900 / 5×≤288 |
+| `ring_toss_crate` | box 0.52×0.44×0.40 | wood | 2.00 | 0.65 / 0.05 | crumble | 5.0 | 1716 / 1516 / 8×≤160 |
+| `tin_can_red`, `tin_can_teal` | cylinder 0.26×0.32 | metal | 0.20 | 0.35 / 0.15 | dent | 1.4 | 816 / 1104 / – |
+| `sandbag` | box 0.48×0.22×0.34 | rubber | 4.00 | 0.90 / 0.00 | none | null | 1124 / – / – |
+| `fair_plank` | box 1.44×0.20×0.40 | wood | 1.40 | 0.60 / 0.05 | crumble | 4.5 | 648 / 944 / 5×≤132 |
+Looks (no text / letters / numbers / logos): red-and-cream striped bucket with a popcorn mound; pink-striped paper tub
+with a pink/blue floss cloud; six candy apples on sticks (red glaze, green with caramel) on a blue tray; teal cup with
+a citrus slice, dome lid and striped straw; navy box with a pretzel on a cream oval and a gingham band; glass jug of
+lemonade with lemon slices, teal lid, handle; pink prize box with a teddy bear window and a teal ribbon; yellow slat
+crate with red posts, six bottle necks and three toss rings; red / teal cans with a star target; burlap sack with a
+star patch; purple board with gold and cream slanted bars and red star end caps.
+Design notes: vertex colours multiply the albedo in **linear** space — `fair.lin()` converts sRGB hex (without it
+tinted reds render pink). `fair_plank` has the footprint of `ice_beam` (drop-in swap in recipes) but is wood: grips
+(0.60 vs 0.12), cracks on the first normal-ball hit (Damaged = snapped, sagging halves), snaps on the second.
+`sandbag` vs `iron_weight`: 4 kg vs 6, 0.22 m vs 0.36 m high, friction 0.9, bounce 0. Material `rubber`, so it would
+**float** in harbor water (WaterService floats rubber) — fine on the roof, wrong on the quay.
+The two cans share geometry; only the label sheet differs.
+
+Step 3 (done) — checks:
+- Sheet `docs/screenshots/products/fair_products.png` (left intact, middle damaged, right debris) and in-world
+  `docs/screenshots/products/fair_products_in_world.png` (Rooftop Fair scene, rooftop platform skin, gameplay camera;
+  showcase got `SHOWCASE_TOWER=fair` and `SHOWCASE_SKIN`). Seen critically: everything reads at phone size; the
+  sandbag is the lowest-contrast item (tan on the cream table); popcorn and floss are visibly low-poly close up; the
+  jug handle is small; the Damaged plank shows a step rather than a wide gap.
+- `tools/sandbox.sh products run --fixed-fps 60 -s res://tools/products/fair_stability.gd`: 40/40 structures stable
+  and undamaged after 5 s with damage on — each product 4 high, 3-2-1 and 4-3-2-1 can pyramids (also on a plank), the
+  plank bridging crates / cans / cups / bottles with goods, a sandbag or the iron weight on it, a two-deck plank
+  tower, the sandbag on every light product and on cans, goods on the sandbag. **Two known exceptions** (listed as
+  `KNOWN`, not counted): a sandbag on ONE `soda_cup` or ONE `orange_bottle` never comes to rest (residual speed
+  0.16–0.17, drift 1.3–1.7 cm in 5 s, no damage); the iron weight on one cup and the sandbag on two cups are stable.
+- Positive controls, 15 m/s normal ball into each breakable product alone (peak reported impulse → result):
+  popcorn 2.66, floss 2.25, apples 4.76, cup 3.99, pretzel 3.09, plush 2.17, cans 2.86 → all dent (thresholds are
+  0.34–0.55 of the hit); jug 6.10 → shatters; ring-toss crate 7.08 and plank 6.53 → crack (first crumble stage, one-hit
+  break needs 8.0 / 7.2). With a sandbag on top the can, plush box, bucket, pretzel box and crate still register.
+  Plank bridge hit mid-span cracks. Can pyramid: ball into the middle row knocks 3/6 cans away, into the bottom row 6/6.
+- Sandbag vs weight: ball dropped 1.5 m rebounds 0.07 m (weight 0.08, crate 0.11); a 15 m/s ball pushes it 0.18 m on
+  a flat floor (weight 0.13, wood_crate_long 0.34, ring_toss_crate 0.93, plank 1.71).
+- CI: see "Test status (session 5)" below.
+Not done / limits: bench is a flat static floor, not the real platform or a level; no level uses the new ids yet, so
+the slow solver was not run; no falling-load tests; no cracked-plank render in game; popcorn is a plain dent product —
+the explosive variant (catalogue B4) still needs gameplay code (request §8).
+
+## Test status (session 5)
+`tools/sandbox.sh prod2 import && tools/ci/run_tests.sh /tmp/ssbox/prod2` → 15/15 PASS: unit (66), cannon,
+environment ×5, gameplay flow / level hashes (65 levels, every recorded solution matches today's level / product /
+physics content) / stability / water, integration playable, products catalogue (4578 passed, 0 failed, 0 skipped),
+ui hud / menus. Run with the gameplay agent's in-progress levels 61–65 in the tree. `RUN_SLOW=1` not run.

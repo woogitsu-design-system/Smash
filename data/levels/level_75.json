@@ -1,0 +1,432 @@
+{
+ "schema_version": 2,
+ "id": 75,
+ "world": "candy_works",
+ "title": "Popping Candy",
+ "design": "granted balls: little stacks of sweets inside a horseshoe of iron weights, a small crate at each end - burst balls on shots 2 and 4 pop them over the fence",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 21
+ },
+ "base_shots": 12,
+ "stars": {
+  "three_star_max_shots": 6,
+  "two_star_max_shots": 9
+ },
+ "ball_sequence": {
+  "2": "burst",
+  "4": "burst"
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "iron_weight",
+   "position": [
+    -0.84,
+    0.98,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p02",
+   "product_id": "iron_weight",
+   "position": [
+    0.84,
+    0.98,
+    -0.1
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p03",
+   "product_id": "iron_weight",
+   "position": [
+    -0.46,
+    0.98,
+    -0.66
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p04",
+   "product_id": "iron_weight",
+   "position": [
+    0.0,
+    0.98,
+    -0.66
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p05",
+   "product_id": "iron_weight",
+   "position": [
+    0.46,
+    0.98,
+    -0.66
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p06",
+   "product_id": "gumball_jar",
+   "position": [
+    -0.45,
+    1.03,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "lollipop_box",
+   "position": [
+    0.0,
+    1.05,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "gumball_jar",
+   "position": [
+    0.45,
+    1.03,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "macaron_stack",
+   "position": [
+    -0.46,
+    1.05,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "jelly_block",
+   "position": [
+    0.0,
+    0.96,
+    0.25
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "macaron_stack",
+   "position": [
+    0.46,
+    1.05,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "toffee_tin",
+   "position": [
+    -0.25,
+    0.93,
+    0.72
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "toffee_tin",
+   "position": [
+    0.25,
+    0.93,
+    0.72
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "wood_crate_small",
+   "position": [
+    -0.8,
+    0.98,
+    0.36
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "wood_crate_small",
+   "position": [
+    0.8,
+    0.98,
+    0.36
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "gummy_tub",
+   "position": [
+    -0.45,
+    1.43,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "toffee_tin",
+   "position": [
+    0.0,
+    1.43,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "gummy_tub",
+   "position": [
+    0.45,
+    1.43,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "choco_stack",
+   "position": [
+    -0.46,
+    1.41,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "gummy_tub",
+   "position": [
+    0.0,
+    1.29,
+    0.25
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "choco_stack",
+   "position": [
+    0.46,
+    1.41,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "golden_candy",
+   "position": [
+    -0.45,
+    1.72,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "golden_candy",
+   "position": [
+    0.0,
+    1.68,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "golden_candy",
+   "position": [
+    0.45,
+    1.72,
+    -0.2
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p25",
+   "product_id": "macaron_stack",
+   "position": [
+    -0.46,
+    1.77,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p26",
+   "product_id": "toffee_tin",
+   "position": [
+    0.0,
+    1.65,
+    0.25
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p27",
+   "product_id": "macaron_stack",
+   "position": [
+    0.46,
+    1.77,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

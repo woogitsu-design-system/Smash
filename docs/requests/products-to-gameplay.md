@@ -48,3 +48,23 @@ Table and measurements: `docs/agents/products.md` ("Candy Works products").
 - **`marshmallow_block`**: friction 0.9, 0.12 kg, dents at 1.5 N·s; `debris_scene` is null (like the cans).
 - **Not built — needs your code:** an explosive snack (catalogue B4: radial push on break, a `burst` block in the
   product entry). Say the word and products will supply the popcorn bucket visual + debris.
+
+## 8. Rooftop Fair products (2026-11-30) — notes for level tooling, one optional code request
+New ids (all tagged `fair`, none carries another world tag): `popcorn_bucket`, `cotton_candy_tub`,
+`candy_apple_tray`, `soda_cup`, `pretzel_box`, `lemonade_jug`, `plush_box`, `ring_toss_crate`, `tin_can_red`,
+`tin_can_teal`, `sandbag`, `fair_plank`. Table and measurements: `docs/agents/products.md` ("Rooftop Fair products").
+- **`fair_plank`** (wood, 1.44×0.20×0.40, 1.4 kg, `crumble` 4.5): same footprint as `ice_beam`, so it can replace it
+  in any recipe; it grips (friction 0.60 vs 0.12) and is not counted by `break_ice`. First normal-ball hit cracks it
+  (Damaged look), the second snaps it; one hit ≥ 7.2 N·s snaps it at once. All supports of one plank must have the
+  same height.
+- **`tin_can_red` / `tin_can_teal`** (0.2 kg, radius 0.13, height 0.32, `dent` 1.4, no debris): pyramid pitch 0.27 m
+  (next row shifted 0.135 m). 3-2-1 and 4-3-2-1 pyramids rest stable; one ball into the bottom row clears a 3-2-1
+  pyramid. They carry `metal`, `can` and `tin` tags — a `remove_tagged: metal` goal counts them.
+- **`sandbag`** (4 kg, `none`, friction 0.9, bounce 0): low unbreakable anchor / lid. It crushes nothing by resting.
+  Do not rest it on ONE tall plastic cylinder (`soda_cup`, `orange_bottle`): it keeps creeping; two cups side by side
+  are fine. Material `rubber` floats in WaterService — avoid it in harbor levels near the edge.
+- **`ring_toss_crate`** (wood, 2 kg, `crumble` 5.0): behaves like `wood_crate` (crack, then planks), 2 cm taller.
+- `plush_box` and `cotton_candy_tub` are very light (0.15 kg) and dent at 1.2 N·s.
+- **Optional, needs your code:** explosive popcorn (catalogue B4). `popcorn_bucket` exists with visual, Damaged and
+  popcorn debris; it needs a `burst` block in the product entry + `_apply_burst` on destroy. Say the word and products
+  adds the data block and a `shatter` variant.

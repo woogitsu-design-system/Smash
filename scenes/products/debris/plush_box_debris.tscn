@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box_debris_0.res" id="1_vdmha"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box_debris_1.res" id="2_coovm"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box_debris_2.res" id="3_2afew"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box_debris_3.res" id="4_7w3rs"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/plush_box_debris_4.res" id="5_qtetc"]
+
+[node name="PlushBoxDebris" type="Node3D" unique_id=1297777195]
+
+[node name="Plush" type="MeshInstance3D" parent="." unique_id=1316180379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.938894e-18, 0.01788821, 0.02718903)
+mesh = ExtResource("1_vdmha")
+
+[node name="Flap" type="MeshInstance3D" parent="." unique_id=207560187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.923731e-05, 0.19948882, 0.023357756)
+mesh = ExtResource("2_coovm")
+
+[node name="Star1" type="MeshInstance3D" parent="." unique_id=943820002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.124037966, 0.0814697)
+mesh = ExtResource("3_2afew")
+
+[node name="Star2" type="MeshInstance3D" parent="." unique_id=354838523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15220952, -0.077851444, 0.0999988)
+mesh = ExtResource("4_7w3rs")
+
+[node name="Star3" type="MeshInstance3D" parent="." unique_id=2070586727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10187101, -0.14074619, -0.062378027)
+mesh = ExtResource("5_qtetc")

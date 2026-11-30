@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_0.res" id="1_i1mh7"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_1.res" id="2_qqh03"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_2.res" id="3_8nwh6"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_3.res" id="4_bu12t"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_4.res" id="5_rxibf"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_5.res" id="6_kiiit"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_6.res" id="7_vgl1v"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/ring_toss_crate_debris_7.res" id="8_2jplo"]
+
+[node name="RingTossCrateDebris" type="Node3D" unique_id=558833700]
+
+[node name="Plank1" type="MeshInstance3D" parent="." unique_id=1906666162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.18)
+mesh = ExtResource("1_i1mh7")
+
+[node name="Plank2" type="MeshInstance3D" parent="." unique_id=646888262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, -0.18)
+mesh = ExtResource("2_qqh03")
+
+[node name="Plank3" type="MeshInstance3D" parent="." unique_id=703323301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.08, 0)
+mesh = ExtResource("3_8nwh6")
+
+[node name="Plank4" type="MeshInstance3D" parent="." unique_id=166194027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, -0.02, 0)
+mesh = ExtResource("4_bu12t")
+
+[node name="Bottle1" type="MeshInstance3D" parent="." unique_id=630947026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17545308, -0.02507142, 0.095)
+mesh = ExtResource("5_rxibf")
+
+[node name="Bottle2" type="MeshInstance3D" parent="." unique_id=1991593306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, -0.02, 0.095)
+mesh = ExtResource("6_kiiit")
+
+[node name="Bottle3" type="MeshInstance3D" parent="." unique_id=1522748683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010453075, -0.02507142, -0.095)
+mesh = ExtResource("7_vgl1v")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=940312284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = ExtResource("8_2jplo")

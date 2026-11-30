@@ -1,0 +1,354 @@
+{
+ "schema_version": 2,
+ "id": 69,
+ "world": "candy_works",
+ "title": "Gumball Twins",
+ "design": "percent goal (95 % = 21 of 22): twin towers of sweets on wooden crates with a golden candy on top, a gumball jar hidden behind each crate, a jelly stool and a small crate between them",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_percent",
+  "percent": 95,
+  "required": 21
+ },
+ "base_shots": 13,
+ "stars": {
+  "three_star_max_shots": 7,
+  "two_star_max_shots": 10
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "wood_crate",
+   "position": [
+    -0.6,
+    1.01,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "wood_crate",
+   "position": [
+    0.6,
+    1.01,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "jelly_block",
+   "position": [
+    0.0,
+    0.96,
+    0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "wood_crate_small",
+   "position": [
+    0.0,
+    0.98,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "gumball_jar",
+   "position": [
+    -0.6,
+    1.03,
+    -0.42
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "gumball_jar",
+   "position": [
+    0.6,
+    1.03,
+    -0.42
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "choco_stack",
+   "position": [
+    -0.6,
+    1.33,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "choco_stack",
+   "position": [
+    0.6,
+    1.33,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "gummy_tub",
+   "position": [
+    0.0,
+    1.29,
+    0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "gummy_tub",
+   "position": [
+    0.0,
+    1.33,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "gumball_jar",
+   "position": [
+    -0.6,
+    1.67,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "gumball_jar",
+   "position": [
+    0.6,
+    1.67,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "toffee_tin",
+   "position": [
+    0.0,
+    1.59,
+    0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "macaron_stack",
+   "position": [
+    0.0,
+    1.75,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "cupcake_tray",
+   "position": [
+    -0.6,
+    2.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "cupcake_tray",
+   "position": [
+    0.6,
+    2.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "macaron_stack",
+   "position": [
+    -0.6,
+    2.39,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "macaron_stack",
+   "position": [
+    0.6,
+    2.39,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "toffee_tin",
+   "position": [
+    -0.6,
+    2.77,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "toffee_tin",
+   "position": [
+    0.6,
+    2.77,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "golden_candy",
+   "position": [
+    -0.6,
+    3.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "golden_candy",
+   "position": [
+    0.6,
+    3.02,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

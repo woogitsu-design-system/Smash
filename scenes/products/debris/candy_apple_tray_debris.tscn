@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_debris_0.res" id="1_36rb0"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_debris_1.res" id="2_fosoi"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_debris_2.res" id="3_wsktr"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_debris_3.res" id="4_6comu"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_debris_4.res" id="5_eshvy"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_debris_5.res" id="6_t7ub4"]
+
+[node name="CandyAppleTrayDebris" type="Node3D" unique_id=467902474]
+
+[node name="Tray" type="MeshInstance3D" parent="." unique_id=1686986557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1175, 0)
+mesh = ExtResource("1_36rb0")
+
+[node name="Apple1" type="MeshInstance3D" parent="." unique_id=1236595003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.172, 0.038195927, 0.06674263)
+mesh = ExtResource("2_fosoi")
+
+[node name="Apple2" type="MeshInstance3D" parent="." unique_id=570861862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049045265, 0.09592659)
+mesh = ExtResource("3_wsktr")
+
+[node name="Apple3" type="MeshInstance3D" parent="." unique_id=345359828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.172, 0.02677881, 0.13062736)
+mesh = ExtResource("4_6comu")
+
+[node name="Apple4" type="MeshInstance3D" parent="." unique_id=891985698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.172, 0.038195927, -0.11325737)
+mesh = ExtResource("5_eshvy")
+
+[node name="Apple5" type="MeshInstance3D" parent="." unique_id=2116532469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049045265, -0.08407341)
+mesh = ExtResource("6_t7ub4")

@@ -81,7 +81,7 @@ func test_world_progress_summary() -> void:
 func test_last_level_has_no_next() -> void:
 	var p := new_profile()
 	var max_level: int = p.get_max_level()
-	eq(max_level, 60, "three worlds of twenty levels")
+	eq(max_level, 80, "four playable worlds of twenty levels (Candy Works 61-80 is authored)")
 	var r: Dictionary = p.commit_level_result("end", max_level, 3, 4)
 	eq(r.ok, true, "last level can be committed")
 	eq(r.next_level, 0, "no next level after the last one")
@@ -140,4 +140,6 @@ func test_world_of_level() -> void:
 	eq(p.get_world_of_level(20), "boardwalk", "L20")
 	eq(p.get_world_of_level(21), "harbor", "L21")
 	eq(p.get_world_of_level(60), "alpine", "L60")
-	eq(p.get_world_of_level(61), "", "L61 does not exist")
+	eq(p.get_world_of_level(61), "candy_works", "L61")
+	eq(p.get_world_of_level(80), "candy_works", "L80")
+	eq(p.get_world_of_level(81), "", "L81 is declared (Rooftop Fair) but not playable yet")

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray.res" id="1_kjtwj"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_apple_tray_damaged.res" id="2_3vyt3"]
+
+[node name="CandyAppleTray" type="Node3D" unique_id=655514062]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1818235244]
+mesh = ExtResource("1_kjtwj")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1680291396]
+visible = false
+mesh = ExtResource("2_3vyt3")

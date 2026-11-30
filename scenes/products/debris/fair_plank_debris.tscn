@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank_debris_0.res" id="1_mpa4f"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank_debris_1.res" id="2_3vkol"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank_debris_2.res" id="3_5ln6k"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank_debris_3.res" id="4_n1mto"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/fair_plank_debris_4.res" id="5_gj6pa"]
+
+[node name="FairPlankDebris" type="Node3D" unique_id=148286837]
+
+[node name="Plank1" type="MeshInstance3D" parent="." unique_id=460793257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.04, 0.09)
+mesh = ExtResource("1_mpa4f")
+
+[node name="Plank2" type="MeshInstance3D" parent="." unique_id=1566843434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, -0.04, -0.09)
+mesh = ExtResource("2_3vkol")
+
+[node name="Plank3" type="MeshInstance3D" parent="." unique_id=589274308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.04, 0.08)
+mesh = ExtResource("3_5ln6k")
+
+[node name="Plank4" type="MeshInstance3D" parent="." unique_id=926432393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.04, -0.08)
+mesh = ExtResource("4_n1mto")
+
+[node name="Plank5" type="MeshInstance3D" parent="." unique_id=1121774289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.61, 0.04, 0.09)
+mesh = ExtResource("5_gj6pa")

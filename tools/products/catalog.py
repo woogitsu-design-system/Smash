@@ -133,6 +133,36 @@ CATALOG = [
       ["green", "jelly", "bouncy", "unbreakable", "sweet", "candy"], debris=False, friction=0.60, bounce=0.55),   # Godot adds the two bounces: ball (0.25) + jelly = 0.8
     P("golden_candy", (0.48, 0.24, 0.24), "box", "special", 0.50, "none", None, "#ffcf3a",
       ["gold", "golden", "bonus", "unbreakable", "sweet", "candy"], debris=False),
+    # ---- Rooftop Fair (levels 81-100) - builders in tools/products/fair.py ---------------------------
+    P("popcorn_bucket", (0.36, 0.48, 0.36), "box", "cardboard", 0.20, "dent", 1.4, "#e8323c",
+      ["red", "white", "bucket", "cardboard", "snack", "popcorn", "fair"]),
+    P("cotton_candy_tub", (0.36, 0.52, 0.36), "cylinder", "plastic", 0.15, "dent", 1.2, "#ff8fc8",
+      ["pink", "blue", "tub", "soft", "light", "sweet", "fair"], friction=0.45, bounce=0.10),
+    P("candy_apple_tray", (0.52, 0.28, 0.36), "box", "cardboard", 0.55, "dent", 1.6, "#e3172c",
+      ["red", "green", "tray", "cardboard", "apple", "sweet", "fair"]),
+    P("soda_cup", (0.28, 0.56, 0.28), "cylinder", "plastic", 0.30, "dent", 2.0, "#14b0a6",
+      ["teal", "cup", "plastic", "drink", "fair"]),
+    P("pretzel_box", (0.50, 0.40, 0.30), "box", "cardboard", 0.25, "dent", 1.6, "#22386e",
+      ["navy", "box", "cardboard", "snack", "pretzel", "fair"]),
+    P("lemonade_jug", (0.32, 0.52, 0.32), "cylinder", "glass", 0.95, "shatter", 3.5, "#ffd23a",
+      ["yellow", "jug", "glass", "drink", "fragile", "fair"]),
+    P("plush_box", (0.46, 0.46, 0.40), "box", "cardboard", 0.15, "dent", 1.2, "#ff5fa2",
+      ["pink", "box", "cardboard", "prize", "soft", "light", "fair"], friction=0.60),
+    P("ring_toss_crate", (0.52, 0.44, 0.40), "box", "wood", 2.00, "crumble", 5.0, "#ffc021",
+      ["yellow", "crate", "wood", "heavy", "structural", "prize", "fair"]),
+    # ---- fair mechanic products -------------------------------------------------------------------------
+    # tin-can pyramid cans: light, low bounce, slippery enough to topple and roll
+    P("tin_can_red", (0.26, 0.32, 0.26), "cylinder", "metal", 0.20, "dent", 1.4, "#e8323c",
+      ["red", "can", "tin", "metal", "light", "pyramid", "fair"], debris=False, friction=0.35, bounce=0.15),
+    P("tin_can_teal", (0.26, 0.32, 0.26), "cylinder", "metal", 0.20, "dent", 1.4, "#12b5b0",
+      ["teal", "can", "tin", "metal", "light", "pyramid", "fair"], debris=False, friction=0.35, bounce=0.15),
+    # heavy and unbreakable like iron_weight, but lower, lighter (4 kg) and dead soft (no bounce, high grip)
+    P("sandbag", (0.48, 0.22, 0.34), "box", "rubber", 4.00, "none", None, "#c9a26b",
+      ["tan", "sandbag", "heavy", "unbreakable", "soft", "grippy", "structural", "fair"], debris=False,
+      friction=0.90, bounce=0.0),
+    # long colourful shelf / bridge with the footprint of ice_beam (drop-in), wood: grips, cracks, then snaps
+    P("fair_plank", (1.44, 0.20, 0.40), "box", "wood", 1.40, "crumble", 4.5, "#7b3fd0",
+      ["purple", "yellow", "plank", "beam", "wood", "structural", "fair"], friction=0.60),
 ]
 
 BY_ID = {p["id"]: p for p in CATALOG}
