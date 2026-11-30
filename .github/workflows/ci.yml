@@ -103,8 +103,28 @@ jobs:
       - name: Verify APK signature
         run: |
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/android/SnackSmash.apk
+      - name: Verify preview package and playable campaign
+        shell: bash
+        run: |
+          apk=build/android/SnackSmash.apk
+          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging "$apk" > preview-badging.txt
+          grep -F "package: name='com.snacksmash.preview'" preview-badging.txt
+          grep -F "native-code: 'arm64-v8a'" preview-badging.txt
+          review=$(mktemp -d)
+          trap 'rm -rf -- "$review"' EXIT
+          unzip -q "$apk" 'assets/*' -d "$review"
+          SNACK_SAVE_PATH="$review/profile.json" timeout 90 "$HOME/godot/godot" \
+            --headless --path "$review/assets" --fixed-fps 60 \
+            -s "$GITHUB_WORKSPACE/tests/ci/check_campaign_preview.gd" > "$review/preview.log" 2>&1 || {
+              cat "$review/preview.log"
+              exit 1
+            }
+          cat "$review/preview.log"
+          if grep -E 'SCRIPT ERROR|Parse Error' "$review/preview.log"; then exit 1; fi
+          grep -F 'PASS preview: all 100 levels selectable and level 100 loaded' "$review/preview.log"
+          cp "$apk" build/android/SnackSmash-Preview.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SnackSmash-debug-apk
-          path: build/android/SnackSmash.apk
+          name: SnackSmash-all-levels-debug-apk
+          path: build/android/SnackSmash-Preview.apk
           retention-days: 14

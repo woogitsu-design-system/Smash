@@ -58,6 +58,8 @@ func setup(save_path: String = SaveRepository.DEFAULT_PATH, economy_path: String
 	repository = SaveRepository.new(save_path, economy.initial_coins())
 	_data = repository.load_data()
 	_clamp_to_config()
+	if OS.has_feature("campaign_preview"):
+		_data["highest_unlocked_level"] = progression.max_level
 	_ready_done = true
 	_dirty = false
 	if repository.last_status != "ok":
