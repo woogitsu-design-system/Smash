@@ -32,7 +32,7 @@ The table reports the final removal count for each complete input. **Bold** mark
 | 111 / 9105 ordinary | 1/1 | 8 | 6 | 5 | 7 | **10** | **10** | 7 | 5 | 2/8 |
 | 111 / 9105 ordinary | 3/5 | 8 | 8 | 7 | 4 | 4 | 5 | 7 | 6 | 0/8 |
 
-The 64 shifted lanes form **32 board-and-direction pairs**. Seven paired directions won strictly only with the 1/1 route and two only with the 3/5 route. Neither route won strictly in the other 23 pairs, including the early terminal. All 72 primary replays completed with usable records.
+The 64 shifted lanes form **32 board-and-direction pairs**. Seven paired directions won strictly only with the 1/1 route and two only with the 3/5 route. Zero pairs won on both routes. Neither route won strictly in the other 23 pairs, including the early terminal. The 1/1 minus 3/5 strict-win differences were +2, +1, 0 and +2 on seeds 105, 109, 110 and 111, respectively. All 72 primary replays completed with usable records.
 
 ### Early terminal on seed 110
 
