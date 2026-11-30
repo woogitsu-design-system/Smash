@@ -5,13 +5,14 @@ Usage: python3 tests/gameplay/check_benchmark_replay.py /tmp/ssbox/NAME
 
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
-def run_tool(box, script, args, prefix):
+def run_tool(box, script, args, prefix, *, env=None):
     proc = subprocess.run(
         [
             "godot", "--headless", "--path", str(box), "--fixed-fps", "60",
@@ -21,15 +22,35 @@ def run_tool(box, script, args, prefix):
         stderr=subprocess.STDOUT,
         text=True,
         timeout=90,
+        env=env,
     )
     records = [json.loads(s[len(prefix):]) for s in proc.stdout.splitlines() if s.startswith(prefix)]
     return proc.returncode, records, proc.stdout
 
 
-def replay(box, proof, level, shots):
+def replay(box, proof, level, shots, *, full_scene=False):
     proof.write_text(json.dumps({"shots": shots}))
     return run_tool(box, "res://tools/gameplay/gen/replay_progress.gd",
-                    [str(level), str(proof)], "REPLAY ")
+                    [str(level), str(proof)], "REPLAY ",
+                    env={**os.environ, "SOLVE_REAL": "1" if full_scene else "0"})
+
+
+def check_full_prefix_teardown(box, proof):
+    archive = Path(__file__).resolve().parent / "alpine_9119_depth_trace" / "v0"
+    target = box / "tests/gameplay/levels/level_9119.json"
+    existing = target.read_bytes() if target.exists() else None
+    shots = json.loads((archive / "aims.json").read_text())["shots"]
+    try:
+        target.write_bytes((archive / target.name).read_bytes())
+        code, records, log = replay(box, proof, 9119, shots + [shots[0]], full_scene=True)
+        # The third aim must stay unfired after the first two have won the full scene.
+        assert "SCRIPT ERROR:" not in log, log
+        assert code == 0 and records == [{"won": False, "removed": [2, 4], "unfired_prefix": 3}], log
+    finally:
+        if existing is None:
+            target.unlink(missing_ok=True)
+        else:
+            target.write_bytes(existing)
 
 
 def check_first_shot(box, points):
@@ -70,6 +91,7 @@ def main(box):
         assert code == 0 and records == [rejected], log
         code, records, log = replay(box, proof, 999999, shots)
         assert code != 0 and not records and "Replay failed:" in log, log
+        check_full_prefix_teardown(box, proof)
         check_first_shot(box, Path(temp) / "points.json")
     print("PASS benchmark replay and first-shot audit")
 
