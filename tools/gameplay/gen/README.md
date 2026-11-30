@@ -99,7 +99,7 @@ python3 tools/gameplay/staged_full_solver.py \
   --strategy width-first
 ```
 
-Both strategies start with beam width 1 and one center aim per product. `width-first` widens the beam to 3, while `offsets-first` adds candidate aim points to reach 5 per product. Both end at beam 3 with five aims if needed. The launcher uses the normal six-shot limit when the calibrated fixture sets it and stops at the first independently replayed three-star win. A different fixture may set a different three-star limit.
+Both strategies start with beam width 1 and one center aim per product. `width-first` widens the beam to 3, while `offsets-first` adds candidate aim points to reach 5 per product. Both end at beam 3 with five aims if needed. The launcher uses the fixture’s three-star shot limit and stops at the first independently replayed three-star win.
 
 Use a new output directory for each run. It stores stage logs, exact solver proofs and a summary with the total number of search simulations across attempted stages. A completed search without a verified win exits with status 1. An invalid input or incomplete native stage exits with status 2. [Measured full-scene solver comparison](../../../docs/verification/alpine_full_solver_matrix.md)
 
