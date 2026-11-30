@@ -1,0 +1,10 @@
+--- stock/solver.gd
++++ scratch/solver_observed.gd
+@@ -17,0 +18 @@
++var on_created: Callable
+@@ -40,0 +42,2 @@
++	if on_created.is_valid():
++		on_created.call(s, "root_replay" if shots.is_empty() else "exact_recheck", -1, -1, -1)
+@@ -167,0 +171,2 @@
++					if on_created.is_valid():
++						on_created.call(s, "candidate_batch", depth, i, j)
