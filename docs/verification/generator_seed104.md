@@ -101,3 +101,5 @@ cp "$bench/$id/level_$id.json" "$box/tests/gameplay/levels/"
 SOLVE_REAL=1 godot --headless --path "$box" --fixed-fps 60 \
   -s res://tools/gameplay/gen/replay_progress.gd -- "$id" "$bench/$id/solution_$id.json"
 ```
+
+A [shot-by-shot follow-up on rejected slot 9119](alpine_9119_depth_trace.md) replays the exact early goal-reaching lines in both lite and full scenery.
