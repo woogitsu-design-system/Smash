@@ -1,0 +1,249 @@
+"""Run the expensive gates serially in a private, cached Godot import."""
+
+import fcntl
+import hashlib
+import json
+import os
+import pprint
+import re
+import runpy
+import shutil
+import subprocess
+from pathlib import Path
+
+import layout_tool as layout
+
+
+def run_fingerprint(root, out):
+    # Match engine, Jolt settings, scenes, game code, harness and generated inputs.
+    digest = hashlib.sha256()
+    engine = subprocess.check_output(["godot", "--version"], text=True).strip()
+    digest.update(engine.encode())
+    for base, patterns in [
+        (
+            root,
+            [
+                "project.godot",
+                "scripts/**/*.gd",
+                "scenes/**/*.tscn",
+                "data/*.json",
+                "tests/gameplay/**/*.gd",
+                "tools/gameplay/*.py",
+                "tools/gameplay/removal_profile.gd",
+                "tools/gameplay/gen/*.py",
+                "tools/gameplay/gen/*.gd",
+            ],
+        ),
+        (out, ["chapter_03.py", "generation.json", "level_*.json"]),
+    ]:
+        for path in sorted({p for pattern in patterns for p in base.glob(pattern)}):
+            digest.update(str(path.relative_to(base)).encode() + b"\0")
+            digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return {"engine": engine, "fingerprint": digest.hexdigest()}
+
+
+def save_json(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def write_summary(out, entries, seed, results):
+    passed = sum(r.get("failed_filter", "error") is None for r in results)
+    recorded = {r["id"] for r in results}
+    draws = sum(e["draw"] for e in entries if e["id"] in recorded)
+    errors = sum("error" in r for r in results)
+    summary = dict(
+        attempted_draws=draws,
+        validated=len(results) - errors,
+        passed=passed,
+        errors=errors,
+        pass_fraction_of_draws=None if errors else passed / draws,
+        pass_fraction_after_static=None if errors else passed / len(results),
+        seed=seed,
+        levels=results,
+    )
+    save_json(out / "benchmark.json", summary)
+    return passed, draws
+
+
+def benchmark(out, entries, timeout, resume):
+    root = Path(layout.REPO)
+    # Keep import costs amortized while serializing access to this private lab sandbox.
+    parent = Path("/tmp/ssbox")
+    parent.mkdir(exist_ok=True)
+    seed = json.loads((out / "generation.json").read_text())["seed"]
+    catalog = layout.load_products()
+    completed = {}
+    box = parent / f"alpine-generator-v0-{os.getuid()}"
+    if out == box or box in out.parents or out in box.parents:
+        raise ValueError("Benchmark output must be outside its sandbox")
+    with (parent / (box.name + ".lock")).open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        fingerprint = run_fingerprint(root, out)
+        manifest = out / "run.json"
+        if resume and json.loads(manifest.read_text()) != fingerprint:
+            raise ValueError(
+                "Benchmark inputs or engine changed; use a fresh output directory"
+            )
+        if resume:
+            requested = {e["id"] for e in entries}
+            for result_path in out.glob("*/result.json"):
+                previous = json.loads(result_path.read_text())
+                if previous["id"] not in requested:
+                    raise ValueError(
+                        "Requested limit excludes previously measured candidates"
+                    )
+                completed[previous["id"]] = previous
+        save_json(manifest, fingerprint)
+        recipes = {
+            s["id"]: s for s in runpy.run_path(str(out / "chapter_03.py"))["LEVELS"]
+        }
+        subprocess.run([root / "tools/sandbox.sh", box.name, "import"], check=True)
+        for index, entry in enumerate(entries):
+            uid = str(entry["id"])
+            name = layout.level_file_name(entry["id"])
+            dest = box / "tests/gameplay/levels" / name
+            shutil.copyfile(out / name, dest)
+            logs = out / uid
+            outcome = logs / "result.json"
+            old = completed.get(entry["id"])
+            if old is not None and "error" not in old:
+                print(f"Lab {uid}: reused completed validation", flush=True)
+                continue
+            logs.mkdir(exist_ok=resume)
+            record = {"id": entry["id"]}
+
+            def run(label, script, args, **overrides):
+                env = {
+                    k: v
+                    for k, v in os.environ.items()
+                    if not k.startswith(("SOLVE_", "LAB_"))
+                }
+                command = [
+                    "godot",
+                    "--headless",
+                    "--path",
+                    str(box),
+                    "--fixed-fps",
+                    "60",
+                    "-s",
+                    "res://" + script,
+                    "--",
+                    *args,
+                ]
+                path = logs / (label + ".log")
+                with path.open("w") as log:
+                    proc = subprocess.run(
+                        command,
+                        env=dict(env, **overrides),
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        timeout=timeout,
+                    )
+                output = path.read_text()
+                if "SCRIPT ERROR:" in output or proc.returncode not in (0, 1):
+                    raise RuntimeError(f"Godot error in {logs}/{label}.log")
+                return output
+
+            def evaluate():
+                for long in ([False, True] if index % 20 == 0 else [False]):
+                    log = run(
+                        "settle20" if long else "settle",
+                        "tests/gameplay/test_stability.gd",
+                        [uid],
+                        LAB_STRICT_SETTLE="1",
+                        LAB_LONG_SETTLE=str(int(long)),
+                    )
+                    if f"FAIL level {uid}" in log:
+                        return 4
+                    if f"PASS level {uid} stability" not in log:
+                        raise RuntimeError(f"Missing stability result: {logs}")
+                target = entry["target"]
+                log = run(
+                    "profile",
+                    "tools/gameplay/removal_profile.gd",
+                    [uid, uid, str(target + 1)],
+                )
+                match = re.search(r"removed-after-shot=(\[[^\]]*\])", log)
+                if not match:
+                    raise RuntimeError(f"Missing profile: {logs}")
+                profile = json.loads(match[1])
+                record["profile"] = profile
+                spec = recipes[entry["id"]]
+                items = layout.build_layout(spec["layers"], catalog)
+                goal = spec["goal"]
+                total = layout.counting_items(spec, items, catalog)
+                # Calibrate the requested count against the profile with one piece of slack.
+                required = (
+                    min(total - 1, profile[min(target, len(profile)) - 1])
+                    if profile
+                    else 0
+                )
+                if required < 1 or profile[0] > 0.65 * required:
+                    return 5
+                effective = next(
+                    (i for i, v in enumerate(profile, 1) if v >= required), 0
+                )
+                if abs(effective - target) > 1:
+                    return 6
+                goal["required"] = required
+                if goal["type"] == "remove_percent":
+                    # ceil(n * floor(100*k/n) / 100) == k for n <= 40.
+                    goal["percent"] = 100 * required // total
+                calibrated = layout.to_level_json(spec, items, catalog)
+                if calibrated["goal"]["required"] != required:
+                    raise ValueError("Percent calibration did not preserve required")
+                (logs / "recipe.py").write_text(
+                    "LEVELS = "
+                    + pprint.pformat([spec], sort_dicts=False, width=105)
+                    + "\n"
+                )
+                data = json.dumps(calibrated, indent=1) + "\n"
+                dest.write_text(data)
+                (logs / name).write_text(data)
+                record["required"] = required
+                log = run(
+                    "solve", "tests/gameplay/slow_solvability.gd", [uid, uid, str(logs)]
+                )
+                if f"FAIL level {uid}" in log:
+                    return 7
+                if f"PASS level {uid} 3★" not in log:
+                    raise RuntimeError(f"Missing solve result: {logs}")
+                proof = logs / f"solution_{uid}.json"
+                replay = run(
+                    "replay", "tools/gameplay/gen/replay_progress.gd", [uid, str(proof)]
+                )
+                line = next(
+                    (s for s in replay.splitlines() if s.startswith("REPLAY ")), None
+                )
+                if line is None:
+                    raise RuntimeError(f"Missing replay result: {logs}")
+                playback = json.loads(line[7:])
+                record["removed_on_replay"] = playback["removed"]
+                record["three_star_replay"] = playback["won"]
+                if not playback["won"]:
+                    return 7
+                counts = [0, *playback["removed"]]
+                if any(a == b == c for a, b, c in zip(counts, counts[1:], counts[2:])):
+                    return 8
+                return None
+
+            try:
+                record["failed_filter"] = evaluate()
+            except (subprocess.TimeoutExpired, RuntimeError) as exc:
+                record["error"] = str(exc)
+
+            save_json(outcome, record)
+            completed[entry["id"]] = record
+            results = [completed[i] for i in sorted(completed)]
+            passed, draws = write_summary(out, entries, seed, results)
+            status = record.get("error") or record.get("failed_filter") or "pass"
+            print(
+                f"Lab {uid}: {status} ({passed}/{len(results)} passed; {draws} initial draws)",
+                flush=True,
+            )
+        results = [completed[i] for i in sorted(completed)]
+        write_summary(out, entries, seed, results)
+        if any("error" in r for r in results):
+            raise RuntimeError(f"Benchmark incomplete; see {out / 'benchmark.json'}")

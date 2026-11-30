@@ -14,6 +14,10 @@ const BATCH := 12
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
+	var ticks := SIM_TICKS
+	var strict := OS.get_environment("LAB_STRICT_SETTLE") == "1"
+	if strict:
+		ticks = 1200 if OS.get_environment("LAB_LONG_SETTLE") == "1" else SIM_TICKS
 	var ls := LevelSim.new(self)
 	var ids: Array[int] = LevelLoader.ids_from_args(args)   # default: every level of data/levels/index.json
 	if ids.is_empty():
@@ -30,7 +34,7 @@ func _initialize() -> void:
 			var s := ls.create(ids[j])
 			s.tag = ids[j]
 			sims.append(s)
-		await ls.wait_ticks(SIM_TICKS)
+		await ls.wait_ticks(ticks)
 		for s: LevelSim.Sim in sims:
 			var g := s.game
 			var id: int = s.tag
@@ -41,6 +45,7 @@ func _initialize() -> void:
 				continue
 			var worst_h := 0.0
 			var worst_v := 0.0
+			var worst_distance := 0.0
 			var worst_tilt := 0.0
 			var worst_id := ""
 			var missing := 0
@@ -60,13 +65,16 @@ func _initialize() -> void:
 				var tilt: float = rad_to_deg(up0.angle_to(b.global_transform.basis.y))
 				if maxf(h, v) > maxf(worst_h, worst_v):
 					worst_id = "%s(%s)" % [it.id, it.product_id]
+				worst_distance = maxf(worst_distance, d.length())
 				worst_h = maxf(worst_h, h)
 				worst_v = maxf(worst_v, v)
 				worst_tilt = maxf(worst_tilt, tilt)
-			var ok: bool = missing == 0 and damaged == 0 and worst_h <= MAX_MOVE and worst_v <= MAX_MOVE and worst_tilt <= MAX_TILT_DEG \
+			var ok: bool = missing == 0 and damaged == 0 and worst_h <= MAX_MOVE and worst_v <= MAX_MOVE and (not strict or worst_distance <= 0.01) and worst_tilt <= MAX_TILT_DEG \
 				and g.tracker.removed_count() == 0 and g.flow.state == GameFlow.State.READY
+			if strict:
+				print("LAB level %d max displacement %.2f mm" % [id, worst_distance * 1000.0])
 			print("%s level %02d stability: %d objects, %.1f s, max move h=%.1f mm v=%.1f mm, max tilt %.2f deg, removed=%d damaged=%d state=%s%s" % [
-				"PASS" if ok else "FAIL", id, level.items.size(), SIM_TICKS / 60.0, worst_h * 1000.0, worst_v * 1000.0, worst_tilt,
+				"PASS" if ok else "FAIL", id, level.items.size(), ticks / 60.0, worst_h * 1000.0, worst_v * 1000.0, worst_tilt,
 				g.tracker.removed_count() + missing, damaged, GameFlow.state_name(g.flow.state), "" if ok else "  worst=" + worst_id])
 			if not ok:
 				failures += 1
