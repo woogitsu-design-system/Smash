@@ -11,18 +11,29 @@ func _initialize() -> void:
 	var shots: Array = []
 	var counts: Array[int] = []
 	var result: Dictionary = {}
+	var unfired_prefix := 0
 	for point: Array in proof.shots:
 		shots.append(Vector3(point[0], point[1], point[2]))
 		result = await solver.replay(int(args[0]), shots)
-		if not result.get("all_fired", false):
-			printerr("Invalid solution prefix of length ", shots.size())
+		if not result.get("ok", false):
+			printerr("Replay failed: ", result.get("error", "unknown simulation error"))
 			quit(1)
 			return
+		if not result.all_fired:
+			if not result.won and not result.lost:
+				printerr("Replay stalled before shot ", shots.size())
+				quit(1)
+				return
+			unfired_prefix = shots.size()
+			break
 		counts.append(int(result.removed))
-	var won: bool = result.get("won", false) and result.get("stars", 0) == 3
+	var won: bool = unfired_prefix == 0 and result.get("won", false) and result.get("stars", 0) == 3
 	result.clear()
 	solver = null
 	await process_frame
 	await process_frame
-	print("REPLAY ", JSON.stringify({"won": won, "removed": counts}))
+	var playback := {"won": won, "removed": counts}
+	if unfired_prefix > 0:
+		playback["unfired_prefix"] = unfired_prefix
+	print("REPLAY ", JSON.stringify(playback))
 	quit(0)
