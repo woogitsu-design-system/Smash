@@ -48,6 +48,20 @@ def roomier_midpoint(items):
     return x
 
 
+def nearest_if_novel(sig, slot, signatures, history, recent, chapter, global_min):
+    """Return nearest campaign distance after both sides of the chapter pass."""
+    for j, other in enumerate(signatures):
+        if j == slot:
+            continue
+        threshold = max(chapter, global_min)
+        if abs(slot - j) <= 5:
+            threshold = max(threshold, recent)
+        if distance(sig, other) < threshold:
+            return None
+    nearest = min(distance(sig, other) for other in history)
+    return nearest if nearest >= global_min else None
+
+
 def spread_goals(seed, recipes, entries, signatures, history, catalog, assess_layout,
                  recent, chapter, global_min):
     # Both rounds check every chapter neighbor, including subsequent slots.
@@ -58,16 +72,8 @@ def spread_goals(seed, recipes, entries, signatures, history, catalog, assess_la
         if singles and any(item.supports for item in items[-singles:]):
             return 0
         sig = signature(items, catalog)
-        for j, other in enumerate(signatures):
-            if j == slot:
-                continue
-            threshold = max(chapter, global_min)
-            if abs(slot - j) <= 5:
-                threshold = max(threshold, recent)
-            if distance(sig, other) < threshold:
-                return 0
-        nearest = min(distance(sig, other) for other in history)
-        if nearest < global_min:
+        nearest = nearest_if_novel(sig, slot, signatures, history, recent, chapter, global_min)
+        if nearest is None:
             return 0
         signatures[slot] = sig
         recipes[slot] = trial
