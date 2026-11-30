@@ -41,6 +41,10 @@ jobs:
         env:
           GODOT: ~/godot/godot
         run: GODOT=$HOME/godot/godot tools/ci/run_tests.sh .
+      - name: Check generator sandbox isolation and replay outcomes
+        run: |
+          python3 tests/gameplay/benchmark_isolation.py
+          PATH="$HOME/godot:$PATH" python3 tests/gameplay/check_benchmark_replay.py .
 
   android:
     name: Android debug APK

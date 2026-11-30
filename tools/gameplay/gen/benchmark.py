@@ -9,9 +9,13 @@ import re
 import runpy
 import shutil
 import subprocess
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
 import layout_tool as layout
+
+
+SANDBOX_NAME = r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}"
 
 
 def run_fingerprint(root, out):
@@ -67,17 +71,68 @@ def write_summary(out, entries, seed, results):
     return passed, draws
 
 
+def sandbox_path(name=None):
+    label = f"alpine-generator-v0-{os.getuid()}"
+    if name is not None:
+        if not re.fullmatch(SANDBOX_NAME, name):
+            raise ValueError(
+                "--sandbox requires 1–64 letters, digits, hyphens or underscores, "
+                "starting with a letter or digit"
+            )
+        label += "-" + name
+    return Path("/tmp/ssbox") / label
+
+
+@contextmanager
+def benchmark_output(out, box):
+    out = out.resolve()
+    parent = box.parent.resolve()
+    default = sandbox_path().name
+    registry = parent / f".alpine-output-locks-{os.getuid()}"
+    if out == parent or out in parent.parents:
+        raise ValueError("Benchmark output must be outside its sandbox")
+    if out.is_relative_to(parent):
+        name = out.relative_to(parent).parts[0]
+        cache_name = rf"{re.escape(default)}(?:-{SANDBOX_NAME})?(?:\.lock|\.import\.log)?"
+        if name == registry.name or re.fullmatch(cache_name, name):
+            raise ValueError("Benchmark output overlaps a reserved sandbox or lock")
+    if box.is_symlink() or (box.exists() and not box.is_dir()):
+        raise ValueError("Benchmark sandbox must be a directory and not a symlink")
+    if out.exists() and not out.is_dir():
+        raise ValueError("Benchmark output must be a directory")
+    registry.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if registry.is_symlink() or registry.stat().st_uid != os.getuid():
+        raise ValueError("Invalid benchmark lock directory")
+    # Lock canonical names in local storage, including shared ancestor names.
+    # Sibling outputs can run together even on a filesystem without flock.
+    with ExitStack() as locks:
+        for path in [*reversed(out.parents), out]:
+            key = hashlib.sha256(os.fsencode(path)).hexdigest()
+            lock = locks.enter_context((registry / key).open("a"))
+            mode = fcntl.LOCK_EX if path == out else fcntl.LOCK_SH
+            try:
+                fcntl.flock(lock, mode | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise ValueError(
+                    f"Benchmark output overlaps an active run: {out}"
+                ) from exc
+        out.mkdir(parents=True, exist_ok=True)
+        yield
+
+
 def benchmark(out, entries, timeout, resume):
+    box = sandbox_path()
+    with benchmark_output(out, box):
+        run_benchmark(out, entries, timeout, resume, box)
+
+
+def run_benchmark(out, entries, timeout, resume, box):
     root = Path(layout.REPO)
-    # Keep import costs amortized while serializing access to this private lab sandbox.
-    parent = Path("/tmp/ssbox")
+    parent = box.parent
     parent.mkdir(exist_ok=True)
     seed = json.loads((out / "generation.json").read_text())["seed"]
     catalog = layout.load_products()
     completed = {}
-    box = parent / f"alpine-generator-v0-{os.getuid()}"
-    if out == box or box in out.parents or out in box.parents:
-        raise ValueError("Benchmark output must be outside its sandbox")
     with (parent / (box.name + ".lock")).open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         fingerprint = run_fingerprint(root, out)

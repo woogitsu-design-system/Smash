@@ -27,3 +27,17 @@ To continue a partial run, use the same output directory and seed with `--benchm
 ```sh
 nice -n 15 python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41-full --benchmark --resume --stage-timeout 21600
 ```
+
+To run two benchmarks concurrently on Linux, give each a different sandbox name
+and a separate output directory. For example, run these in separate shells:
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --benchmark --sandbox worker-a --seed 41 --out /tmp/lab-a
+python3 tools/gameplay/gen/alpine_lab.py --benchmark --sandbox worker-b --seed 42 --out /tmp/lab-b
+```
+
+Each name selects a persistent import cache for the current user. Omitting
+`--sandbox` reuses the default cache. Runs that share a cache wait for its
+lock. Concurrent benchmarks with identical or nested output directories fail
+before generating or resuming. Outputs may use sibling directories under
+`/tmp/ssbox` outside the per-user cache and lock namespaces.
