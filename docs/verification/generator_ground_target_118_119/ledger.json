@@ -70,23 +70,6 @@
             ],
             "won": true
           },
-          "reproduce_benchmark": [
-            "python3",
-            "tools/gameplay/gen/alpine_lab.py",
-            "--seed",
-            "118",
-            "--grammar",
-            "spread",
-            "--ground-target",
-            "9107",
-            "--benchmark",
-            "--level",
-            "9107",
-            "--sandbox",
-            "ground-report-118-ground",
-            "--out",
-            "<fresh-118-ground>"
-          ],
           "run": {
             "engine": "4.6.stable.official.89cea1439",
             "fingerprint": "e088bb0e2e043c9f5339c6ee169bc807b574aab6778f1c2eded9dc4eadee02a3"
@@ -157,21 +140,6 @@
             ],
             "won": true
           },
-          "reproduce_benchmark": [
-            "python3",
-            "tools/gameplay/gen/alpine_lab.py",
-            "--seed",
-            "118",
-            "--grammar",
-            "spread",
-            "--benchmark",
-            "--level",
-            "9107",
-            "--sandbox",
-            "ground-report-118-spread",
-            "--out",
-            "<fresh-118-spread>"
-          ],
           "run": {
             "engine": "4.6.stable.official.89cea1439",
             "fingerprint": "59eefaffce6cf62cefd206ab13f6b73505525ba615476fd24ebf5c7bf5a2db53"
@@ -241,23 +209,6 @@
             "required": 10,
             "type": "remove_percent"
           },
-          "reproduce_benchmark": [
-            "python3",
-            "tools/gameplay/gen/alpine_lab.py",
-            "--seed",
-            "119",
-            "--grammar",
-            "spread",
-            "--ground-target",
-            "9105",
-            "--benchmark",
-            "--level",
-            "9105",
-            "--sandbox",
-            "ground-report-119-ground",
-            "--out",
-            "<fresh-119-ground>"
-          ],
           "run": {
             "engine": "4.6.stable.official.89cea1439",
             "fingerprint": "b7f7c3220ddd7409fbc3e06ac973f484f7832d356a36aa6f5a275eadec3a339d"
@@ -295,21 +246,6 @@
             "required": 9,
             "type": "remove_percent"
           },
-          "reproduce_benchmark": [
-            "python3",
-            "tools/gameplay/gen/alpine_lab.py",
-            "--seed",
-            "119",
-            "--grammar",
-            "spread",
-            "--benchmark",
-            "--level",
-            "9105",
-            "--sandbox",
-            "ground-report-119-spread",
-            "--out",
-            "<fresh-119-spread>"
-          ],
           "run": {
             "engine": "4.6.stable.official.89cea1439",
             "fingerprint": "c1587350f70824aaf159b689a1c5e51b7e23557b986c6ca3aaa3394284d09b49"

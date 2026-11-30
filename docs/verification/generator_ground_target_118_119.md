@@ -65,6 +65,14 @@ box="/tmp/ssbox/alpine-generator-v0-$(id -u)-$box_name"
 for arm in spread ground; do
   cp "$archive/seed_118_${arm}_level_9107.json" "$box/tests/gameplay/levels/level_9107.json"
   SOLVE_REAL=0 godot --headless --path "$box" --fixed-fps 60 \
-    -s res://tools/gameplay/gen/replay_progress.gd -- 9107 "$archive/seed_118_${arm}_solution_9107.json"
+    -s res://tools/gameplay/gen/replay_progress.gd -- 9107 "$archive/seed_118_${arm}_solution_9107.json" \
+    > "$study/replay-$arm.log" 2>&1
+  if [ "$arm" = spread ]; then
+    expected='REPLAY {"removed":[5,9,11,13],"won":true}'
+  else
+    expected='REPLAY {"removed":[4,8,12,14],"won":true}'
+  fi
+  test "$(grep '^REPLAY ' "$study/replay-$arm.log")" = "$expected"
+  printf '%s\n' "$expected"
 done
 ```
