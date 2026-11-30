@@ -68,6 +68,16 @@ A targeted level that passes the 3.5-second check also gets the 20-second check.
 
 The summary counts each measured ID once, including draws and mutation attempts for just those IDs. Targeted resumes retain earlier measurements outside the requested ID. A prefix resume still requires a limit large enough to include all previous results. A stored engine error keeps the aggregate incomplete until its ID is retried.
 
+## Compare a verified lite route with its target window
+
+```sh
+python3 tools/verification/solver_depth.py /tmp/alpine-41-full
+```
+
+The read-only command prints JSON for the measured levels in one completed benchmark archive. It checks the archived solution, calibrated fixture and native replay log before reporting a route's shot count. A route may fall below, within or above the inclusive target ±1 window. The bounded profile's earliest qualifying shot is reported separately when its calibrated requirement is available. Each row retains its terminal gate or native error. Missing proof is counted as unavailable. The output includes fixture hashes for matching repeated inputs across runs. It describes the recorded lite route and leaves the benchmark verdict and stored inputs intact.
+
+## Resume a benchmark
+
 To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:
 
 ```sh
