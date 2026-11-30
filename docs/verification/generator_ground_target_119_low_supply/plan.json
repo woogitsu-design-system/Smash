@@ -1,0 +1,12 @@
+{
+  "study": "Low-supply Alpine ground-target case 119/9115",
+  "source_revision": "81b3f981232e8953fc6069794c5b0763a9503a8b",
+  "compatible_main_observed": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "engine": {"version": "4.6.stable.official.89cea1439", "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"},
+  "fixture": {"seed": 119, "level": 9115, "arm": "spread", "raw_sha256": "6f90432ab027f4df56a0d37fd6ba55572f4fa5744bbe8fdbe9c33d19d0e9ce1d", "objects": 26, "counting_supply": 3, "counting_ids": ["p03", "p13", "p14"], "target_depth": 6, "allowed_depth": [5, 7], "base_shots": 14, "three_star_cap": 7},
+  "static_arm": {"generator": "alpine_lab.py --seed 119 --grammar spread --ground-target 9115 --out static-ground", "attempts": "One canonical run, up to 365 ranked points, existing first accepted point or unchanged fallback. Stop if no distinct accepted arm."},
+  "native_arms": ["spread", "ground"],
+  "native_controls": {"engine_mode": "lite", "fixed_fps": 60, "stage_timeout_seconds": 600, "strict_settle_ticks": [210, 1200], "profile_budget": 7, "solver_beam": 3, "offsets": 5, "jitter": 0, "seed": 1, "extra_shots": 0},
+  "endpoints": ["Static acceptance and rejection ledger", "First failed stock gate per arm", "Counting supply, cumulative profile, coverage, opening count, calibrated or provisional goal and first attaining shot", "Exact strict lite replay only when produced by stock benchmark"],
+  "stop": "No replacement level or seed, repeat generation search under changed settings, relaxed gate, manual calibration, second ground addition, extra solver search or native retry. Infrastructure error is incomplete. A rejected or byte-identical static amendment ends the pair without native calls. A completed native gate rejection remains measured and the other arm is still run once."
+}
