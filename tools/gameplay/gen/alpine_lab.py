@@ -229,7 +229,9 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
                 from ground_target import add_ground_target
 
                 target_key = "ground_target"
-                target_report = add_ground_target(LAB_IDS.index(ground_target), *amend_args)
+                target_report = add_ground_target(
+                    LAB_IDS.index(ground_target), *amend_args, footprint_precheck=True,
+                )
             else:
                 from relocate_target import relocate_target as apply_relocation
 
