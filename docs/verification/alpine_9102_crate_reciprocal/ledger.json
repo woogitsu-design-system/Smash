@@ -1,0 +1,62 @@
+{
+  "cleanup": {
+    "fixture_absent": true,
+    "private_files_verified": 1159,
+    "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+    "quiet": true,
+    "shadow_absent": true,
+    "user_data_removed": true
+  },
+  "comparators": {
+    "original_original": {
+      "receipt": "../alpine_9102_opener_full/result.json",
+      "result": {
+        "removed": [
+          3
+        ],
+        "won": true
+      },
+      "sha256": "a0563b961d805dd8a27a1a6355e3fba2db627869eb3b0364ee1c3a706e31e908"
+    },
+    "selected_alternate": {
+      "receipt": "../alpine_9102_crate_opener/replay.json",
+      "result": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "sha256": "8e07a00c1d3b4925295b6e54a09610ca27027bb11775e720784850e3ffad00e4"
+    },
+    "selected_original": {
+      "receipt": "../alpine_9102_crate_fixed/replay.json",
+      "result": {
+        "removed": [
+          0
+        ],
+        "won": false
+      },
+      "sha256": "80cf851e5643929aeb9a35f1060252adafa43529bf4fd1b7c303f8420add7e29"
+    }
+  },
+  "native_exit": 0,
+  "native_log": "replay.log",
+  "native_log_sha256": "175151c5b8ebe0505a0a5fff8de6103ced56e098d3b9dc1f07e887a15f4700f3",
+  "original_receipt_sha256": {
+    "fixture.json": "2eb287a5661a915e0fea0c79bf812cdd625a7d0aa35f07441da5489639e6bb62",
+    "preflight.json": "880f41bd5c521750942efe8cfbceb460fc5c6256a21992c1d4554a280f72fa4b"
+  },
+  "original_terminal_sha256": "12edb2e5fa2e8fb0f8268ec7b8b80d3de5b3d271e46947c005b68d60d2471ceb",
+  "outcome": "complete_nonwin",
+  "plan": "plan.json",
+  "plan_sha256": "2e8d89f1df4c62a268cc0eeee0b8156836b5d8ed4e3c84ef07da97caa5a2ef8c",
+  "result": {
+    "removed": [
+      0
+    ],
+    "won": false
+  },
+  "shutdown_warnings": [],
+  "status": "complete",
+  "strict_all_fired_three_star_win": false
+}
