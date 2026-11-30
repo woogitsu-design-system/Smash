@@ -1,0 +1,118 @@
+{
+  "archived_profile_log_sha256": "a3283c6533a4c042c2e8cf429bc057ca33b90f91d83069fa3c597dbc4df47286",
+  "distinct_from_prior_aim": true,
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "native_warnings": [
+    "WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...",
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+  ],
+  "prior_aim": [
+    0.6870537400245667,
+    1.1099960803985596,
+    -0.6699391603469849
+  ],
+  "prior_fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "prior_proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "profile": [
+    3,
+    3,
+    3,
+    4
+  ],
+  "profile_left": [
+    [
+      "p03:ice_beam",
+      "p05:jam_red",
+      "p12:jam_red",
+      "p13:cola_glass",
+      "p14:wood_crate_small",
+      "p16:jam_red",
+      "p17:jam_orange",
+      "p18:cola_glass",
+      "p19:jam_orange",
+      "p20:jam_red",
+      "p21:apple_can",
+      "p22:jam_orange"
+    ],
+    [
+      "p03:ice_beam",
+      "p05:jam_red",
+      "p12:jam_red",
+      "p13:cola_glass",
+      "p14:wood_crate_small",
+      "p16:jam_red",
+      "p17:jam_orange",
+      "p18:cola_glass",
+      "p20:jam_red",
+      "p21:apple_can",
+      "p22:jam_orange"
+    ],
+    [
+      "p03:ice_beam",
+      "p05:jam_red",
+      "p12:jam_red",
+      "p13:cola_glass",
+      "p16:jam_red",
+      "p17:jam_orange",
+      "p20:jam_red",
+      "p21:apple_can"
+    ],
+    [
+      "p12:jam_red",
+      "p13:cola_glass",
+      "p16:jam_red",
+      "p17:jam_orange",
+      "p20:jam_red",
+      "p21:apple_can"
+    ]
+  ],
+  "profile_log_sha256": "a3283c6533a4c042c2e8cf429bc057ca33b90f91d83069fa3c597dbc4df47286",
+  "profile_sha256": "5d830f887ed60282c7a8c886ab3d738e963759a453cd0f91fb21471c360d143f",
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "search_sims": 263,
+  "status": "parity",
+  "witness": {
+    "aim": [
+      -0.40791788697242737,
+      0.9997453689575195,
+      -0.09978555887937546
+    ],
+    "all_fired": true,
+    "fired": 1,
+    "gone_ids": [
+      "p01",
+      "p02",
+      "p04",
+      "p06",
+      "p07",
+      "p08",
+      "p09",
+      "p10",
+      "p11",
+      "p15"
+    ],
+    "left": [
+      "p03:ice_beam",
+      "p05:jam_red",
+      "p12:jam_red",
+      "p13:cola_glass",
+      "p14:wood_crate_small",
+      "p16:jam_red",
+      "p17:jam_orange",
+      "p18:cola_glass",
+      "p19:jam_orange",
+      "p20:jam_red",
+      "p21:apple_can",
+      "p22:jam_orange"
+    ],
+    "removed": 3,
+    "removed_ids": [
+      "p01",
+      "p02",
+      "p10"
+    ],
+    "required": 4,
+    "shots_used": 1
+  }
+}

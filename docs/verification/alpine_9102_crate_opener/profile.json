@@ -1,0 +1,168 @@
+{
+ "batch_size": 40,
+ "beam": 2,
+ "counting_supply": 4,
+ "depth_one_updates": [
+  {
+   "aim": [
+    -0.40791788697242737,
+    0.9997453689575195,
+    -0.09978555887937546
+   ],
+   "all_fired": true,
+   "fired": 1,
+   "gone_ids": [
+    "p01",
+    "p02",
+    "p04",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p15"
+   ],
+   "left": [
+    "p03:ice_beam",
+    "p05:jam_red",
+    "p12:jam_red",
+    "p13:cola_glass",
+    "p14:wood_crate_small",
+    "p16:jam_red",
+    "p17:jam_orange",
+    "p18:cola_glass",
+    "p19:jam_orange",
+    "p20:jam_red",
+    "p21:apple_can",
+    "p22:jam_orange"
+   ],
+   "removed": 3,
+   "removed_ids": [
+    "p01",
+    "p02",
+    "p10"
+   ],
+   "required": 4,
+   "shots_used": 1
+  }
+ ],
+ "draft_required": 3,
+ "expected_profile_override": {
+  "base_shots_override": 5,
+  "goal_required": 999
+ },
+ "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+ "jitter": 0.0,
+ "jitter_seed": 1,
+ "level": 9102,
+ "lite": true,
+ "max_candidates": 150,
+ "offsets": 3,
+ "profile": [
+  3,
+  3,
+  3,
+  4
+ ],
+ "profile_budget": 5,
+ "profile_left": [
+  [
+   "p03:ice_beam",
+   "p05:jam_red",
+   "p12:jam_red",
+   "p13:cola_glass",
+   "p14:wood_crate_small",
+   "p16:jam_red",
+   "p17:jam_orange",
+   "p18:cola_glass",
+   "p19:jam_orange",
+   "p20:jam_red",
+   "p21:apple_can",
+   "p22:jam_orange"
+  ],
+  [
+   "p03:ice_beam",
+   "p05:jam_red",
+   "p12:jam_red",
+   "p13:cola_glass",
+   "p14:wood_crate_small",
+   "p16:jam_red",
+   "p17:jam_orange",
+   "p18:cola_glass",
+   "p20:jam_red",
+   "p21:apple_can",
+   "p22:jam_orange"
+  ],
+  [
+   "p03:ice_beam",
+   "p05:jam_red",
+   "p12:jam_red",
+   "p13:cola_glass",
+   "p16:jam_red",
+   "p17:jam_orange",
+   "p20:jam_red",
+   "p21:apple_can"
+  ],
+  [
+   "p12:jam_red",
+   "p13:cola_glass",
+   "p16:jam_red",
+   "p17:jam_orange",
+   "p20:jam_red",
+   "p21:apple_can"
+  ]
+ ],
+ "search_sims": 263,
+ "seed": 41,
+ "shots": [
+  [
+   -0.40791788697242737,
+   0.9997453689575195,
+   -0.09978555887937546
+  ]
+ ],
+ "witness": {
+  "aim": [
+   -0.40791788697242737,
+   0.9997453689575195,
+   -0.09978555887937546
+  ],
+  "all_fired": true,
+  "fired": 1,
+  "gone_ids": [
+   "p01",
+   "p02",
+   "p04",
+   "p06",
+   "p07",
+   "p08",
+   "p09",
+   "p10",
+   "p11",
+   "p15"
+  ],
+  "left": [
+   "p03:ice_beam",
+   "p05:jam_red",
+   "p12:jam_red",
+   "p13:cola_glass",
+   "p14:wood_crate_small",
+   "p16:jam_red",
+   "p17:jam_orange",
+   "p18:cola_glass",
+   "p19:jam_orange",
+   "p20:jam_red",
+   "p21:apple_can",
+   "p22:jam_orange"
+  ],
+  "removed": 3,
+  "removed_ids": [
+   "p01",
+   "p02",
+   "p10"
+  ],
+  "required": 4,
+  "shots_used": 1
+ }
+}

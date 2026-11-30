@@ -1,0 +1,110 @@
+{
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "fixed_fps": 60,
+  "fixture": "../alpine_9102_crate_fixed/seed_41_level_9102_crate.json",
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "frozen_manifest_sha256": "025d518e4d0ff965455bfd6d61107508993d57823ee60a7effb014bbe4578fde",
+  "frozen_plan_sha256": "590b4cc3011ce9049ee664057d72781f4285123bcfca66d731bf884ac1089b70",
+  "installed_fixture": "tests/gameplay/levels/level_9102.json",
+  "isolated_user_data_per_process": true,
+  "launch_revision": "301423230f40849977d954285997ff435f08094f",
+  "launcher_manifest_sha256": "0e0f0977751f738e24d7e2d057faf6f61830b88d6006248e2158b376f85a6968",
+  "level": 9102,
+  "observer": {
+    "install_dir": "opener_trace",
+    "only_change": {
+      "fixture_sha256": {
+        "from": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+        "to": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+      }
+    },
+    "profiler": "profile_observer.gd",
+    "sha256": {
+      "profile_observer.gd": "c311172b423c52125c618f1baa29cf50d4bf0d8df6203ef42673a2253b288627",
+      "solver_observer.gd": "550b912d4548ba81a44a768f79827b17b45e840e44a2968668c7745d8601f79c"
+    },
+    "solver": "../alpine_9102_opener/solver_observer.gd",
+    "source_profiler": "../alpine_9102_opener/profile_observer.gd",
+    "source_profiler_sha256": "866134572bf6fe06518fa9bcd989ad0750c1ecfa6ca08edce23fd23df7db7bac"
+  },
+  "observer_manifest_sha256": "8d19049b33f522b43121b1f502a9a35a54e57419f05699125a093ac86bc567b8",
+  "ordinary": {
+    "base_cannon": true,
+    "base_shots": 11,
+    "full_scene": true,
+    "hud": false,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "original_aim": "../alpine_9102_opener/one-aim.json",
+  "original_aim_on_selected_fixture": "../alpine_9102_crate_fixed/replay.json",
+  "original_aim_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "original_validator_sha256": "4972dc26c8fac9ce462c98bc5f6519754cc46d230fcedc6c32b6b0fd98a08c89",
+  "profile": {
+    "base_cannon": true,
+    "batch_size": 40,
+    "beam": 2,
+    "candidate_cap": 150,
+    "effective_profile_goal": 4,
+    "jitter": 0,
+    "jitter_seed": 1,
+    "lite": true,
+    "offsets": 3,
+    "override_base_shots": 5,
+    "override_goal": 999,
+    "shot_budget": 5
+  },
+  "profile_command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://opener_trace/profile_observer.gd",
+    "--",
+    "9102",
+    "9102",
+    "5",
+    "<fresh-profile.json>"
+  ],
+  "profile_environment": {},
+  "replay_command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9102",
+    "<one-aim.json>"
+  ],
+  "replay_environment": {
+    "SOLVE_REAL": "1"
+  },
+  "replay_gate": "Require valid exact stock lite profile parity, all four ordered stock rosters, and a distinct exact depth-one aim.",
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "stock_archive_manifest_sha256": "c6ccc979eaa93fff017111573c7b4bf1ec3e65979f8d71b7a1cca17c56e04133",
+  "stock_comparator_revision": "30b1187aa7b243b25420c8440e219c1c27c7b35c",
+  "stock_profile": "../alpine_9102_crate_downstream/profile.log",
+  "stock_profile_sha256": "a3283c6533a4c042c2e8cf429bc057ca33b90f91d83069fa3c597dbc4df47286",
+  "stock_replay_sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+  "stock_result": "../alpine_9102_crate_downstream/result.json",
+  "timeout_s": 1200
+}
