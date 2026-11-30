@@ -33,6 +33,15 @@ python3 tools/gameplay/gen/alpine_lab.py --seed 17 --grammar spread --ground-tar
 
 `--ground-target` selects the board to change. `--level` selects the board to measure. The `ground_target` entry in `generation.json` records the original and resulting fixture hashes, product, attempts, rejections and final choice. The selected slot’s mutation count includes every placement tried. A resumed benchmark inherits the original choice. [Paired measurements and full-scene routes](../../../docs/verification/generator_ground_target.md)
 
+Use `--relocate-target ID` with the spread grammar to move one existing counting product while preserving the board’s product count, goal and ammunition. The generator selects a counting product that supports no other piece and is closest to another target. It tries progressively less isolated deck positions on a 10 cm grid. The first position that improves clearance and passes layout, visibility and whole-chapter novelty checks is kept. If all positions fail, the generated level keeps its original bytes.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 105 --grammar spread --relocate-target 9103 \
+  --benchmark --level 9103 --out /tmp/alpine-105-relocated
+```
+
+The `relocate_target` record in `generation.json` includes the donor, both raw fixture hashes, attempts and rejection counts. The benchmark charges each attempted move to its selected slot. A resumed run inherits the saved amendment. [Paired seed-105 benchmark](../../../docs/verification/alpine_relocation_105.md)
+
 The optional first-shot probe fires every opening point from the bounded profile search in its own fresh simulation. It can also replay known aim points at full precision. [Audit of 11 accepted boards and three comparison fixtures](../../../docs/verification/generator_first_shot_sweep.md)
 
 ## Measure pass rate with Godot 4.6

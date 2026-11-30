@@ -79,6 +79,9 @@ def write_summary(out, entries, generation, results):
             total_proposals=proposals,
             pass_fraction_of_proposals=None if errors else passed / proposals,
         )
+        if "relocate_target" in generation:
+            relocation = generation["relocate_target"]
+            summary["relocation_attempts"] = relocation["attempts"] if relocation["id"] in recorded else 0
     save_json(out / "benchmark.json", summary)
     return passed, draws
 
