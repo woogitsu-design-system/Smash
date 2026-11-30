@@ -2,6 +2,8 @@
 
 One exact first-depth aim from the removal profile transferred to a three-star win in one shot under ordinary lite rules. This was the same −2 mm fixture for seed 41, level 9102, that the stock benchmark rejected at F5. The replay reached the ordinary goal of three removals on the opening shot. The separate benchmark applied its 65% opening limit to a provisional goal of three. [Downstream benchmark](alpine_9102_offset_downstream.md) · [Raw fixture](alpine_9102_column_offset/seed_41_level_9102_minus.json) · [Exact aim](alpine_9102_opener/one-aim.json)
 
+A separate replay tested the same aim and fixture in the full Alpine scene. [Full-scene result](alpine_9102_opener_full.md)
+
 ## Results
 
 | Step | Goal and base ammo | Observed result |

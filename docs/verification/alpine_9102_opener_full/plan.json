@@ -1,0 +1,66 @@
+{
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9102",
+    "<exact-one-aim.json>"
+  ],
+  "controls": {
+    "base_cannon": true,
+    "bonus_shots": 0,
+    "fresh_user_data": true,
+    "full_scene": true,
+    "hud": false,
+    "profile_overrides": false
+  },
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "environment": {
+    "SOLVE_REAL": "1"
+  },
+  "exact_aim": "../alpine_9102_opener/one-aim.json",
+  "exact_aim_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "fixed_fps": 60,
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "freeze_manifest_sha256": "ae0506a3909ff45d38197576a380c1f9f5dc378f89a4750335af53a00c21a32f",
+  "frozen_plan_sha256": "a9d71fab36677587aea75f22beb35759554ab8aaf72fde4cf04a8364d4289158",
+  "launch_revision": "fcd1ba6e2c25cebbaf9c6a3c5d38f6133e0058ff",
+  "launcher_manifest_sha256": "3976a62f936d3387b9c618b7f1dd572a8f5daf0306671a91ced2f4dee1ef534f",
+  "level": 9102,
+  "limit": "One exact full-scene replay; no search, altered aim or subsequent benchmark stages.",
+  "lite_revision": "5214d77a5b4e51b9211c2c69bf8c1fedba8995f7",
+  "ordinary": {
+    "base_shots": 11,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "runtime_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+  },
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "timeout_s": 1200
+}

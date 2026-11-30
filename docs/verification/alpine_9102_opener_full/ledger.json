@@ -1,0 +1,43 @@
+{
+  "cleanup": {
+    "fixture_absent": true,
+    "original_proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+    "private_files_verified": 1159,
+    "quiet": true,
+    "shadow_absent": true
+  },
+  "exact_aim": "../alpine_9102_opener/one-aim.json",
+  "exact_aim_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "install_receipt_sha256": "f2cec5a792d02e045579d43175e1ca1bc791a9cff6486ce51b20122498fd4054",
+  "launch_revision": "fcd1ba6e2c25cebbaf9c6a3c5d38f6133e0058ff",
+  "lite_reference": {
+    "native_log_sha256": "6833ac9919e9efc0e02b60f209830857a1e09e1c4f89b65a9a3e0dabebc7ab20",
+    "result": "../alpine_9102_opener/replay.json",
+    "result_sha256": "0381a930a409a1e0ba10a0d9571311394bf676806735ba94bd24f95c38fc908d"
+  },
+  "log": "replay.log",
+  "native_exit": 0,
+  "native_log_sha256": "81d539091f42e7d9bd4f413c0d150bacc2c8e3303931b91d3f8d1e872c564ca0",
+  "original_benchmark": {
+    "first_failed_gate": 5,
+    "ledger": "../alpine_9102_offset_downstream/ledger.json"
+  },
+  "outcome": "strict_win",
+  "preflight_sha256": "434c29ddbbbea6b53072201ba5a10dd77000bf02ac283f0cbb659bbb3c0ca1d5",
+  "result": {
+    "removed": [
+      3
+    ],
+    "won": true
+  },
+  "result_file": "result.json",
+  "scope": "Ordinary full replay reports aggregate removals and strict victory; no full-scene per-body mask.",
+  "shutdown_warnings": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 18 resources still in use at exit (run with --verbose for details)."
+  ],
+  "status": "complete",
+  "terminal_sha256": "e2629b77475e37b005bdf5711ffec57d32306ce16beb03a50dffe0f080c062ce"
+}
