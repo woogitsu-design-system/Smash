@@ -85,3 +85,19 @@ Only 9100 reached its goal using the original lite aim points in the full Alpine
 | 9110 | 7 | 4 → 6 → 7 | 4 → 6 → 6 | Ready after shot 3 |
 
 The cross-check used Godot 4.6 stable on Linux at fixed 60 FPS, with gameplay from `1406b7f`. The four seed-41 recipes were rebuilt with the calibrated goals recorded above. Each prefix of the published route ran from a fresh LevelSim world with default cannon energy, no bonus shots and HUD disabled. Both modes used identical aim points. In full-scene mode (`lite=false`), 9100 ended before its third aim point could fire. No alternative aims were searched. For a candidate intended for campaign use, a separate full-scene solve can establish whether a different route meets its three-star threshold.
+
+## Checking recipe size before layout assessment
+
+The base proposal loop now checks the existing 22–40 piece limit before building the geometry. In the seed-41 `v0` baseline, layout assessment saw 869 recipes outside the limit. A first-reason profile reported 468 size failures because it checked layout validation earlier and assigned some of the same recipes to other filter-1 reasons. The new check still charges each of the 869 proposals to filter 1.
+
+The generator was run with and without the check on `3a122b3`, with an empty output directory per run. All five cases produced identical proposal streams, rejection counts, and amendment assessment counts. All 110 output file pairs matched byte for byte, including the 20 layouts, chapter source, and `generation.json` in each case.
+
+| Seed | Options after `--seed` and `--out` | Full base assessments before | After | Amendment assessments in each run |
+|---:|---|---:|---:|---:|
+| 41 | Default `v0` | 2,282 | 1,413 | 0 |
+| 41 | `--grammar spread` | 2,282 | 1,413 | 284 |
+| 17 | `--grammar spread --ground-target 9103` | 3,112 | 1,924 | 273 |
+| 105 | `--grammar spread --relocate-target 9103` | 1,896 | 1,168 | 336 |
+| 113 | `--grammar spread --relocate-target 9106 --relocation-budget 24` | 3,004 | 1,831 | 385 |
+
+These Linux Python runs counted calls to `assess_layout` during generation with no solver stages.

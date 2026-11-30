@@ -16,6 +16,7 @@ from geometry import distance, percentile, signature, visibility
 
 
 LAB_IDS = range(9100, 9120)
+MIN_PIECES, MAX_PIECES = 22, 40
 
 
 def candidate(rng, slot, seed, attempt):
@@ -117,7 +118,7 @@ def assess_layout(spec, catalog):
     wood = sum(catalog[i.product_id]["material"] == "wood" for i in items)
     if (
         layout.validate_spec(spec, items, catalog)
-        or not 22 <= len(items) <= 40
+        or not MIN_PIECES <= len(items) <= MAX_PIECES
         or wood > 0.2 * len(items)
         or len(targets) <= required
         or max(i.top for i in items) > 4.1
@@ -173,6 +174,11 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
     for slot in range(len(LAB_IDS)):
         for attempt in range(1, 10001):
             base, target, spec = candidate(rng, slot, seed, attempt)
+            # Each generated recipe token produces one item in build_layout.
+            piece_count = sum(len(layer.split()) for layer in spec["layers"])
+            if not MIN_PIECES <= piece_count <= MAX_PIECES:
+                dropped[0] += 1
+                continue
             gate, items, targets, fraction = assess_layout(spec, catalog)
             if gate:
                 dropped[gate - 1] += 1
