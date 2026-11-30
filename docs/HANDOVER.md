@@ -13,13 +13,17 @@ Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main
 | Część | Co można uruchomić | Dowód lub instrukcja |
 |---|---|---|
 | Kampania | 100 poziomów w pięciu światach. Stary zapis po poziomie 80 otwiera Rooftop Fair na 81. | [PR #15](https://github.com/woogitsugames/Snack-smash/pull/15), [tabela wyników](agents/gameplay.md), [20 kadrów mobilnych](screenshots/gameplay/levels_81-100.png) |
-| Generator v0 | 20 odtwarzalnych plansz laboratoryjnych Alpine, ID 9100–9119. Generator zapisuje receptury, a benchmark mierzy osiem filtrów. | [PR #16](https://github.com/woogitsugames/Snack-smash/pull/16), [komendy i pomiar](../tools/gameplay/gen/README.md) |
+| Generator v0 | 20 odtwarzalnych plansz laboratoryjnych Alpine, ID 9100–9119. Generator zapisuje receptury, a benchmark mierzy osiem filtrów. | [PR #16](https://github.com/woogitsugames/Snack-smash/pull/16), [komendy](../tools/gameplay/gen/README.md), [wyniki 20 plansz](verification/generator_v0.md) |
 | Obrotnica | Poziom laboratoryjny 9200 sprawdza skok o 90°. Format obsługuje też 45°. Celowanie wraca po zakończeniu ruchu, a migawka solwera zachowuje krok obrotu. | [PR #18](https://github.com/woogitsugames/Snack-smash/pull/18), [test i instrukcja laboratoryjna](agents/turntable_lab.md), [obrót po strzale](screenshots/cannon/turntable_lab_9200.jpg) |
 | Atlas produktów | Generator potrafi rozmieścić kolejne produkty na następnej stronie. Test przekracza granicę pojemności i sprawdza wygląd produktu. | [PR #17](https://github.com/woogitsugames/Snack-smash/pull/17), [opis atlasu](agents/products.md), [render testowy](screenshots/products/atlas_page_2_fixture.png) |
 
+**Stan weryfikacji.** Po dodaniu obrotnicy ponownie odtworzono wszystkie 100 dotychczasowych tras. Ich nowe hashe zapisano dopiero po 100 zwycięstwach na trzy gwiazdki. Lokalnie przeszło 16 zestawów testów. PR-y #15–#18 przeszły testy GitHuba i eksport Androida.
+
 **Rooftop Fair.** Zapisane rozwiązania lite wymagają kolejno 5, 5, 5, 5, 6, 6, 6, 7, 7, 8 oraz 6, 6, 7, 8, 8, 8, 8, 9, 10, 10 strzałów. W pełnej scenie początek wymagał 6 strzałów, poziom 90 wymagał 9, a finał 11. Celem finału jest 26 z 27 przedmiotów. To wyniki konkretnych tras. Inne punkty trafienia mogą dać krótsze zwycięstwo. Zapisano próby z odchyleniem celowania oraz trasy dla pełnej sceny. [Weryfikacja Rooftop Fair](verification/rooftop.md)
 
-**Najbliższa decyzja dotycząca trudności.** Na fizycznym Androidzie sprawdzić 61, 70, 80, 81, 90 i 100. Warto włączyć 83 ze względu na wynik próby z odchyleniem celowania. Zanotować model telefonu, czytelność celu, liczbę prób, odczuwalną płynność i zachowanie po pauzie/wznowieniu. Wynik testów fizycznego urządzenia nadal należy do właściciela. Roadmapa umieszcza go przed strojeniem następnych rozdziałów. [Plan 1000 poziomów](research/levels_1000.md)
+**Generator v0.** Dla ziarna 41 powstały 2282 propozycje. Do testów fizycznych zakwalifikowano 20 plansz. Cztery przeszły wszystkie osiem filtrów i powtórkę na trzy gwiazdki. Trzy odpadły na stabilności, sześć przez zbyt łatwy pierwszy strzał, siedem przez niedopasowanie krzywej trudności. Następna iteracja generatora powinna skoncentrować się na tych dwóch ostatnich grupach, a wynik porównać z tym samym ziarnem.
+
+**Najbliższa decyzja dotycząca trudności.** Na fizycznym Androidzie sprawdzić 61, 70, 80, 81, 90 i 100. Dołóż poziomy 83 i 96. Przy odchyleniu celowania na poziomie 83 jeden przebieg przeszukiwania zatrzymał się na 12 z 13 celów, a na 96 obie próby zatrzymały się na 18 i 17 z 20. Zanotować model telefonu, czytelność celu, liczbę prób, odczuwalną płynność i zachowanie po pauzie/wznowieniu. W całym rozdziale 35 z 40 prób z odchyleniem zakończyło się wygraną w dopuszczalnym budżecie. Osobnego obejrzenia wymaga też poziom 98: jedna próba zakończyła się na 11 z 12 nagród. Wynik nowej kampanii na fizycznym urządzeniu pozostaje do potwierdzenia przez właściciela. Roadmapa umieszcza go przed strojeniem następnych rozdziałów. [Plan 1000 poziomów](research/levels_1000.md)
 
 **Środowisko.** Projekt i CI używają standardowego Godota 4.6 stable. W tej sesji zainstalowano również JDK 17, Android SDK 35, Build Tools 35.0.1, szablony eksportu 4.6 i narzędzia do renderowania pod Linuksem. Na tej samej maszynie środowisko włącza `source /workspace/work/toolchain/activate.sh`. Nowa maszyna wymaga instalacji według §4. Każdy agent uruchamia Godota na osobnej kopii projektu z własnym katalogiem `.godot`. Import wykonuje `tools/sandbox.sh NAZWA import`, a testy `tools/ci/run_tests.sh /tmp/ssbox/NAZWA`. iOS nadal wymaga macOS, Xcode i podpisu.
 
@@ -50,7 +54,7 @@ Poniższe sekcje opisują również wcześniejsze etapy prac. Datowane wyniki i 
   - a direct hit on 71's tray does not knock it off, so the cake is only lost through collateral.
 - **Model rule:** the owner wants all agents on Fable.
 
-## 1. What the game is today
+## 1. Game overview from the earlier handover
 
 Portrait mobile 3D physics puzzle (Godot 4.6, Mobile renderer, Jolt Physics): shoot a toy cannon at towers of
 original, brand-free snack products standing on a toy table, in a colourful toy-diorama world.
@@ -89,7 +93,7 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
 - Generators (assets are generated, edit the generator not the output): `tools/environment/`, `tools/products/`,
   `tools/cannon/`, `tools/ui/`, `tools/audio/`, `tools/gameplay/` (layout tool, recipes, solver helpers).
 
-## 3. How the work was run
+## 3. How the earlier sessions were run
 
 - **Agents:** the lead session briefed fresh sub-agents (Claude Fable, effort high), each owning one area per the
   `CONTRACTS.md` ownership table, never committing; the lead committed, ran CI and merged. Agents were never
@@ -158,7 +162,7 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
 - ElevenLabs (sound effects + music) was used through Composio; prompts are in `tools/audio/ELEVENLABS.md`.
   Confirm the ElevenLabs plan covers commercial use before release (`docs/ASSET_LICENSES.md`).
 
-## 5. Known gaps and prioritized TODO
+## 5. Open issues recorded in the earlier handover
 
 1. **Solver lite vs real scene**: recorded solutions are exact only in the solver's lite mode; in the full scene the same shots can end differently (extra bodies reorder Jolt contacts). 41–60 were checked in the real scene; levels 1–40 were not (≈1.5 h run: `RUN_SLOW=1 SOLVE_REAL=1`). Six alpine levels have zero margin in the real scene (41, 44, 49, 50, 53, 57). See `docs/agents/gameplay.md` gaps.
    (Alpine street lamp overlap fixed 2026-11-29.)

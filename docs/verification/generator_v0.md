@@ -1,0 +1,70 @@
+# Alpine generator v0 — seed 41 benchmark
+
+**4/20 candidates passed all eight M0 gates** (20% of structural survivors). The generator made 2,282 seeded draws, so the end-to-end yield was **4/2,282 (0.18%)**. Every candidate had a terminal result. The denominator of 20 includes every structural survivor, including unstable layouts.
+
+## Run
+
+The benchmark used Godot 4.6 stable, build `89cea1439`, at 60 fixed physics ticks per second on the four-core Linux host. It ran serially at nice 15. Generator and stability-test sources matched PR #16 commit `5347901` byte for byte. The checkout for this experiment used the campaign and physics from `8f650f9` (levels 1–80). Structural thresholds were calibrated on levels 1–60, and the global reference was levels 1–80.
+
+```sh
+nice -n 15 /workspace/work/toolchain/python/bin/python tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/genm0-full --benchmark --stage-timeout 21600
+```
+
+For another machine, substitute its Python 3 interpreter and an empty output directory. Each candidate has stage logs, and calibrated candidates have rebuildable recipes. The benchmark records the exported engine and content fingerprint in `run.json`. This run used `c494a211c4813cee3784ca1b4f697865ba6eacff8c3b9e2a5dad80c177f26fe6`. [Generator usage and gate definitions](../../tools/gameplay/gen/README.md)
+
+## Filter results
+
+| First gate failed | Rejected |
+|---|---:|
+| 1 · Static layout | 1,752 |
+| 2 · Starting visibility | 320 |
+| 3 · Structural novelty | 190 |
+| 4 · No-shot stability | 3 |
+| 5 · First-shot triviality | 6 |
+| 6 · Solver-shot curve | 7 |
+| 7 · Three-star solve/replay | 0 |
+| 8 · Consecutive zero-progress shots | 0 |
+
+Most rejected draws failed the cheap static checks. The seed-41 sample contained 22–34 objects per survivor. Output was byte-identical under two Python hash seeds, and rebuilding the committed chapter recipe reproduced all 20 input JSON files byte for byte.
+
+| Lab ID | Shot target | Removal profile (pieces after successive shots) | First failure or verified result |
+|---:|---:|---|---|
+| 9100 | 3 | 2, 6, 7, 8 | Pass · 3★ in 3/4 shots, replay 2→6→8 |
+| 9101 | 4 | 7, 7, 10, 13 | Pass · 3★ in 3/5 shots, replay 5→9→12 |
+| 9102 | 4 | — | 4 · settle 10.09 mm, tilt 0.25° |
+| 9103 | 5 | 5, 7, 8 | 5 · first shot exceeded 65% of calibrated goal |
+| 9104 | 4 | 9, 12, 16, 18, 19 | Pass · 3★ in 4/5 shots, replay 9→11→16→19 |
+| 9105 | 5 | — | 4 · settle 10.36 mm, tilt 0.32° |
+| 9106 | 5 | 2, 3, 5, 6 | 6 · earliest qualifying shot outside target ±1 |
+| 9107 | 6 | 2, 3, 4, 5 | 6 · earliest qualifying shot outside target ±1 |
+| 9108 | 5 | 9, 12, 13, 14 | 5 · first shot exceeded 65% of calibrated goal |
+| 9109 | 7 | 4, 7, 8 | 6 · earliest qualifying shot outside target ±1 |
+| 9110 | 4 | 3, 5, 6, 8 | Pass · 3★ in 3/5 shots, replay 4→6→7 |
+| 9111 | 5 | 3, 5 | 5 · first shot exceeded 65% of calibrated goal |
+| 9112 | 6 | 4, 5, 5, 7, 7, 8 | 6 · earliest qualifying shot outside target ±1 |
+| 9113 | 5 | 8, 13, 16 | 6 · earliest qualifying shot outside target ±1 |
+| 9114 | 6 | 5 | 5 · first shot exceeded 65% of calibrated goal |
+| 9115 | 6 | 3, 5, 6 | 6 · earliest qualifying shot outside target ±1 |
+| 9116 | 5 | 12, 13, 14 | 5 · first shot exceeded 65% of calibrated goal |
+| 9117 | 7 | 2, 5, 7, 8 | 6 · earliest qualifying shot outside target ±1 |
+| 9118 | 6 | — | 4 · settle 11.93 mm, tilt 0.32° |
+| 9119 | 8 | 2, 3 | 5 · first shot exceeded 65% of calibrated goal |
+
+The profile and independent lite solver can choose different lines. The final gate uses exact removal counts from replays of every prefix of the recorded winning line. A single seed measures this specific Alpine grammar. Other seeds, later worlds, real-scene physics and phone play require separate measurements.
+
+<details><summary>Exact shot coordinates for passing lab candidates</summary>
+
+Each record pairs the calibrated goal with its content hash and exact-float aim points in firing order. Use the generated per-candidate recipe for that goal. The normal benchmark writes the corresponding `solution_ID.json` and verifies each line in the lite scene.
+
+```json
+[
+  {"id":9100,"goal":{"type":"remove_count","required":7},"hash":"9a4040432f118c7f","shots":[[0.2900316119194031,1.4344110488891602,-0.6700469851493835],[0.5997510552406311,1.1098260879516602,-0.6701614260673523],[-0.7099827527999878,0.9697134494781494,-0.6718404293060303]]},
+  {"id":9101,"goal":{"type":"remove_percent","required":12,"percent":92},"hash":"4944cf57ebc30e57","shots":[[0.10906259715557098,2.592233657836914,-0.5597968697547913],[-0.13692158460617065,1.6449261903762817,-0.5035987496376038],[-0.1855798214673996,1.0329666137695312,-0.6386253833770752]]},
+  {"id":9104,"goal":{"type":"remove_count","required":18},"hash":"3264bdda36da51ce","shots":[[0.19987669587135315,0.9199097752571106,-0.5600860714912415],[-0.14558565616607666,1.6238065958023071,-0.10936909914016724],[-0.15613986551761627,1.279999852180481,-0.5855889916419983],[0.6313187479972839,1.0099998712539673,-0.24357877671718597]]},
+  {"id":9110,"goal":{"type":"break_ice","required":7},"hash":"c097e15a26a744d5","shots":[[-1.1237503713346086e-05,1.3599095344543457,-0.0999404639005661],[-0.617806077003479,0.9997621178627014,-0.03425057977437973],[-0.0921921581029892,1.9296035766601562,-0.5620933771133423]]}
+]
+```
+
+</details>
+
+Some Godot processes reported resource-cleanup warnings at exit. All counted proofs reached a recorded three-star win and completed the independent replay.
