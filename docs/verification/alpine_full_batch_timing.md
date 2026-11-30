@@ -81,11 +81,12 @@ The evidence covers repeated Linux simulations on one calibrated fixture. The ca
 
 ## Reproduce the observations
 
-Run from the root of a checkout containing both archives. The runtime inputs for the diagnostic were pinned to `0573c20`. The tracked gameplay, project and native harness inputs are byte-identical in `d5991d7`. Start in a quiet window with the engine build above and clear any inherited `SOLVE_*` and `LAB_*` settings. The pinned input check covers gameplay and scene data, the stock solver and replay tool, the exact calibrated fixture and the archived observer drivers. [Observer drivers and evidence ledger](../../tests/gameplay/alpine_full_batch_timing/) · [Calibrated fixture and fixed aim list](../../tests/gameplay/alpine_search_repeatability/)
+Run from the root of a checkout containing both archives. The runtime inputs for the diagnostic were pinned to `0573c20`. The tracked gameplay, project and native harness inputs are byte-identical in `d5991d7`. Start in a quiet window with the engine build above and clear any inherited `SOLVE_*` and `LAB_*` settings. The pinned input check covers gameplay and scene data, the stock solver and replay tool, the exact calibrated fixture and the archived observer drivers. [Observer drivers](alpine_full_batch_drivers/) · [Evidence ledger and checksums](../../tests/gameplay/alpine_full_batch_timing/) · [Calibrated fixture and fixed aim list](../../tests/gameplay/alpine_search_repeatability/)
 
 ```sh
 set -eu
 archive="$PWD/tests/gameplay/alpine_full_batch_timing"
+drivers="$PWD/docs/verification/alpine_full_batch_drivers"
 fixtures="$PWD/tests/gameplay/alpine_search_repeatability"
 aims="$fixtures/beam1_offset5_historical_five_shots.json"
 scratch=$(mktemp -d)
@@ -104,7 +105,7 @@ slot=0
 for condition in overlap isolated isolated overlap; do
   slot=$((slot + 1))
   timeout 3600 godot --headless --path "$box" --fixed-fps 60 \
-    -s "$archive/experiment_a.gd" -- "$condition" "$aims" "$scratch/a-$slot.json"
+    -s "$drivers/experiment_a.gd" -- "$condition" "$aims" "$scratch/a-$slot.json"
 done
 
 slot=0
@@ -114,7 +115,7 @@ for batch in 40 1 1 40 40 1 1 40; do
   mkdir "$out"
   status=0
   SOLVE_REAL=1 timeout 3600 godot --headless --path "$box" --fixed-fps 60 \
-    -s "$archive/experiment_b.gd" -- "$batch" "$out/solution_9108.json" "$out/observer.json" \
+    -s "$drivers/experiment_b.gd" -- "$batch" "$out/solution_9108.json" "$out/observer.json" \
     > "$out/search.log" 2>&1 || status=$?
   printf '%s\n' "$status" > "$out/search.exit"
   proof="$out/solution_9108.json"
