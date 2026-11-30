@@ -23,13 +23,20 @@ func test_worlds_json_contract() -> void:
 	var res := JsonStore.read("res://data/worlds.json")
 	check(res.ok, "worlds.json parses")
 	var worlds: Array = res.data.worlds
-	eq(worlds.size(), 3, "three worlds")
-	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60]}
+	eq(worlds.size(), 5, "five declared worlds")
+	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60], "candy_works": [61, 80], "rooftop_fair": [81, 100]}
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:
 			check(w.has(field), "world %s has field %s" % [w.get("id", "?"), field])
 		eq(w.levels, expected.get(w.id, []), "level range of %s" % w.id)
 		check(str(w.environment_scene).begins_with("res://scenes/world/"), "environment scene path of %s" % w.id)
+		if w.has("fallback_world"):
+			check(expected.has(w.fallback_world) and w.fallback_world != w.id, "fallback world of %s is another declared world" % w.id)
+	# worlds are contiguous blocks of levels, in order
+	var next_first := 1
+	for w: Dictionary in worlds:
+		eq(int(w.levels[0]), next_first, "world %s starts right after the previous one" % w.id)
+		next_first = int(w.levels[1]) + 1
 
 func test_translations_complete_for_pl_and_en() -> void:
 	var translations := Localization.parse_csv("res://i18n/strings.csv")
@@ -51,6 +58,6 @@ func test_translations_complete_for_pl_and_en() -> void:
 		if str(pl.get_message(key)).strip_edges().is_empty() or str(en.get_message(key)).strip_edges().is_empty():
 			missing.append(str(key))
 	eq(missing, [] as Array[String], "no empty translations")
-	for key: String in ["WORLD_BOARDWALK", "WORLD_HARBOR", "WORLD_ALPINE", "HUD_LEVEL", "BTN_PLAY", "TOAST_LEVEL_SOON"]:
+	for key: String in ["WORLD_BOARDWALK", "WORLD_HARBOR", "WORLD_ALPINE", "WORLD_CANDY_WORKS", "WORLD_ROOFTOP_FAIR", "HUD_LEVEL", "BTN_PLAY", "TOAST_LEVEL_SOON"]:
 		check(not str(en.get_message(key)).is_empty(), "key %s exists" % key)
 	check(str(pl.get_message("SETTINGS_TITLE")) != str(en.get_message("SETTINGS_TITLE")), "pl differs from en")

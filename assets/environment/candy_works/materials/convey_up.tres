@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_convey.gdshader" id="1_4pi5p"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4pi5p")
+shader_parameter/travel = Vector3(0, 3, 0)
+shader_parameter/rate = 0.11333333333333336
+shader_parameter/specular_amount = 0.5
+shader_parameter/emission_gain = 1.0

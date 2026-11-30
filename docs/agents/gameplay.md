@@ -1,6 +1,7 @@
 # Gameplay agent — status
 
-**Read the "Breakable-crate + lower-pivot pass" section first: thresholds and solver numbers in this summary are from before it.**
+**Read "Harbor colour pass" and the "M0 foundations" section first (level index, lab ids ≥ 9000, content hashes, granted balls, worlds 4–5), then
+"Breakable-crate + lower-pivot pass": thresholds and solver numbers in this summary are from before it.**
 
 **Honest summary:** the gameplay core (see "Architecture") runs end-to-end with the real Boardwalk / Harbor / Alpine /
 Platform / Cannon / HUD / products. **All 60 levels are authored** (Sunny Boardwalk 1–20, Harbor Festival 21–40,
@@ -12,7 +13,300 @@ with no shot to spare. Gameplay picks the environment, platform skin and music f
 (verified by `test_flow.gd` for levels 1, 21 and 41 with the real `Harbor.tscn` / `Alpine.tscn`). Real output of the
 last runs is at the bottom and in `docs/agents/gameplay_solutions.md`.
 
-## Breakable-crate + lower-pivot pass (2026-11-29, DONE — newest section, supersedes older numbers below)
+## Harbor colour pass (2026-11-29 night, DONE — newest section)
+Task (owner-approved, HANDOVER §5 item 5): harbor towers 21–40 read too brown; rebalance toward colourful products,
+keep each level's identity and difficulty slot, no physics change, only existing products.
+
+**Brownness proxy** — new tool `tools/gameplay/brown_share.py`: orthographic front view of the tower (the camera looks
+down −Z), 1 cm cells, every product paints its axis-aligned front silhouette, the piece nearest to the camera wins the
+cell. Families: **brown** = `wood_crate`, `wood_crate_small`, `wood_crate_long`, `shipping_box`, `cardboard_box_large`;
+**ice** = `ice_*`; **colour** = everything else. Brown share = brown cells / painted cells. Target ≤ 25–30 % per level.
+The proxy ignores perspective, top faces and the HUD; the contact sheet is the acceptance test.
+
+Work mode: everything is iterated in a private copy of the tree (`/tmp/hc/work`, sandboxes `hc_*`), and a batch of
+levels lands in the repo only complete (recipes + rebuilt JSON + re-recorded `solutions.json`), so the tree never holds
+a stale level.
+
+Work log (each finished step is appended here):
+1. Baseline (before any edit), `python3 tools/gameplay/brown_share.py`:
+```
+level  brown%  ice%  colour%   pieces brown/ice/colour
+   21   32.1    7.4   60.6     4/1/18  Harbor Welcome
+   22   31.7    6.5   61.8     6/1/20  Peanut Rollers
+   23   49.0    0.0   51.0     8/0/17  Split Cargo
+   24   61.3    5.6   33.1     12/1/15  Tin Hunt
+   25   45.6    0.0   54.4     7/0/15  Heavy Lift
+   26   40.9    7.2   51.9     6/1/18  Marmalade Run
+   27   48.9   34.6   16.6     9/12/6  Cold Storage
+   28   34.9   13.7   51.4     7/2/16  The Gate
+   29   48.4    0.0   51.6     8/0/15  Dockside Mix
+   30   54.0    4.8   41.2     12/1/21  Harbor Master
+   31   46.0   11.0   43.0     10/2/19  Tin Parade
+   32   51.6    0.0   48.4     9/0/17  Cookie Stowaways
+   33   25.6    0.0   74.4     5/0/26  Carnival Pyramid
+   34   57.0   36.8    6.1     12/13/2  Ice Dock
+   35   64.1    5.1   30.8     15/1/13  Glass Cargo
+   36   32.9    4.7   62.3     10/1/22  Deep Hold
+   37   53.0   11.1   35.9     9/3/16  Twin Cranes
+   38   30.8    0.0   69.2     6/0/22  Three Masts
+   39   48.0    9.9   42.1     9/2/20  High Tide
+   40   44.6    5.4   49.9     10/2/25  Harbor Finale
+```
+   Before renders of 21–40 (405x720, frozen sandbox `hc_before`) kept in `/tmp/hc/before`; backups of the old level
+   files, recipes and `solutions.json` in `/tmp/hc/`. Level 33 (25.6 %) is already inside the target and stays as is.
+
+2. New recipes for 19 levels (33 untouched), written in the work copy. Levers, smallest physics impact first:
+   `shipping_box` → `cracker_box` (same size / mass / friction); `cardboard_box_large` → `cookie_box` / `cereal_box:sx`
+   (lying, 0.50 high) / cracker boxes; upper-storey crate legs → cracker boxes (`LEGS3_BOX`); cage posts of small crates →
+   cans / tins / jam jars; a second long-crate deck → row of four cracker boxes (`BOXES_4`), four cookie packs
+   (`PACKS_4`), ice slabs or an ice beam. Kept in wood: one rack (`LEGS3` + `LINTELS`) or the long-crate decks that are the
+   level's idea. All 20 pass stability; draft contact sheet looked at (clearly more colourful, racks still read as wood).
+3. Removal profiles (solver settings, `/tmp/hc/prof1..3`) → `required` re-calibrated where the lighter towers got easier:
+   25 `count(20)` → `count(23)` (full clear, 23 objects), 30 `count(28)` → `count(35)` of 36, 34 `ice(12)` → `ice(15)`
+   (all ice; two more slabs), 36 `count(27)` → `count(28)` of 34, 40 `count(34)` → `count(39)` (full clear, 39 objects).
+   (First calibration only — 25 ended at `count(22)`, 36 at `count(27)`, 27 at `ice(11)`: steps 4–5; final values in the table.)
+   Level 31 with ice-slab deck fell to 3 shots → deck of cracker boxes over tins caged between jam jars (4 shots).
+   Level 39 with three cracker-box legs fell to 6 shots → centre leg stays wood, two tins stowed behind the rack (8 shots).
+
+4. Lite solve of the 19 changed levels (`SOLVE_EXTRA=5`, `/tmp/hc/lite1`, `lite2`), solver shots old → new:
+   21: 5→5, 22: 6→6, 23: 5→5, 24: 5→5, 25: 6→6, 26: 5→5, 27: 4→4 (with `ice(11)` of 12; `ice(12)` needs 5), 28: 6→6,
+   29: 5→6, 30: 7→7, 31: 4→4, 32: 5→5, 34: 5→5, 35: 5→5, 36: 8→7 (`count(27)` of 34; `count(28)` needs 9), 37: 8→8,
+   38: 7→7, 39: 8→8, 40: 8→8. Level 39 is touchy: a jar instead of the lying tin in front of the centre leg → 5 shots.
+   Long stability run (25 s instead of 3.5 s, test constant patched in the sandbox only) for 21, 23–25, 27, 29–32, 34–37,
+   39, 40: all PASS, nothing creeps (the towers with cracker-box legs under a loaded deck move ≤ 6.4 mm, all in the first 0.5 s).
+
+5. Real-scene solve (`SOLVE_REAL=1 SOLVE_EXTRA=4`, beam 3, `/tmp/hc/realA`, `realB`): 21: 5, 22: 5, 23: 5, 24: 6, 26: 5,
+   27: 4, 28: 6, 29: 6, 30: 7, 31: 4, 32: 4, 34: 5, 35: 4, 36: 6, 37: 6, 38: 6, 39: 7, 40: 9. Level 25 as a full clear
+   (`count(23)`): lite 6, real **8** (beam 5 too) → goal lowered to `count(22)` of 23: lite 5, real 7, 3★ stays 7.
+6. Stars = max(lite + 1, real) written into the recipes — changed: 29 (6, 10) → (7, 10), 31 (7, 9) → (5, 8) (the old 7 came
+   from the old tower's real-scene result; lite was and is 4), 36 (9, 10) → (8, 10). Final lite solve of the 19 levels
+   without `SOLVE_EXTRA` (`/tmp/hc/final`): 19 PASS, merged (`merge_solutions.py`, 19 solutions with hashes).
+7. **Landed in the repo in one step** (recipes, `data/levels/level_21..40.json` — 33 byte-identical —, `level_plan.json`,
+   `solutions.json`, `gameplay_solutions.md`). `check_levels.sh status`: 60 up to date, 0 stale, 0 unsolved.
+   `tools/sandbox.sh gp2 import && tools/ci/run_tests.sh /tmp/ssbox/gp2`: **all 15 suites PASS** (unit, cannon, alpine,
+   boardwalk, candy_works, harbor, rooftop_fair, flow, level_hashes, stability, water, integration, products, hud, menus).
+   `FORCE=1 SS_BOX=gp2 check_levels.sh replay`: **60 replayed, 0 skipped, 0 stale, 0 failures**.
+8. Renders: `docs/screenshots/gameplay/harbor_colour_before.png` / `harbor_colour_after.png` (levels 21–40, 405x720 frames,
+   5 columns, Mobile renderer; before = frozen pre-change tree, after = final repo files in `gp2`). Looked at both:
+   every tower now shows green / yellow / blue / red goods between at most one wooden rack or two–three wooden decks;
+   the brownest are 39 (two long-crate decks are the level's idea) and 36 (two-deep crate hold).
+
+**Status: DONE.** Result (brown = `brown_share.py` front-face share; pieces = brown pieces in the level; lite / real = solver shots):
+
+| L | brown % before → after | pieces brown/ice/colour | 3★ old → new | lite old → new | real new | goal |
+|---:|---|---|---|---|---|---|
+| 21 | 32.1 → 23.7 | 4/1/18 → 2/1/20 | 6 → 6 | 5 → 5 | 5 | 23 of 23 |
+| 22 | 31.7 → 28.0 | 6/1/20 → 4/1/22 | 7 → 7 | 6 → 6 | 5 | 27 of 27 |
+| 23 | 49.0 → 22.0 | 8/0/17 → 4/0/21 | 6 → 6 | 5 → 5 | 5 | 25 of 25 |
+| 24 | 61.3 → 26.6 | 12/1/15 → 5/2/20 | 6 → 6 | 5 → 5 | 6 | 13 tins |
+| 25 | 45.6 → 23.7 | 7/0/15 → 4/1/18 | 7 → 7 | 6 → 5 | 7 | **22 of 23** (was 20 of 22) |
+| 26 | 40.9 → 29.9 | 6/1/18 → 4/1/20 | 6 → 6 | 5 → 5 | 5 | 14 jars |
+| 27 | 48.9 → 20.6 | 9/12/6 → 5/12/12 | 5 → 5 | 4 → 4 | 4 | **11 of 12 ice** (was 12 of 12) |
+| 28 | 34.9 → 25.6 | 7/2/16 → 5/2/18 | 7 → 7 | 6 → 6 | 6 | 24 of 25 |
+| 29 | 48.4 → 19.7 | 8/0/15 → 4/0/19 | 6 → 7 | 5 → 6 | 6 | 95 % = 22 of 23 |
+| 30 | 54.0 → 21.7 | 12/1/21 → 5/1/30 | 8 → 8 | 7 → 7 | 7 | **35 of 36** (was 28 of 34) |
+| 31 | 46.0 → 21.9 | 10/2/19 → 5/2/26 | 7 → 5 | 4 → 4 | 4 | 19 metal (all) |
+| 32 | 51.6 → 30.1 | 9/0/17 → 5/0/22 | 6 → 6 | 5 → 5 | 4 | 14 of 15 cookies |
+| 33 | 25.6 → 25.6 | 5/0/26 → 5/0/26 | 5 → 5 | 4 → 4 | 4 (old run) | unchanged level |
+| 34 | 57.0 → 22.5 | 12/13/2 → 5/15/7 | 6 → 6 | 5 → 5 | 5 | **15 of 15 ice** (was 12 of 13) |
+| 35 | 64.1 → 23.6 | 15/1/13 → 5/3/21 | 6 → 6 | 5 → 5 | 4 | 13 glass |
+| 36 | 32.9 → 27.6 | 10/1/22 → 10/1/23 | 9 → 8 | 8 → 7 | 6 | 27 of **34** (was of 33) |
+| 37 | 53.0 → 23.5 | 9/3/16 → 5/3/26 | 9 → 9 | 8 → 8 | 6 | 90 % = **31 of 34** (was 26 of 28) |
+| 38 | 30.8 → 14.2 | 6/0/22 → 3/0/25 | 8 → 8 | 7 → 7 | 6 | 27 of 28 |
+| 39 | 48.0 → 31.2 | 9/2/20 → 5/2/26 | 9 → 9 | 8 → 8 | 7 | 95 % = **32 of 33** (was 30 of 31) |
+| 40 | 44.6 → 23.1 | 10/2/25 → 5/2/32 | 9 → 9 | 8 → 8 | 9 | **39 of 39** (was 34 of 37) |
+
+Not changed: physics, `data/products.json`, `data/projectile.json`, any script, levels 1–20 and 41–60, level 33, shot limits,
+2★ thresholds (except 31: 9 → 8). No new products used (the products lane's candy products are not in any level).
+
+Notes / gaps of this pass:
+- Over the 30 % mark on the proxy: **39 (31.2 %)** and 32 (30.1 %); 26 is at 29.9 %. Level 39 keeps both long-crate pairs
+  (the crates riding on rolling tins are the level); with three cracker-box legs it would be 30.2 % but only 6 solver shots.
+- Zero real-scene margin (real = 3★): 24, 25, 40. Real-scene runs of 29, 31, 36 were made before their stars changed
+  (stars are not part of the physics; their real results 6 / 4 / 6 are inside the new thresholds 7 / 5 / 8).
+- Difficulty moves: 29 one shot harder (3★ 6 → 7), 36 one easier (9 → 8), 31 back to 5 (was 7 only because of the old
+  real-scene result). Sum of harbor 3★ thresholds 138 → 136. 21–23 are still full clears, 40 is now a full clear (39 of 39).
+- Level 39 is sensitive: one front piece swapped (lying tin → jar) changed the lite result from 8 to 5 shots.
+- Cracker-box legs (`LEGS3_BOX`, 0.25 kg) under a loaded long-crate deck are used in 30, 32, 34, 35, 40 and as outer legs
+  in 39: they sink ≤ 6.4 mm and hold for 25 s, but have not been watched on a phone (Compatibility / other CPU).
+- Colour variety is limited by the catalogue: no colourful piece longer than 0.55 m exists except ice, so a rack with
+  niches still needs two long wooden crates. A colourful long product (e.g. a 1.0 m candy / biscuit box) from the products
+  lane would let the remaining racks go below 20 %.
+- The harbor tables further down ("Level set (harbor 21–40)", "Level design findings — harbor") describe the pre-colour
+  towers and thresholds; this section and `data/level_plan.json` win. `levels_21-40.png` is the old sheet.
+- The brown share is a front-view proxy (no perspective, no top faces); the contact sheets are the visual proof.
+- Scratch files of this pass (`/tmp/hc/…`) are not in the repo.
+
+## M0 foundations + level-granted balls (2026-11-29 evening, DONE)
+Task: milestone M0 of `docs/research/levels_1000.md` (no new levels, no physics change) plus the owner-approved
+mechanic "level-granted special balls". Baseline before any edit (sandbox `gp`): CI suite all PASS, replay 60 / 0.
+
+Work log (each finished step is appended here):
+1. **One resolver for "which levels exist"** — `LevelLoader` (`level_ids()`, `level_exists()`, `level_path()`,
+   `ids_from_args()`, `world_of()`, `is_lab_id()`, `LAB_ID_MIN = 9000`) reads the new `data/levels/index.json`
+   (written by `layout_tool.py build`; id, file, world). File-name rule `level_%02d.json` (two digits minimum, so
+   1–60 keep their names, 100 → `level_100.json`). Ids not in the index fall back to a file probe (lab levels).
+   `Gameplay.MAX_LEVEL_ID` removed. Default ranges of `test_stability.gd`, `slow_solvability.gd`,
+   `removal_profile.gd` come from the index; `test_stability.gd` also checks index ⇔ files ⇔ worlds.
+   UI lane (authorized): `map_page.gd`, `router.gd`, `bootstrap.gd`, `tests/ui/test_menus.gd` call
+   `LevelLoader.level_exists()` instead of probing `level_%02d.json` themselves.
+2. **Granted balls, game side** — `ball_sequence` in the level file (schema below), `LevelDefinition.granted_ball()`,
+   fire pipeline, optional HUD call `set_next_ball(variant, granted)`; `hud.gd` + `fallback_hud.gd` show it.
+   Recipes: `level(..., balls={3: "heavy"})`. Existing 60 level files and `level_plan.json` are byte-identical after a rebuild.
+3. **Lab ids ≥ 9000** — `layout_tool.py`: campaign recipes must use ids < 9000, `--recipes/--out` builds must use
+   ids ≥ 9000 (the old convention was ≥ 100); lab levels are never indexed and `Gameplay` never commits a reward for
+   them. Repo fixtures: `tests/gameplay/levels/level_9001.json` / `level_9002.json` (recipes in
+   `fixture_recipes.py` next to them); `LevelLoader` finds ids ≥ 9000 in `data/levels/` first (scratch files in a
+   sandbox), then in `tests/gameplay/levels/`.
+4. **World mapping** — `data/worlds.json` (ui lane) now declares `candy_works` 61–80 and `rooftop_fair` 81–100 with
+   a new key `fallback_world` (boardwalk / harbor). `Gameplay._resolve_world_fallback()`: while the world's own scene
+   (`environment_scene` or `scenes/world/<id>/<Id>.tscn`) is missing, the level borrows the fallback world's whole look
+   (scenery, platform skin, music, camera tweak, default cannon skin); as soon as `CandyWorks.tscn` exists it is used
+   with no further change. `ProgressionService.playable_worlds()` (ui lane) hides declared worlds after the last one
+   that has an authored level, so the map, `max_level` (60) and the unlock chain are unchanged until `level_61.json`
+   is built — then page 4 appears by itself.
+5. `test_flow.gd` grew from 72 to 120 checks: world fallback (fixtures 9001 / 9002 in the real scene), `ball_sequence`
+   schema, granted balls end to end, solver on the fixture (3★ in 3 shots, 66 sims). Run time ≈ 80 s without
+   `--fixed-fps` (was ≈ 13 s). `CandyWorks.tscn` landed from the environment agent while this ran: fixture 9001 now
+   loads it (own look), fixture 9002 (`rooftop_fair`) still exercises the fallback path (Harbor look).
+6. **Content hashes** — `tests/gameplay/support/level_hash.gd` (the only implementation; Python copies, never
+   computes). Every entry of `tests/gameplay/solutions.json` now has `hash` (and `sims`, back-filled from the old
+   log); the file has a `physics` header with the six shared parts. Stamped by a forced full replay:
+   **60 replayed, 0 failures** (with all gameplay changes of this pass). `git diff` of `solutions.json` is
+   insertions only (shot floats untouched). New CI test `test_level_hashes.gd`; `slow_solutions_replay.gd`,
+   `slow_solvability.gd`, `check_levels.sh` and `merge_solutions.py` are hash-aware / incremental (see below).
+   Checked in a scratch sandbox: renaming a level's `title` + re-indenting the file → nothing stale; moving one
+   product of level 12 by 1 mm → exactly level 12 stale (and its recorded solution really fails: 15/18 in 4 shots);
+   `jam_blue` mass + 0.01, a tint change of `cola_glass` and a brand-new product → exactly the 16 levels that use `jam_blue`.
+7. UI lane, map with more than three worlds: `map_page.gd` backdrop falls back to the `fallback_world` drawing,
+   `menu_preview.gd` got `UI_WORLDS=all` + save preset `sixty`, `test_menus.gd` case F (five pages, level 61 current,
+   Rooftop Fair locked; 110 checks). The page / dot code in `main_menu.gd` was already data-driven and is unchanged.
+8. Renders (Mobile renderer, sandbox): `docs/screenshots/gameplay/granted_ball_fixture9001_candy_works.png` (fixture 9001
+   in the real `CandyWorks.tscn` after shot 1 — the ammo pill shows the heavy ball granted for shot 2) and
+   `map_page4_candy_works_preview.png` (`UI_WORLDS=all UI_SAVE=sixty UI_LEVELS=70 UI_NO3D=1`: page 4 of 5, five dots,
+   level 61 current; drawn backdrop borrowed from the boardwalk because Candy Works has no drawn one).
+9. Review fixes: (a) **a save that finished level 60 must get level 61 when it ships** — the stored
+   `highest_unlocked_level` is clamped to the last level (60), so `ProgressionService.highest_unlocked()` now treats a
+   completed "highest unlocked" level as unlocking its successor (`apply_win` reads the old value before marking the
+   level completed); new unit test `test_save_that_finished_the_old_last_level_gets_the_new_world`. (b) The rewritten
+   merge path of `merge_solutions.py` was run on a sandbox copy with freshly solved levels 1 and 2: 60 entries, header
+   intact, `solutions.json` byte-identical to the repo's (the solver found the same lines).
+10. **Final verification** (sandbox `gp`, after the last edit): `tools/ci/run_tests.sh /tmp/ssbox/gp` → **all 14 suites
+   PASS** (unit, cannon, alpine, boardwalk, candy_works, harbor, flow, level_hashes, stability, water, integration,
+   products, hud, menus); forced full replay `slow_solutions_replay.gd` → **60 replayed, 0 skipped, 0 stale,
+   0 failures**. (One earlier run had `tests/environment/test_candy_works.gd` red on `has Scenery/Foliage` while the
+   environment agent was still writing its scene; it passed in the runs before and after.) `layout_tool.py build` leaves
+   `data/levels/level_*.json` and `data/level_plan.json` byte-identical; `solutions.json` diff = 132 insertions, 0 deletions.
+   `check_levels.sh` modes exercised: `status`, `replay` (forced and incremental), `solve` (incremental: "0 of 60
+   need a new proof"), `solve 0 9001` (fixture: 3★ in 3 shots). `profile` / `both` were not re-run after the rewrite.
+
+**Status: DONE.** Not changed: physics, `data/projectile.json`, the 60 level files, `CONTRACTS.md`, `tools/ci/run_tests.sh`,
+`export_presets.cfg`, anything under `scenes/world`, `tools/environment`, `assets/environment`.
+
+UI-lane files touched (authorized by the lead for this task): `scripts/ui/map_page.gd`, `scripts/ui/map_backdrop.gd`,
+`scripts/ui/hud.gd`, `scripts/ui/bootstrap.gd`, `scripts/ui/menu_preview.gd`, `scripts/autoload/router.gd`,
+`scripts/meta/progression_service.gd`, `data/worlds.json`, `i18n/strings.csv`, `tests/ui/test_hud.gd`,
+`tests/ui/test_menus.gd`, `tests/unit/test_data.gd`, `tests/unit/test_progression.gd`.
+
+New files of this pass (all already in the lead's WIP checkpoint c266053; only this log changed after it): `data/levels/index.json`,
+`tests/gameplay/levels/` (`level_9001.json`, `level_9002.json`, `fixture_recipes.py`),
+`tests/gameplay/support/level_hash.gd`, `tests/gameplay/test_level_hashes.gd`, `tools/gameplay/level_hashes.gd`,
+`docs/screenshots/gameplay/granted_ball_fixture9001_candy_works.png`, `…/map_page4_candy_works_preview.png`.
+
+Gaps / follow-ups of this pass:
+- **Worlds 4–5 are declared but hidden** until their first level exists: today `Profile.get_world_of_level(61)` is `""`
+  and `get_max_level()` is 60. When `level_61.json` lands, `tests/unit/test_progression.gd` (`max_level == 60`,
+  `L61 → ""`) and `tests/ui/test_menus.gd` case A/D expectations about the last page flip and need updating.
+- **The hash guard is live in CI now, before the physics freeze**: another lane that edits a product's physics keys,
+  `data/projectile.json`, the cannon pivot / platform collider or one of the nine hashed scripts turns CI red until
+  `tools/gameplay/check_levels.sh replay` is run (and `solve` + merge for levels that no longer win).
+- M0 items **not** done here (outside the task): determinism experiment on a GitHub runner, lite / real parity
+  experiment, generator v0, novelty thresholds, level packs. The physics-freeze note in `DECISIONS.md` waits for the phone test.
+- `test_level_hashes.gd` is strict on purpose. It has only run in this container; the hash contains nothing
+  machine-specific by design (rounded numbers, engine version string, file text), but the first CI run is the proof.
+- No campaign level uses `ball_sequence` yet (only fixture 9001), so the mechanic has not been play-tested and the
+  ammo-pill icon is the only cue (no text, no animation on the cannon). The booster picker stays usable on a granted
+  shot although the selection then waits for the next shot — may want a hint in the UI lane.
+- `candy_works` / `rooftop_fair` have no platform skin, music or drawn map backdrop of their own: the platform and
+  audio code fall back to boardwalk, the map backdrop to the `fallback_world` drawing (cannon / ui lanes).
+- `data/level_01.json` (legacy, repo root of `data/`) is still unused; the loader's legacy path is kept.
+- `tools/products/measure_crate_impulse.gd` (products lane) still has its own level range.
+- `test_flow.gd` now takes ≈ 80 s on CI (real-time physics; the new cases wait for five missed shots and run a small solver).
+
+### Schema decisions of this pass (CONTRACTS-style; the lead may copy them into CONTRACTS.md)
+```jsonc
+// data/levels/level_XX.json — new optional key
+"ball_sequence": {"3": "heavy", "5": "burst"}   // canonical: object, key = shot number (1 = first shot of the attempt)
+"ball_sequence": ["normal", "normal", "heavy"]  // also accepted: list, entry i = shot i + 1; "normal" / "" / null = ordinary ball
+```
+- Variants: `heavy` | `burst` | `bounce` (`ProjectileFactory.VARIANTS`, physics in `data/projectile.json`; unchanged).
+- Shot numbers are **absolute** and must be ≤ `base_shots`: workshop bonus shots come after the base shots and never
+  shift the sequence. Unknown variant, shot < 1 or > `base_shots`, a non-numeric key or a wrong type is a **load error**.
+- On a granted shot the level's ball is fired **free**: `Profile.consume_booster` is not called, the inventory is not
+  read (works with no profile at all, as in lite sims). If the player has a booster selected, it is neither used nor
+  spent on that shot and stays selected for the next shot without a granted ball.
+- Game API: `LevelDefinition.ball_sequence` (`{int shot: String}`), `LevelDefinition.granted_ball(shot) -> String`,
+  `Gameplay.granted_ball_for_next_shot() -> String` (from `shots_used + 1`; snapshots already carry `shots_used`, so
+  the solver, the replay and the removal profile need no special case and solutions stay plain aim points).
+- HUD (optional, called `has_method`-guarded after `setup`, after every shot and after `apply_snapshot`):
+  `func set_next_ball(variant: String, granted: bool) -> void` — `GameHUD` swaps the ammo pill's ball icon to
+  `booster_<variant>.svg` (node `AmmoIcon`), `get_next_ball()` for tests; `FallbackHUD` prints H / B / J.
+- Recipes: `level(..., balls={3: "heavy"})` or a list; `layout_tool.py` validates it and writes the object form into the
+  level file and into `level_plan.json` (key present only when the level grants something, so 1–60 are unchanged).
+
+```jsonc
+// data/levels/index.json — written by `layout_tool.py build`; the list of campaign levels
+{"schema_version": 1, "lab_id_min": 9000, "level_count": 60, "levels": [
+ {"id": 1, "file": "level_01.json", "world": "boardwalk"}, ...]}
+```
+- File names stay `level_%02d.json` (two digits minimum: `level_61.json`, `level_100.json`, `level_1000.json`); the index
+  is authoritative, the name rule is the fallback for ids that are not indexed. `export_presets.cfg` already ships
+  `data/levels/*.json`, so the index is in the APK. `level_plan.json` (design summary) is unchanged and still written.
+- Everybody asks `LevelLoader`: `level_exists(id)`, `level_ids()`, `max_level_id()`, `world_of(id)`, `level_path(id)`,
+  `ids_from_args(args)`, `is_lab_id(id)`. `test_stability.gd` fails when the index and the files disagree.
+- **Lab / fixture ids ≥ 9000** (`LevelLoader.LAB_ID_MIN`, `layout_tool.LAB_ID_MIN`): never indexed, never rewarded,
+  resolved by file name in `data/levels/` (scratch levels in a sandbox) then `tests/gameplay/levels/` (repo fixtures).
+
+```jsonc
+// data/worlds.json — new optional key per world (ui lane owns the file)
+"fallback_world": "boardwalk"   // whose look to borrow while this world's `environment_scene` does not exist
+```
+- Declared now: `candy_works` 61–80 (fallback boardwalk, scene `res://scenes/world/candy_works/CandyWorks.tscn`),
+  `rooftop_fair` 81–100 (fallback harbor, scene `res://scenes/world/rooftop_fair/RooftopFair.tscn`), with `name_key`s
+  `WORLD_CANDY_WORKS` / `WORLD_ROOFTOP_FAIR`, palettes, `music` / `platform_skin` = the world id (the audio and
+  platform code fall back to boardwalk for ids they do not know — cannon lane, not changed).
+- A world is **playable** (map page, `Profile.get_max_level()`, unlock chain) only up to the last world that has an
+  authored level: `ProgressionService.playable_worlds()`. `ProgressionService.include_unbuilt_worlds` (static, previews
+  and tests) switches the filter off.
+
+```jsonc
+// tests/gameplay/solutions.json
+{"note": "...", "hash_note": "...",
+ "physics": {"hash": "5682a1505195837b", "parts": {"cannon": "pivot 0.0000,0.7350,3.6000 barrel 0.6200 speed 15.0000 gravity 9.8000",
+             "code": "…", "engine": "4.6.0.stable", "platform": "…", "project": "…", "projectile": "…"}},
+ "solutions": [{"level": 1, "stars": 3, "shots_used": 2, "removed": 10, "required": 9, "sims": 140,
+                "hash": "5cdfcc1a1ede9c6c", "shots": [[x, y, z], ...]}, ...]}
+```
+- `hash` = first 16 hex digits of sha256 over three parts: **level** (the level file without `title`, `design`,
+  `layout_status`, in a canonical form that ignores key order, whitespace and int / float spelling), **products**
+  (per product id the level uses: `dimensions, collider, collider_radius, collider_height, material, mass, friction,
+  bounce, break_impulse, damage_mode, tags`), **physics** (shared): `data/projectile.json`; the `physics/3d/*`,
+  `physics/jolt_physics_3d/*` and tick-rate project settings; launch pivot / barrel length / launch speed / gravity as a
+  lite `Gameplay` really uses them (so a change of `Cannon.tscn` shows up); the collision shapes of the real
+  `Platform.tscn`; the Godot version; the text of nine gameplay scripts (`product_body`, `projectile`,
+  `projectile_factory`, `tower_builder`, `ballistics`, `aim_controller`, `goal_tracker`, `game_flow`, `destruction_service`).
+- **Not covered**: `gameplay.gd` (changes for flow / HUD reasons; a forced replay covers it), `water_service.gd`
+  (not in lite), `level_loader.gd`, `star_evaluator.gd`, `scripts/core/arena.gd` (lead; table radius / kill height), the Jolt build beyond the engine version string, the CPU family.
+- **This is the physics-freeze guard**: `tests/gameplay/test_level_hashes.gd` runs in CI (≈ 1 s) and fails when any
+  campaign level has no solution or a stale hash, naming the levels and the physics parts that moved. Even a comment
+  edit in one of the nine scripts trips it — the fix is one command (`check_levels.sh replay`, ≈ 40 s for 60 levels).
+- Workflow after any change: `SS_BOX=<box> tools/gameplay/check_levels.sh status` (what is stale) → `… replay`
+  (replays only the stale levels, stamps the ones that still win 3★) → `… solve` (no ids: replays, then solves only what
+  is still stale / unsolved) → `merge_solutions.py` (merges only the levels just solved; refuses anything that is not a
+  3★ lite solution). `FORCE=1` or explicit ids override the hashes. `slow_solutions_replay.gd` without arguments
+  (= `RUN_SLOW=1`) still replays **everything**; `-- changed` is the incremental mode.
+
+## Breakable-crate + lower-pivot pass (2026-11-29, DONE — superseded only where the M0 section says so)
 Trigger: wooden crates became breakable (`crumble`, break_impulse 4.5 / 5.0 / 6.0: a normal ball cracks, the second hit
 breaks, a heavy ball breaks at once), `max_contacts_reported` 8 → 24, water past the deck edge in the real scenes.
 Owner decision: re-solve all 60, new 3★ thresholds, rebuild levels that became trivial (1–2 solver shots; the opening
@@ -457,36 +751,45 @@ that is exactly the visible deck and declares the sea on its root (`water_y = -1
 - `layout_tool.py build|preview|check [ids]` — recipes → exact resting poses → `data/levels/*.json` + `level_plan.json`.
   Token flags: `!` not counting, `~` cracked, `^` protected, `+` stacked in the same layer, `=` deliberately rests on
   only some of the pieces below. `--recipes <file.py> --out <dir>` builds scratch ("lab") levels without touching the
-  repo data (ids ≥ 100 written straight into `/tmp/ssbox/<box>/data/levels` work with every test script). A lab file
+  repo data (ids **≥ 9000** — the tool refuses lower ids for lab builds since the M0 pass — written straight into
+  `/tmp/ssbox/<box>/data/levels` work with every test script). A lab file
   can `import level_recipes as R` and reuse `R.rows`, `R.masts`, `R.BENCH`, …; run the profile on it with
   `SOLVE_BEAM=3 SOLVE_OFFSETS=5 godot --headless --path /tmp/ssbox/<box> --fixed-fps 60 -s res://tools/gameplay/removal_profile.gd -- <id> <id> 12`
   (use a box that `check_levels.sh` does not sync, e.g. `gp_lab` — the sync deletes files that are not in the repo).
-- `check_levels.sh <profile|solve|both|stability> [max_profile_shots] [ids…]` — rebuild, sync the sandbox, stability,
-  then 4 parallel processes of the removal profile and/or the real solver; results in `/tmp/ss_solve/`.
+- `check_levels.sh <profile|solve|both|stability|status|replay> [max_profile_shots] [ids…]` — rebuild, sync the sandbox,
+  stability, then 4 parallel processes of the removal profile and/or the real solver; results in `/tmp/ss_solve/`.
+  Default ids come from `data/levels/index.json`; `solve` without ids is incremental by content hash, `status` lists
+  stale / unsolved levels, `replay` re-proves and re-stamps stale ones (M0 section, "Workflow after any change").
+- `level_hashes.gd` — prints the hash state of every campaign level (`STALE …` / `UNSOLVED …` lines for scripts).
   Env: `SS_BOX` (sandbox name, default `gameplay`; use another one for long runs), `SS_OUT` (result dir), `JOBS`,
   and the solver's `SOLVE_BEAM` / `SOLVE_OFFSETS` / `SOLVE_EXTRA`.
 - `removal_profile.gd` — "how many products can N shots remove?" (solver with the goal overridden to *everything*);
   prints the best removed count after each shot and what is left on the table. Use it to pick `required`.
 - `merge_solutions.py [dir]` — `<dir>` (default `/tmp/ss_solve`) → `tests/gameplay/solutions.json` +
-  `docs/agents/gameplay_solutions.md`. It writes only the levels it finds `solution_XX.json` for, so the directory must
-  hold all 60 (the alpine pass merged the saved 1–40 files with the new 41–60 run and checked that 1–40 came out identical).
+  `docs/agents/gameplay_solutions.md`. Incremental since the M0 pass: levels without a `solution_XX.json` in `<dir>` keep
+  their recorded entry; only 3★ lite solutions (with a hash) are recorded. `--stamp <replay_out.json>` stores new hashes
+  after a successful replay. The `.md` log is rewritten on a merge (its raw-output section then shows the last run only).
 - `render_level.sh <level> <out.png> [WxH] [idle|aim|fire] [frames,out2.png]` — real render of one level
   (`SS_TARGET="x,y,z"` for the shot or `"x,y,z;x,y,z"` for a sequence, `SS_BOX=<name>` to use another sandbox while
   tests run in `gameplay`). ≈ 1 s per frame on lavapipe when nothing else runs.
 - `contact_sheet.sh <first> <last> <out.png> [cols] [WxH] [tile_width]` — renders every start pose and tiles them
   (≈ 1 min per level on lavapipe; `KEEP=<dir>` keeps the frames so single levels can be re-rendered and re-tiled).
+- `brown_share.py [--dir <levels dir>] [ids…]` — colour-family share (brown / ice / colour) of a tower's front faces; default levels 21–40.
 - `print_aabb.gd` — merged visual AABB of any scene (used to measure the cannon: carriage 1.56 m, barrel 0.44 m wide).
 
 ## Tests (`tests/gameplay/`)
 - `test_stability.gd` (CI, ≈ 18 s (3 s with `--fixed-fps 60`) for 60 levels): every level, no shot, 3.5 s; ≤ 2 cm / ≤ 2°; nothing damaged or removed.
-- `test_flow.gd` (CI, ≈ 13 s, 72 checks): cancel / pause / resume / last shot wins or loses / reward once / retry /
+- `test_flow.gd` (CI, ≈ 80 s, 120 checks; + world fallback, `ball_sequence`, granted balls, solver on fixture 9001): cancel / pause / resume / last shot wins or loses / reward once / retry /
   world selection (levels 1, 21, 41) — see "What changed in the harbor pass".
 - `slow_solvability.gd` (`RUN_SLOW=1`): beam search (beam 3, 5 aim points per product) for a 3★ win within the level's
   threshold; writes `solution_XX.json` with the exact float aim points. `SOLVE_REAL=1` runs the same search in the
   real scene (2–6 min per alpine level; cross-check only, never merge those files into `solutions.json` — the replay
   test runs in lite mode).
+- `test_level_hashes.gd` (CI, ≈ 1 s): every campaign level has a recorded solution whose content hash is current —
+  the physics-freeze guard (M0 section).
+- `levels/level_9001.json`, `level_9002.json` (+ `fixture_recipes.py`): fixture levels for `test_flow.gd`.
 - `slow_solutions_replay.gd` (`RUN_SLOW=1`, ≈ 40 s for 60 levels): replays `tests/gameplay/solutions.json` and expects VICTORY + 3★ on
-  every level. Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
+  every level (`-- changed`: only levels with a stale hash; a campaign level without a solution is a FAIL). Kept out of the CI set on purpose: it needs bit-identical physics (same Godot build / CPU family).
 - `test_water.gd` (CI, ≈ 25 s): see "Water".
 - `support/level_sim.gd`, `support/solver.gd` (now with `extra_options`, `profile`, `profile_left`).
 - Run: `tools/sandbox.sh gameplay import` then

@@ -705,6 +705,321 @@
         "harbor",
         "alpine"
       ]
+    },
+    {
+      "id": "gumball_jar",
+      "visual_scene": "res://scenes/products/visual/gumball_jar.tscn",
+      "dimensions": [
+        0.36,
+        0.46,
+        0.36
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.18,
+      "collider_height": 0.46,
+      "material": "glass",
+      "mass": 0.85,
+      "friction": 0.45,
+      "bounce": 0.1,
+      "break_impulse": 3.5,
+      "damage_mode": "shatter",
+      "debris_scene": "res://scenes/products/debris/gumball_jar_debris.tscn",
+      "tint": "#ff5a8a",
+      "tags": [
+        "red",
+        "jar",
+        "glass",
+        "fragile",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "lollipop_box",
+      "visual_scene": "res://scenes/products/visual/lollipop_box.tscn",
+      "dimensions": [
+        0.42,
+        0.5,
+        0.24
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.25,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 1.6,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/lollipop_box_debris.tscn",
+      "tint": "#7a4fd8",
+      "tags": [
+        "purple",
+        "box",
+        "cardboard",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "choco_stack",
+      "visual_scene": "res://scenes/products/visual/choco_stack.tscn",
+      "dimensions": [
+        0.52,
+        0.22,
+        0.34
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.45,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 1.6,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/choco_stack_debris.tscn",
+      "tint": "#7a4424",
+      "tags": [
+        "brown",
+        "red",
+        "pack",
+        "chocolate",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "gummy_tub",
+      "visual_scene": "res://scenes/products/visual/gummy_tub.tscn",
+      "dimensions": [
+        0.36,
+        0.34,
+        0.36
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.18,
+      "collider_height": 0.34,
+      "material": "plastic",
+      "mass": 0.4,
+      "friction": 0.35,
+      "bounce": 0.25,
+      "break_impulse": 2.0,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/gummy_tub_debris.tscn",
+      "tint": "#58c84a",
+      "tags": [
+        "green",
+        "tub",
+        "plastic",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "candy_cane_beam",
+      "visual_scene": "res://scenes/products/visual/candy_cane_beam.tscn",
+      "dimensions": [
+        1.2,
+        0.18,
+        0.36
+      ],
+      "collider": "box",
+      "material": "glass",
+      "mass": 1.0,
+      "friction": 0.5,
+      "bounce": 0.05,
+      "break_impulse": 4.0,
+      "damage_mode": "crumble",
+      "debris_scene": "res://scenes/products/debris/candy_cane_beam_debris.tscn",
+      "tint": "#e8323c",
+      "tags": [
+        "red",
+        "white",
+        "beam",
+        "structural",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "cupcake_tray",
+      "visual_scene": "res://scenes/products/visual/cupcake_tray.tscn",
+      "dimensions": [
+        0.52,
+        0.24,
+        0.36
+      ],
+      "collider": "box",
+      "material": "cardboard",
+      "mass": 0.35,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 1.4,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/cupcake_tray_debris.tscn",
+      "tint": "#ff8fbf",
+      "tags": [
+        "pink",
+        "tray",
+        "cardboard",
+        "cake",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "macaron_stack",
+      "visual_scene": "res://scenes/products/visual/macaron_stack.tscn",
+      "dimensions": [
+        0.3,
+        0.5,
+        0.3
+      ],
+      "collider": "cylinder",
+      "collider_radius": 0.15,
+      "collider_height": 0.5,
+      "material": "cardboard",
+      "mass": 0.3,
+      "friction": 0.55,
+      "bounce": 0.05,
+      "break_impulse": 2.2,
+      "damage_mode": "shatter",
+      "debris_scene": "res://scenes/products/debris/macaron_stack_debris.tscn",
+      "tint": "#ff9ec4",
+      "tags": [
+        "pink",
+        "stack",
+        "fragile",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "toffee_tin",
+      "visual_scene": "res://scenes/products/visual/toffee_tin.tscn",
+      "dimensions": [
+        0.44,
+        0.26,
+        0.32
+      ],
+      "collider": "box",
+      "material": "metal",
+      "mass": 0.6,
+      "friction": 0.28,
+      "bounce": 0.35,
+      "break_impulse": 2.4,
+      "damage_mode": "dent",
+      "debris_scene": "res://scenes/products/debris/toffee_tin_debris.tscn",
+      "tint": "#1f9d57",
+      "tags": [
+        "green",
+        "tin",
+        "metal",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "marshmallow_block",
+      "visual_scene": "res://scenes/products/visual/marshmallow_block.tscn",
+      "dimensions": [
+        0.4,
+        0.3,
+        0.4
+      ],
+      "collider": "box",
+      "material": "rubber",
+      "mass": 0.12,
+      "friction": 0.9,
+      "bounce": 0.15,
+      "break_impulse": 1.5,
+      "damage_mode": "dent",
+      "debris_scene": null,
+      "tint": "#ff8fbf",
+      "tags": [
+        "pink",
+        "white",
+        "soft",
+        "grippy",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "iron_weight",
+      "visual_scene": "res://scenes/products/visual/iron_weight.tscn",
+      "dimensions": [
+        0.44,
+        0.36,
+        0.36
+      ],
+      "collider": "box",
+      "material": "metal",
+      "mass": 6.0,
+      "friction": 0.6,
+      "bounce": 0.02,
+      "break_impulse": null,
+      "damage_mode": "none",
+      "debris_scene": null,
+      "tint": "#4a5a78",
+      "tags": [
+        "grey",
+        "weight",
+        "metal",
+        "heavy",
+        "unbreakable",
+        "structural",
+        "candy"
+      ]
+    },
+    {
+      "id": "jelly_block",
+      "visual_scene": "res://scenes/products/visual/jelly_block.tscn",
+      "dimensions": [
+        0.4,
+        0.32,
+        0.4
+      ],
+      "collider": "box",
+      "material": "rubber",
+      "mass": 0.5,
+      "friction": 0.6,
+      "bounce": 0.55,
+      "break_impulse": null,
+      "damage_mode": "none",
+      "debris_scene": null,
+      "tint": "#7ed321",
+      "tags": [
+        "green",
+        "jelly",
+        "bouncy",
+        "unbreakable",
+        "sweet",
+        "candy"
+      ]
+    },
+    {
+      "id": "golden_candy",
+      "visual_scene": "res://scenes/products/visual/golden_candy.tscn",
+      "dimensions": [
+        0.48,
+        0.24,
+        0.24
+      ],
+      "collider": "box",
+      "material": "special",
+      "mass": 0.5,
+      "friction": 0.5,
+      "bounce": 0.2,
+      "break_impulse": null,
+      "damage_mode": "none",
+      "debris_scene": null,
+      "tint": "#ffcf3a",
+      "tags": [
+        "gold",
+        "golden",
+        "bonus",
+        "unbreakable",
+        "sweet",
+        "candy"
+      ]
     }
   ]
 }

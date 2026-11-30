@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub.res" id="1_5s8ep"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gummy_tub_damaged.res" id="2_0pv6c"]
+
+[node name="GummyTub" type="Node3D" unique_id=690491844]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=1220833551]
+mesh = ExtResource("1_5s8ep")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1350597436]
+visible = false
+mesh = ExtResource("2_0pv6c")

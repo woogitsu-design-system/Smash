@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_debris_0.res" id="1_eqc0r"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_debris_1.res" id="2_glgrw"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_debris_2.res" id="3_aity0"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_debris_3.res" id="4_vak7u"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_debris_4.res" id="5_iw8qs"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_debris_5.res" id="6_chn0d"]
+
+[node name="CupcakeTrayDebris" type="Node3D" unique_id=749588357]
+
+[node name="Tray" type="MeshInstance3D" parent="." unique_id=1137336969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0975, 0)
+mesh = ExtResource("1_eqc0r")
+
+[node name="Cupcake1" type="MeshInstance3D" parent="." unique_id=2052786499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.172, 0.027707292, 0.06722392)
+mesh = ExtResource("2_glgrw")
+
+[node name="Cupcake2" type="MeshInstance3D" parent="." unique_id=1991354704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03495009, 0.097669706)
+mesh = ExtResource("3_aity0")
+
+[node name="Cupcake3" type="MeshInstance3D" parent="." unique_id=1955240144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.172, 0.018133402, 0.124779016)
+mesh = ExtResource("4_vak7u")
+
+[node name="Cupcake4" type="MeshInstance3D" parent="." unique_id=713759543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.172, 0.027707292, -0.11277608)
+mesh = ExtResource("5_iw8qs")
+
+[node name="Cupcake5" type="MeshInstance3D" parent="." unique_id=701775190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03495009, -0.082330294)
+mesh = ExtResource("6_chn0d")

@@ -256,3 +256,24 @@ Showcase env vars: `SHOWCASE_VIEW` = game | closeup | side | front | table | bal
 - For the lead (not cannon lane): CONTRACTS.md line 51 "muzzle roughly at y = 1.0-1.2" is stale (idle muzzle y 0.735);
   the workshop (`scripts/ui/workshop_stage.gd`) shows `Cannon.tscn`, now 0.25 m shorter - not re-rendered.
 - Tests: `tools/sandbox.sh cannon import && tools/ci/run_tests.sh /tmp/ssbox/cannon` = 12/12 PASS (slow solution-replay tests not run: RUN_SLOW unset; they need the re-solved levels).
+
+## 2026-11-29 — platform skins for worlds 4-5, music ids
+- `tools/cannon/build_props.py` `PLATFORM_SKINS`: **`candy_works`** (cream top, pink/white candy-stripe rim via
+  `rim_a`/`rim_b`, mint hoop + drum, pastel pink pedestal) and **`rooftop_fair`** (cream #FFF1D8 top, orange #F39832 /
+  cream rim, sky-blue #28A8DF hoop + drum, orange pedestal, gold rivets). Regenerated: only
+  `scripts/cannon/toy_palettes.gd` changed (`platform.obj`, `Platform.tscn`, `.tres` byte-identical → colliders and
+  level hashes untouched). `toy_platform.gd`: `SKINS` + header list the two ids; unknown ids still fall back to boardwalk.
+- Audio: nothing to map. `play_music(id)` loads `assets/audio/music_<id>.ogg` (or `.wav`), and `data/worlds.json`
+  already uses `candy_works` / `rooftop_fair`, so the lead only drops `music_candy_works.ogg` / `music_rooftop_fair.ogg`
+  into `assets/audio/`; until then the boardwalk track plays. Doc comment of `play_music` updated. When the files
+  arrive, add both ids to the required list in `tests/cannon/test_cannon.gd` (`ids`).
+- `tests/cannon/test_cannon.gd`: each of the 5 platform skins is applied and read back, a collider fingerprint
+  (shape class/size/transform) must be identical before and after; `play_music` for the two new ids + an unknown id
+  is remembered and audible (own file or fallback).
+- New dev tool `tools/cannon/world_skin_shot.gd` (real Gameplay scene of level N moved into another world: scene +
+  table skin + camera world). Renders: `docs/screenshots/cannon/skin_candy_works_level_01.png`,
+  `skin_rooftop_fair_level_01.png`. Camera: the boardwalk fallback framing is fine in both (whole table + base
+  visible, tower centred) → no `WORLD_TWEAKS` entry added.
+- Tests: `tools/sandbox.sh skin import && tools/ci/run_tests.sh /tmp/ssbox/skin` = 15/15 PASS incl.
+  `tests/gameplay/test_level_hashes.gd` (slow tests not run).
+- For the lead: CONTRACTS.md §"Platform" skin list (line ~211) does not mention the two new skins.

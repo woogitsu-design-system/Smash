@@ -13,6 +13,8 @@ signal booster_selected(id: String)
 var _level_label: Label
 var _goal_label: Label
 var _shots_label: Label
+var _shots: int = 0
+var _ball_mark: String = "o"
 var _msg_label: Label
 var _combo_label: Label
 var _panel: PanelContainer
@@ -137,7 +139,14 @@ func set_goal_progress(current: int, required: int) -> void:
 
 
 func set_shots(remaining: int) -> void:
-	_shots_label.text = "o  %d" % remaining
+	_shots = remaining
+	_shots_label.text = "%s  %d" % [_ball_mark, remaining]
+
+
+## Level-granted special ball for the next shot: H(eavy) / B(urst) / J(ump = bounce) instead of "o".
+func set_next_ball(variant: String, granted: bool) -> void:
+	_ball_mark = str({"heavy": "H", "burst": "B", "bounce": "J"}.get(variant, "o")) if granted else "o"
+	set_shots(_shots)
 
 
 func set_aiming(_active: bool) -> void:

@@ -3,14 +3,14 @@
  "id": 30,
  "world": "harbor",
  "title": "Harbor Master",
- "design": "milestone: a two-storey crate rack with goods stowed in its niches, two heavy decks and a tower on top",
+ "design": "milestone: a two-storey rack (wooden legs below, cracker boxes above) with goods stowed in its niches, a heavy deck, a deck of cookie packs and a tower on top",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "remove_count",
-  "required": 28
+  "required": 35
  },
  "base_shots": 16,
  "stars": {
@@ -140,7 +140,7 @@
   },
   {
    "id": "p09",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     -0.84,
     1.43,
@@ -155,7 +155,7 @@
   },
   {
    "id": "p10",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     0.0,
     1.43,
@@ -170,7 +170,7 @@
   },
   {
    "id": "p11",
-   "product_id": "wood_crate",
+   "product_id": "cracker_box",
    "position": [
     0.84,
     1.43,
@@ -335,10 +335,10 @@
   },
   {
    "id": "p22",
-   "product_id": "wood_crate_long",
+   "product_id": "cookie_pack",
    "position": [
-    -0.52,
-    2.63,
+    -0.78,
+    2.52,
     0.0
    ],
    "rotation_degrees": [
@@ -350,10 +350,10 @@
   },
   {
    "id": "p23",
-   "product_id": "wood_crate_long",
+   "product_id": "cookie_pack",
    "position": [
-    0.52,
-    2.63,
+    -0.26,
+    2.52,
     0.0
    ],
    "rotation_degrees": [
@@ -365,10 +365,10 @@
   },
   {
    "id": "p24",
-   "product_id": "orange_jar",
+   "product_id": "cookie_pack",
    "position": [
-    -0.9,
-    3.09,
+    0.26,
+    2.52,
     0.0
    ],
    "rotation_degrees": [
@@ -380,10 +380,10 @@
   },
   {
    "id": "p25",
-   "product_id": "cardboard_box_large",
+   "product_id": "cookie_pack",
    "position": [
-    -0.37,
-    3.09,
+    0.78,
+    2.52,
     0.0
    ],
    "rotation_degrees": [
@@ -395,10 +395,10 @@
   },
   {
    "id": "p26",
-   "product_id": "cardboard_box_large",
+   "product_id": "orange_jar",
    "position": [
-    0.37,
-    3.09,
+    -0.9,
+    2.87,
     0.0
    ],
    "rotation_degrees": [
@@ -410,25 +410,25 @@
   },
   {
    "id": "p27",
-   "product_id": "orange_jar",
+   "product_id": "cereal_box",
    "position": [
-    0.9,
-    3.09,
+    -0.37,
+    2.87,
     0.0
    ],
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
   {
    "id": "p28",
-   "product_id": "ice_beam",
+   "product_id": "cookie_box",
    "position": [
-    0.0,
-    3.44,
+    0.37,
+    2.87,
     0.0
    ],
    "rotation_degrees": [
@@ -440,10 +440,10 @@
   },
   {
    "id": "p29",
-   "product_id": "jam_red",
+   "product_id": "orange_jar",
    "position": [
-    -0.54,
-    3.71,
+    0.9,
+    2.87,
     0.0
    ],
    "rotation_degrees": [
@@ -455,10 +455,10 @@
   },
   {
    "id": "p30",
-   "product_id": "jam_red",
+   "product_id": "ice_beam",
    "position": [
-    -0.18,
-    3.71,
+    0.0,
+    3.22,
     0.0
    ],
    "rotation_degrees": [
@@ -472,8 +472,8 @@
    "id": "p31",
    "product_id": "jam_red",
    "position": [
-    0.18,
-    3.71,
+    -0.54,
+    3.49,
     0.0
    ],
    "rotation_degrees": [
@@ -485,10 +485,10 @@
   },
   {
    "id": "p32",
-   "product_id": "jam_red",
+   "product_id": "jam_orange",
    "position": [
-    0.54,
-    3.71,
+    -0.18,
+    3.49,
     0.0
    ],
    "rotation_degrees": [
@@ -500,10 +500,10 @@
   },
   {
    "id": "p33",
-   "product_id": "cookie_pack",
+   "product_id": "jam_orange",
    "position": [
-    -0.36,
-    3.98,
+    0.18,
+    3.49,
     0.0
    ],
    "rotation_degrees": [
@@ -515,10 +515,40 @@
   },
   {
    "id": "p34",
+   "product_id": "jam_red",
+   "position": [
+    0.54,
+    3.49,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p35",
+   "product_id": "cookie_pack",
+   "position": [
+    -0.36,
+    3.76,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p36",
    "product_id": "cookie_pack",
    "position": [
     0.36,
-    3.98,
+    3.76,
     0.0
    ],
    "rotation_degrees": [

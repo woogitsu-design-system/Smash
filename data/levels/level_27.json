@@ -3,14 +3,14 @@
  "id": 27,
  "world": "harbor",
  "title": "Cold Storage",
- "design": "ice goal: ice cubes sheltered in the niches of a crate rack, four more carrying the next heavy deck, ice decks above",
+ "design": "ice goal: ice cubes sheltered in the niches of a crate rack, four more carrying a deck of cracker boxes, ice decks above",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8
  },
  "goal": {
   "type": "break_ice",
-  "required": 12
+  "required": 11
  },
  "base_shots": 12,
  "stars": {
@@ -230,9 +230,9 @@
   },
   {
    "id": "p15",
-   "product_id": "wood_crate_long",
+   "product_id": "cracker_box",
    "position": [
-    -0.52,
+    -0.78,
     2.25,
     0.0
    ],
@@ -245,9 +245,9 @@
   },
   {
    "id": "p16",
-   "product_id": "wood_crate_long",
+   "product_id": "cracker_box",
    "position": [
-    0.52,
+    -0.26,
     2.25,
     0.0
    ],
@@ -260,6 +260,36 @@
   },
   {
    "id": "p17",
+   "product_id": "cracker_box",
+   "position": [
+    0.26,
+    2.25,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "cracker_box",
+   "position": [
+    0.78,
+    2.25,
+    0.0
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
    "product_id": "orange_jar",
    "position": [
     -0.9,
@@ -274,8 +304,8 @@
    "counts_for_goal": true
   },
   {
-   "id": "p18",
-   "product_id": "cardboard_box_large",
+   "id": "p20",
+   "product_id": "cereal_box",
    "position": [
     -0.37,
     2.71,
@@ -284,13 +314,13 @@
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
   {
-   "id": "p19",
-   "product_id": "cardboard_box_large",
+   "id": "p21",
+   "product_id": "cookie_box",
    "position": [
     0.37,
     2.71,
@@ -304,7 +334,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
+   "id": "p22",
    "product_id": "orange_jar",
    "position": [
     0.9,
@@ -319,7 +349,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p21",
+   "id": "p23",
    "product_id": "ice_slab",
    "position": [
     -0.4,
@@ -334,7 +364,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p22",
+   "id": "p24",
    "product_id": "ice_slab",
    "position": [
     0.4,
@@ -349,7 +379,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p23",
+   "id": "p25",
    "product_id": "soda_blue",
    "position": [
     -0.6,
@@ -364,8 +394,8 @@
    "counts_for_goal": true
   },
   {
-   "id": "p24",
-   "product_id": "soda_blue",
+   "id": "p26",
+   "product_id": "soda_lime",
    "position": [
     -0.2,
     3.3945,
@@ -379,8 +409,8 @@
    "counts_for_goal": true
   },
   {
-   "id": "p25",
-   "product_id": "soda_blue",
+   "id": "p27",
+   "product_id": "soda_lime",
    "position": [
     0.2,
     3.3945,
@@ -394,7 +424,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p26",
+   "id": "p28",
    "product_id": "soda_blue",
    "position": [
     0.6,
@@ -409,7 +439,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p27",
+   "id": "p29",
    "product_id": "ice_beam",
    "position": [
     0.0,

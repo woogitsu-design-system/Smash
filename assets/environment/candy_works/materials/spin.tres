@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/world/env_spin.gdshader" id="1_yax3l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_yax3l")
+shader_parameter/specular_amount = 0.5
+shader_parameter/emission_gain = 1.0
+shader_parameter/speed_scale = 1.0

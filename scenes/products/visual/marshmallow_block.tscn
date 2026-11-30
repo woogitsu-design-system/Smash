@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/marshmallow_block.res" id="1_50qcu"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/marshmallow_block_damaged.res" id="2_6vctb"]
+
+[node name="MarshmallowBlock" type="Node3D" unique_id=1122261595]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=2074345110]
+mesh = ExtResource("1_50qcu")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1865750948]
+visible = false
+mesh = ExtResource("2_6vctb")

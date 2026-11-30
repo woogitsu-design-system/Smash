@@ -2,9 +2,10 @@ class_name ToyPlatform
 extends StaticBody3D
 ## The round toy table the tower stands on. Top surface y = 0.80, playable radius 1.08 (see Arena).
 ## set_skin(world_id) recolours it per world: "boardwalk" (cream/coral), "harbor" (red/gold/navy),
-## "alpine" (yellow/red/blue). Geometry and colliders never change.
+## "alpine" (yellow/red/blue), "candy_works" (cream/pink candy-stripe/mint), "rooftop_fair"
+## (cream/orange/sky blue). Any other id falls back to "boardwalk". Geometry and colliders never change.
 
-const SKINS: PackedStringArray = ["boardwalk", "harbor", "alpine"]
+const SKINS: PackedStringArray = ["boardwalk", "harbor", "alpine", "candy_works", "rooftop_fair"]
 
 @export var skin: String = "boardwalk"
 

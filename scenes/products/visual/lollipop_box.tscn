@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box.res" id="1_mtnw4"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/lollipop_box_damaged.res" id="2_o7e5k"]
+
+[node name="LollipopBox" type="Node3D" unique_id=190715324]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=673123749]
+mesh = ExtResource("1_mtnw4")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1950306659]
+visible = false
+mesh = ExtResource("2_o7e5k")

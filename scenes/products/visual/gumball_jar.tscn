@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/gumball_jar.res" id="1_qfipy"]
+
+[node name="GumballJar" type="Node3D" unique_id=633642645]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=421355748]
+mesh = ExtResource("1_qfipy")

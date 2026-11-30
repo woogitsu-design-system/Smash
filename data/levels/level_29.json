@@ -15,16 +15,16 @@
  },
  "base_shots": 14,
  "stars": {
-  "three_star_max_shots": 6,
+  "three_star_max_shots": 7,
   "two_star_max_shots": 10
  },
  "products": [
   {
    "id": "p01",
-   "product_id": "cardboard_box_large",
+   "product_id": "wood_crate",
    "position": [
     -0.45,
-    1.05,
+    1.01,
     0.0
    ],
    "rotation_degrees": [
@@ -126,22 +126,22 @@
   },
   {
    "id": "p08",
-   "product_id": "wood_crate",
+   "product_id": "cereal_box",
    "position": [
     -0.45,
-    1.51,
+    1.47,
     0.0
    ],
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
   {
    "id": "p09",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.3,
     1.43,
@@ -156,7 +156,7 @@
   },
   {
    "id": "p10",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.82,
     1.43,
@@ -306,7 +306,7 @@
   },
   {
    "id": "p20",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.45,
     3.21,
@@ -336,7 +336,7 @@
   },
   {
    "id": "p22",
-   "product_id": "soda_blue",
+   "product_id": "soda_lime",
    "position": [
     -0.29,
     3.6545,

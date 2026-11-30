@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray.res" id="1_riok1"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/cupcake_tray_damaged.res" id="2_g7s27"]
+
+[node name="CupcakeTray" type="Node3D" unique_id=1746895399]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=808429143]
+mesh = ExtResource("1_riok1")
+
+[node name="Damaged" type="MeshInstance3D" parent="." unique_id=1000152639]
+visible = false
+mesh = ExtResource("2_g7s27")

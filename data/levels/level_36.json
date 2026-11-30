@@ -14,7 +14,7 @@
  },
  "base_shots": 14,
  "stars": {
-  "three_star_max_shots": 9,
+  "three_star_max_shots": 8,
   "two_star_max_shots": 10
  },
  "products": [
@@ -112,9 +112,9 @@
    "id": "p07",
    "product_id": "peanut_tin",
    "position": [
-    -0.55,
+    -0.62,
     0.97,
-    0.62
+    0.6
    ],
    "rotation_degrees": [
     90.0,
@@ -125,11 +125,11 @@
   },
   {
    "id": "p08",
-   "product_id": "jam_red",
+   "product_id": "orange_jar",
    "position": [
-    0.0,
-    0.97,
-    0.76
+    -0.26,
+    1.05,
+    0.64
    ],
    "rotation_degrees": [
     0.0,
@@ -140,11 +140,26 @@
   },
   {
    "id": "p09",
+   "product_id": "orange_jar",
+   "position": [
+    0.26,
+    1.05,
+    0.64
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
    "product_id": "peanut_tin",
    "position": [
-    0.55,
+    0.62,
     0.97,
-    0.62
+    0.6
    ],
    "rotation_degrees": [
     90.0,
@@ -154,7 +169,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p10",
+   "id": "p11",
    "product_id": "wood_crate_long",
    "position": [
     0.0,
@@ -169,7 +184,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p11",
+   "id": "p12",
    "product_id": "wood_crate_long",
    "position": [
     0.0,
@@ -184,7 +199,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p12",
+   "id": "p13",
    "product_id": "jam_red",
    "position": [
     -0.8,
@@ -199,7 +214,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p13",
+   "id": "p14",
    "product_id": "jam_red",
    "position": [
     0.8,
@@ -214,7 +229,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p14",
+   "id": "p15",
    "product_id": "peanut_tin",
    "position": [
     -0.36,
@@ -229,7 +244,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p15",
+   "id": "p16",
    "product_id": "peanut_tin",
    "position": [
     0.0,
@@ -244,7 +259,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p16",
+   "id": "p17",
    "product_id": "peanut_tin",
    "position": [
     0.36,
@@ -259,7 +274,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p17",
+   "id": "p18",
    "product_id": "wood_crate_small",
    "position": [
     -0.27,
@@ -274,7 +289,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p18",
+   "id": "p19",
    "product_id": "wood_crate_small",
    "position": [
     0.27,
@@ -289,7 +304,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p19",
+   "id": "p20",
    "product_id": "wood_crate_long",
    "position": [
     0.0,
@@ -304,7 +319,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p20",
+   "id": "p21",
    "product_id": "wood_crate_long",
    "position": [
     0.0,
@@ -319,25 +334,10 @@
    "counts_for_goal": true
   },
   {
-   "id": "p21",
+   "id": "p22",
    "product_id": "soda_blue",
    "position": [
     -0.35,
-    2.6545,
-    0.16
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
-   "id": "p22",
-   "product_id": "soda_lime",
-   "position": [
-    0.0,
     2.6545,
     0.16
    ],
@@ -350,6 +350,21 @@
   },
   {
    "id": "p23",
+   "product_id": "soda_lime",
+   "position": [
+    0.0,
+    2.6545,
+    0.16
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
    "product_id": "soda_blue",
    "position": [
     0.35,
@@ -364,7 +379,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p24",
+   "id": "p25",
    "product_id": "soda_lime",
    "position": [
     -0.35,
@@ -379,7 +394,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p25",
+   "id": "p26",
    "product_id": "soda_blue",
    "position": [
     0.0,
@@ -394,7 +409,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p26",
+   "id": "p27",
    "product_id": "soda_lime",
    "position": [
     0.35,
@@ -409,7 +424,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p27",
+   "id": "p28",
    "product_id": "ice_slab",
    "position": [
     0.0,
@@ -424,25 +439,10 @@
    "counts_for_goal": true
   },
   {
-   "id": "p28",
-   "product_id": "orange_jar",
-   "position": [
-    -0.2,
-    3.339,
-    0.17
-   ],
-   "rotation_degrees": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "counts_for_goal": true
-  },
-  {
    "id": "p29",
    "product_id": "orange_jar",
    "position": [
-    0.2,
+    -0.2,
     3.339,
     0.17
    ],
@@ -457,6 +457,21 @@
    "id": "p30",
    "product_id": "orange_jar",
    "position": [
+    0.2,
+    3.339,
+    0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p31",
+   "product_id": "orange_jar",
+   "position": [
     -0.2,
     3.339,
     -0.17
@@ -469,7 +484,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p31",
+   "id": "p32",
    "product_id": "orange_jar",
    "position": [
     0.2,
@@ -484,7 +499,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p32",
+   "id": "p33",
    "product_id": "cookie_pack",
    "position": [
     0.0,
@@ -499,7 +514,7 @@
    "counts_for_goal": true
   },
   {
-   "id": "p33",
+   "id": "p34",
    "product_id": "cookie_pack",
    "position": [
     0.0,

@@ -6,12 +6,20 @@ extends SceneTree
 ##  * the last shot can lose, and a defeat never commits a reward,
 ##  * the reward is committed exactly once per attempt (also when the verdict code runs again),
 ##  * retry asks the Router once, re-enables physics, and a reloaded level starts from scratch,
-##  * levels pick their world from data/worlds.json (environment with fallback, platform skin, music).
+##  * levels pick their world from data/worlds.json (environment with fallback, platform skin, music),
+##  * a declared world without a scene (candy_works / rooftop_fair fixtures 9001 / 9002) borrows its fallback world,
+##  * level-granted special balls (`ball_sequence`): right ball on the right shot, free, kept across snapshots,
+##    shown to the HUD, and the solver wins the fixture level with them.
 ##   godot --headless -s res://tests/gameplay/test_flow.gd
 
 const GAMEPLAY_SCENE := "res://scenes/gameplay/Gameplay.tscn"
 const WORLDS_PATH := "res://data/worlds.json"
 const FALLBACK_ENVIRONMENT := "res://scenes/world/boardwalk/Boardwalk.tscn"
+const Solver := preload("res://tests/gameplay/support/solver.gd")
+const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
+const FIXTURE_BALLS := 9001      ## candy_works, ball_sequence {2: heavy, 4: burst}
+const FIXTURE_WORLD := 9002      ## rooftop_fair (no scene yet)
+const MISS := Vector3(1.9, 4.4, 0.0)   ## aim point far beside the tower: the ball flies past everything
 
 var _failures: int = 0
 var _packed: PackedScene
@@ -19,6 +27,18 @@ var _packed: PackedScene
 
 class FakeProfile extends Node:
 	var commits: Array = []
+	var boosters: Dictionary = {}     ## id -> owned count
+	var consumed: Array = []
+
+	func get_booster_count(id: String) -> int:
+		return int(boosters.get(id, 0))
+
+	func consume_booster(id: String) -> bool:
+		if get_booster_count(id) <= 0:
+			return false
+		boosters[id] = get_booster_count(id) - 1
+		consumed.append(id)
+		return true
 
 	func commit_level_result(attempt_id: String, level_id: int, stars: int, shots_used: int) -> Dictionary:
 		commits.append({"attempt_id": attempt_id, "level_id": level_id, "stars": stars, "shots_used": shots_used})
@@ -32,6 +52,13 @@ class FakeProfile extends Node:
 
 	func get_equipped_skin() -> String:
 		return "default"
+
+
+class FakeHud extends Node:
+	var next_balls: Array = []        ## [variant, granted] of every set_next_ball call
+
+	func set_next_ball(variant: String, granted: bool) -> void:
+		next_balls.append([variant, granted])
 
 
 class FakeRouter extends Node:
@@ -104,6 +131,10 @@ func _initialize() -> void:
 	await _test_last_shot_loses()
 	await _test_retry_resets()
 	await _test_world_selection()
+	await _test_world_fallback()
+	_test_ball_sequence_schema()
+	await _test_granted_balls()
+	await _test_solver_uses_granted_balls()
 	PhysicsServer3D.set_active(true)
 	print("flow: %d failure(s)" % _failures)
 	quit(1 if _failures > 0 else 0)
@@ -316,3 +347,167 @@ func _test_world_selection() -> void:
 		_check(await _wait_ready(g), "level %d reaches READY with its world scenery" % level_id)
 		await _dispose(g)
 		profile.free()
+
+
+## Worlds that are declared before their scene exists (levels 61-80 candy_works, 81-100 rooftop_fair).
+func _test_world_fallback() -> void:
+	for level_id: int in [FIXTURE_BALLS, FIXTURE_WORLD]:
+		if not LevelLoader.level_exists(level_id):
+			_check(false, "fixture level %d exists (tests/gameplay/levels)" % level_id)
+			continue
+		var profile := FakeProfile.new()
+		var g: Gameplay = _packed.instantiate()
+		g.options = {"level_id": level_id, "energy_multiplier": 1.0, "bonus_shots": 0, "profile": profile, "hud": false}
+		root.add_child(g)
+		_check(not g.load_failed, "fixture level %d loads" % level_id)
+		if g.load_failed:
+			await _dispose(g)
+			profile.free()
+			continue
+		var world_id: String = g.level.world
+		_check(world_id == ("candy_works" if level_id == FIXTURE_BALLS else "rooftop_fair"), "level %d declares world '%s'" % [level_id, world_id])
+		var entry := _world_entry(world_id)
+		_check(not entry.is_empty() and str(g.world_info.get("id", "")) == world_id, "world '%s' is declared in worlds.json and read by the level" % world_id)
+		var own := str(entry.get("environment_scene", ""))
+		var fallback := _world_entry(str(entry.get("fallback_world", "")))
+		var own_exists := ResourceLoader.exists(own)
+		var expected := own
+		if not own_exists:
+			expected = str(fallback.get("environment_scene", FALLBACK_ENVIRONMENT))
+			if not ResourceLoader.exists(expected):
+				expected = FALLBACK_ENVIRONMENT
+		var got := g.environment.scene_file_path if g.environment != null else ""
+		_check(got == expected, "level %d (%s) environment = %s%s" % [level_id, world_id, got,
+			"" if own_exists else " (fallback world '%s', %s not built yet)" % [fallback.get("id", "boardwalk"), own.get_file()]])
+		_check(g.environment != null and g._has_static_body(g.environment), "level %d has a deck collider" % level_id)
+		if own_exists:
+			_check(g.world_fallback.is_empty() and g.look_world_id() == world_id, "level %d uses its own world look" % level_id)
+		else:
+			_check(g.look_world_id() == str(fallback.get("id", "")), "level %d borrows the whole look of '%s'" % [level_id, g.look_world_id()])
+			if g.platform != null and g.platform.has_method("get_skin"):
+				_check(str(g.platform.call("get_skin")) == str(fallback.get("platform_skin", "")), "level %d platform skin = %s" % [level_id, g.platform.call("get_skin")])
+		await _wait_ready(g)
+		_check(g.is_ready_to_shoot(), "level %d reaches READY in the real scene" % level_id)
+		await _dispose(g)
+		profile.free()
+
+
+# ------------------------------------------------- level-granted special balls ----
+
+func _level_dict(extra: Dictionary) -> Dictionary:
+	var d := {
+		"schema_version": 2, "id": 9100, "world": "boardwalk", "goal": {"type": "remove_count", "required": 1},
+		"base_shots": 4, "stars": {"three_star_max_shots": 2, "two_star_max_shots": 3},
+		"products": [{"id": "p01", "product_id": "soda_blue", "position": [0, 1.05, 0], "rotation_degrees": [0, 0, 0]}],
+	}
+	for k: String in extra:
+		d[k] = extra[k]
+	return d
+
+
+func _test_ball_sequence_schema() -> void:
+	var catalog := ProductCatalog.load_default()
+	var res := LevelLoader.from_dict(_level_dict({}), catalog)
+	_check(res["ok"] and (res["level"] as LevelDefinition).ball_sequence.is_empty(), "a level without ball_sequence grants nothing")
+	res = LevelLoader.from_dict(_level_dict({"ball_sequence": {"3": "heavy", "1": "normal"}}), catalog)
+	var lv: LevelDefinition = res["level"]
+	_check(res["ok"] and lv.granted_ball(3) == "heavy" and lv.granted_ball(1) == "" and lv.granted_ball(2) == "" and lv.ball_sequence.size() == 1,
+		"object form {\"3\": \"heavy\"}: shot 3 is heavy, the others ordinary")
+	res = LevelLoader.from_dict(_level_dict({"ball_sequence": ["normal", "burst", null, "bounce"]}), catalog)
+	lv = res["level"]
+	_check(res["ok"] and lv.granted_ball(2) == "burst" and lv.granted_ball(4) == "bounce" and lv.granted_ball(1) == "" and lv.granted_ball(3) == "",
+		"list form: entry i is shot i + 1")
+	_check(not LevelLoader.from_dict(_level_dict({"ball_sequence": {"2": "plasma"}}), catalog)["ok"], "unknown ball variant is a load error")
+	_check(not LevelLoader.from_dict(_level_dict({"ball_sequence": {"5": "heavy"}}), catalog)["ok"], "shot number beyond base_shots is a load error")
+	_check(not LevelLoader.from_dict(_level_dict({"ball_sequence": {"0": "heavy"}}), catalog)["ok"], "shot number 0 is a load error")
+	_check(not LevelLoader.from_dict(_level_dict({"ball_sequence": {"second": "heavy"}}), catalog)["ok"], "a key that is not a shot number is a load error")
+	_check(not LevelLoader.from_dict(_level_dict({"ball_sequence": "heavy"}), catalog)["ok"], "ball_sequence must be an object or a list")
+
+
+func _fire_and_variant(g: Gameplay, target: Vector3) -> String:
+	if not g.fire_at(target):
+		return "<no shot>"
+	return g.projectile.variant if is_instance_valid(g.projectile) else "<no ball>"
+
+
+func _test_granted_balls() -> void:
+	if not LevelLoader.level_exists(FIXTURE_BALLS):
+		_check(false, "fixture level %d exists" % FIXTURE_BALLS)
+		return
+	var profile := FakeProfile.new()
+	profile.boosters = {"bounce": 1, "heavy": 2}
+	var g := _spawn({"level_id": FIXTURE_BALLS, "bonus_shots": 2}, profile)
+	var fake_hud := FakeHud.new()
+	g.hud = fake_hud
+	_check(await _wait_ready(g), "fixture %d reaches READY" % FIXTURE_BALLS)
+	if not g.is_ready_to_shoot():
+		await _dispose(g)
+		profile.free()
+		fake_hud.free()
+		return
+	_check(g.level.ball_sequence == {2: "heavy", 4: "burst"}, "fixture grants heavy on shot 2 and burst on shot 4")
+	_check(g.total_shots == g.level.base_shots + 2, "bonus shots are appended (%d shots)" % g.total_shots)
+
+	# shot 1: ordinary ball
+	_check(g.granted_ball_for_next_shot() == "", "shot 1 has no granted ball")
+	_check(_fire_and_variant(g, MISS) == "normal", "shot 1 fires the ordinary ball")
+	_check(fake_hud.next_balls.size() > 0 and fake_hud.next_balls[-1] == ["heavy", true], "after shot 1 the HUD is told: next ball = heavy (granted)")
+	await _wait_rest(g)
+
+	# shot 2: granted heavy ball; the player has a booster selected - it is neither used nor spent
+	g._on_booster_selected("bounce")
+	_check(g.selected_booster == "bounce", "the player selects a bounce booster before the granted shot")
+	var crate: ProductBody = g.bodies_by_id.get("p02")
+	var crate_pos := crate.global_position
+	_check(_fire_and_variant(g, crate_pos) == "heavy", "shot 2 fires the granted heavy ball")
+	_check(is_instance_valid(g.projectile) and is_equal_approx(g.projectile.mass, float(g.factory.config["mass"]) * 3.0), "the granted ball has the heavy ball's mass")
+	_check(profile.consumed.is_empty() and profile.boosters == {"bounce": 1, "heavy": 2}, "the granted ball costs no booster (inventory untouched)")
+	_check(g.selected_booster == "bounce", "the player's selection is kept for a later shot")
+	_check(fake_hud.next_balls[-1] == ["normal", false], "after shot 2 the HUD is told: next ball = ordinary")
+	await _wait_rest(g)
+	_check(not is_instance_valid(crate) or crate.is_destroyed, "the heavy ball broke the wooden crate in one hit")
+
+	# shot 3: no grant -> the player's own booster, spent as usual
+	_check(not g.is_finished() and _fire_and_variant(g, MISS) == "bounce", "shot 3 fires the player's bounce booster")
+	_check(profile.consumed == ["bounce"] and g.selected_booster == "", "the player's booster is spent once")
+	_check(fake_hud.next_balls[-1] == ["burst", true], "after shot 3 the HUD is told: next ball = burst (granted)")
+	await _wait_rest(g)
+
+	# the snapshot carries the shot number: a state restored from it still gets the burst ball on shot 4
+	var snap := g.get_snapshot()
+	var ls := LevelSim.new(self)
+	var s := ls.create(FIXTURE_BALLS, snap)
+	await _wait_ready(s.game)
+	_check(s.game.shots_used == 3 and s.game.granted_ball_for_next_shot() == "burst", "a restored snapshot (3 shots used) grants the burst ball next")
+	_check(_fire_and_variant(s.game, MISS) == "burst", "shot 4 of the restored state fires the burst ball (no profile at all)")
+	s.free_sim()
+
+	# shot 4 in the original attempt, then ordinary balls again (also for the bonus shots)
+	_check(_fire_and_variant(g, MISS) == "burst", "shot 4 fires the granted burst ball")
+	await _wait_rest(g)
+	_check(not g.is_finished() and _fire_and_variant(g, MISS) == "normal", "shot 5 is ordinary again")
+	_check(profile.consumed == ["bounce"], "nothing else was spent")
+	_check(profile.commits.is_empty(), "no reward so far")
+	await _wait_rest(g)
+	await _dispose(g)
+	profile.free()
+	fake_hud.free()
+
+
+## The solver needs no special case: the game hands out the granted ball by shot number.
+func _test_solver_uses_granted_balls() -> void:
+	if not LevelLoader.level_exists(FIXTURE_BALLS):
+		return
+	var catalog := ProductCatalog.load_default()
+	var level: LevelDefinition = LevelLoader.load_level(FIXTURE_BALLS, catalog)["level"]
+	var solver := Solver.new(self)
+	solver.beam_width = 2
+	solver.offsets_per_body = 3
+	var res: Dictionary = await solver.solve(FIXTURE_BALLS, level.three_star_max_shots)
+	_check(bool(res.get("solved", false)) and int(res.get("stars", 0)) == 3,
+		"solver wins fixture %d with 3 stars in %s shot(s) (limit %d, %s sims)" % [FIXTURE_BALLS, res.get("shots_used", "?"), level.three_star_max_shots, res.get("sims", "?")])
+	if bool(res.get("solved", false)):
+		# exact replay of the recorded aim points: same result, and shot 2 really was the heavy ball
+		var again: Dictionary = await solver.replay(FIXTURE_BALLS, res["shots"])
+		_check(bool(again["won"]) and int(again["shots_used"]) == int(res["shots_used"]), "the solver's line replays identically")
+

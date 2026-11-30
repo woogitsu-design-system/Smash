@@ -95,7 +95,7 @@
   },
   {
    "id": "p06",
-   "product_id": "cardboard_box_large",
+   "product_id": "cereal_box",
    "position": [
     -0.55,
     1.47,
@@ -104,13 +104,13 @@
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
   {
    "id": "p07",
-   "product_id": "cardboard_box_large",
+   "product_id": "cereal_box",
    "position": [
     0.55,
     1.47,
@@ -119,7 +119,7 @@
    "rotation_degrees": [
     0.0,
     0.0,
-    0.0
+    90.0
    ],
    "counts_for_goal": true
   },
@@ -275,7 +275,7 @@
   },
   {
    "id": "p18",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.55,
     3.21,
@@ -290,7 +290,7 @@
   },
   {
    "id": "p19",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.55,
     3.21,
@@ -320,7 +320,7 @@
   },
   {
    "id": "p21",
-   "product_id": "soda_blue",
+   "product_id": "soda_lime",
    "position": [
     -0.39,
     3.6545,
@@ -335,7 +335,7 @@
   },
   {
    "id": "p22",
-   "product_id": "soda_blue",
+   "product_id": "soda_lime",
    "position": [
     0.39,
     3.6545,

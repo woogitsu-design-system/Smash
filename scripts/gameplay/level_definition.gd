@@ -17,6 +17,7 @@ var goal_product_ids: Array[String] = []   ## remove_tagged / break_ice: explici
 var base_shots: int = 6
 var three_star_max_shots: int = 2
 var two_star_max_shots: int = 4
+var ball_sequence: Dictionary = {}          ## shot number (int, 1-based) -> ball variant granted free by the level
 var items: Array[LevelItem] = []
 var tower_top_y: float = 0.0               ## computed: highest point of the layout (for camera framing)
 var source_path: String = ""
@@ -31,6 +32,11 @@ class LevelItem extends RefCounted:
 	var protected: bool = false           ## must stay on the table (protect levels)
 	var break_impulse_scale: float = 1.0  ## per-instance fragility tweak (e.g. fragile ice supports)
 	var cracked: bool = false             ## starts in the damaged look: the next solid hit breaks it
+
+
+## Special ball the level hands out for shot `shot_number` (1 = first shot); "" = ordinary ball.
+func granted_ball(shot_number: int) -> String:
+	return str(ball_sequence.get(shot_number, ""))
 
 
 func counting_item_count() -> int:

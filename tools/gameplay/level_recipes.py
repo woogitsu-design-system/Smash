@@ -8,9 +8,14 @@ validated by tests/gameplay (stability + automated 3-star search, base cannon).
 LEVELS = []
 
 
-def level(id, world, title, goal, shots, stars, layers, design=""):
-    LEVELS.append({"id": id, "world": world, "title": title, "goal": goal, "shots": shots,
-                   "stars": stars, "layers": layers, "design": design})
+def level(id, world, title, goal, shots, stars, layers, design="", balls=None):
+    """`balls`: special balls the level grants free for fixed shots, e.g. {3: "heavy"} (shot numbers are
+    1-based) or a list ["normal", "normal", "heavy"]; written to the level file as `ball_sequence`."""
+    spec = {"id": id, "world": world, "title": title, "goal": goal, "shots": shots,
+            "stars": stars, "layers": layers, "design": design}
+    if balls:
+        spec["balls"] = balls
+    LEVELS.append(spec)
 
 
 def count(n):
@@ -304,32 +309,40 @@ level(20, "boardwalk", "Boardwalk Finale", count(30), 14, (7, 10), [
 
 # ================================================================ HARBOR 21-40 ====
 # "Harbor Festival" (concept 02): heavier crates, split / two-segment towers, rolling tins.
-# Harbour goods: peanut_tin, orange_jar, cardboard_box_large, shipping_box, wood_crate(_small/_long),
-# cookie_box, mixed with the classics. Same-height groups used for the tiers (a deck needs level supports):
-#   0.34 jam_* / peanut_tin lying   0.36 peanut_tin / wood_crate_small   0.42 wood_crate / shipping_box
-#   0.469 soda_*   0.50 orange_jar / cookie_box / cardboard_box_large   0.62 cola_glass = crate + cookie_pack
+# Harbour goods: peanut_tin, orange_jar, wood_crate(_small/_long), cookie_box, mixed with the classics.
+# Same-height groups used for the tiers (a deck needs level supports):
+#   0.34 jam_* / peanut_tin lying   0.36 peanut_tin / wood_crate_small   0.42 wood_crate / cracker_box
+#   0.469 soda_*   0.50 orange_jar / cookie_box / cereal_box lying (:sx)   0.62 cola_glass = crate + cookie_pack
 # `required`, shot limits and thresholds come from removal_profile.gd + slow_solvability.gd (see
-# docs/agents/gameplay.md); the 3-star threshold is always solver shots + 1.
+# docs/agents/gameplay.md); the 3-star threshold is max(lite solver shots + 1, real-scene solver shots).
+# Colour pass (2026-11-29, docs/agents/gameplay.md "Harbor colour pass"): wood and brown cardboard are at most
+# ~30 % of a tower's front faces (tools/gameplay/brown_share.py). One wooden rack (LEGS3 + LINTELS) or a few
+# long-crate decks per level carry the weight; everything else is colourful: cracker boxes instead of shipping
+# boxes and upper crates, cookie / cereal boxes instead of big cardboard boxes, cans, jars and tins as cage
+# posts, cracker-box rows, cookie-pack rows and ice slabs as upper decks.
 TINS_4 = "peanut_tin@-0.54 peanut_tin@-0.18 peanut_tin@0.18 peanut_tin@0.54"
 ROLLERS_4 = "peanut_tin:sx@-0.54 peanut_tin:sx@-0.18 peanut_tin:sx@0.18 peanut_tin:sx@0.54"
 ROLLERS_3 = "peanut_tin:sx@-0.45 peanut_tin:sx@0 peanut_tin:sx@0.45"
 BLUE_5 = "soda_blue@-0.6 soda_blue@-0.3 soda_blue@0 soda_blue@0.3 soda_blue@0.6"
-JARS_BOX = "orange_jar@-0.55 cardboard_box_large@0 orange_jar@0.55"
 JARS_COOKIE = "orange_jar@-0.39 cookie_box@0 orange_jar@0.39"          # fits a wood_crate_long deck
 # Wide rack: three crate legs turned 90 degrees (0.40 wide) leave two 0.44 m niches at x = +-0.42; two long
 # crates side by side close them from above. Niche goods are sheltered: each needs a shot into its niche.
 LEGS3 = "wood_crate@-0.84/90 wood_crate@0/90 wood_crate@0.84/90"
-LEGS3_BOX = "shipping_box@-0.84/90 shipping_box@0/90 shipping_box@0.84/90"
+# The same legs as green cracker boxes (same size, 0.25 kg instead of 2.2 kg): only as the upper storey of a
+# rack - under a loaded deck they hold, but the rack is knocked apart 1-2 shots sooner than with wooden legs.
+LEGS3_BOX = "cracker_box@-0.84/90 cracker_box@0/90 cracker_box@0.84/90"
 LINTELS = "wood_crate_long@-0.52 wood_crate_long@0.52"
 ROLLERS_6 = ("peanut_tin:sx@-0.9 peanut_tin:sx@-0.54 peanut_tin:sx@-0.18 "
              "peanut_tin:sx@0.18 peanut_tin:sx@0.54 peanut_tin:sx@0.9")
-# Cage row for a LINTELS deck: three small crates leave two 0.36 m cages at x = +-0.36 (tins fit exactly,
-# jam jars are 2 cm lower); two more long crates close them.
-SMALL3 = "wood_crate_small@-0.72 wood_crate_small@0 wood_crate_small@0.72"
-WIDE_JARS_BOXES = "orange_jar@-0.9 cardboard_box_large@-0.37 cardboard_box_large@0.37 orange_jar@0.9"
+# Light colourful decks as wide as LINTELS, for a dense row below (six tins / cans, four ice cubes):
+BOXES_4 = "cracker_box@-0.78 cracker_box@-0.26 cracker_box@0.26 cracker_box@0.78"
+PACKS_4 = "cookie_pack@-0.78 cookie_pack@-0.26 cookie_pack@0.26 cookie_pack@0.78"
+WIDE_JARS_BOXES = "orange_jar@-0.9 cereal_box:sx@-0.37 cookie_box@0.37 orange_jar@0.9"
+# the same row for an ice-slab deck (slabs at +-0.45 reach only to +-0.85)
+JARS_BOXES = "orange_jar@-0.68 cookie_box@-0.28 cereal_box:sx@0.22 orange_jar@0.68"
 
 level(21, "harbor", "Harbor Welcome", count(23), 13, (6, 9), [
-    "cardboard_box_large@-0.55 cardboard_box_large@0.55 peanut_tin@0 "
+    "cracker_box@-0.55 cracker_box@0.55 peanut_tin@0 "
     "orange_jar@-0.62,0.6 peanut_tin@0,0.78 orange_jar@0.62,0.6",
     "wood_crate_long peanut_tin@-0.74 peanut_tin@0.74",
     JARS_COOKIE,
@@ -338,10 +351,10 @@ level(21, "harbor", "Harbor Welcome", count(23), 13, (6, 9), [
     "ice_beam",
     "jam_red@-0.54 peanut_tin:sx@-0.18 peanut_tin:sx@0.18 jam_red@0.54",
     "cookie_pack@-0.36 cookie_pack@0.36",
-], design="harbour goods: big cardboard boxes and two heavy long crates as decks, a peanut tin stowed under the first one")
+], design="harbour goods: two heavy long crates as decks on cracker boxes, a peanut tin stowed under the first one")
 
 level(22, "harbor", "Peanut Rollers", count(27), 13, (7, 9), [
-    "shipping_box@-0.27 shipping_box@0.27 wood_crate@-0.81 wood_crate@0.81 "
+    "cracker_box@-0.27 cracker_box@0.27 wood_crate@-0.81 wood_crate@0.81 "
     "peanut_tin:sx@-0.48,0.68 peanut_tin@0,0.8 peanut_tin:sx@0.48,0.68",
     "wood_crate_long orange_jar@-0.81 orange_jar@0.81",
     "peanut_tin:sz@-0.34 peanut_tin:sz@0 peanut_tin:sz@0.34 cookie_pack@-0.81/90 cookie_pack@0.81/90",
@@ -354,39 +367,39 @@ level(22, "harbor", "Peanut Rollers", count(27), 13, (7, 9), [
 
 level(23, "harbor", "Split Cargo", count(25), 13, (6, 9), [
     "wood_crate@-0.55 wood_crate@0.55 orange_jar@0 peanut_tin:sz@0,0.6 jam_red@0,-0.5",
-    "cardboard_box_large@-0.55 cardboard_box_large@0.55",
+    "cereal_box:sx@-0.55 cereal_box:sx@0.55",
     "peanut_tin@-0.73 peanut_tin@-0.37 peanut_tin@0.37 peanut_tin@0.73",
     "wood_crate@-0.55 wood_crate@0.55",
     "orange_jar@-0.72 orange_jar@-0.38 orange_jar@0.38 orange_jar@0.72",
-    "shipping_box@-0.55 shipping_box@0.55",
-    "soda_blue@-0.71 soda_blue@-0.39 soda_blue@0.39 soda_blue@0.71",
+    "cracker_box@-0.55 cracker_box@0.55",
+    "soda_blue@-0.71 soda_lime@-0.39 soda_lime@0.39 soda_blue@0.71",
     "cookie_pack@-0.55 cookie_pack@0.55",
 ], design="split tower: two separate cargo stacks side by side with crates as decks, nothing links them; goods in the gap")
 
 level(24, "harbor", "Tin Hunt", tagged(13, product_ids=["peanut_tin"]), 13, (6, 9), [
     LEGS3 + " peanut_tin@-0.42 peanut_tin@0.42 peanut_tin:sz@-0.62,0.6 peanut_tin@0,0.8 peanut_tin:sz@0.62,0.6",
     LINTELS,
-    SMALL3 + " peanut_tin@-0.36 peanut_tin@0.36",
-    LINTELS,
-    "peanut_tin@-0.9 cardboard_box_large@-0.37 cardboard_box_large@0.37 peanut_tin@0.9",
-    "ice_beam",
+    "soda_lime@-0.66 soda_lime@0 soda_lime@0.66 peanut_tin@-0.33 peanut_tin@0.33",
+    "ice_beam=",
+    "peanut_tin@-0.65 cookie_box@-0.26 cereal_box:sx@0.24 peanut_tin@0.69",
+    "ice_beam=",
     TINS_4,
     "cookie_pack@-0.36 cookie_pack@0.36",
-], design="tagged goal: peanut tins - sheltered in the niches of the crate rack, caged on the deck above, loose on the quay and on top")
+], design="tagged goal: peanut tins - sheltered in the niches of the crate rack, caged between cans under an ice deck, loose on the quay and on top")
 
-level(25, "harbor", "Heavy Lift", count(20), 14, (7, 10), [
-    "wood_crate@-0.27 wood_crate@0.27 shipping_box@-0.81 shipping_box@0.81 orange_jar@-0.3,0.66 orange_jar@0.3,0.66",
+level(25, "harbor", "Heavy Lift", count(22), 14, (7, 10), [
+    "wood_crate@-0.27 wood_crate@0.27 cracker_box@-0.81 cracker_box@0.81 orange_jar@-0.3,0.66 orange_jar@0.3,0.66",
     "wood_crate_long peanut_tin@-0.81 peanut_tin@0.81",
     JARS_COOKIE + " jam_red@-0.81 jam_red@0.81",
     "wood_crate_long",
-    "peanut_tin@-0.36 peanut_tin@0 peanut_tin@0.36",
-    "wood_crate_long",
-    "soda_blue@-0.35 cola_glass@0 soda_blue@0.35",
-], design="heavy decks: three long wooden crates as storeys - they do not slide like ice, the goods have to be picked off")
+    "peanut_tin@-0.36 soda_lime@0 peanut_tin@0.36",
+    "ice_beam=",
+    "soda_blue@-0.5 cola_glass@-0.17 cola_glass@0.17 soda_blue@0.5",
+], design="heavy decks: two long wooden crates as storeys - they do not slide like ice, the goods have to be picked off; an ice deck on top")
 
 level(26, "harbor", "Marmalade Run", tagged(14, product_ids=["orange_jar", "jam_red"]), 13, (6, 9), [
     "wood_crate@-0.62 wood_crate@0.62 jam_red@-0.18 jam_red@0.18 jam_red@-0.36,0.64 orange_jar@0,0.78 jam_red@0.36,0.64",
-    "shipping_box@-0.62 shipping_box@0.62 jam_red@-0.18 jam_red@0.18",
+    "cracker_box@-0.62 cracker_box@0.62 jam_red@-0.18 jam_red@0.18",
     "wood_crate_long",
     "jam_red@-0.36 jam_red@0 jam_red@0.36",
     "wood_crate_long",
@@ -396,20 +409,20 @@ level(26, "harbor", "Marmalade Run", tagged(14, product_ids=["orange_jar", "jam_
     "cookie_pack@-0.27 cookie_pack@0.27",
 ], design="tagged goal: orange and strawberry jars - stacked under the gateway, between two heavy crates, on top and in front")
 
-level(27, "harbor", "Cold Storage", ice(12), 12, (5, 8), [
+level(27, "harbor", "Cold Storage", ice(11), 12, (5, 8), [
     LEGS3 + " ice_cube@-0.42 ice_cube@0.42 ice_cube@-0.62,0.6 ice_cube@0,0.8 ice_cube@0.62,0.6",
     "wood_crate_long@-0.52= wood_crate_long@0.52=",
     "ice_cube@-0.84 ice_cube@-0.28 ice_cube@0.28 ice_cube@0.84",
-    LINTELS,
+    BOXES_4,
     WIDE_JARS_BOXES,
     "ice_slab@-0.4 ice_slab@0.4",
-    "soda_blue@-0.6 soda_blue@-0.2 soda_blue@0.2 soda_blue@0.6",
+    "soda_blue@-0.6 soda_lime@-0.2 soda_lime@0.2 soda_blue@0.6",
     "ice_beam",
-], design="ice goal: ice cubes sheltered in the niches of a crate rack, four more carrying the next heavy deck, ice decks above")
+], design="ice goal: ice cubes sheltered in the niches of a crate rack, four more carrying a deck of cracker boxes, ice decks above")
 
 level(28, "harbor", "The Gate", count(24), 14, (7, 10), [
     "wood_crate@-0.6 wood_crate@0.6 orange_jar@0 orange_jar@-0.45,0.64 orange_jar@0.45,0.64",
-    "shipping_box@-0.6 shipping_box@0.6 cookie_pack@0",
+    "cracker_box@-0.6 cracker_box@0.6 cookie_pack@0",
     "wood_crate@-0.6 wood_crate@0.6 peanut_tin@0",
     "wood_crate_long",
     "peanut_tin@-0.36 peanut_tin@0 peanut_tin@0.36",
@@ -419,41 +432,41 @@ level(28, "harbor", "The Gate", count(24), 14, (7, 10), [
     "jam_red@-0.36 jam_red@0 jam_red@0.36",
 ], design="gateway: two crate legs and a heavy lintel with a tower on top; a little stack hides inside the gate")
 
-level(29, "harbor", "Dockside Mix", percent(95), 14, (6, 10), [
-    "cardboard_box_large@-0.45 wood_crate@0.3 wood_crate@0.82 peanut_tin:sz@-0.3,0.7 peanut_tin:sz@0.4,0.7 "
+level(29, "harbor", "Dockside Mix", percent(95), 14, (7, 10), [
+    "wood_crate@-0.45 wood_crate@0.3 wood_crate@0.82 peanut_tin:sz@-0.3,0.7 peanut_tin:sz@0.4,0.7 "
     "orange_jar@-0.45,-0.62 jam_red@0.5,-0.55",
-    "wood_crate@-0.45 shipping_box@0.3 shipping_box@0.82",
+    "cereal_box:sx@-0.45 cracker_box@0.3 cracker_box@0.82",
     "peanut_tin@-0.62 peanut_tin@-0.28 orange_jar@0.3 orange_jar@0.82",
     "wood_crate@-0.45 cookie_pack@0.56",
     "orange_jar@-0.62 orange_jar@-0.28 peanut_tin@0.56",
-    "shipping_box@-0.45",
-    "soda_blue@-0.61 soda_blue@-0.29",
+    "cracker_box@-0.45",
+    "soda_blue@-0.61 soda_lime@-0.29",
     "cookie_pack@-0.45",
 ], design="percent goal (95 %): a tall slim stack with crate decks next to a low crate pile, like a lighthouse on the quay")
 
-level(30, "harbor", "Harbor Master", count(28), 16, (8, 12), [
+level(30, "harbor", "Harbor Master", count(35), 16, (8, 12), [
     LEGS3 + " orange_jar@-0.42 orange_jar@0.42 peanut_tin:sz@-0.62,0.6 jam_red@0,0.8 peanut_tin:sz@0.62,0.6",
-    LEGS3 + " cookie_pack@-0.42/90 cookie_pack@0.42/90",
+    LEGS3_BOX + " cookie_pack@-0.42/90 cookie_pack@0.42/90",
     LINTELS,
     "peanut_tin@-0.85 peanut_tin@-0.51 peanut_tin@-0.17 peanut_tin@0.17 peanut_tin@0.51 peanut_tin@0.85",
-    LINTELS,
+    PACKS_4,
     WIDE_JARS_BOXES,
     "ice_beam",
-    "jam_red@-0.54 jam_red@-0.18 jam_red@0.18 jam_red@0.54",
+    "jam_red@-0.54 jam_orange@-0.18 jam_orange@0.18 jam_red@0.54",
     "cookie_pack@-0.36 cookie_pack@0.36",
-], design="milestone: a two-storey crate rack with goods stowed in its niches, two heavy decks and a tower on top")
+], design="milestone: a two-storey rack (wooden legs below, cracker boxes above) with goods stowed in its niches, a heavy deck, a deck of cookie packs and a tower on top")
 
-level(31, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 12, (7, 9), [
+level(31, "harbor", "Tin Parade", tagged(19, tags=["metal"]), 12, (5, 8), [
     LEGS3 + " peanut_tin:sx@-0.42 peanut_tin:sx@0.42 peanut_tin:sz@-0.62,0.6 peanut_tin@0,0.8 peanut_tin:sz@0.62,0.6",
     LINTELS,
-    SMALL3 + " soda_blue:sz@-0.36 soda_blue:sz@0.36",
-    "wood_crate_long@-0.52= wood_crate_long@0.52=",
-    "soda_blue@-0.85 soda_blue@-0.51 soda_blue@-0.17 soda_blue@0.17 soda_blue@0.51 soda_blue@0.85",
+    "jam_orange@-0.72 peanut_tin:sz@-0.36 jam_orange@0 peanut_tin:sz@0.36 jam_orange@0.72",
+    BOXES_4,
+    "soda_blue@-0.85 soda_lime@-0.51 soda_blue@-0.17 soda_blue@0.17 soda_lime@0.51 soda_blue@0.85",
     "ice_beam",
     ROLLERS_3,
     "ice_beam",
     "peanut_tin@-0.36 peanut_tin@0 peanut_tin@0.36",
-], design="tagged goal: everything made of metal - tins lying in the rack niches, cans caged between small crates, a row of cans and tins rolling under the ice")
+], design="tagged goal: everything made of metal - tins lying in the rack niches, tins caged between jam jars under a deck of cracker boxes, a row of cans and tins rolling under the ice")
 
 level(32, "harbor", "Cookie Stowaways", tagged(14, tags=["cookies"]), 13, (6, 9), [
     LEGS3 + " cookie_box@-0.42,0.13 cookie_box@-0.42,-0.13 cookie_box@0.42,0.13 cookie_box@0.42,-0.13 "
@@ -461,7 +474,7 @@ level(32, "harbor", "Cookie Stowaways", tagged(14, tags=["cookies"]), 13, (6, 9)
     LEGS3_BOX + " cookie_pack@-0.42/90 cookie_pack@0.42/90",
     LINTELS,
     "cookie_box@-0.75 orange_jar@-0.3 orange_jar@0.3 cookie_box@0.75",
-    "wood_crate_long",
+    "cracker_box@-0.3 cracker_box@0.3",
     "cookie_pack@-0.27 cookie_pack@0.27",
     "cookie_box@-0.27 cookie_box@0.27",
     "cookie_pack@0",
@@ -478,30 +491,30 @@ level(33, "harbor", "Carnival Pyramid", tagged(25, product_ids=["peanut_tin", "o
     "cookie_pack@0",
 ], design="tagged goal: the fairground classic - a pyramid of tins and jars on a wooden counter, more tins under and around it")
 
-level(34, "harbor", "Ice Dock", ice(12), 13, (6, 9), [
+level(34, "harbor", "Ice Dock", ice(15), 13, (6, 9), [
     LEGS3 + " ice_cube@-0.42 ice_cube@0.42 ice_cube@-0.62,0.6 ice_cube@0,0.8 ice_cube@0.62,0.6",
     "wood_crate_long@-0.52= wood_crate_long@0.52=",
-    LEGS3 + " ice_cube@-0.42 ice_cube@0.42",
-    "wood_crate_long@-0.52= wood_crate_long@0.52=",
-    WIDE_JARS_BOXES,
+    LEGS3_BOX + " ice_cube@-0.42 ice_cube@0.42",
+    "ice_slab@-0.45= ice_slab@0.45=",
+    JARS_BOXES,
     "ice_slab@-0.4 ice_slab@0.4",
     "ice_cube@-0.5 ice_cube@0 ice_cube@0.5",
     "ice_beam",
-], design="ice goal: a two-level rack with an ice cube in every niche, loose ice on the quay and an ice deck on top")
+], design="ice goal: a two-level rack (wood below, cracker boxes and ice slabs above) with an ice cube in every niche, loose ice on the quay and an ice deck on top")
 
 level(35, "harbor", "Glass Cargo", tagged(13, tags=["glass"]), 14, (6, 10), [
     LEGS3 + " cola_glass@-0.42 cola_glass@0.42 jam_red@-0.62,0.6 orange_jar@0,0.8 jam_red@0.62,0.6",
-    LEGS3,
+    LEGS3_BOX,
     LINTELS,
-    SMALL3 + " jam_red@-0.365 jam_blue@0.365",
-    "wood_crate_long@-0.52= wood_crate_long@0.52=",
-    WIDE_JARS_BOXES,
+    "peanut_tin@-0.72 peanut_tin@0 peanut_tin@0.72 jam_red@-0.36 jam_blue@0.36",
+    "ice_slab@-0.45= ice_slab@0.45=",
+    JARS_BOXES,
     "ice_beam",
     "jam_red@-0.54 jam_orange@-0.18 jam_orange@0.18 jam_red@0.54",
-], design="tagged goal: fragile glass - bottles stowed in the tall rack niches, jam caged between small crates, jars on the decks and the quay")
+], design="tagged goal: fragile glass - bottles stowed in the tall rack niches, jam caged between tins, jars on the decks and the quay")
 
-level(36, "harbor", "Deep Hold", count(27), 14, (9, 10), [
-    PLINTH_2X2 + " orange_jar@-0.8 orange_jar@0.8 peanut_tin:sz@-0.55,0.62 jam_red@0,0.76 peanut_tin:sz@0.55,0.62",
+level(36, "harbor", "Deep Hold", count(27), 14, (8, 10), [
+    PLINTH_2X2 + " orange_jar@-0.8 orange_jar@0.8 peanut_tin:sz@-0.62,0.6 orange_jar@-0.26,0.64 orange_jar@0.26,0.64 peanut_tin:sz@0.62,0.6",
     "wood_crate_long@0,0.21 wood_crate_long@0,-0.21 jam_red@-0.8 jam_red@0.8",
     "peanut_tin@-0.36,0.2 peanut_tin@0,0.2 peanut_tin@0.36,0.2 wood_crate_small@-0.27,-0.2 wood_crate_small@0.27,-0.2",
     "wood_crate_long@0,0.21 wood_crate_long@0,-0.21",
@@ -514,29 +527,30 @@ level(36, "harbor", "Deep Hold", count(27), 14, (9, 10), [
 level(37, "harbor", "Twin Cranes", percent(90), 16, (9, 12), [
     LEGS3 + " peanut_tin@-0.42 peanut_tin@0.42 orange_jar@-0.4,0.7 orange_jar@0.4,0.7",
     LINTELS,
-    "cardboard_box_large@-0.52 cardboard_box_large@0.52",
-    LINTELS,
+    "soda_lime@-0.84 soda_blue@-0.52 soda_lime@-0.2 soda_lime@0.2 soda_blue@0.52 soda_lime@0.84",
+    "cracker_box@-0.78 cracker_box@-0.26 cracker_box@0.26 cracker_box@0.78",
     "peanut_tin@-0.86 peanut_tin@-0.52 peanut_tin@-0.18 peanut_tin@0.18 peanut_tin@0.52 peanut_tin@0.86",
     "ice_slab@-0.52 ice_slab@0.52",
     "orange_jar@-0.74 orange_jar@-0.3 orange_jar@0.3 orange_jar@0.74",
     "ice_beam",
     "cookie_pack@-0.4 cookie_pack@0.4",
-], design="percent goal (90 %): twin towers on a shared crate rack, each with its own heavy deck, bridged by ice at the top")
+], design="percent goal (90 %): twin towers on a shared crate rack, each on its own cans and cracker boxes, bridged by ice at the top")
 
 level(38, "harbor", "Three Masts", count(27), 17, (8, 13), [
     "wood_crate@-0.72 wood_crate@0 wood_crate@0.72 orange_jar@-0.36,0.66 orange_jar@0.36,0.66 "
     "peanut_tin:sz@-0.36,-0.6 peanut_tin:sz@0.36,-0.6",
-    "shipping_box@-0.72 shipping_box@0 shipping_box@0.72",
+    "cracker_box@-0.72 cracker_box@0 cracker_box@0.72",
     "peanut_tin@-0.72 peanut_tin@0 peanut_tin@0.72",
     "cookie_pack@-0.72 cookie_pack@0 cookie_pack@0.72",
     "orange_jar@-0.72 orange_jar@0 orange_jar@0.72",
     "cookie_pack@-0.72 cookie_pack@0 cookie_pack@0.72",
-    "soda_blue@-0.72 soda_blue@0 soda_blue@0.72",
+    "soda_blue@-0.72 soda_lime@0 soda_blue@0.72",
     "jam_red@-0.72 jam_red@0 jam_red@0.72",
 ], design="three separate masts of cargo, eight storeys each and nothing between them")
 
 level(39, "harbor", "High Tide", percent(95), 17, (9, 13), [
-    LEGS3 + " jam_red@-0.42 jam_red@0.42 orange_jar@-0.4,0.7 peanut_tin:sz@0,0.76 orange_jar@0.4,0.7",
+    "cracker_box@-0.84/90 wood_crate@0/90 cracker_box@0.84/90 jam_red@-0.42 jam_red@0.42 "
+    "orange_jar@-0.4,0.7 peanut_tin:sz@0,0.76 orange_jar@0.4,0.7 peanut_tin@-0.42,-0.62 peanut_tin@0.42,-0.62",
     LINTELS,
     ROLLERS_6,
     LINTELS,
@@ -545,20 +559,19 @@ level(39, "harbor", "High Tide", percent(95), 17, (9, 13), [
     BLUE_5,
     "ice_beam",
     "cookie_pack@-0.4 cookie_pack@0.4",
-], design="percent goal (95 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a crate rack")
+], design="percent goal (95 %): the tallest stack on the quay - two heavy crates riding on six rolling tins above a rack with one wooden leg and two cracker-box legs, tins stowed behind it")
 
-level(40, "harbor", "Harbor Finale", count(34), 18, (9, 14), [
+level(40, "harbor", "Harbor Finale", count(39), 18, (9, 14), [
     LEGS3 + " orange_jar@-0.42 orange_jar@0.42 peanut_tin:sz@-0.4,0.72 jam_red@0,0.76 peanut_tin:sz@0.4,0.72 "
     "jam_red@-0.42,-0.62 jam_red@0.42,-0.62",
-    "wood_crate@-0.84/90 shipping_box@0/90 wood_crate@0.84/90 cookie_pack@-0.42/90 cookie_pack@0.42/90",
+    LEGS3_BOX + " cookie_pack@-0.42/90 cookie_pack@0.42/90",
     LINTELS,
     ROLLERS_6,
-    LINTELS,
+    PACKS_4,
     "soda_blue@-0.85 soda_lime@-0.51 soda_blue@-0.17 soda_blue@0.17 soda_lime@0.51 soda_blue@0.85",
     "ice_slab@-0.52 ice_slab@0.52",
     "orange_jar@-0.74 cookie_box@-0.34 cookie_box@0.34 orange_jar@0.74",
-], design="world finale: a two-storey crate rack with stowed goods, heavy decks on rolling tins and a split ice deck on top")
-
+], design="world finale: a two-storey rack with stowed goods, a heavy deck, cookie packs riding on rolling tins and a split ice deck on top")
 
 # ================================================================ ALPINE 41-60 ====
 # "Alpine Station" (concept 03): ice + wood. Ice (friction 0.12) is the slippery support - decks, pillars,

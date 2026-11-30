@@ -11,13 +11,9 @@ const Solver := preload("res://tests/gameplay/support/solver.gd")
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	var first := int(args[0]) if args.size() > 0 else 1
-	var last := int(args[1]) if args.size() > 1 else first
 	var max_shots := int(args[2]) if args.size() > 2 else 6
 	var catalog := ProductCatalog.load_default()
-	for level_id in range(first, last + 1):
-		if not LevelLoader.level_exists(level_id):
-			continue
+	for level_id in LevelLoader.ids_from_args(args.slice(0, 2)):
 		var lres := LevelLoader.load_level(level_id, catalog)
 		if not lres["ok"]:
 			print("L%02d invalid: %s" % [level_id, lres["errors"]])

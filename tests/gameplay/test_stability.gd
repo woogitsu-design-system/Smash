@@ -3,6 +3,7 @@ extends SceneTree
 ## PASS when no product moved more than 2 cm (horizontally or vertically) from its
 ## authored pose, none tipped by more than 2 degrees and nothing was damaged/removed.
 ##   godot --headless --fixed-fps 60 -s res://tests/gameplay/test_stability.gd [-- first last]
+## Default range: every level listed in data/levels/index.json (also checks that the index matches the files).
 
 const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
 const SIM_TICKS := 210          # 3.5 s at 60 Hz
@@ -13,18 +14,15 @@ const BATCH := 12
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	var first := int(args[0]) if args.size() > 0 else 1
-	var last := int(args[1]) if args.size() > 1 else 60
 	var ls := LevelSim.new(self)
-	var ids: Array[int] = []
-	for id in range(first, last + 1):
-		if LevelLoader.level_exists(id):
-			ids.append(id)
+	var ids: Array[int] = LevelLoader.ids_from_args(args)   # default: every level of data/levels/index.json
 	if ids.is_empty():
 		print("FAIL stability: no level files found")
 		quit(1)
 		return
 	var failures := 0
+	if args.is_empty():
+		failures += _check_index()
 	var i := 0
 	while i < ids.size():
 		var sims: Array = []
@@ -77,3 +75,32 @@ func _initialize() -> void:
 		await process_frame
 	print("stability: %d level(s), %d failure(s)" % [ids.size(), failures])
 	quit(1 if failures > 0 else 0)
+
+
+## data/levels/index.json must list exactly the campaign level files that are in data/levels/
+## (lab ids >= 9000 are never indexed) and every indexed level must load.
+func _check_index() -> int:
+	var on_disk: Array[int] = []
+	for id in LevelLoader.scan_level_dir():
+		if not LevelLoader.is_lab_id(id):
+			on_disk.append(id)
+	var indexed := LevelLoader.level_ids()
+	var bad := 0
+	if not FileAccess.file_exists(LevelLoader.INDEX_PATH):
+		print("FAIL level index: %s missing (run tools/gameplay/layout_tool.py build)" % LevelLoader.INDEX_PATH)
+		bad += 1
+	elif indexed != on_disk:
+		print("FAIL level index: index lists %d level(s), data/levels holds %d (run tools/gameplay/layout_tool.py build)" % [indexed.size(), on_disk.size()])
+		bad += 1
+	var catalog := ProductCatalog.load_default()
+	for id in indexed:
+		var res := LevelLoader.load_level(id, catalog)
+		if not res["ok"]:
+			print("FAIL level %02d: %s" % [id, res["errors"]])
+			bad += 1
+		elif (res["level"] as LevelDefinition).id != id or (res["level"] as LevelDefinition).world != LevelLoader.world_of(id):
+			print("FAIL level %02d: id / world in the file differ from the index" % id)
+			bad += 1
+	if bad == 0:
+		print("PASS level index: %d level(s), ids %d..%d, files and worlds match" % [indexed.size(), indexed[0], indexed[indexed.size() - 1]])
+	return bad

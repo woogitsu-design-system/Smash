@@ -146,14 +146,15 @@ func _test_map() -> void:
 	_reset_save({})
 	var map := await _open_map(false)
 	var pages: Array = map.get("pages")
-	_eq(pages.size(), 3, "map has one page per world")
+	var world_count: int = (profile.call("get_worlds") as Array).size()
+	_check(world_count >= 3 and pages.size() == world_count, "map has one page per playable world (%d)" % pages.size())
 	var ids: Array[String] = []
 	var per_page: Array[int] = []
 	for p: Object in pages:
 		ids.append(str(p.get("world_id")))
 		per_page.append((p.get("nodes") as Array).size())
-	_eq(ids, ["boardwalk", "harbor", "alpine"] as Array[String], "pages follow data/worlds.json")
-	_eq(per_page, [20, 20, 20] as Array[int], "20 level nodes on every page")
+	_eq(ids.slice(0, 3), ["boardwalk", "harbor", "alpine"] as Array[String], "pages follow data/worlds.json")
+	_eq(per_page.count(20), pages.size(), "20 level nodes on every page")
 	var bw: Object = pages[0]
 	var st := _states(bw)
 	_eq(st[0], CURRENT, "fresh save: level 1 is the current node")
@@ -175,7 +176,7 @@ func _test_map() -> void:
 	map.call("go_to_page", 1, false)
 	_eq(int(map.get("page_index")), 1, "can page to the next world")
 	map.call("go_to_page", 7, false)
-	_eq(int(map.get("page_index")), 2, "page index is clamped")
+	_eq(int(map.get("page_index")), pages.size() - 1, "page index is clamped")
 	map.queue_free()
 	await _frames(2)
 
@@ -309,13 +310,13 @@ func _test_map() -> void:
 	page_script.set("debug_levels_exist_until", 0)
 	var authored := 0
 	for id in range(1, 21):
-		if FileAccess.file_exists("res://data/levels/level_%02d.json" % id):
+		if LevelLoader.level_exists(id):
 			authored += 1
 	_reset_save({})
 	map = await _open_map(false)
 	pages = map.get("pages")
 	_eq(_states(pages[0]).count(SOON), 20 - authored, "levels without a level file are 'coming soon' (%d authored)" % authored)
-	if not FileAccess.file_exists("res://data/levels/level_01.json"):
+	if not LevelLoader.level_exists(1):
 		_check(not bool(map.call("is_selected_playable")), "Play CTA is disabled when level 1 is not authored")
 	else:
 		_check(bool(map.call("is_selected_playable")), "Play CTA is enabled for authored level 1")
@@ -332,6 +333,37 @@ func _test_map() -> void:
 		await _frames(2)
 	else:
 		print("SKIP 3D backdrop: %s missing" % boardwalk)
+	page_script.set("debug_levels_exist_until", 0)
+
+	# --- F: more than three worlds (candy_works 61-80, rooftop_fair 81-100 are declared ahead) ---
+	var progression_script: GDScript = load("res://scripts/meta/progression_service.gd")
+	var real_progression: Variant = profile.get("progression")
+	progression_script.set("include_unbuilt_worlds", true)
+	profile.set("progression", progression_script.new(progression_script.call("load_worlds")))
+	page_script.set("debug_levels_exist_until", 100)
+	var sixty: Array = []
+	sixty.resize(60)
+	sixty.fill(3)
+	_reset_save({"highest_unlocked_level": 61, "levels": _levels(sixty)})
+	map = await _open_map(false)
+	pages = map.get("pages")
+	_eq(pages.size(), 5, "five declared worlds give five map pages")
+	if pages.size() == 5:
+		_eq(str(pages[3].get("world_id")), "candy_works", "page 4 is Candy Works")
+		_eq(str(pages[4].get("world_id")), "rooftop_fair", "page 5 is Rooftop Fair")
+		_eq((pages[3].get("nodes") as Array).size(), 20, "Candy Works page has 20 level nodes")
+		_eq(int((pages[3].get("nodes") as Array)[0].get("level_id")), 61, "its first node is level 61")
+		_check(not bool(pages[3].get("locked")), "Candy Works unlocks after the alpine world")
+		_eq(_states(pages[3])[0], CURRENT, "level 61 is current")
+		_check(bool(pages[4].get("locked")), "Rooftop Fair is still locked")
+		_eq(int(map.get("page_index")), 3, "map opens on the Candy Works page")
+		_eq((map.find_child("WorldTitle", true, false) as Label).text, "Candy Works", "new world title is translated (en)")
+		map.call("go_to_page", 9, false)
+		_eq(int(map.get("page_index")), 4, "can page to the fifth world")
+	map.queue_free()
+	await _frames(2)
+	progression_script.set("include_unbuilt_worlds", false)
+	profile.set("progression", real_progression)
 	page_script.set("debug_levels_exist_until", 0)
 
 

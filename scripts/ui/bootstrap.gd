@@ -60,6 +60,6 @@ func _start() -> void:
 	if profile != null and profile.has_method("get_highest_unlocked_level"):
 		level = maxi(1, int(profile.call("get_highest_unlocked_level")))
 	# Only levels that are authored can be played; fall back to the newest existing one.
-	while level > 1 and not FileAccess.file_exists("res://data/levels/level_%02d.json" % level):
+	while level > 1 and not LevelLoader.level_exists(level):
 		level -= 1
 	router.call("play_level", level)

@@ -389,10 +389,14 @@ class Atlas:
         self.size = size
         self.gutter = gutter
         self.sheets = {}
+        self.late = False          # while True, added sheets are "late": packed after (never among) the others
+        self.late_names = set()
 
     def add(self, sheet):
         assert sheet.name not in self.sheets, sheet.name
         self.sheets[sheet.name] = sheet
+        if self.late:
+            self.late_names.add(sheet.name)
         return sheet
 
     def pack(self):
@@ -400,6 +404,8 @@ class Atlas:
         g = self.gutter
         items = []
         for s in self.sheets.values():
+            if s.name in self.late_names:
+                continue
             a, o = s.final()
             items.append((s, a, o))
         items.sort(key=lambda it: (-it[1].size[1], -it[1].size[0]))
@@ -409,9 +415,11 @@ class Atlas:
         shelf_h = 0
         rects = {}
         used = 0
+        free = []                  # leftover rects (x, y, w, h) for the late sheets: shelf ends, then the bottom band
         for s, a, o in items:
             w, h = a.size
             if x + w + 2 * g > self.size:
+                free.append((x, y, self.size - x, shelf_h))
                 x = 0
                 y += shelf_h
                 shelf_h = 0
@@ -426,6 +434,35 @@ class Atlas:
             used += (w + 2 * g) * (h + 2 * g)
             x += w + 2 * g
             shelf_h = max(shelf_h, h + 2 * g)
+        free.append((x, y, self.size - x, shelf_h))
+        free.append((0, y + shelf_h, self.size, self.size - y - shelf_h))
+        # late sheets (added while self.late was True) only use the space the first pass left over, so the
+        # rects of the earlier sheets - and every mesh that references them - stay byte-identical
+        late = [self.sheets[n] for n in self.sheets if n in self.late_names]
+        late = [(s,) + s.final() for s in late]
+        late.sort(key=lambda it: (-it[1].size[1], -it[1].size[0]))
+        free.sort(key=lambda r: r[2] * r[3])
+        state = [[fx, fy, 0] for fx, fy, _, _ in free]     # cursor x, shelf y, shelf height per free rect
+        for s, a, o in late:
+            w, h = a.size
+            for (fx, fy, fw, fh), st in zip(free, state):
+                if st[0] + w + 2 * g > fx + fw:             # next shelf inside this free rect
+                    nx, ny, nh = fx, st[1] + st[2], 0
+                else:
+                    nx, ny, nh = st
+                if nx + w + 2 * g > fx + fw or ny + h + 2 * g > fy + fh:
+                    continue
+                pa = np.pad(np.asarray(a), ((g, g), (g, g), (0, 0)), mode="edge")
+                po = np.pad(np.asarray(o), ((g, g), (g, g), (0, 0)), mode="edge")
+                A.paste(Image.fromarray(pa), (nx, ny))
+                O.paste(Image.fromarray(po), (nx, ny))
+                s.rect = (nx + g, ny + g, w, h)
+                rects[s.name] = ((nx + g) / self.size, (ny + g) / self.size, w / self.size, h / self.size)
+                used += (w + 2 * g) * (h + 2 * g)
+                st[0], st[1], st[2] = nx + w + 2 * g, ny, max(nh, h + 2 * g)
+                break
+            else:
+                raise RuntimeError(f"atlas overflow while placing late sheet {s.name} ({w}x{h})")
         self.fill = used / (self.size * self.size)
-        self.height_used = y + shelf_h
+        self.height_used = max([y + shelf_h] + [st[1] + st[2] for st in state])
         return A, O, rects

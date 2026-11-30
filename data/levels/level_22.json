@@ -20,7 +20,7 @@
  "products": [
   {
    "id": "p01",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.27,
     1.01,
@@ -35,7 +35,7 @@
   },
   {
    "id": "p02",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.27,
     1.01,

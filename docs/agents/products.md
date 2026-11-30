@@ -1,4 +1,4 @@
-# products agent — status: all 26 products built, tested, in the game
+# products agent — status: all 38 products built and tested (26 in levels 1–60, 12 new for Candy Works)
 
 ## What exists
 - `data/products.json` — schema v2, 26 products (14 DevKit ids with unchanged dimensions + `jam_blue`, `orange_jar`,
@@ -111,3 +111,58 @@ Notes: resting row re-checked over all 60 levels (314 crates) — unchanged. A f
 a crate outright instead of only cracking it (long: 10.7–18.4 N·s vs 9.6 instant; standard: median 8.2 vs 8.0;
 small: median 6.3 vs 7.2 → usually cracks). Not done: no in-game render of a cracked crate (outcome sims are
 physics-only, the look was checked in the showcase only).
+
+## Candy Works products (session 4 — levels 61–80) — 38 products total
+Status: **done** — 12 new products built, tested (14/14 CI suites PASS), showcase rendered. Existing 26 untouched.
+
+Step 1 (done) — pipeline: new builders live in `tools/products/candy.py` (imported at the end of
+`gen_products.py`); catalogue entries appended in `catalog.py` (`PHYS` got `rubber` / `special`). To keep the old
+products byte-identical, `paint.Atlas` got "late" sheets: sheets added while `ATLAS.late` is True are packed only into
+the space the first pass left free (shelf ends + bottom band), and candy has its own swatch sheet (`swatches_candy`).
+Verified: no existing `assets/products/meshes/*.res` changed; `data/products.json` diff is additions only. Atlas still
+2048², fill 62 % → 70 %. `build.sh` rewrites `unique_id`s — unrelated scenes were restored from HEAD again.
+
+Step 2 (done) — products (tris = intact / damaged / debris pieces×max):
+| id | collider (m) | material | mass | friction / bounce | damage | break | tris |
+|---|---|---|---|---|---|---|---|
+| `gumball_jar` | cylinder 0.36×0.46 | glass | 0.85 | 0.45 / 0.10 | shatter | 3.5 | 1152 / – / 8×≤272 |
+| `lollipop_box` | box 0.42×0.50×0.24 | cardboard | 0.25 | 0.55 / 0.05 | dent | 1.6 | 588 / 900 / 5×≤116 |
+| `choco_stack` | box 0.52×0.22×0.34 | cardboard | 0.45 | 0.55 / 0.05 | dent | 1.6 | 858 / 1402 / 6×≤128 |
+| `gummy_tub` | cylinder 0.36×0.34 | plastic | 0.40 | 0.35 / 0.25 | dent | 2.0 | 1104 / 1104 / 6×≤272 |
+| `candy_cane_beam` | box 1.20×0.18×0.36 | glass | 1.00 | 0.50 / 0.05 | crumble | 4.0 | 912 / – / 6×≤144 |
+| `cupcake_tray` | box 0.52×0.24×0.36 | cardboard | 0.35 | 0.55 / 0.05 | dent | 1.4 | 1908 / 1644 / 6×≤256 |
+| `macaron_stack` | cylinder 0.30×0.50 | cardboard | 0.30 | 0.55 / 0.05 | shatter | 2.2 | 1760 / – / 5×≤264 |
+| `toffee_tin` | box 0.44×0.26×0.32 | metal | 0.60 | 0.28 / 0.35 | dent | 2.4 | 704 / 968 / 5×≤144 |
+| `marshmallow_block` | box 0.40×0.30×0.40 | rubber | 0.12 | 0.90 / 0.15 | dent | 1.5 | 972 / 1276 / – |
+| `iron_weight` (B1) | box 0.44×0.36×0.36 | metal | 6.00 | 0.60 / 0.02 | none | null | 960 / – / – |
+| `jelly_block` (B2) | box 0.40×0.32×0.40 | rubber | 0.50 | 0.60 / 0.55 | none | null | 972 / – / – |
+| `golden_candy` (B5) | box 0.48×0.24×0.24 | special | 0.50 | 0.50 / 0.20 | none | null | 760 / – / – |
+All carry the world tag `candy` and `sweet` (not the weight); mechanic tags: `heavy`+`unbreakable` (weight), `bouncy`
+(jelly), `soft`+`grippy` (marshmallow, also covers B3), `golden`+`bonus` (golden candy → `remove_tagged` tag `golden`).
+Looks: gumball-machine globe jar with red lid/foot; purple box with three swirl lollipops; two red/gold wrapped bars
+under a bare 5×3 chocolate slab; clear tub of gummy bears with a green lid and bear label; two red/white/green striped
+sugar sticks tied with teal ribbons; tray of six frosted cupcakes with cherries; five pastel macarons; emerald tin
+with gold trim and drawn toffees; pink/white/pink marshmallow; slate toy weight with handle and gold star; lime jelly
+with fruit; gold twisted-wrapper bonbon with a star. No text / letters / numbers / logos.
+Design notes: `candy_cane_beam` is `glass` (shards, sinks) with two-stage `crumble` and no Damaged mesh (like ice;
+deliberately not `ice`, which `break_ice` counts by material). `macaron_stack` shatters into its five macarons.
+Gold uses a low-metal mask (`GOLD2`): full metal mirrored the sky and rendered green.
+
+Step 3 (done) — checks:
+- Showcase `docs/screenshots/products/candy_products.png` (left intact, middle damaged, right debris).
+- `tools/sandbox.sh products run --fixed-fps 60 -s res://tools/products/candy_stability.gd`: 33/33 towers stable and
+  undamaged after 5 s with damage on (each new product 4 high; 6 kg weight on cookie_pack / cereal_box / marshmallow /
+  cupcake_tray / macaron_stack / lollipop_box / gumball_jar / jelly; 3 weights; goods on weight / jelly / marshmallow).
+  Ball dropped 1.5 m rebounds 0.88 m off jelly (0.11 off a crate, 0.20 marshmallow, 0.08 weight). A 15 m/s normal ball
+  pushes the weight 0.13 m on a flat floor (wood_crate_long 0.34 m, wood_crate 0.80 m).
+- Positive controls in the same run: a 15 m/s ball breaks `gumball_jar` and `macaron_stack` (signals are wired).
+  Measured resting impulse (bodies kept awake, summed per collider like `ProductBody`): each body reports about its
+  **own** weight per tick (m·g/60: weight 0.98 N·s, cane 0.16, jar 0.14, others ≤ 0.10) — the load above does not show
+  up, also not in a 4-weight stack. A weight dropped 0.6 m onto a `cookie_pack` did **not** dent it (dents 0).
+- Finding: Godot/Jolt **adds** the two bounce values (jelly 0.75 + ball 0.25 returned 91 % of the drop height), so
+  jelly bounce was set to 0.55.
+- `tools/sandbox.sh prod import && tools/ci/run_tests.sh /tmp/ssbox/prod` → 14/14 PASS (products catalogue included).
+Not done / limits: stability bench is a flat static floor, not the real platform or a real level; no in-game render in
+the Candy Works world; slow solver not run (no existing level uses the new ids); the weight was not tested under a
+falling load (only resting); gummy-tub dent is subtle; no explosive product (B4 needs gameplay code — see requests).
+- In-world render (Candy Works scene, `SHOWCASE_WORLD=res://scenes/world/candy_works/CandyWorks.tscn`, new env switch in the showcase script): `docs/screenshots/products/candy_products_in_world.png`. Pastel items (marshmallow, macarons) are the closest to the pink/mint walls; not checked on the real table through the gameplay camera.

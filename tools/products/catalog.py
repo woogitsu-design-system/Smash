@@ -18,6 +18,8 @@ PHYS = {
     "metal": (0.28, 0.35),
     "ice": (0.12, 0.05),
     "wood": (0.65, 0.05),
+    "rubber": (0.80, 0.60),      # soft / bouncy sweets (Candy Works); every entry overrides at least one of the two
+    "special": (0.50, 0.20),     # bonus items
 }
 
 
@@ -101,6 +103,36 @@ CATALOG = [
       ["blue", "ice", "pillar", "structural", "boardwalk", "alpine"]),
     P("ice_slab", (0.80, 0.20, 0.60), "box", "ice", 1.00, "crumble", 4.5, "#3fb2ee",
       ["blue", "ice", "slab", "structural", "harbor", "alpine"]),
+    # ---- Candy Works (levels 61-80) - builders in tools/products/candy.py ----------------------------
+    P("gumball_jar", (0.36, 0.46, 0.36), "cylinder", "glass", 0.85, "shatter", 3.5, "#ff5a8a",
+      ["red", "jar", "glass", "fragile", "sweet", "candy"]),
+    P("lollipop_box", (0.42, 0.50, 0.24), "box", "cardboard", 0.25, "dent", 1.6, "#7a4fd8",
+      ["purple", "box", "cardboard", "sweet", "candy"]),
+    P("choco_stack", (0.52, 0.22, 0.34), "box", "cardboard", 0.45, "dent", 1.6, "#7a4424",
+      ["brown", "red", "pack", "chocolate", "sweet", "candy"]),
+    P("gummy_tub", (0.36, 0.34, 0.36), "cylinder", "plastic", 0.40, "dent", 2.0, "#58c84a",
+      ["green", "tub", "plastic", "sweet", "candy"]),
+    # hard-candy sticks: a structural beam that cracks, then snaps (two stages, like ice; deliberately not "ice",
+    # which the break_ice goal counts by material)
+    P("candy_cane_beam", (1.20, 0.18, 0.36), "box", "glass", 1.00, "crumble", 4.0, "#e8323c",
+      ["red", "white", "beam", "structural", "sweet", "candy"], friction=0.50, bounce=0.05),
+    P("cupcake_tray", (0.52, 0.24, 0.36), "box", "cardboard", 0.35, "dent", 1.4, "#ff8fbf",
+      ["pink", "tray", "cardboard", "cake", "sweet", "candy"]),
+    P("macaron_stack", (0.30, 0.50, 0.30), "cylinder", "cardboard", 0.30, "shatter", 2.2, "#ff9ec4",
+      ["pink", "stack", "fragile", "sweet", "candy"]),
+    P("toffee_tin", (0.44, 0.26, 0.32), "box", "metal", 0.60, "dent", 2.4, "#1f9d57",
+      ["green", "tin", "metal", "sweet", "candy"]),
+    # soft + grippy (variety catalogue B3): light, high friction, low bounce
+    P("marshmallow_block", (0.40, 0.30, 0.40), "box", "rubber", 0.12, "dent", 1.5, "#ff8fbf",
+      ["pink", "white", "soft", "grippy", "sweet", "candy"], debris=False, friction=0.90, bounce=0.15),
+    # ---- mechanic products (docs/research/levels_1000.md section 2.2: B1, B2, B5) ----------------------
+    P("iron_weight", (0.44, 0.36, 0.36), "box", "metal", 6.00, "none", None, "#4a5a78",
+      ["grey", "weight", "metal", "heavy", "unbreakable", "structural", "candy"], debris=False,
+      friction=0.60, bounce=0.02),
+    P("jelly_block", (0.40, 0.32, 0.40), "box", "rubber", 0.50, "none", None, "#7ed321",
+      ["green", "jelly", "bouncy", "unbreakable", "sweet", "candy"], debris=False, friction=0.60, bounce=0.55),   # Godot adds the two bounces: ball (0.25) + jelly = 0.8
+    P("golden_candy", (0.48, 0.24, 0.24), "box", "special", 0.50, "none", None, "#ffcf3a",
+      ["gold", "golden", "bonus", "unbreakable", "sweet", "candy"], debris=False),
 ]
 
 BY_ID = {p["id"]: p for p in CATALOG}

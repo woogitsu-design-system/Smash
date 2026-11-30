@@ -51,6 +51,17 @@ func _initialize() -> void:
 	await process_frame
 	_check((hud.find_child("LevelPill", true, false) as Node).get_child(0).get("text") == "LEVEL 07", "level pill shows LEVEL 07")
 
+	# level-granted special ball: the ammo pill swaps its ball icon (optional API, gameplay calls it guarded)
+	_check(hud.has_method("set_next_ball"), "HUD has method set_next_ball")
+	var ammo_icon := hud.find_child("AmmoIcon", true, false) as TextureRect
+	var plain: Texture2D = ammo_icon.texture
+	hud.call("set_next_ball", "heavy", true)
+	_check(ammo_icon.texture != plain and str(hud.call("get_next_ball")) == "heavy", "ammo pill shows the granted heavy ball")
+	hud.call("set_next_ball", "heavy", false)
+	_check(ammo_icon.texture == plain, "a ball that is not granted keeps the normal ammo icon")
+	hud.call("set_next_ball", "normal", false)
+	_check(ammo_icon.texture == plain and str(hud.call("get_next_ball")) == "normal", "ammo pill is back to the normal ball")
+
 	# boosters: hidden without stock, picker with three slots otherwise
 	var button := hud.find_child("BoosterButton", true, false) as Button
 	hud.call("set_boosters", {"heavy": 0, "burst": 0, "bounce": 0}, "")

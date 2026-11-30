@@ -209,7 +209,8 @@ The user overrides the GDD's "MVP = 10 levels" limit. New target:
   `res://scenes/world/alpine/Alpine.tscn` (environment agent; same contract as Boardwalk: sun + WorldEnvironment +
   deck collider at y=0, play lane free, no camera). Gameplay picks the environment from the level's `world`.
 - Platform: `Platform.tscn` gets `func set_skin(world_id: String)` (cannon agent): boardwalk cream/coral, harbor
-  red/gold/navy, alpine yellow/red/blue (per concepts). Cannon skins add world looks too.
+  red/gold/navy, alpine yellow/red/blue (per concepts), candy_works cream/pink-stripe/mint, rooftop_fair cream/orange/sky-blue.
+  Cannon skins add world looks too.
 - Ball: `scenes/projectile/Ball.tscn` root gets `func set_variant(id: String)` — "normal" | "heavy" | "burst" | "bounce"
   (distinct looks). VFXPool adds `func spawn_burst(pos: Vector3, radius: float)` and `func spawn_celebration(pos: Vector3)`
   (small, tasteful). AudioService adds ids "booster_select", "burst", "boing", "chest_open", "daily_reward",

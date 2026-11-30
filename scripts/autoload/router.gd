@@ -7,7 +7,6 @@ signal scene_changed(path: String)
 const GAMEPLAY_SCENE := "res://scenes/gameplay/Gameplay.tscn"
 const MAP_SCENE := "res://scenes/menu/MainMenu.tscn"
 const WORKSHOP_SCENE := "res://scenes/menu/Workshop.tscn"
-const LEVEL_FILE := "res://data/levels/level_%02d.json"
 
 const WIPE_SHADER := "
 shader_type canvas_item;
@@ -84,7 +83,7 @@ func is_transitioning() -> bool:
 func play_level(level_id: int) -> void:
 	if _busy:
 		return
-	if not ResourceLoader.exists(GAMEPLAY_SCENE) or not FileAccess.file_exists(LEVEL_FILE % level_id):
+	if not ResourceLoader.exists(GAMEPLAY_SCENE) or not LevelLoader.level_exists(level_id):
 		toast(tr("TOAST_LEVEL_SOON"))
 		AudioService.play_ui("error")
 		return

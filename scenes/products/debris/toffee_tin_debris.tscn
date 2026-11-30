@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/toffee_tin_debris_0.res" id="1_2ua1x"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/toffee_tin_debris_1.res" id="2_xo05l"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/toffee_tin_debris_2.res" id="3_aq2nv"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/toffee_tin_debris_3.res" id="4_eciyc"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/toffee_tin_debris_4.res" id="5_7rgsv"]
+
+[node name="ToffeeTinDebris" type="Node3D" unique_id=229435518]
+
+[node name="Toffee1" type="MeshInstance3D" parent="." unique_id=1312786032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.05, 0.06)
+mesh = ExtResource("1_2ua1x")
+
+[node name="Toffee2" type="MeshInstance3D" parent="." unique_id=1036076923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.02, 0.05)
+mesh = ExtResource("2_xo05l")
+
+[node name="Toffee3" type="MeshInstance3D" parent="." unique_id=44254523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.06)
+mesh = ExtResource("3_aq2nv")
+
+[node name="Toffee4" type="MeshInstance3D" parent="." unique_id=1840633092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.05, -0.04)
+mesh = ExtResource("4_eciyc")
+
+[node name="Toffee5" type="MeshInstance3D" parent="." unique_id=1067085531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.06, -0.05)
+mesh = ExtResource("5_7rgsv")

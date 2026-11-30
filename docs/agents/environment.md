@@ -1,8 +1,8 @@
 # Environment agent — status
 
-**Status: Boardwalk (concept 01), Harbor (concept 02) and Alpine (concept 03) are built, rendered, contract-tested and show up
-in the real game.** Last update: "Motion + lamp" (alpine lamp moved, train / boats / lanterns / string lights / gulls animated; see the
-section at the bottom, which supersedes the older "does not move / does not sway / glide only" remarks above). Nothing is in progress.
+**Status: Boardwalk (concept 01), Harbor (concept 02), Alpine (concept 03) and Candy Works (levels 61-80, no concept image, waits
+for the owner's approval) are built, rendered and contract-tested.** Last update: "Candy Works" (section near the bottom). The
+"Motion + lamp" section supersedes the older "does not move / does not sway / glide only" remarks. Nothing is in progress.
 
 ## What exists
 - `scenes/world/boardwalk/Boardwalk.tscn` — generated. Root `Node3D` `Boardwalk` with `WorldEnvironment` (procedural sky
@@ -392,3 +392,177 @@ python3 tools/environment/contact_sheet.py out.png "label" 0.5 --crop 0,310,130,
   is the widest thing on screen in every one of them; 42 / 47 / 55 (phone) and 42 (3:4 tablet) were rendered, the lamp is clear.
 - Long sequences `motion_harbor_drift.png`, `motion_boardwalk_drift.png` (8 frames 10 s apart): no boat runs into the headland,
   the island, the fishing boat or another boat over a full drift cycle.
+
+## Candy Works world (levels 61-80) — what exists
+Owner decision 2026-11-29: levels 61-80 are a new world. There is no concept image; it is designed in the style of the three
+paintings and waits for the owner's approval of real screenshots.
+
+- `scenes/world/candy_works/CandyWorks.tscn` — generated. Root `Node3D` `CandyWorks`, same contract as the other worlds:
+  `WorldEnvironment` (the shared sky shader, seen through the windows; filmic, light warm depth fog, saturation 1.22), `Sun` (the only
+  light, from behind the camera and a little from the left), `Deck` (`StaticBody3D`, box 60 x 2 x 60, top y = 0, layer 1 — the only
+  physics body; indoors, so **no `water_y` / `deck_rect` metadata**) and `Scenery/*`. No camera, platform, cannon or script.
+- `scenes/world/candy_works/CandyWorksPreview.tscn` — contract camera + dummy table (cream / pink), tower, cannon.
+- `tools/environment/gen_candy_works.py` — **the layout** (prints `lane check: OK`; `SCREEN=1` prints where the key props land on a
+  phone / tablet). `tools/environment/props_candy.py` — the props: `tile_floor`, `window_wall` (real arched openings), `wainscot`,
+  `lollipop_disc` / `lollipop_stick`, `gear`, `candy_pipe`, sweets (`sw_donut`, `sw_cupcake`, `sw_candy`, `sw_macaron`, `sw_choc`,
+  `sw_swirl`, `sweet(i)`), `conveyor`, `cleat`, `gauge` (ticks only), `gumball_dome`, `candy_machine`, `icing_drips`, `glaze_tunnel`,
+  `candy_lift` / `lift_tray`, `pendant_lamp`, `gift_box`, `big_jar`, `cart`, and the motion tags `spin()` / `convey()`.
+- `shaders/world/env_spin.gdshader` (turns about world Z: UV = pivot x/y, UV2.x = rad/s) and `env_convey.gdshader` (straight run that
+  wraps: UV.x = phase, material `travel` + `rate`). `build_world.gd` was not changed (generic `extra[<name>] = dict(shader=...)`).
+- `tests/environment/test_candy_works.gd` — the contract checks of the other worlds + no water metadata, flat floor, the stricter
+  play volume, and the motion checks. `tools/ci/run_tests.sh` finds it by itself (`find tests -name 'test_*.gd'`).
+- `tools/environment/game_in_world.gd` — dev render: the real `Gameplay.tscn` of any existing level with its environment swapped for
+  another world scene (no level data touched). Used for the in-game shots because no level 61+ exists yet.
+
+Content: glazed caramel / cream checker floor (`deck_gloss`), aqua walls with cream pilasters, a pink / cream striped dado and five
+tall arched windows (real holes: blue sky + drifting clouds). Along the back (z = -8.9): **left** the mint sweet-making machine (dial
+without numerals, buttons, porthole, a meshing pair of turning gears, gumball globe on top, pink / white pipe up into the wall),
+a belt that carries nine sweets through the cream **glazing tunnel** with pink icing (it sits exactly behind the tower and hides the
+motion there), **right** the blue bucket lift: trays with sweets ride up behind a striped awning, a gear turns on its top housing.
+Giant swirl lollipops (heads turn slowly), gift boxes, jars of sweets, a cart; five pendant lamps that sway, pastel bunting.
+Foreground beside the cannon lane (below y = 1.3): gift boxes, jars, a small lollipop.
+
+### Candy Works measurements (540x960, Mobile renderer, lavapipe, world scene alone)
+- **18 draw calls, 18 objects** (`measure.gd`, measured before the last tile / intake tweak, same buckets); **63.9 k triangles**
+  (props 33.6 k, clouds 7.6 k, far 4.1 k, convey 3.7 k, convey_up 3.6 k, spin 3.4 k, deck 2.3 k, swing 2.3 k, props_ns 1.6 k,
+  glass 1.6 k, cloth 0.2 k). Test: 13 visible mesh instances (12 meshes + the glow MultiMesh), 11 materials, no new textures, 0 scripts.
+- Budgets: <= 150 draw calls, <= 200 k triangles.
+
+### Candy Works rules that matter
+- Phone strips are ~105 px wide, so each side is a VERTICAL stack: left = window, lamp, globe + pipe, machine front with gears,
+  lollipop; right = window, lamp, lift, gift boxes. The belt itself is mostly a tablet thing (phones see one sweet enter the lift).
+- Walls, ceiling, bunting and the lift trays are in no-shadow buckets (one sun, indoors). The ceiling stops at z = -2.6: the lane test
+  has no upper bound, a ceiling over the table would count as "geometry in the lane".
+- Play volume: besides CONTRACTS section 8, nothing above the floor in |x| < 2.3, z in [-2.5, 2.2]; in front of that only the low
+  foreground props beside the cannon lane. All motion is at z < -4 and the belt runs sideways, the lift straight up.
+- `env_convey` wraps where the item is hidden: the belt run starts inside the machine and ends inside the lift's intake, the lift
+  run starts inside the intake and ends inside the top housing. Keep both ends inside a hood when moving things.
+- `env_spin` / `env_convey` / `env_swing` work in world space: their mesh instances must stay at the origin (tested).
+- Meshing gears: `gear_pair()` in the layout sets phases and speeds (speed ~ 1 / teeth, opposite sign).
+
+### Candy Works screenshots (`docs/screenshots/environment/`)
+- `candy_works_game_01_phone_540x960.png`, `candy_works_game_14_phone_540x960.png` (tall tower), `candy_works_game_01_tall_540x1200.png`
+  (9:20), `candy_works_game_01_tablet_768x1024.png` — the real game with an existing level's tower (`game_in_world.gd`).
+- `candy_works_motion.png` — 6 in-game frames 0.5 s apart + crops + difference row. `candy_works_motion_compat.png` — Compatibility
+  renderer (opengl3), no shader errors, same motion. `candy_works_closeup_line.png`, `candy_works_closeup_machine.png`.
+```
+tools/environment/build.sh candy_works            # AO=0 for quick layout iterations
+SS_LEVEL=1 tools/sandbox.sh environment render --fixed-fps 60 --resolution 540x960 -s res://tools/environment/game_in_world.gd -- \
+    res://scenes/world/candy_works/CandyWorks.tscn /abs/prefix 40 [count step_frames]
+```
+
+### Candy Works known gaps
+- Not approved by the owner yet. Compared with the paintings it is flatter and more pastel: no painted light, simple wall, and the
+  floor is still lighter than the concepts' decks (the sunlit cream tiles are close to white).
+- The shots use boardwalk / other levels' towers, the default table skin and no camera tweak (`WORLD_TWEAKS` has no `candy_works`
+  entry; `Platform.set_skin("candy_works")` is the cannon agent's). The game's own Compatibility tuning was not rendered, only the
+  bare world. 1080x1920 and the camera envelope were not rendered.
+- Sweets wrap by teleporting inside the hoods; after an hour `TIME` rolls over and the gears / belt jump once.
+- Products that fly behind the table land on the flat collider and visually pass through the machines (no colliders, as in alpine).
+- No steam, no workers, the belt surface itself does not scroll (cleats ride on it instead).
+
+### Candy Works log (fourth environment agent, 2026-11-29)
+1. Thin slice: props, layout, two shaders, test, first build (no builder changes).
+2. Colour pass after the first renders (too pale / foggy): saturated palette, fog 0.1, warm caramel tiles, deeper aqua wall, pilasters.
+3. `SCREEN=1` layout pass: machine and lift moved into the phone strips, lollipop lowered so it does not cover the gears, lift
+   shortened so the lamp sits above it, cart moved to the tablet zone.
+4. `game_in_world.gd`; in-game shots (phone, 9:20, tablet, tall tower); motion sheet; bunting and lift trays stop casting shadows;
+   sweets enlarged; Compatibility render; draw calls measured; full CI run.
+5. Review pass: lift intake raised to 1.62 m and the tray run shortened so the tallest sweet wraps out of sight (the generator now
+   asserts this), darker tiles (the floor sampled near white in game); all in-game shots and the motion sheet re-rendered. The
+   Compatibility sheet predates this tweak (shaders unchanged).
+
+## Rooftop Fair world (levels 81-100) — what exists
+Owner decision 2026-11-29: levels 81-100 are a new world. There is no concept image; it is designed in the style of the three
+paintings and waits for the owner's approval of real screenshots. `data/worlds.json` already listed `rooftop_fair` with a
+harbor fallback; now that the scene exists the fallback is no longer used.
+
+- `scenes/world/rooftop_fair/RooftopFair.tscn` — generated. Root `Node3D` `RooftopFair`, same contract as the other worlds:
+  `WorldEnvironment` (shared sky shader: gold horizon into dusty rose, blue only at the zenith, filmic, warm depth fog, saturation 1.2), `Sun` (the only light: low,
+  warm, from behind the camera and a little from the left, so the tower is front-lit), `Deck` (`StaticBody3D`, box 60 x 2 x 60,
+  top y = 0, layer 1 — the only physics body; a flat roof, **no sea, no `water_y` / `deck_rect` metadata**, the alpine / candy
+  choice: no new gameplay behaviour at the roof edge) and `Scenery/*`. No camera, platform or cannon.
+- `scenes/world/rooftop_fair/RooftopFairPreview.tscn` — contract camera + dummy table, tower, cannon.
+- `tools/environment/gen_rooftop_fair.py` — **the layout** (prints `lane check: OK`; `SCREEN=1` prints where the key props land on
+  a phone / tablet). `tools/environment/props_rooftop.py` — the props: `paver_floor`, `parapet` (with a painted rail), `chimney`,
+  `water_tank`, `stair_hut`, `carousel` + `horse`, `game_stall` (tin pyramids, ring targets, hanging balls and stars), `can_pyramid`,
+  `bullseye`, `balloon` / `balloon_bunch`, `weight_drum`, `ball_crate`, `flag_pole`, `umbrella`, `toy_building`, `mini_tank`,
+  `mini_chimney`, `star`, and the motion tags `turn()` / `tether()`.
+- `shaders/world/env_turn.gdshader` — **new**, the Y-axis twin of `env_spin` (which only turns about world Z, so it cannot turn a
+  carousel): UV = pivot (world x, z), UV2.x = bob phase (0 = rigid, else the horse also rides up and down), speed is a material
+  uniform. Everything else uses existing shaders / scripts. `build_world.gd` was not changed.
+- `tests/environment/test_rooftop_fair.gd` — the contract checks of the other worlds + no sea / no water metadata, flat roof, the
+  stricter play volume, the skyline, and the motion checks. CI finds it by itself.
+
+Content: slate-blue pavers in running bond (`deck_gloss`, a painted cream / orange ring round the table), a rendered parapet with a
+teal rail all round. **Left**: a red / white carousel that turns (six horses bob on gold poles, bulbs under the rim). **Right**: a
+tin-can game stall with a red / white striped awning, bulbs under the eave, balls and stars hanging; behind it the classic wooden
+water tank on legs. Back: stair hut (teal door, striped canopy), brick chimneys with pots, flower planters, two potted trees, a
+second (yellow / teal) stall for tablets. Overhead: four strings of warm bulbs fan out from a tall mast behind the table, two lines
+of bunting, pennants on the poles. Bunches of balloons on striped drums, the stall and the parapet. Beyond the parapet: three rows
+of toy buildings (lit and dark windows, tanks, chimneys, parasol terraces, tile roofs), a hazy ground plane and hills, pink-gold
+clouds, a teal Ferris wheel on a far roof. Foreground beside the cannon lane (below y = 1.3): ball crate, striped drums, a flower pot.
+No text, numerals, logos or brand shapes (targets are plain rings, tins have a plain band).
+
+### Rooftop Fair motion
+| what | how | notes |
+|---|---|---|
+| carousel (deck, drum, canopy, poles, horses, rim bulbs) | `env_turn`, bucket `turn` | 0.34 rad/s (one turn in ~18 s), horses bob 7 cm |
+| 4 strings of bulbs + their glow sprites | `env_swing` (`hang_string`, bulb `INSTANCE_CUSTOM`) | as on the boardwalk |
+| 5 balloon bunches | `env_swing` upside down (`tether()`: drop = height above the knot) | lean about 4 deg about the knot |
+| 8 loose balloons far away | `env_convey`, bucket `rise`, travel (0, 36, 0) at 0.42 m/s | start below the near roofs (y < -6), wrap at y > 24, z < -22 |
+| bunting, pennants, flowers, tree crowns | `env_wind` | |
+| Ferris wheel on a far roof (z = -40) | `scripts/world/ferris_wheel.gd` (the one scripted node) | 6 deg/s, gondola MultiMesh |
+Nothing animated comes inside |x| < 2.3, z in [-2.5, 5.5] (tested incl. the swing and the carousel's circle). Lite mode never
+instantiates the environment, so none of this exists in the solver.
+
+### Rooftop Fair measurements (540x960, Mobile renderer, lavapipe, world scene alone, contract camera)
+- **22 draw calls, 22 objects** (`measure.gd`); **126.4 k triangles** (props 45.4 k, far 12.6 k, clouds 10.9 k, wheel 9.1 k,
+  foliage 8.6 k, turn 7.3 k, props_ns 6.7 k, swing 4.8 k, deck 2.2 k, rise 1.4 k, bulbs 56 x 174, gondolas 8 x 264). Test: 17
+  visible mesh instances, <= 12 materials, no new textures, 1 script.
+- Budgets: <= 150 draw calls, <= 200 k triangles.
+
+### Rooftop Fair rules that matter
+- Phone strips are ~20 % of the width each side: left = lights, Ferris wheel, carousel, balloons; right = lights, skyline, water
+  tank, stall, balloons. The centre (mast, stair hut, chimneys, bunting) shows when the tower is low or narrow.
+- The eye is only 2.7 m above the roof, so neighbouring roofs cannot be seen from above: the skyline is kept LOW (row A peeks 0.7-
+  2.2 m over the parapet line, row B 2.6-5.4 m, row C 5.5-12 m) so that plenty of sky stays free and it reads as "up on a roof".
+- Golden hour is sold by the sky gradient, pink-gold clouds, warm fog, long shadows, lit windows and bulbs; the sun's energy (2.1)
+  and the cool-neutral ambient stay close to the other worlds so the products keep their colours. No glow, no purple.
+- `env_turn` / `env_swing` / `env_convey` work in world space: their mesh instances must stay at the origin (tested).
+- Pitched roofs on the skyline never take the blue / teal roof colours (a big teal gable read as a flat cut-out).
+
+### Rooftop Fair screenshots (`docs/screenshots/environment/`)
+- `rooftop_fair_game_01_phone_540x960.png`, `rooftop_fair_game_14_phone_540x960.png` (tall tower), `rooftop_fair_game_01_tall_540x1200.png`
+  (9:20), `rooftop_fair_game_01_tablet_768x1024.png` — the real game with an existing level's tower (`game_in_world.gd`).
+- `rooftop_fair_motion.png` — 6 in-game frames 1 s apart + crops (carousel, sky band) + difference row.
+  `rooftop_fair_motion_compat.png` — Compatibility renderer (opengl3), 4 frames 1.5 s apart: no shader errors, same motion.
+```
+tools/environment/build.sh rooftop_fair            # AO=0 for quick layout iterations
+SS_LEVEL=1 tools/sandbox.sh environment render --fixed-fps 60 --resolution 540x960 -s res://tools/environment/game_in_world.gd -- \
+    res://scenes/world/rooftop_fair/RooftopFair.tscn /abs/prefix 40 [count step_frames]
+```
+
+### Rooftop Fair known gaps
+- Not approved by the owner yet. It reads as golden hour / early evening (rose-gold sky, lit windows), not a deep sunset: kept
+  bright on purpose for product readability. Compared with the paintings it is flatter: no painted light, plain skyline facades, matte bulbs.
+- The shots use boardwalk towers, the default table skin and the boardwalk camera framing: `WORLD_TWEAKS` (gameplay) has no
+  `rooftop_fair` entry, `Platform.set_skin("rooftop_fair")` is the cannon agent's, music `rooftop_fair` the audio lane's
+  (see `docs/requests/environment-to-lead.md`). 1080x1920 and the camera envelope were not rendered.
+- The carousel's rim bulbs have no glow sprites (the sprites could not turn with it). After an hour `TIME` rolls over and the
+  carousel / loose balloons jump once. Carousel horses face along the turn but the legs do not move.
+- Products that fly behind the table land on the flat collider and visually pass through the carousel / stall / parapet (no
+  colliders, as in alpine and candy works); the collider continues beyond the parapet (invisible roof there).
+- GDD "colourful terraces, moving bases": the terraces are scenery on the neighbouring roofs (parasols); moving bases are gameplay.
+
+### Rooftop Fair log (fifth environment agent, 2026-11-29)
+1. Thin slice in one go: `env_turn`, props, layout; first build worked without builder changes. `SCREEN=1` pass moved the
+   carousel, stall, tank and wheel into the phone strips.
+2. First in-game shots: the skyline was a tall orange wall (looked like a town square) -> rows lowered, lighter walls, less and
+   paler fog, darker unlit windows, parapet rail, teal Ferris wheel moved further away so it no longer sits on the carousel,
+   smaller water tank, calmer chimney brickwork, tile-coloured pitched roofs.
+3. Test written (62 checks pass), motion sheet, Compatibility render, draw calls measured, full AO build, CI run.
+4. Review pass: the stall's balloon bunch poked through the stall roof -> now tied to a drum beside the stall. Golden-hour pass
+   that leaves the tower's light alone: visible sky band gold -> dusty rose (was pale blue), richer clouds, sun 3 deg lower and a
+   touch warmer, more and brighter lit windows. Judged on level 14 (blue / orange products still read). All six images re-rendered,
+   CI re-run.

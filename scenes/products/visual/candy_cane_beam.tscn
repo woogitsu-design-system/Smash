@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam.res" id="1_uy1wx"]
+
+[node name="CandyCaneBeam" type="Node3D" unique_id=1012092841]
+
+[node name="Intact" type="MeshInstance3D" parent="." unique_id=259573453]
+mesh = ExtResource("1_uy1wx")

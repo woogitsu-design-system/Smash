@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_debris_0.res" id="1_6phq5"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_debris_1.res" id="2_iw76q"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_debris_2.res" id="3_kw8wo"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_debris_3.res" id="4_s06ta"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_debris_4.res" id="5_3bybg"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/choco_stack_debris_5.res" id="6_xpy2a"]
+
+[node name="ChocoStackDebris" type="Node3D" unique_id=122050542]
+
+[node name="Chocolate1" type="MeshInstance3D" parent="." unique_id=1638177822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.09374887, 0.04482362)
+mesh = ExtResource("1_6phq5")
+
+[node name="Chocolate2" type="MeshInstance3D" parent="." unique_id=1849777583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.097, -0.04)
+mesh = ExtResource("2_iw76q")
+
+[node name="Chocolate3" type="MeshInstance3D" parent="." unique_id=1562308178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.103748865, -0.07482362)
+mesh = ExtResource("3_kw8wo")
+
+[node name="Chocolate4" type="MeshInstance3D" parent="." unique_id=1402872080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.07828399, 0.10111062)
+mesh = ExtResource("4_s06ta")
+
+[node name="Wrapper" type="MeshInstance3D" parent="." unique_id=695343946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.643407e-05, -0.018685471, 0.05222074)
+mesh = ExtResource("5_3bybg")
+
+[node name="Foil" type="MeshInstance3D" parent="." unique_id=316175784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22093716, -0.05935589, 7.2662806e-05)
+mesh = ExtResource("6_xpy2a")

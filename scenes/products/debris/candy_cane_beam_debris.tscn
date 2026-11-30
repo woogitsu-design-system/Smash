@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam_debris_0.res" id="1_snb83"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam_debris_1.res" id="2_oxl57"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam_debris_2.res" id="3_b3ovo"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam_debris_3.res" id="4_gbr3c"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam_debris_4.res" id="5_6qp3g"]
+[ext_resource type="ArrayMesh" path="res://assets/products/meshes/candy_cane_beam_debris_5.res" id="6_ubesh"]
+
+[node name="CandyCaneBeamDebris" type="Node3D" unique_id=952709427]
+
+[node name="Stick1" type="MeshInstance3D" parent="." unique_id=1489603467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, -2.7755576e-17, 0.09)
+mesh = ExtResource("1_snb83")
+
+[node name="Stick2" type="MeshInstance3D" parent="." unique_id=1413521608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 0.09)
+mesh = ExtResource("2_oxl57")
+
+[node name="Stick3" type="MeshInstance3D" parent="." unique_id=1314790427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 2.7755576e-17, 0.09)
+mesh = ExtResource("3_b3ovo")
+
+[node name="Stick4" type="MeshInstance3D" parent="." unique_id=292193334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -2.7755576e-17, -0.09)
+mesh = ExtResource("4_gbr3c")
+
+[node name="Stick5" type="MeshInstance3D" parent="." unique_id=1961768328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 6.938894e-18, -0.09)
+mesh = ExtResource("5_6qp3g")
+
+[node name="Stick6" type="MeshInstance3D" parent="." unique_id=138537806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 2.7755576e-17, -0.09)
+mesh = ExtResource("6_ubesh")

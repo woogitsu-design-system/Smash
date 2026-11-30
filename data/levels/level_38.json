@@ -125,7 +125,7 @@
   },
   {
    "id": "p08",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     -0.72,
     1.43,
@@ -140,7 +140,7 @@
   },
   {
    "id": "p09",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.0,
     1.43,
@@ -155,7 +155,7 @@
   },
   {
    "id": "p10",
-   "product_id": "shipping_box",
+   "product_id": "cracker_box",
    "position": [
     0.72,
     1.43,
@@ -365,7 +365,7 @@
   },
   {
    "id": "p24",
-   "product_id": "soda_blue",
+   "product_id": "soda_lime",
    "position": [
     0.0,
     3.1345,
