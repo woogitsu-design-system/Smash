@@ -35,8 +35,17 @@ jobs:
           unzip -q g.zip && rm g.zip && mv Godot_v${GODOT_RELEASE}_linux.x86_64 godot
       - name: Import project
         run: |
-          ~/godot/godot --headless --path . --import 2>&1 | tee import.log | tail -20
-          if grep -E "SCRIPT ERROR|Parse Error" import.log; then echo "Script errors during import"; exit 1; fi
+          import_status=0
+          ~/godot/godot --headless --path . --import >import.log 2>&1 || import_status=$?
+          tail -20 import.log
+          if grep -E "SCRIPT ERROR|Parse Error" import.log; then
+            echo "Script errors during import"
+            exit 1
+          fi
+          if (( import_status != 0 )); then
+            echo "Godot import exited with status $import_status"
+            exit "$import_status"
+          fi
       - name: Run tests
         env:
           GODOT: ~/godot/godot
