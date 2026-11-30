@@ -93,6 +93,7 @@ func exercise(lite: bool) -> void:
 			and angles[angles.size() / 2] < PI / 2 and is_equal_approx(angles.back(), PI / 2),
 			mode + " animates to a quarter turn")
 	check(close_pose(anchor, g.platform.global_transform), mode + " keeps the platform anchor fixed")
+	var control_pose := survivor.global_transform
 	var snapshot := g.get_snapshot()
 	var branch := sim.create(LAB, snapshot, {"lite": lite, "hud": false})
 	await sim.run_all([branch])
@@ -117,6 +118,61 @@ func exercise(lite: bool) -> void:
 	branch.free_sim()
 	win_branch.free_sim()
 	await process_frame
+
+	if not lite:
+		await check_midturn_pause(control_pose)
+
+
+func check_midturn_pause(control_pose: Transform3D) -> void:
+	var paused_run := sim.create(LAB, {}, {"lite": false, "hud": true})
+	var game: Gameplay = paused_run.game
+	var survivor: ProductBody = game.bodies_by_id["right"]
+	var ring := game.platform.get_node("TurntableRing") as Node3D
+	await sim.run_all([paused_run])
+	game.fire_at(FIRST)
+	for tick in 900:
+		if game.flow.state == GameFlow.State.TURNING and ring.rotation.y >= PI / 4:
+			break
+		await physics_frame
+	if game.flow.state != GameFlow.State.TURNING or ring.rotation.y < PI / 4:
+		check(false, "full scene reaches the middle of the turn before pausing")
+		paused_run.free_sim()
+		return
+	var held_pose := survivor.global_transform
+	var held_ring := ring.basis
+	game.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	await sim.wait_ticks(60)
+	game.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	await sim.wait_ticks(5)
+	check(game.is_paused() and game.flow.state == GameFlow.State.TURNING
+			and game.turntable_steps == 0 and held_pose.is_equal_approx(survivor.global_transform)
+			and held_ring.is_equal_approx(ring.basis), "background and foreground notifications hold the ring and bottle mid-turn")
+	check(not game.fire_at(SECOND) and game.shots_left == 1,
+			"the held turn rejects a shot while the pause panel is open")
+	var resume_button: Button
+	for button: Button in game.hud.find_children("*", "Button", true, false):
+		if button.text == "BTN_RESUME" and button.is_visible_in_tree():
+			resume_button = button
+			break
+	check(resume_button != null, "the pause panel offers Resume after returning to the app")
+	if resume_button == null:
+		paused_run.free_sim()
+		await process_frame
+		return
+	resume_button.pressed.emit()
+	await sim.run_all([paused_run])
+	check(game.is_ready_to_shoot() and game.turntable_steps == 1 and game.shots_left == 1
+			and close_pose(control_pose, survivor.global_transform)
+			and ring.basis.is_equal_approx(Basis(Vector3.UP, PI / 2)),
+			"Resume finishes the same quarter-turn pose as the uninterrupted route")
+	paused_run.shots = [SECOND]
+	await sim.run_all([paused_run])
+	check(game.flow.state == GameFlow.State.VICTORY and game.shots_used == 2 and game.stars == 3
+			and game.tracker.removed_count() == 2 and game.turntable_steps == 1,
+			"the resumed full scene wins on the same second shot")
+	paused_run.free_sim()
+	await process_frame
+
 
 func check_45_degree_turn(lite: bool) -> void:
 	var s := sim.create(LAB, {}, {"lite": lite, "hud": false})
