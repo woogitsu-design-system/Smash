@@ -1,0 +1,74 @@
+{
+  "plan_sha256": "1a3e02a4d5cd852f5d0016c7f2def582658351d8a846a90e528f6fc73b89c60c",
+  "control_visibility": 0.7030000199584285,
+  "records": [
+    {
+      "x_m": "0.480",
+      "z_m": "0.600",
+      "status": "rejected",
+      "canonical_gate": 2,
+      "minimum_visibility": 0.24737306842467432,
+      "p02_visibility": 0.24737306842467432,
+      "deck_corner_radius_m": 1.0217631819555841,
+      "deck_corner_pass": true,
+      "same_support_graph": true,
+      "same_other_placements": true,
+      "overlap_ids": [],
+      "only_crate_raw_xz_changed": true,
+      "raw_sha256": "1818245e78a5ce1aeeb82713f2e14d28b6d2edc0cddd74069ce0924944264a20"
+    },
+    {
+      "x_m": "0.500",
+      "z_m": "0.600",
+      "status": "rejected",
+      "canonical_gate": 2,
+      "minimum_visibility": 0.2759390457867118,
+      "p02_visibility": 0.2759390457867118,
+      "deck_corner_radius_m": 1.0347946656221223,
+      "deck_corner_pass": true,
+      "same_support_graph": true,
+      "same_other_placements": true,
+      "overlap_ids": [],
+      "only_crate_raw_xz_changed": true,
+      "raw_sha256": "8c0e8f128d2bf4c974bcddf6b136a7450393eb4267ae994558f2a8fae48a797b"
+    },
+    {
+      "x_m": "0.520",
+      "z_m": "0.600",
+      "status": "selected",
+      "canonical_gate": 0,
+      "minimum_visibility": 0.3048166482584641,
+      "p02_visibility": 0.3048166482584641,
+      "deck_corner_radius_m": 1.0480458005259121,
+      "deck_corner_pass": true,
+      "same_support_graph": true,
+      "same_other_placements": true,
+      "overlap_ids": [],
+      "only_crate_raw_xz_changed": true,
+      "raw_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+    },
+    {
+      "x_m": "0.540",
+      "status": "unreached_after_selection"
+    },
+    {
+      "x_m": "0.560",
+      "status": "unreached_after_selection"
+    }
+  ],
+  "selection": {
+    "x_m": "0.520",
+    "z_m": "0.600",
+    "status": "selected",
+    "canonical_gate": 0,
+    "minimum_visibility": 0.3048166482584641,
+    "p02_visibility": 0.3048166482584641,
+    "deck_corner_radius_m": 1.0480458005259121,
+    "deck_corner_pass": true,
+    "same_support_graph": true,
+    "same_other_placements": true,
+    "overlap_ids": [],
+    "only_crate_raw_xz_changed": true,
+    "raw_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+  }
+}

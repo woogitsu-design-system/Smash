@@ -1,0 +1,89 @@
+{
+  "archived_neutral": {
+    "artifacts": {
+      "long": {
+        "json": "746b464dc7bafb7852668e96009ef1b4600c2ba0d150cae92a70c7e4faa0e64b",
+        "log": "f5a94bd033b341e913790d48ba9763121ff5b935564ffafb8d31c84caf91de7e"
+      },
+      "short": {
+        "json": "1a5ed4d33f7fb7d5f9191a83104b1eba3810470ed84fe225f09c2671fdf096cd",
+        "log": "d08566099b828a8a462c3acad12953c2b7f3dfc34b3981b4fd728848a9e44a8c"
+      }
+    },
+    "ledger": "../alpine_9102_column_offset/ledger.json"
+  },
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "driver_sha256": {
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+  },
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "fixed_fps": 60,
+  "fixtures": {
+    "neutral": {
+      "order": [
+        210,
+        1200
+      ],
+      "path": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+      "sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368"
+    },
+    "selected": {
+      "order": [
+        1200,
+        210
+      ],
+      "path": "seed_41_level_9102_crate.json",
+      "sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+    }
+  },
+  "installed_fixture": "tests/gameplay/levels/level_9102.json",
+  "launch_revision": "30b1187aa7b243b25420c8440e219c1c27c7b35c",
+  "level": 9102,
+  "ordinary": {
+    "base_shots": 11,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "original_plan_sha256": "91adfaadb2d881bd1899041865754108e59b456cc87e21b36571a18840235804",
+  "placement": {
+    "id": "p14",
+    "product_id": "wood_crate_small",
+    "x_m": 0.52,
+    "z_m": 0.6
+  },
+  "replay": {
+    "environment": {
+      "SOLVE_REAL": "1"
+    },
+    "proof_original_fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+    "proof_path": "../alpine_9102_opener/one-aim.json",
+    "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+    "trigger": "Both neutral rows match all archived stock metrics and both selected rows pass; independently confirmed.",
+    "variant_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+  },
+  "replay_script": "tools/gameplay/gen/replay_progress.gd",
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "stability_environment": {
+    "LAB_LONG_SETTLE": {
+      "1200": "1",
+      "210": "0"
+    },
+    "LAB_STRICT_SETTLE": "1"
+  },
+  "stability_script": "tests/gameplay/test_stability.gd",
+  "static_plan": "static-plan.json",
+  "static_plan_sha256": "1a3e02a4d5cd852f5d0016c7f2def582658351d8a846a90e528f6fc73b89c60c",
+  "stop": "Four serial stock no-shot endpoints and at most one conditional stock full replay; no other candidates, search or retry.",
+  "timeout_s": 1200
+}
