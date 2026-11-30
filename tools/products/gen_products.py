@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the Snack Smash product library: meshes (intact / damaged / debris) + texture atlas.
 
-    python3 tools/products/gen_products.py [--only id,id] [--preview]
+    python3 tools/products/gen_products.py [--only id,id]
 
 Outputs (all regenerable, consumed by tools/products/build_products.gd):
     tools/products/build/products_albedo.png, products_mask.png   atlas sources
@@ -10,6 +10,7 @@ Outputs (all regenerable, consumed by tools/products/build_products.gd):
 All art is original and procedural: no text, no logos, no brand layouts.
 """
 from __future__ import annotations
+import argparse
 import json
 import math
 import sys
@@ -1809,28 +1810,41 @@ import candy  # noqa: E402  (Candy Works products; registers builders in PRODUCT
 import fair  # noqa: E402  (Rooftop Fair products; third atlas pass, see fair.py)
 
 
+# Future collections register their painters here and use the usual ATLAS.add / BoxSheet / Wrap helpers.
+# Their builders may also reuse any existing sheet (including an existing swatch).
+EXTRA_PAINTERS = []
+
+
 def main():
-    only = None
-    for a in sys.argv[1:]:
-        if a.startswith("--only"):
-            only = set(sys.argv[sys.argv.index(a) + 1].split(","))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", help="comma-separated product IDs to export")
+    args = parser.parse_args()
+    only = set(args.only.split(",")) if args.only else set()
+    unknown = only.difference(BY_ID)
+    if unknown:
+        parser.error("unknown product IDs: " + ", ".join(sorted(unknown)))
     OUT.mkdir(exist_ok=True)
     for p in PAINTERS:
         p()
     MISC()
+    ATLAS.extra = True
+    for painter in EXTRA_PAINTERS:
+        painter()
     built = {}
     for p in CATALOG:
         pid = p["id"]
-        if only and pid not in only:
-            continue
         assert pid in PRODUCTS, f"no builder for {pid}"
         built[pid] = PRODUCTS[pid]()
-    alb, mask, rects = ATLAS.pack()
-    alb.save(OUT / "products_albedo.png")
-    mask.resize((ATLAS.size // 2, ATLAS.size // 2), paint.Image.LANCZOS).save(OUT / "products_mask.png")
-    print(f"atlas fill {ATLAS.fill * 100:.0f}%  height used {ATLAS.height_used}/{ATLAS.size}")
+    pages = paint.ProductPages(ATLAS, ATLAS.pack(), ATLAS.sheets | ATLAS.extra_sheets)
     manifest = {"products": []}
     for pid, res in built.items():
+        meshes = [res["intact"]] + [m for _, m, _ in res.get("debris", [])]
+        if res.get("damaged") is not None:
+            meshes.append(res["damaged"])
+        page = pages.assign(name for mesh in meshes for name in mesh.sheet)
+        if only and pid not in only:
+            continue
+        rects = pages.rects[page]
         d = np.array(dims(pid))
         doc = {"id": pid, "dimensions": d.tolist(), "intact": ml.export_mesh(res["intact"], rects)}
         if res.get("damaged") is not None:
@@ -1851,7 +1865,13 @@ def main():
         flag = "" if (err < 0.004 and off < 0.003) else "   <-- SIZE MISMATCH"
         print(f"{pid:22s} tris {doc['intact']['tris']:5d}  dmg {dm_t:5d}  debris {len(deb_t)} max {max(deb_t) if deb_t else 0:4d}"
               f"  ext err {err * 1000:5.1f} mm  centre off {off * 1000:4.1f} mm{flag}")
-        manifest["products"].append({"id": pid, "has_damaged": "damaged" in doc, "debris": len(doc["debris"])})
+        manifest["products"].append({"id": pid, "page": page + 1, "has_damaged": "damaged" in doc, "debris": len(doc["debris"])})
+    print(f"Released atlas fill {ATLAS.fill:.1%}; {len(pages.images)} page(s)")
+    manifest["pages"] = len(pages.images)
+    for index, (alb, mask) in enumerate(pages.images):
+        suffix = "" if index == 0 else f"_{index + 1}"
+        alb.save(OUT / f"products_albedo{suffix}.png")
+        mask.resize((ATLAS.size // 2, ATLAS.size // 2), paint.Image.LANCZOS).save(OUT / f"products_mask{suffix}.png")
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1))
     write_json()
 

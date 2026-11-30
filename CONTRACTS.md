@@ -242,7 +242,8 @@ The user overrides the GDD's "MVP = 10 levels" limit. New target:
 - `GameHUD` adds: `signal booster_selected(id: String)` (id "" = none), `func set_boosters(counts: Dictionary, selected: String)`
   (one compact booster button bottom-right that opens a small 3-slot picker; hidden when the player owns none),
   `func show_message(key: String)` (e.g. "MEGA_SMASH", "LAST_SHOT").
-- Levels: `data/levels/level_01.json … level_60.json`, each with `"world"`. `data/level_plan.json` lists all 60.
+- Campaign levels and their worlds are indexed in `data/levels/index.json`. The design summary is `data/level_plan.json`.
+- A level can set `platform.turn_step_degrees` to 45 or 90. Omitting it keeps the table fixed. A step starts after a nonterminal shot resolves and finishes before the next aim; terminal shots skip it. The level recipe accepts the optional keyword `turn_step_degrees`. Settled solver snapshots include the completed step count and surviving product poses.
 
 ## 6. PLATFORM: phones first — Android, then iOS (user requirement)
 The game ships on phones. Android first (APK/AAB), iOS afterwards. The lead owns `export_presets.cfg`

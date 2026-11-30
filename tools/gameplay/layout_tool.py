@@ -252,13 +252,16 @@ def to_level_json(spec: dict, placed: list, products: dict) -> dict:
         if it.protected:
             d["protected"] = True
         items.append(d)
+    platform = {"radius": PLATFORM_RADIUS, "top_y": PLATFORM_TOP_Y}
+    if "turn_step_degrees" in spec:
+        platform["turn_step_degrees"] = spec["turn_step_degrees"]
     return {
         "schema_version": 2,
         "id": spec["id"],
         "world": spec["world"],
         "title": spec["title"],
         "design": spec.get("design", ""),
-        "platform": {"radius": PLATFORM_RADIUS, "top_y": PLATFORM_TOP_Y},
+        "platform": platform,
         "goal": goal,
         "base_shots": spec["shots"],
         "stars": {"three_star_max_shots": spec["stars"][0], "two_star_max_shots": spec["stars"][1]},
@@ -303,6 +306,8 @@ def resolve_required(spec: dict, placed: list, products: dict) -> int:
 
 def validate_spec(spec: dict, placed: list, products: dict) -> list:
     errs = []
+    if "turn_step_degrees" in spec and spec["turn_step_degrees"] not in (45, 90):
+        errs.append("turn_step_degrees must be 45 or 90")
     cnt = counting_items(spec, placed, products)
     req = resolve_required(spec, placed, products)
     if req > cnt:
@@ -433,6 +438,7 @@ def main(argv: list) -> int:
             "three_star_max_shots": spec["stars"][0], "two_star_max_shots": spec["stars"][1],
             "design": spec.get("design", ""), "file": "res://data/levels/" + level_file_name(spec["id"]),
             **({"ball_sequence": ball_sequence(spec)} if ball_sequence(spec) else {}),
+            **({"turn_step_degrees": spec["turn_step_degrees"]} if "turn_step_degrees" in spec else {}),
         })
     if mode == "build" and wanted is None and not lab:
         worlds = []

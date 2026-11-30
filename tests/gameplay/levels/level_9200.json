@@ -1,0 +1,53 @@
+{
+ "schema_version": 2,
+ "id": 9200,
+ "world": "alpine",
+ "title": "Quarter turn",
+ "design": "Two separated glass bottles on a stepped table; the second shot uses the rotated lane.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8,
+  "turn_step_degrees": 90
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 2
+ },
+ "base_shots": 2,
+ "stars": {
+  "three_star_max_shots": 2,
+  "two_star_max_shots": 2
+ },
+ "products": [
+  {
+   "id": "left",
+   "product_id": "cola_glass",
+   "position": [
+    -0.66,
+    1.11,
+    0.18
+   ],
+   "rotation_degrees": [
+    0,
+    29,
+    0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "right",
+   "product_id": "cola_glass",
+   "position": [
+    0.61,
+    1.11,
+    -0.22
+   ],
+   "rotation_degrees": [
+    0,
+    -17,
+    0
+   ],
+   "counts_for_goal": true
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Generate a seed-reproducible Alpine lab chapter and optionally measure filters 4–8."""
+
+import argparse
+import itertools
+import json
+import pprint
+import random
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import layout_tool as layout
+from level_recipes import LEVELS
+from geometry import distance, percentile, signature, visibility
+
+
+def candidate(rng, slot, seed, attempt):
+    # Independently supported towers, a shared lintel or a single raised deck.
+    base = rng.choice(["masts", "gate", "deck", "steps", "pyramid"])
+    n = rng.choice([2, 3, 4]) if base != "deck" else 2
+    span = rng.uniform(0.45, 0.64)
+    xs = [-span + 2 * span * i / (n - 1) for i in range(n)]
+    z = rng.choice([-0.24, -0.1, 0.04])
+    tiers = rng.randint(2, 5)
+    layers = []
+
+    def row(points, choices, depth=z):
+        return " ".join(f"{rng.choice(choices)}@{x:.3f},{depth:.2f}" for x in points)
+
+    goods = [
+        "jam_red",
+        "jam_orange",
+        "milk_carton",
+        "cookie_box",
+        "ice_cube",
+        "ice_pillar",
+        "soda_blue",
+        "apple_can",
+        "juice_carton",
+        "cola_glass",
+    ]
+    theme = rng.choice(
+        [
+            ["ice_cube", "ice_pillar"],
+            ["jam_red", "jam_orange", "cola_glass"],
+            ["milk_carton", "cookie_box", "juice_carton"],
+            ["apple_can", "soda_blue"],
+            goods,
+        ]
+    )
+    goods = theme * 6 + goods
+    if base == "deck":
+        xs = [-0.4, 0.4]
+        layers.append(row(xs, ["ice_slab"]))
+    elif base == "gate":
+        layers += [row(xs, ["ice_cube"]), row([0], ["ice_beam"])]
+    for tier in range(tiers):
+        points = xs
+        if base == "steps":
+            points = xs[min(tier // 2, n - 1) :]
+        elif base == "pyramid" and tier > 0:
+            points = xs[1:-1] or xs[:1]
+        layers.append(row(points, goods))
+    corners = rng.sample([-0.67, -0.18, 0.23, 0.66], rng.randint(1, 3))
+    layers.append(
+        row(corners, ["wood_crate_small", "jam_red", "apple_can", "ice_cube"], 0.55)
+    )
+    # Second rank of luggage makes Alpine's substantial 22–39 piece towers.
+    # Non-counting freight can shelter targets, and still occludes them in filter 2.
+    back = rng.choice([[-0.50, 0, 0.50], [-0.60, -0.20, 0.20, 0.60]])
+    back_z = rng.choice([-0.45, -0.56, -0.67])
+    freight = rng.choice([True, False])
+    for _ in range(rng.randint(2, 5)):
+        tokens = row(back, goods, back_z).split()
+        layers.append(" ".join(t + "!" if freight else t for t in tokens))
+    goal_type = ["remove_count", "remove_percent", "break_ice", "remove_tagged"][
+        slot % 4
+    ]
+    goal = {"type": goal_type, "required": 2}
+    if goal_type == "remove_percent":
+        goal["percent"] = 75
+    if goal_type == "remove_tagged":
+        goal["product_ids"] = ["soda_blue", "apple_can", "jam_red", "jam_orange"]
+    target = [3, 4, 4, 5, 4, 5, 5, 6, 5, 7, 4, 5, 6, 5, 6, 6, 5, 7, 6, 8][slot]
+    return (
+        base,
+        target,
+        dict(
+            id=9100 + slot,
+            world="alpine",
+            title=f"Alpine lab {slot+1:02d}",
+            design=f"M0 seed={seed}, slot={slot+1}, draw={attempt}, base={base}, tiers={tiers}, target={target}",
+            layers=layers,
+            goal=goal,
+            shots=round(1.35 * target + 5.4),
+            stars=[target + 1, target + 4],
+        ),
+    )
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
+
+
+def generate(seed, out):
+    catalog = layout.load_products()
+    history = [
+        signature(layout.build_layout(s["layers"], catalog), catalog)
+        for s in sorted(LEVELS, key=lambda spec: spec["id"])
+        if 1 <= s["id"] <= 80
+    ]
+    pairs = [
+        (i, j, distance(history[i], history[j]))
+        for i, j in itertools.combinations(range(60), 2)
+    ]
+    recent, chapter, global_min = (
+        percentile([d for i, j, d in pairs if j == i + 1], 0.2),
+        percentile([d for i, j, d in pairs if i // 20 == j // 20], 0.05),
+        percentile([d for i, j, d in pairs], 0.01),
+    )
+    rng = random.Random(seed)
+    signatures, bases, recipes, entries = [], [], [], []
+    dropped = [0] * 3
+    for slot in range(20):
+        for attempt in range(1, 10001):
+            base, target, spec = candidate(rng, slot, seed, attempt)
+            items = layout.build_layout(spec["layers"], catalog)
+            targets = {
+                i.item_id for i in items if layout.counting_items(spec, [i], catalog)
+            }
+            if spec["goal"]["type"] != "remove_percent":
+                spec["goal"]["required"] = max(2, len(targets) - 1)
+            required = layout.resolve_required(spec, items, catalog)
+            wood = sum(catalog[i.product_id]["material"] == "wood" for i in items)
+            if (
+                layout.validate_spec(spec, items, catalog)
+                or not 22 <= len(items) <= 40
+                or wood > 0.2 * len(items)
+                or len(targets) <= required
+                or max(i.top for i in items) > 4.1
+            ):
+                dropped[0] += 1
+                continue
+            fraction = visibility(items, targets)
+            if fraction < 0.3:
+                dropped[1] += 1
+                continue
+            sig = signature(items, catalog)
+            ds = [distance(sig, s) for s in signatures]
+            if (
+                min(ds, default=1) < max(chapter, global_min)
+                or min(ds[-5:], default=1) < recent
+                or bases[-4:].count(base) >= 2
+            ):
+                dropped[2] += 1
+                continue
+            past = [distance(sig, s) for s in history]
+            if min(past) < global_min:
+                dropped[2] += 1
+                continue
+            signatures.append(sig)
+            bases.append(base)
+            recipes.append(spec)
+            entries.append(
+                dict(
+                    id=spec["id"],
+                    target=target,
+                    draw=attempt,
+                    visibility=fraction,
+                    nearest_campaign=min(past),
+                    chapter_distances=ds,
+                )
+            )
+            write_json(
+                out / layout.level_file_name(spec["id"]),
+                layout.to_level_json(spec, items, catalog),
+            )
+            break
+        else:
+            raise RuntimeError(f"slot {slot+1} exhausted 10000 draws")
+    (out / "chapter_03.py").write_text(
+        "LEVELS = " + pprint.pformat(recipes, sort_dicts=False, width=105) + "\n"
+    )
+    write_json(
+        out / "generation.json",
+        dict(
+            seed=seed,
+            thresholds=[recent, chapter, global_min],
+            rejected=dropped,
+            levels=entries,
+        ),
+    )
+    return entries
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=41)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--benchmark", action="store_true")
+    parser.add_argument(
+        "--resume", action="store_true", help="continue a matching benchmark output"
+    )
+    parser.add_argument(
+        "--stage-timeout", type=int, default=1200, help="wall seconds per Godot stage"
+    )
+    parser.add_argument("--limit", type=int, choices=range(1, 21), default=20)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    if Path(layout.REPO) in [out, *out.parents]:
+        parser.error("--out must be outside the checkout")
+    out.mkdir(parents=True, exist_ok=True)
+    if args.stage_timeout <= 0:
+        parser.error("--stage-timeout must be positive")
+    if args.resume:
+        if not args.benchmark or not (out / "run.json").is_file():
+            parser.error("--resume requires --benchmark and an existing run.json")
+        generation = json.loads((out / "generation.json").read_text())
+        if generation["seed"] != args.seed:
+            parser.error("--seed differs from the existing benchmark")
+        entries = generation["levels"]
+    else:
+        if any(out.iterdir()):
+            parser.error("--out must be empty for a new run")
+        entries = generate(args.seed, out)
+        print(f"Generated {len(entries)} lab levels in {out}", flush=True)
+    if args.benchmark:
+        from benchmark import benchmark
+
+        benchmark(out, entries[: args.limit], args.stage_timeout, args.resume)
+
+
+if __name__ == "__main__":
+    main()
