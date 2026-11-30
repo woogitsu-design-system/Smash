@@ -563,16 +563,27 @@ func _test_protected_item_lost() -> void:
 	await _wait_rest(g)
 	_check(g.is_ready_to_shoot() and not g.tracker.protect_failed and is_instance_valid(tray), "a miss keeps the protected tray and the level alive")
 
-	# shot 2 goes straight at the tray
+	# the tray is shoved off the edge (stands in for any collapse that carries it away)
 	var total := g.total_shots
-	_check(g.fire_at(tray.global_position), "shot 2 fired at the protected tray")
+	var out := tray.global_position - Arena.PLATFORM_CENTER
+	out.y = 0.0
+	out = out.normalized() if out.length() > 0.05 else Vector3(0.0, 0.0, 1.0)
+	tray.sleeping = false
+	tray.apply_central_impulse((out * 4.5 + Vector3.UP * 1.5) * tray.mass)
+	var waited := 0
+	while not g.tracker.protect_failed and waited < 360:
+		await physics_frame
+		waited += 1
+	_check(g.tracker.protect_failed and lost == [tray_id], "the tray left the table: protected_lost(%s) emitted once (%s, %d ticks)" % [tray_id, str(lost), waited])
+	_check(fake_hud.protected_lost == [tray_id], "the HUD is told at once which protected item fell (%s)" % str(fake_hud.protected_lost))
+	_check(not g.is_finished() and fake_hud.defeats.is_empty(), "the verdict waits for the next shot to resolve (%s)" % GameFlow.state_name(g.flow.state))
+	_check(g.fire_at(MISS), "shot 2 fired past the tower")
 	await _wait_rest(g, 2400)
-	_check(g.tracker.protect_failed and lost == [tray_id], "the tray left the table: protected_lost(%s) emitted once (%s)" % [tray_id, str(lost)])
 	_check(g.flow.state == GameFlow.State.DEFEAT, "losing the protected item = %s" % GameFlow.state_name(g.flow.state))
 	_check(g.shots_left == total - 2 and g.shots_left > 0, "the defeat comes with %d shot(s) to spare" % g.shots_left)
 	_check(not g.tracker.is_removed(tray_id), "the protected tray never counts towards the goal (%d/%d)" % [g.tracker.removed_count(), g.level.goal_required])
 	_check(resolved == [false] and g.stars == 0 and profile.commits.is_empty(), "level_resolved(defeat) once, no stars, no reward")
-	_check(fake_hud.protected_lost == [tray_id], "the HUD is told which protected item fell (%s)" % str(fake_hud.protected_lost))
+	_check(fake_hud.protected_lost == [tray_id] and lost == [tray_id], "the loss is reported exactly once")
 	_check(fake_hud.defeats.size() == 1 and fake_hud.defeats[0][0] == PROTECT_LEVEL, "the HUD shows the defeat card once (%s)" % str(fake_hud.defeats))
 	_check(not g.fire_at(_tower_target(g)), "no shooting after the protected item is lost")
 	await _dispose(g)

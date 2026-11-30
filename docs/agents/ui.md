@@ -142,7 +142,7 @@ UI_SCENE=workshop UI_SAVE=rich UI_STATE=skin:ocean UI_LANG=en \
 # UI_STATE (map): daily | daily_claim | chest | chest_open | settings | quit | page:<n>
 # UI_STATE (workshop): upgrades | boosters | skins | skin:<id>;   UI_SAVE: fresh | mid | poor | rich | done
 # HUD: UI_STATE = play | aiming | combo | pause | settings | victory | victory_replay | victory_chest | defeat |
-#      boosters | booster_tray
+#      boosters | booster_tray | protected | protected_lost | defeat_protected
 UI_STATE=victory UI_LANG=pl tools/sandbox.sh ui shot res://scenes/ui/HUDPreview.tscn /abs/out.png 150 540x960
 ```
 `UI_LEVELS=N` pretends levels 1..N are authored (the map then shows the look it will have with all levels); without it
@@ -201,3 +201,37 @@ sandboxes).
   `map_candy_works_drawn_tablet_768x1024_pl.png`, `map_rooftop_fair_drawn_tall_540x1170_pl.png`,
   `map_rooftop_fair_drawn_tablet_768x1024_en.png` - layouts hold at all three aspects.
 - Not done: no new test in `tests/ui` (case F already covers 5 pages); the Rooftop Fair page was only rendered locked (dimmed).
+
+## 2026-11-30 — protected items are visible (level 71 "Cake Guard")
+Problem: a product marked `"protected": true` loses the level when it leaves the table, but the player saw only `0/12`.
+- **New** `scripts/ui/shield_icon.gd` (`ShieldIcon`): shield-with-heart badge drawn in `_draw` (no texture, no text;
+  `broken = true` = coral + crack). No SVG was added (assets are outside this task's scope).
+- **New** `scripts/ui/protected_marker.gd` (`ProtectedMarker`): 2D badge with a halo, pulse ring and pointer that floats
+  above one protected body. Child of the HUD (`ProtectedMarkers` layer, under the pills), follows
+  `get_global_transform_interpolated()` projected with the gameplay camera, keeps its last spot when the body is freed
+  or behind the camera, `lose()` = crack + pop + shake + coral ring, sinks, frees itself after 1.6 s. No autoloads.
+- `scripts/ui/hud.gd`: `set_protected_items(items, camera)` (chip `ProtectChip` in the goal pill, banner `ProtectHint`
+  "Keep it on the table!" under the top row until the first shot, one marker per item), `show_protected_lost(item_id)`
+  (marker fail feedback, chip breaks, "Oh no!" pop at the item), helpers `has_protected_items()`,
+  `is_protected_lost()`, `protected_marker_count()`. `setup()` resets all of it. `show_defeat` keeps its 3 arguments
+  and switches the card to "It fell off!" + broken shield + reason (`DefeatTitle`, `DefeatProtectedReason`) when a
+  protected item was lost; the progress line stays, the "So close" line is dropped.
+- `scripts/gameplay/gameplay.gd` (wiring only, not hashed): `protected_bodies()`, `_configure` calls
+  `set_protected_items`, `tracker.protected_lost` → `_on_protected_lost` → HUD call + `error` sound + haptic.
+  The defeat itself still comes from `_verdict` (unchanged) when the running / next shot resolves.
+- `i18n/strings.csv` (4 appended rows, en + pl): `HUD_PROTECT_HINT`, `MSG_PROTECTED_LOST`, `DEFEAT_PROTECTED_TITLE`,
+  `DEFEAT_PROTECTED_HINT`.
+- `scripts/ui/hud_preview.gd`: `UI_STATE=protected | protected_lost | defeat_protected`.
+- Tests: `tests/ui/test_hud.gd` (chip / hint / localised text / marker above the item, follows it, not a child of the
+  body / hint leaves on the first shot / loss with the body freed / defeat reason / marker frees itself / `setup`
+  resets / ordinary defeat unchanged); `tests/gameplay/test_flow.gd` `_test_protected_item_lost` on campaign level 71
+  (lite): a miss keeps the level alive, the tray shoved off the edge emits `protected_lost` once and tells the HUD at
+  once, the verdict of the next shot is DEFEAT with shots to spare, no reward; a reached goal (tooling option
+  `goal_required: 1`) does not save the level. The tray is shoved with an impulse because a direct hit with the
+  ordinary ball only pushes it into the tower (it sits on an iron weight) - the test must not depend on a solver line.
+- Hashed physics scripts untouched; `test_level_hashes` green.
+- Renders: `docs/screenshots/ui/protected_71.png` (real level 71 at start: chip, hint, marker over the cupcake tray),
+  `hud_protected_lost_pl.png`, `hud_defeat_protected_{pl,en}.png` (HUDPreview).
+- Not done / notes: the marker is 2D (always on top of the tower, by design; hidden under result cards); no outline
+  shader on the product itself; no dedicated sound (uses `error`); the hint shows a shield only, not a picture of the
+  product (no 2D product icons exist). With several protected items each gets a marker, but the defeat text is generic.

@@ -1,7 +1,7 @@
 extends Control
 ## UI test harness: shows the HUD over a neutral backdrop in a chosen state.
 ## Env (debug): UI_STATE = play | aiming | combo | pause | settings | victory | victory_replay | victory_chest |
-##              defeat | boosters | booster_tray
+##              defeat | boosters | booster_tray | protected | protected_lost | defeat_protected
 ##              UI_LANG = pl | en, UI_LEFT = 1, UI_SAFE = "l,t,r,b" (window px)
 
 func _ready() -> void:
@@ -37,6 +37,20 @@ func _ready() -> void:
 				"unlocked_level": 4, "next_level": 4})
 		"defeat":
 			hud.show_defeat(7, 9, 12)
+		"protected", "protected_lost", "defeat_protected":      # shield chip + hint; the item just fell; defeat card with the reason
+			var cam := Camera3D.new()
+			add_child(cam)
+			cam.position = Vector3(0.0, 1.2, 4.0)
+			var item := Node3D.new()
+			add_child(item)
+			item.position = Vector3(0.0, 0.6, 0.0)
+			hud.setup(71, "remove_count", 12, 10)
+			hud.set_protected_items([item], cam)
+			if OS.get_environment("UI_STATE") != "protected":
+				await get_tree().create_timer(0.6).timeout
+				hud.show_protected_lost("")
+			if OS.get_environment("UI_STATE") == "defeat_protected":
+				hud.show_defeat(71, 5, 12)
 		"boosters":
 			hud.set_boosters({"heavy": 2, "burst": 1, "bounce": 0}, "heavy")
 		"booster_tray":

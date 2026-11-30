@@ -6,6 +6,29 @@ environment, and what to do next. Written by the lead session that coordinated t
 Repository: https://github.com/woogitsugames/Snack-smash — `main` is the integration branch (every merge passed CI).
 Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main` via PRs #1–#9 and later).
 
+## 0. State on 2026-11-30 (read first)
+
+- **main has levels 1–80** in 4 worlds plus 2 new: Boardwalk 1–20, Harbor 21–40, Alpine 41–60, Candy Works 61–80 (PR #13). The Rooftop Fair world (scene, skin, music, 12 products) exists but has **no levels yet**; it stays hidden until level 81 exists.
+- **Protected-item cue** (shield chip, "Keep it on the table!" hint, floating badge, defeat reason) is done for level 71, the first protected level. It is in the PR after #13. Details are in `docs/agents/ui.md`; the contract is in CONTRACTS.md.
+- **Next task: Rooftop Fair levels 81–100.** One gameplay-levels agent. Follow the "Candy Works 61–80" section at the top of `docs/agents/gameplay.md`, with the same tools and the same ~5-level validated batches.
+  - A stopped agent's draft recipes for 81+ are in `docs/agents/drafts/rooftop_fair_81-100_recipes_draft.py`. They are unvalidated, so use them only as a starting point.
+  - Difficulty must climb steadily, from about lite 5 at level 81 to lite 10–11 at the level 100 finale, with at most 2 breathers and a milestone at 90.
+  - Use fair products prominently: tin-can pyramids, fair planks instead of brown crates, sandbags as anchors.
+  - Mix goal types and avoid `remove_tagged: metal`.
+  - Pin `tests/unit/test_progression.gd` to max_level 100.
+- **Then, per `docs/research/levels_1000.md`:**
+  - generator v0;
+  - the turntable-between-shots mechanic;
+  - a second products atlas (the first is ~80% full);
+  - more worlds.
+- **Owner decisions** are in `docs/DECISIONS.md` (evening 2026-11-29): worlds 61–100 are new worlds, granted balls come in a fixed sequence, the table turns only between shots, and physics freezes after the owner's phone test.
+- **Physics-freeze guard:** any edit, even a comment, to the hashed gameplay scripts listed in `tests/gameplay/support/level_hash.gd` breaks CI until `tools/gameplay/check_levels.sh replay` restamps them.
+- **Known level gaps:**
+  - zero real-scene margin on 71, 74, 75 and 80;
+  - Candy Works is easier than Alpine;
+  - a direct hit on 71's tray does not knock it off, so the cake is only lost through collateral.
+- **Model rule:** the owner wants all agents on Fable.
+
 ## 1. What the game is today
 
 Portrait mobile 3D physics puzzle (Godot 4.6, Mobile renderer, Jolt Physics): shoot a toy cannon at towers of
@@ -139,7 +162,7 @@ Kontynuujesz projekt gry mobilnej "Snack Smash" (Godot 4.6, Android → iOS).
 Repo: https://github.com/woogitsugames/Snack-smash (gałąź main). Zacznij od przeczytania
 docs/HANDOVER.md, potem CONTRACTS.md i docs/agents/*.md. Najpierw przygotuj środowisko według
 docs/HANDOVER.md §4 i sprawdź, że `tools/ci/run_tests.sh` przechodzi.
-Zasady: pracuj autonomicznie; max 2 agentów Fable naraz (effort high), każdy agent z jasnym
+Zasady: pracuj autonomicznie; max 2 agentów Fable naraz (effort medium), każdy agent z jasnym
 zakresem plików wg CONTRACTS.md, nie wznawiaj zakończonych agentów – nowy agent kontynuuje z
 docs/agents/<obszar>.md; pilnuj limitu 5-godzinnego i tygodniowego; każdą gotową część: testy
 lokalnie → PR do main → zielone CI → merge; APK buduj i wysyłaj tylko gdy o to poproszę.

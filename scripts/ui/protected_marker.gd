@@ -6,7 +6,7 @@ extends Control
 ## and survives the body being freed. `lose()` plays the fail feedback from the last known spot.
 ## Self-contained on purpose: no autoloads (the gameplay tests compile HUD-free).
 
-const BADGE := 92.0             ## shield height, canvas px (1080 x 1920 design space)
+const BADGE := 108.0             ## shield height, canvas px (1080 x 1920 design space)
 const GAP := 26.0               ## px between the badge's pointer and the top of the item
 const BOB := 7.0                ## px
 const RING := Color(1.0, 1.0, 1.0, 0.55)
@@ -76,9 +76,12 @@ func _process(delta: float) -> void:
 func _follow() -> void:
 	if not is_instance_valid(target) or not target.is_inside_tree() or not is_instance_valid(camera) or not camera.is_inside_tree():
 		return
+	var view := camera.get_viewport().get_visible_rect().size
+	if view.x < 1.0 or view.y < 1.0:
+		return                       # nothing to project onto yet (headless start)
 	var world := target.get_global_transform_interpolated().origin + Vector3.UP * _lift
-	if camera.is_position_behind(world):
-		return
+	if (camera.get_camera_transform().affine_inverse() * world).z > -camera.near:
+		return                       # behind (or inside) the camera: keep the last spot
 	_anchor = camera.unproject_position(world)
 	_has_anchor = true
 
@@ -86,6 +89,7 @@ func _follow() -> void:
 func _draw() -> void:
 	if not lost:
 		var pulse := 0.5 + 0.5 * sin(_time * 3.2)
+		draw_circle(Vector2.ZERO, BADGE * 0.6, Color(1.0, 1.0, 1.0, 0.3), true, -1.0, true)      # soft halo: readable on any tower
 		draw_arc(Vector2.ZERO, BADGE * (0.62 + 0.06 * pulse), 0.0, TAU, 40, Color(RING.r, RING.g, RING.b, RING.a * (1.0 - 0.6 * pulse)), 5.0, true)
 		# little pointer towards the item
 		var tip := Vector2(0.0, BADGE * 0.5 + GAP * 0.75)
