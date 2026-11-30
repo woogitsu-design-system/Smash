@@ -1,0 +1,229 @@
+{
+ "aim_m": [
+  0.6870537400245667,
+  1.1099960803985596,
+  -0.6699391603469849
+ ],
+ "attachment": "level_started",
+ "errors": [],
+ "events": [
+  {
+   "body_listeners_installed": true,
+   "contact_listener_installed": true,
+   "kind": "shot_fired",
+   "physics_frame": 32,
+   "process_frame": 31,
+   "projectile_id": "75749132611",
+   "seq": 1,
+   "shots_left": 10,
+   "shots_used": 1,
+   "variant": "normal"
+  },
+  {
+   "body": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "58737035343",
+    "item_id": "p02",
+    "kind": "product",
+    "node_name": "P_p02",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p02",
+    "product_id": "ice_cube",
+    "status": "resolved"
+   },
+   "kind": "product_dented",
+   "physics_frame": 44,
+   "position_m": [
+    0.5438406467437744,
+    1.083144187927246,
+    0.1001141220331192
+   ],
+   "process_frame": 43,
+   "seq": 2
+  },
+  {
+   "collider": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "58737035343",
+    "item_id": "p02",
+    "kind": "product",
+    "node_name": "P_p02",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p02",
+    "product_id": "ice_cube",
+    "status": "resolved"
+   },
+   "kind": "first_contact",
+   "physics_frame": 44,
+   "position_m": [
+    0.5438406467437744,
+    1.083144187927246,
+    0.1001141220331192
+   ],
+   "process_frame": 43,
+   "projectile_id": "75749132611",
+   "seq": 3
+  },
+  {
+   "body": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "64692947140",
+    "item_id": "p18",
+    "kind": "product",
+    "node_name": "P_p18",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p18",
+    "product_id": "cola_glass",
+    "status": "resolved"
+   },
+   "kind": "product_destroyed",
+   "physics_frame": 79,
+   "position_m": [
+    0.46171504259109497,
+    0.30950355529785156,
+    -2.2093794345855713
+   ],
+   "process_frame": 78,
+   "seq": 4
+  },
+  {
+   "destroyed": false,
+   "item_id": "p02",
+   "kind": "item_removed",
+   "physics_frame": 91,
+   "position_m": [
+    1.2077192068099976,
+    0.24541442096233368,
+    -2.19470477104187
+   ],
+   "process_frame": 90,
+   "product_id": "ice_cube",
+   "seq": 5
+  },
+  {
+   "body": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "60632860791",
+    "item_id": "p07",
+    "kind": "product",
+    "node_name": "P_p07",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p07",
+    "product_id": "jam_orange",
+    "status": "resolved"
+   },
+   "kind": "product_destroyed",
+   "physics_frame": 115,
+   "position_m": [
+    2.0154809951782227,
+    0.2608647644519806,
+    -0.3376576602458954
+   ],
+   "process_frame": 114,
+   "seq": 6
+  },
+  {
+   "body": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "61471721606",
+    "item_id": "p09",
+    "kind": "product",
+    "node_name": "P_p09",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p09",
+    "product_id": "juice_carton",
+    "status": "resolved"
+   },
+   "kind": "product_dented",
+   "physics_frame": 123,
+   "position_m": [
+    2.5324597358703613,
+    2.9802322387695313e-08,
+    -0.21171128749847412
+   ],
+   "process_frame": 122,
+   "seq": 7
+  },
+  {
+   "destroyed": false,
+   "item_id": "p01",
+   "kind": "item_removed",
+   "physics_frame": 140,
+   "position_m": [
+    -1.785779356956482,
+    0.20904694497585297,
+    -0.07246344536542892
+   ],
+   "process_frame": 139,
+   "product_id": "ice_cube",
+   "seq": 8
+  },
+  {
+   "destroyed": false,
+   "item_id": "p10",
+   "kind": "item_removed",
+   "physics_frame": 178,
+   "position_m": [
+    -2.2626287937164307,
+    0.2147628664970398,
+    0.5499666333198547
+   ],
+   "process_frame": 177,
+   "product_id": "ice_pillar",
+   "seq": 9
+  }
+ ],
+ "first_contact_callbacks": 1,
+ "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+ "level": 9102,
+ "listeners": {
+  "first_contact": true,
+  "item_removed": true,
+  "product_dented": true,
+  "product_destroyed": true,
+  "shot_fired": true
+ },
+ "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+ "resolved_first_contacts": 1,
+ "seed": 41,
+ "shot_fired_callbacks": 1,
+ "status": "complete",
+ "terminal": {
+  "ball_grants": false,
+  "base_shots": 11,
+  "energy_multiplier": 1.0,
+  "flow_state": "VICTORY",
+  "gone_ids": [
+   "p01",
+   "p02",
+   "p05",
+   "p07",
+   "p09",
+   "p10",
+   "p11",
+   "p12",
+   "p13",
+   "p18"
+  ],
+  "hud_enabled": false,
+  "item_removed_signal_ids": [
+   "p02",
+   "p01",
+   "p10"
+  ],
+  "lite": false,
+  "load_ok": true,
+  "physics_waits": 369,
+  "projectile_variant": "normal",
+  "queued_aims_fired": 1,
+  "removed": 3,
+  "removed_ids": [
+   "p01",
+   "p02",
+   "p10"
+  ],
+  "required": 3,
+  "shots_left": 10,
+  "shots_used": 1,
+  "signal_mask_matches": true,
+  "stars": 3,
+  "three_star_cap": 5,
+  "total_shots": 11,
+  "world": "alpine"
+ }
+}

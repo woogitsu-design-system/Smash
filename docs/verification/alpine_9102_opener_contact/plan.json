@@ -1,0 +1,72 @@
+{
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "<trace.gd>",
+    "--",
+    "9102",
+    "<exact-one-aim.json>",
+    "<fresh-trace.json>"
+  ],
+  "controls": {
+    "base_cannon": true,
+    "bonus_shots": 0,
+    "fresh_user_data": true,
+    "full_scene": true,
+    "hud": false,
+    "profile_overrides": false
+  },
+  "driver": "trace.gd",
+  "driver_manifest_sha256": "d14326df1aaba5ddfb1b767f63bc1daf1cbcb1b2067dcf6f545b3730eaa7258e",
+  "driver_sha256": "c07c2972c950187330561170520861541e3778d3ca12061612946d854160327a",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "fixed_fps": 60,
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "freeze_manifest_sha256": "1a6c2c3e68439517fa9a4f7aa0186112e142552dfcb0873708a22cecc4499acb",
+  "full_comparator_revision": "fcd1ba6e2c25cebbaf9c6a3c5d38f6133e0058ff",
+  "launch_revision": "6d25d7306ee76b1f686ba14492b78427942e7f78",
+  "launcher_manifest_sha256": "bc0502383f6c17e451ba7562d046ac87c0465a73387eec3bf3f605584049227d",
+  "level": 9102,
+  "ordinary": {
+    "base_shots": 11,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "original_plan_sha256": "0d26a69d01a17b12a6f679a52221448159c41c168ae7ce2cf7224818b070f2f4",
+  "proof": "../alpine_9102_opener/one-aim.json",
+  "proof_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "runtime_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scripts/gameplay/destruction_service.gd": "5a662751969eea943a73797bd1d1de77636156a77078794e367e91205579f2d1",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/goal_tracker.gd": "b9356a86fa1262c21ff15028ab2ac679e27700ba56657862588b709226a8da11",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/product_body.gd": "3e15cefcc28ef52ca35f9f4d1cf25d09c275f83a08a1da2fe38ec49cbea84dcc",
+    "scripts/gameplay/projectile.gd": "60d75a6cc347d41a60e3c1f7ee47b3b797618e831b46a254a5ff1ca889375de5",
+    "scripts/gameplay/projectile_factory.gd": "2738737c62a8621dca65c2af728820dbb9860a4f227b685663998900335e1bdc",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+  },
+  "scope": "One exact full-scene callback tape. First reported contact and callback delivery order only.",
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "timeout_s": 1200
+}
