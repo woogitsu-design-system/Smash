@@ -9,7 +9,9 @@ extends SceneTree
 ##  * levels pick their world from data/worlds.json (environment with fallback, platform skin, music),
 ##  * a declared world without a scene (candy_works / rooftop_fair fixtures 9001 / 9002) borrows its fallback world,
 ##  * level-granted special balls (`ball_sequence`): right ball on the right shot, free, kept across snapshots,
-##    shown to the HUD, and the solver wins the fixture level with them.
+##    shown to the HUD, and the solver wins the fixture level with them,
+##  * a protected item (campaign level 71, the cupcake tray) that leaves the table loses the level at once -
+##    with shots to spare and even when the goal count is reached - and the HUD is told which item it was.
 ##   godot --headless -s res://tests/gameplay/test_flow.gd
 
 const GAMEPLAY_SCENE := "res://scenes/gameplay/Gameplay.tscn"
@@ -19,6 +21,7 @@ const Solver := preload("res://tests/gameplay/support/solver.gd")
 const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
 const FIXTURE_BALLS := 9001      ## candy_works, ball_sequence {2: heavy, 4: burst}
 const FIXTURE_WORLD := 9002      ## rooftop_fair (no scene yet)
+const PROTECT_LEVEL := 71        ## first campaign level with a `"protected": true` item
 const MISS := Vector3(1.9, 4.4, 0.0)   ## aim point far beside the tower: the ball flies past everything
 
 var _failures: int = 0
@@ -57,8 +60,17 @@ class FakeProfile extends Node:
 class FakeHud extends Node:
 	var next_balls: Array = []        ## [variant, granted] of every set_next_ball call
 
+	var protected_lost: Array = []    ## item ids of every show_protected_lost call
+	var defeats: Array = []           ## [level_id, current, required] of every show_defeat call
+
 	func set_next_ball(variant: String, granted: bool) -> void:
 		next_balls.append([variant, granted])
+
+	func show_protected_lost(item_id: String) -> void:
+		protected_lost.append(item_id)
+
+	func show_defeat(level_id: int, goal_current: int, goal_required: int) -> void:
+		defeats.append([level_id, goal_current, goal_required])
 
 
 class FakeRouter extends Node:
@@ -135,6 +147,7 @@ func _initialize() -> void:
 	_test_ball_sequence_schema()
 	await _test_granted_balls()
 	await _test_solver_uses_granted_balls()
+	await _test_protected_item_lost()
 	PhysicsServer3D.set_active(true)
 	print("flow: %d failure(s)" % _failures)
 	quit(1 if _failures > 0 else 0)
@@ -511,3 +524,75 @@ func _test_solver_uses_granted_balls() -> void:
 		var again: Dictionary = await solver.replay(FIXTURE_BALLS, res["shots"])
 		_check(bool(again["won"]) and int(again["shots_used"]) == int(res["shots_used"]), "the solver's line replays identically")
 
+
+
+# ------------------------------------------------------------ protected item ----
+func _test_protected_item_lost() -> void:
+	if not LevelLoader.level_exists(PROTECT_LEVEL):
+		_check(false, "campaign level %d exists" % PROTECT_LEVEL)
+		return
+	var profile := FakeProfile.new()
+	var g := _spawn({"level_id": PROTECT_LEVEL}, profile)
+	var fake_hud := FakeHud.new()
+	g.hud = fake_hud
+	var ready := await _wait_ready(g)
+	_check(ready, "level %d reaches READY" % PROTECT_LEVEL)
+	if not ready:
+		await _dispose(g)
+		profile.free()
+		fake_hud.free()
+		return
+	var resolved: Array = []
+	var lost: Array = []
+	g.level_resolved.connect(func(v: bool, _r: Dictionary) -> void: resolved.append(v))
+	g.tracker.protected_lost.connect(func(id: String) -> void: lost.append(id))
+	var guarded := g.protected_bodies()
+	_check(g.level.has_protected() and guarded.size() == 1, "level %d has exactly one protected product (%d)" % [PROTECT_LEVEL, guarded.size()])
+	var tray: ProductBody = guarded[0] if guarded.size() == 1 else null
+	if tray == null:
+		await _dispose(g)
+		profile.free()
+		fake_hud.free()
+		return
+	var tray_id := tray.item_id
+	_check(tray.product_id == "cupcake_tray" and tray.is_protected, "the protected product is the cupcake tray (%s, %s)" % [tray_id, tray.product_id])
+	_check(not g.tracker.protect_failed and fake_hud.protected_lost.is_empty(), "nothing is lost while the tray rests on the table")
+
+	# shot 1 flies past everything: the tray stays, the level goes on
+	_check(g.fire_at(MISS), "shot 1 fired past the tower")
+	await _wait_rest(g)
+	_check(g.is_ready_to_shoot() and not g.tracker.protect_failed and is_instance_valid(tray), "a miss keeps the protected tray and the level alive")
+
+	# shot 2 goes straight at the tray
+	var total := g.total_shots
+	_check(g.fire_at(tray.global_position), "shot 2 fired at the protected tray")
+	await _wait_rest(g, 2400)
+	_check(g.tracker.protect_failed and lost == [tray_id], "the tray left the table: protected_lost(%s) emitted once (%s)" % [tray_id, str(lost)])
+	_check(g.flow.state == GameFlow.State.DEFEAT, "losing the protected item = %s" % GameFlow.state_name(g.flow.state))
+	_check(g.shots_left == total - 2 and g.shots_left > 0, "the defeat comes with %d shot(s) to spare" % g.shots_left)
+	_check(not g.tracker.is_removed(tray_id), "the protected tray never counts towards the goal (%d/%d)" % [g.tracker.removed_count(), g.level.goal_required])
+	_check(resolved == [false] and g.stars == 0 and profile.commits.is_empty(), "level_resolved(defeat) once, no stars, no reward")
+	_check(fake_hud.protected_lost == [tray_id], "the HUD is told which protected item fell (%s)" % str(fake_hud.protected_lost))
+	_check(fake_hud.defeats.size() == 1 and fake_hud.defeats[0][0] == PROTECT_LEVEL, "the HUD shows the defeat card once (%s)" % str(fake_hud.defeats))
+	_check(not g.fire_at(_tower_target(g)), "no shooting after the protected item is lost")
+	await _dispose(g)
+
+	# even a reached goal does not save the level: the verdict checks the protected item first
+	g = _spawn({"level_id": PROTECT_LEVEL, "goal_required": 1}, profile)
+	fake_hud.protected_lost.clear()
+	fake_hud.defeats.clear()
+	g.hud = fake_hud
+	if await _wait_ready(g):
+		tray = g.protected_bodies()[0]
+		g.tracker.notify_removed(tray)
+		_check(g.tracker.protect_failed and fake_hud.protected_lost == [tray.item_id], "a tray reported as fallen into the water is lost too")
+		_check(g.fire_at(_tower_target(g)), "a shot at the top of the tower")
+		await _wait_rest(g, 2400)
+		_check(g.tracker.is_goal_reached() and g.flow.state == GameFlow.State.DEFEAT,
+			"goal reached (%d/%d) but the protected item is gone = %s" % [g.tracker.removed_count(), g.level.goal_required, GameFlow.state_name(g.flow.state)])
+		_check(profile.commits.is_empty() and fake_hud.protected_lost.size() == 1, "no reward, and the loss is reported once")
+	else:
+		_check(false, "level %d (goal 1) reaches READY" % PROTECT_LEVEL)
+	await _dispose(g)
+	profile.free()
+	fake_hud.free()

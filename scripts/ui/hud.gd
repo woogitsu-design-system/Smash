@@ -6,6 +6,8 @@ extends Control
 ## Top pills (level, goal, pause), ammo pill, combo / message pops, pause (with settings) / victory /
 ## defeat cards, and one compact booster button that opens a 3-slot picker (hidden when the player
 ## owns no boosters). The ammo pill's ball icon shows a special ball granted by the level (`set_next_ball`).
+## Protected items ("must stay on the table", `set_protected_items` / `show_protected_lost`): a shield chip in
+## the goal pill, a level-start hint, a floating `ProtectedMarker` over each item and a defeat card with the reason.
 
 signal pause_pressed
 signal retry_pressed
@@ -48,6 +50,11 @@ var _booster_slots: Dictionary = {}        ## id -> ChunkyButton
 var _booster_badge: PanelContainer
 var _booster_badge_label: Label
 var _popups: Control
+var _markers: Control                     ## ProtectedMarker badges (under the pills)
+var _protect_chip: ShieldIcon             ## shield in the goal pill while the level has protected items
+var _protect_hint: PanelContainer         ## "keep it on the table" banner, shown until the first shot
+var _protect_hint_icon: ShieldIcon
+var _protected_lost: bool = false
 var _overlay: ColorRect
 var _card_holder: CenterContainer
 
@@ -63,6 +70,12 @@ func _ready() -> void:
 
 # ---- construction ------------------------------------------------------------------------------
 func _build() -> void:
+	_markers = Control.new()
+	_markers.name = "ProtectedMarkers"
+	_markers.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIKit.full_rect(_markers)
+	add_child(_markers)
+
 	_margin = MarginContainer.new()
 	_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UIKit.full_rect(_margin)
@@ -87,6 +100,10 @@ func _build() -> void:
 	_goal_label = UIKit.label("0/0", 50)
 	goal_row.add_child(_goal_icon)
 	goal_row.add_child(_goal_label)
+	_protect_chip = ShieldIcon.create(60.0)
+	_protect_chip.name = "ProtectChip"
+	_protect_chip.visible = false
+	goal_row.add_child(_protect_chip)
 	goal_pill.add_child(goal_row)
 	_pause_button = UIKit.icon_button("pause", "orange", 124, 38)
 	_pause_button.name = "PauseButton"
@@ -97,6 +114,19 @@ func _build() -> void:
 	_top.add_child(goal_pill)
 	_top.add_child(UIKit.spacer())
 	_top.add_child(_pause_button)
+
+	column.add_child(UIKit.spacer(Vector2(0, 20), false))
+	_protect_hint = UIKit.panel("navy", 40, 6, 26, 8)
+	_protect_hint.name = "ProtectHint"
+	_protect_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_protect_hint.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_protect_hint.visible = false
+	var protect_row := UIKit.hbox(14)
+	_protect_hint_icon = ShieldIcon.create(64.0)
+	protect_row.add_child(_protect_hint_icon)
+	protect_row.add_child(UIKit.label("HUD_PROTECT_HINT", 38))
+	_protect_hint.add_child(protect_row)
+	column.add_child(_protect_hint)
 
 	column.add_child(UIKit.spacer())
 
@@ -201,6 +231,7 @@ func setup(level_id: int, goal_type: String, goal_required: int, shots: int) -> 
 	_goal_type = goal_type
 	_state = "play"
 	_close_card()
+	_clear_protected()
 	_set_goal_icon(str(GOAL_ICONS.get(goal_type, "crate")), Color("e8b04a") if goal_type == "remove_tagged" else Color.WHITE)
 	_refresh_texts()
 	set_goal_progress(0, goal_required)
@@ -217,6 +248,8 @@ func set_goal_progress(current: int, required: int) -> void:
 
 func set_shots(remaining: int) -> void:
 	var value := maxi(0, remaining)
+	if value < _shots and _protect_hint.visible:
+		UIKit.fade_out(_protect_hint, 0.35)        # the hint has done its job once the first ball flies
 	if value != _shots:
 		_shots = value
 		_ammo_label.text = str(value)
@@ -271,6 +304,62 @@ func _product_info(id: String) -> Dictionary:
 					_products_cache[str((p as Dictionary).get("id", ""))] = p
 	var info: Variant = _products_cache.get(id, {})
 	return info if info is Dictionary else {}
+
+## Optional (gameplay calls it `has_method`-guarded right after `setup`): the level's protected products
+## (`ProductBody.is_protected`; any Node3D with an `item_id` works) and the gameplay camera. Shows the shield chip
+## in the goal pill, the "keep it on the table" hint until the first shot, and one floating marker per item.
+## An empty list clears everything. Nothing here touches the bodies.
+func set_protected_items(items: Array, camera: Camera3D) -> void:
+	_clear_protected()
+	for it: Variant in items:
+		if it is Node3D and is_instance_valid(it):
+			var marker := ProtectedMarker.new()
+			_markers.add_child(marker)
+			marker.setup(it as Node3D, camera)
+	if items.is_empty():
+		return
+	_protect_chip.visible = true
+	UIKit.punch.call_deferred(_protect_chip, 1.3)
+	_protect_hint.visible = true
+	_protect_hint.modulate.a = 1.0
+	UIKit.pop.call_deferred(_protect_hint, 0.7, 0.3, 0.25)
+
+## Optional: a protected item left the table (`GoalTracker.protected_lost`) - the level is lost at the verdict.
+## Its marker cracks and pops, the chip turns coral, a message pops, and `show_defeat` will name the reason.
+func show_protected_lost(item_id: String) -> void:
+	_protected_lost = true
+	_protect_chip.visible = true
+	_protect_chip.broken = true
+	UIKit.shake(_protect_chip, 10.0)
+	_protect_hint.visible = false
+	var at := get_viewport_rect().size * Vector2(0.5, 0.36)
+	for m: Node in _markers.get_children():
+		if m is ProtectedMarker and (m as ProtectedMarker).item_id == item_id and not (m as ProtectedMarker).lost:
+			(m as ProtectedMarker).lose()
+			if (m as ProtectedMarker).visible:
+				at = (m as ProtectedMarker).badge_position() + Vector2(0.0, -110.0)
+	_spawn_pop(tr("MSG_PROTECTED_LOST"), 84, UIKit.CORAL, at, 1.3)
+
+func has_protected_items() -> bool:
+	return _protect_chip.visible
+
+func is_protected_lost() -> bool:
+	return _protected_lost
+
+func protected_marker_count() -> int:
+	var n := 0
+	for m: Node in _markers.get_children():
+		if not m.is_queued_for_deletion():
+			n += 1
+	return n
+
+func _clear_protected() -> void:
+	_protected_lost = false
+	for m: Node in _markers.get_children():
+		m.queue_free()
+	_protect_chip.visible = false
+	_protect_chip.broken = false
+	_protect_hint.visible = false
 
 ## One combo label at a time: a chain step replaces the previous label (and inherits its spot when the
 ## new one would land on top of it), growing with the count — big collapses no longer stack 8 labels.
@@ -396,14 +485,32 @@ func show_victory(result: Dictionary) -> void:
 	card.add_child(_card_button("BTN_REPLAY", "teal", "retry", func() -> void: _emit_or(retry_pressed, Router.reload_level)))
 	card.add_child(_card_button("BTN_MAP", "navy", "map", func() -> void: _emit_or(map_pressed, Router.go_to_map)))
 
+## The defeat card names the reason: out of shots, or (after `show_protected_lost`) the protected item fell.
 func show_defeat(level_id: int, goal_current: int, goal_required: int) -> void:
 	_state = "defeat"
 	_level_id = level_id
 	set_aiming(false)
 	_close_booster_tray()
-	var card := _open_card("DEFEAT_TITLE")
-	card.add_child(UIKit.ink_label(tr("DEFEAT_PROGRESS") % [goal_current, goal_required], 46))
-	card.add_child(UIKit.ink_label("DEFEAT_HINT", 36))
+	_protect_hint.visible = false
+	var card := _open_card("DEFEAT_PROTECTED_TITLE" if _protected_lost else "DEFEAT_TITLE")
+	(card.get_child(0) as Control).name = "DefeatTitle"
+	if _protected_lost:
+		var reason := UIKit.hbox(18)
+		reason.name = "DefeatProtectedReason"
+		reason.alignment = BoxContainer.ALIGNMENT_CENTER
+		var broken := ShieldIcon.create(96.0)
+		broken.broken = true
+		reason.add_child(broken)
+		var why := UIKit.ink_label("DEFEAT_PROTECTED_HINT", 38)
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		why.custom_minimum_size = Vector2(520, 0)
+		why.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		reason.add_child(why)
+		card.add_child(reason)
+		UIKit.pop.call_deferred(broken, 0.0, 0.45, 0.3)
+	card.add_child(UIKit.ink_label(tr("DEFEAT_PROGRESS") % [goal_current, goal_required], 46 if not _protected_lost else 38))
+	if not _protected_lost:
+		card.add_child(UIKit.ink_label("DEFEAT_HINT", 36))
 	card.add_child(_card_button("BTN_RETRY", "green", "retry", func() -> void: _emit_or(retry_pressed, Router.reload_level), 56, 140))
 	card.add_child(_card_button("BTN_MAP", "navy", "map", func() -> void: _emit_or(map_pressed, Router.go_to_map)))
 

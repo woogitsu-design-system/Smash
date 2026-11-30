@@ -110,3 +110,7 @@ CHEST_NEXT,Next chest,Następna skrzynia
 SKIN_HARBOR,Harbor,Portowa
 SKIN_ALPINE,Alpine,Alpejska
 WORKSHOP_DRAG_HINT,Drag to rotate,"Przeciągnij, aby obrócić"
+HUD_PROTECT_HINT,Keep it on the table!,Musi zostać na stole!
+MSG_PROTECTED_LOST,Oh no!,O nie!
+DEFEAT_PROTECTED_TITLE,It fell off!,Spadło ze stołu!
+DEFEAT_PROTECTED_HINT,The snack with the shield has to stay on the table.,Przysmak z tarczą musi zostać na stole.
