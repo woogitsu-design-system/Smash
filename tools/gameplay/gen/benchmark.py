@@ -222,6 +222,8 @@ def benchmark(out, entries, timeout, resume):
                 playback = json.loads(line[7:])
                 record["removed_on_replay"] = playback["removed"]
                 record["three_star_replay"] = playback["won"]
+                if "unfired_prefix" in playback:
+                    record["unfired_prefix"] = playback["unfired_prefix"]
                 if not playback["won"]:
                     return 7
                 counts = [0, *playback["removed"]]
