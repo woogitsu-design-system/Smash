@@ -11,6 +11,17 @@ The first command generates 20 lab layouts with IDs 9100–9119, their editable 
 
 Filters 1–3 check the layout-tool warnings, size, wood and goal slack, projected goal visibility, and structural diversity. Visibility uses the reference 9:16 Alpine gameplay camera and nearer projected bounding rectangles. The novelty signature compares the 12×16 front material grid, 8×8 footprint, material-by-height histogram and structural features. Distance weights are 40%, 25%, 25% and 10% respectively. The recent, chapter and global thresholds are the 20th percentile of consecutive human layouts, the 5th percentile of within-chapter pairs and the 1st percentile of all pairs in levels 1–60. The global reference stays at levels 1–80 so adding chapters preserves the seeded experiment. The lab chapter's lower-triangular distance matrix is in each entry's `chapter_distances`.
 
+## Paired test for deeper goals
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 41 --grammar spread --out /tmp/alpine-41-spread --benchmark
+python3 tests/gameplay/test_spread_grammar.py
+```
+
+The default grammar is `v0`. With `--grammar spread`, the generator first builds the same 20 v0 layouts. For shot targets of five or more with fewer than two counting pieces per target shot, it tries counting cargo at the top of the rear stacks and up to two extra foreground pieces. A proposal must add at least two counting pieces, leave at least one more counting piece than the shot target, and pass the original layout, visibility and novelty checks against the campaign and the entire chapter. Extra foreground pieces must stand on the table. If no proposal passes, the original level is retained. After the chapter is assembled, an added single can move to the midpoint of a wider gap on its row. This extra proposal must increase its clearance and pass the same filters against the final neighbors.
+
+For the same seed, each slot keeps its original goal type, shot target and v0 `draw` count. In `generation.json`, `rejected` and `levels[].draw` describe the v0 search. The separate `mutations` list records each slot's extra proposal attempts and whether one was accepted. When a midpoint is tried, its attempt is included in the slot total and the coordinates and verdict appear in `spacing_proposal`. Compare native gate results by level ID. For the measured slots, `benchmark.json` records the base draws as `attempted_draws`, extra proposals as `mutation_attempts`, their sum as `total_proposals`, and the end-to-end yield as `pass_fraction_of_proposals`.
+
 ## Measure pass rate with Godot 4.6
 
 ```sh
@@ -20,7 +31,7 @@ python3 tools/gameplay/gen/alpine_lab.py --seed 41 --out /tmp/alpine-41-smoke --
 
 The benchmark synchronizes a dedicated, locked sandbox with the project's import helper and runs one Godot process at a time. Repeated runs reuse its import cache. The benchmark checks 3.5 seconds of no-shot stability with 10 mm maximum travel and repeats one level per 20 for 20 seconds. A removal profile supplies the required count at the target depth with one piece of slack. The first shot must remove at most 65% of the requirement and the earliest qualifying profile shot must fall within one shot of target. The benchmark solves the calibrated level with the base cannon and verifies the 3-star result by replaying the recorded line. Replaying every prefix measures consecutive zero-progress shots on that line.
 
-`benchmark.json` records the first failed gate per candidate and two denominators: all seeded draws and the subset reaching physics validation. The limit selects the first N structural survivors. Each candidate's subdirectory contains stage logs and, upon calibration, its rebuildable `recipe.py` and matching level JSON. A successful solve also writes exact shot coordinates and hashes. Engine errors and timeouts are recorded separately. These lab measurements cover filters 1–8; the real-scene, jitter and phone checks belong to later validation.
+For v0, `benchmark.json` records the first failed gate per candidate and two denominators: all seeded draws and the subset reaching physics validation. The limit selects the first N structural survivors. Each candidate's subdirectory contains stage logs and, upon calibration, its rebuildable `recipe.py` and matching level JSON. A successful solve also writes exact shot coordinates and hashes. Engine errors and timeouts are recorded separately. These lab measurements cover filters 1–8; the real-scene, jitter and phone checks belong to later validation.
 
 To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:
 
@@ -41,3 +52,5 @@ Each name selects a persistent import cache for the current user. Omitting
 lock. Concurrent benchmarks with identical or nested output directories fail
 before generating or resuming. Outputs may use sibling directories under
 `/tmp/ssbox` outside the per-user cache and lock namespaces.
+
+The seed-41 comparison records all 20 terminal outcomes and separates target profile depth from exact three-star route length. [Paired experiment](../../../docs/verification/generator_spread.md)

@@ -1,6 +1,6 @@
 # Sensitivity of recorded Rooftop aim points
 
-Level 96 cleared 20 targets in nine shots on its recorded full-scene route. With eight small, deterministic changes to that route, it cleared 13–17 targets in nine shots. The game was ready for another shot in every case. Level 98 also missed its target on all eight perturbed routes. These levels warrant particular attention when the owner tests touch aiming on Android.
+Level 96 cleared 20 targets in nine shots on its recorded full-scene route. With eight small, deterministic changes to that route, it cleared 13–17 targets in nine shots. The game was ready for another shot in every case. Level 98 also missed its target on all eight perturbed routes. The owner skipped the planned Android playtest. Touch-aiming measurements for these levels remain unavailable.
 
 ## Results
 

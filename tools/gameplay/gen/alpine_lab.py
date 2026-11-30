@@ -103,7 +103,30 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
 
 
-def generate(seed, out):
+def assess_layout(spec, catalog):
+    items = layout.build_layout(spec["layers"], catalog)
+    targets = {
+        i.item_id for i in items if layout.counting_items(spec, [i], catalog)
+    }
+    if spec["goal"]["type"] != "remove_percent":
+        spec["goal"]["required"] = max(2, len(targets) - 1)
+    required = layout.resolve_required(spec, items, catalog)
+    wood = sum(catalog[i.product_id]["material"] == "wood" for i in items)
+    if (
+        layout.validate_spec(spec, items, catalog)
+        or not 22 <= len(items) <= 40
+        or wood > 0.2 * len(items)
+        or len(targets) <= required
+        or max(i.top for i in items) > 4.1
+    ):
+        return 1, items, targets, 0.0
+    fraction = visibility(items, targets)
+    if fraction < 0.3:
+        return 2, items, targets, fraction
+    return 0, items, targets, fraction
+
+
+def generate(seed, out, grammar="v0"):
     catalog = layout.load_products()
     history = [
         signature(layout.build_layout(s["layers"], catalog), catalog)
@@ -125,26 +148,9 @@ def generate(seed, out):
     for slot in range(20):
         for attempt in range(1, 10001):
             base, target, spec = candidate(rng, slot, seed, attempt)
-            items = layout.build_layout(spec["layers"], catalog)
-            targets = {
-                i.item_id for i in items if layout.counting_items(spec, [i], catalog)
-            }
-            if spec["goal"]["type"] != "remove_percent":
-                spec["goal"]["required"] = max(2, len(targets) - 1)
-            required = layout.resolve_required(spec, items, catalog)
-            wood = sum(catalog[i.product_id]["material"] == "wood" for i in items)
-            if (
-                layout.validate_spec(spec, items, catalog)
-                or not 22 <= len(items) <= 40
-                or wood > 0.2 * len(items)
-                or len(targets) <= required
-                or max(i.top for i in items) > 4.1
-            ):
-                dropped[0] += 1
-                continue
-            fraction = visibility(items, targets)
-            if fraction < 0.3:
-                dropped[1] += 1
+            gate, items, targets, fraction = assess_layout(spec, catalog)
+            if gate:
+                dropped[gate - 1] += 1
                 continue
             sig = signature(items, catalog)
             ds = [distance(sig, s) for s in signatures]
@@ -179,18 +185,27 @@ def generate(seed, out):
             break
         else:
             raise RuntimeError(f"slot {slot+1} exhausted 10000 draws")
+    mutation_report = None
+    if grammar == "spread":
+        from spread import spread_goals
+
+        mutation_report = spread_goals(
+            seed, recipes, entries, signatures, history, catalog, assess_layout,
+            recent, chapter, global_min,
+        )
+        for spec, change in zip(recipes, mutation_report):
+            if change["accepted"]:
+                items = layout.build_layout(spec["layers"], catalog)
+                write_json(out / layout.level_file_name(spec["id"]),
+                           layout.to_level_json(spec, items, catalog))
     (out / "chapter_03.py").write_text(
         "LEVELS = " + pprint.pformat(recipes, sort_dicts=False, width=105) + "\n"
     )
-    write_json(
-        out / "generation.json",
-        dict(
-            seed=seed,
-            thresholds=[recent, chapter, global_min],
-            rejected=dropped,
-            levels=entries,
-        ),
-    )
+    metadata = dict(seed=seed, thresholds=[recent, chapter, global_min],
+                    rejected=dropped, levels=entries)
+    if mutation_report is not None:
+        metadata.update(grammar=grammar, mutations=mutation_report)
+    write_json(out / "generation.json", metadata)
     return entries
 
 
@@ -198,6 +213,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=41)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--grammar", choices=["v0", "spread"], help="default: v0")
     parser.add_argument("--benchmark", action="store_true")
     parser.add_argument("--sandbox", help="use a named benchmark import cache")
     parser.add_argument(
@@ -237,11 +253,13 @@ def run(args, parser, out, box):
         generation = json.loads((out / "generation.json").read_text())
         if generation["seed"] != args.seed:
             parser.error("--seed differs from the existing benchmark")
+        if args.grammar and args.grammar != generation.get("grammar", "v0"):
+            parser.error("--grammar differs from the existing benchmark")
         entries = generation["levels"]
     else:
         if any(out.iterdir()):
             parser.error("--out must be empty for a new run")
-        entries = generate(args.seed, out)
+        entries = generate(args.seed, out, args.grammar or "v0")
         print(f"Generated {len(entries)} lab levels in {out}", flush=True)
     if args.benchmark:
         from benchmark import run_benchmark
