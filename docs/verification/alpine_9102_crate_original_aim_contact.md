@@ -16,6 +16,8 @@ The reported points were 0.689245 m apart. The selected observer logged the shot
 
 The aim file retains the original fixture digest as its provenance. The native run verified the installed selected fixture before and after the trace. Both full scenes used the HUD off, ordinary goal three, base ammo 11, and a five-shot cap for three stars. The selected process and independent checker exited zero. Cleanup verified the lab overlay, campaign shadow and temporary user data were absent. [Evidence ledger](alpine_9102_crate_original_aim_contact/ledger.json) · [Native log](alpine_9102_crate_original_aim_contact/trace.log) · [No-shot READY comparison](alpine_9102_original_ready.md) · [F5 benchmark](alpine_9102_crate_downstream.md)
 
+A follow-up measured the fourth combination and linked all four full-scene reports. [Contact matrix](alpine_9102_crate_contact_matrix.md)
+
 ## Reproduction
 
 The measurement ran at `725b6bcb649526ba109ccb9491c9cdc7f938b229`, matching pinned source `0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42` outside `docs/`. Run from the report checkout with Godot `4.6.stable.official.89cea1439` on `PATH` and no other Godot process running. The command stages the exact selected fixture in a private imported sandbox and runs the read-only observer once on Linux/Jolt at fixed 60 FPS. The readback compares semantic events and frame offsets, while the archive retains global frame counters and process-local IDs. [Frozen plan](alpine_9102_crate_original_aim_contact/plan.json) · [Archive checksums](alpine_9102_crate_original_aim_contact/SHA256SUMS) · [Selected fixture](alpine_9102_crate_fixed/seed_41_level_9102_crate.json) · [Exact aim](alpine_9102_opener/one-aim.json)
