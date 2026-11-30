@@ -1,0 +1,398 @@
+{
+  "full_pair_verification": "full/verification.json",
+  "original_preflight_sha256": "d7150c47d84adbcef7567ea05d1ffef21b2af56a11d85536cf713c4297322ac4",
+  "original_terminal_sha256": "8b1d551e97c4d0273e817d799cf5aa416abdabdb0681564f3a53b296d652d5b4",
+  "paired_observations": {
+    "counted_in_both": [
+      "p01",
+      "p02"
+    ],
+    "counted_only_full": [],
+    "counted_only_lite": [
+      "p10"
+    ],
+    "first_reported_contact_is_same_authored_product": true,
+    "first_reported_contact_point_equal": false,
+    "initial_projectile_position_equal": true,
+    "initial_projectile_velocity_equal": true,
+    "shot_delivery_frames_and_contact_offsets": {
+      "full": {
+        "contact_physics_frames_after_shot": 12,
+        "contact_process_frames_after_shot": 12,
+        "shot_physics_frame": 32,
+        "shot_process_frame": 31
+      },
+      "lite": {
+        "contact_physics_frames_after_shot": 12,
+        "contact_process_frames_after_shot": 12,
+        "shot_physics_frame": 32,
+        "shot_process_frame": 31
+      }
+    }
+  },
+  "plan": "plan.json",
+  "plan_sha256": "b4d9f5222462857def89f23d7f8b57c985dd96be38adc3d4c10f01d430f4edf0",
+  "pre_spawn_comparison": {
+    "both_loaded_tracked_origins_match_authored_f32": true,
+    "checkpoints": [
+      {
+        "bodies": {
+          "p08": {
+            "full_origin_m": [
+              -0.527999997138977,
+              2.5945000648498535,
+              -0.10199999809265137
+            ],
+            "lite_origin_m": [
+              -0.527999997138977,
+              2.5945000648498535,
+              -0.10199999809265137
+            ],
+            "separation_mm": 0.0,
+            "signed_lite_minus_full_mm": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "p10": {
+            "full_origin_m": [
+              -0.527999997138977,
+              3.1389999389648438,
+              -0.10199999809265137
+            ],
+            "lite_origin_m": [
+              -0.527999997138977,
+              3.1389999389648438,
+              -0.10199999809265137
+            ],
+            "separation_mm": 0.0,
+            "signed_lite_minus_full_mm": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "p12": {
+            "full_origin_m": [
+              -0.527999997138977,
+              3.61899995803833,
+              -0.10199999809265137
+            ],
+            "lite_origin_m": [
+              -0.527999997138977,
+              3.61899995803833,
+              -0.10199999809265137
+            ],
+            "separation_mm": 0.0,
+            "signed_lite_minus_full_mm": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "callback_clocks": {
+          "full": {
+            "physics_frame": 0,
+            "process_frame": 0,
+            "time_scale": 1.0
+          },
+          "lite": {
+            "physics_frame": 0,
+            "process_frame": 0,
+            "time_scale": 1.0
+          }
+        },
+        "p10_meets_threshold": false,
+        "p10_minus_p08_m": {
+          "full": [
+            0.0,
+            0.5444998741149902,
+            0.0
+          ],
+          "lite": [
+            0.0,
+            0.5444998741149902,
+            0.0
+          ]
+        },
+        "phase": "loaded_while_loading",
+        "signed_relative_lite_minus_full_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "bodies": {
+          "p08": {
+            "full_origin_m": [
+              -0.5317894220352173,
+              2.593412160873413,
+              -0.0986492782831192
+            ],
+            "lite_origin_m": [
+              -0.528208315372467,
+              2.5934970378875732,
+              -0.09645617753267288
+            ],
+            "separation_mm": 4.200145228338556,
+            "signed_lite_minus_full_mm": [
+              3.581106662750244,
+              0.08487701416015625,
+              2.1931007504463196
+            ]
+          },
+          "p10": {
+            "full_origin_m": [
+              -0.5341436266899109,
+              3.137887477874756,
+              -0.09780425578355789
+            ],
+            "lite_origin_m": [
+              -0.5282779932022095,
+              3.1379458904266357,
+              -0.0941566526889801
+            ],
+            "separation_mm": 6.907537663584243,
+            "signed_lite_minus_full_mm": [
+              5.865633487701416,
+              0.05841255187988281,
+              3.6476030945777893
+            ]
+          },
+          "p12": {
+            "full_origin_m": [
+              -0.5360199809074402,
+              3.6177735328674316,
+              -0.09701991081237793
+            ],
+            "lite_origin_m": [
+              -0.528396725654602,
+              3.6178364753723145,
+              -0.09212511032819748
+            ],
+            "separation_mm": 9.059638744937807,
+            "signed_lite_minus_full_mm": [
+              7.623255252838135,
+              0.0629425048828125,
+              4.89480048418045
+            ]
+          }
+        },
+        "callback_clocks": {
+          "full": {
+            "physics_frame": 31,
+            "process_frame": 30,
+            "time_scale": 1.0
+          },
+          "lite": {
+            "physics_frame": 31,
+            "process_frame": 30,
+            "time_scale": 1.0
+          }
+        },
+        "p10_meets_threshold": true,
+        "p10_minus_p08_m": {
+          "full": [
+            -0.0023542046546936035,
+            0.5444753170013428,
+            0.0008450224995613098
+          ],
+          "lite": [
+            -6.967782974243164e-05,
+            0.5444488525390625,
+            0.0022995248436927795
+          ]
+        },
+        "phase": "loading_to_ready",
+        "signed_relative_lite_minus_full_mm": [
+          2.284526824951172,
+          -0.026464462280273438,
+          1.4545023441314697
+        ]
+      },
+      {
+        "bodies": {
+          "p08": {
+            "full_origin_m": [
+              -0.5317894220352173,
+              2.593412160873413,
+              -0.0986492782831192
+            ],
+            "lite_origin_m": [
+              -0.528208315372467,
+              2.5934970378875732,
+              -0.09645617753267288
+            ],
+            "separation_mm": 4.200145228338556,
+            "signed_lite_minus_full_mm": [
+              3.581106662750244,
+              0.08487701416015625,
+              2.1931007504463196
+            ]
+          },
+          "p10": {
+            "full_origin_m": [
+              -0.5341436266899109,
+              3.137887477874756,
+              -0.09780425578355789
+            ],
+            "lite_origin_m": [
+              -0.5282779932022095,
+              3.1379458904266357,
+              -0.0941566526889801
+            ],
+            "separation_mm": 6.907537663584243,
+            "signed_lite_minus_full_mm": [
+              5.865633487701416,
+              0.05841255187988281,
+              3.6476030945777893
+            ]
+          },
+          "p12": {
+            "full_origin_m": [
+              -0.5360199809074402,
+              3.6177735328674316,
+              -0.09701991081237793
+            ],
+            "lite_origin_m": [
+              -0.528396725654602,
+              3.6178364753723145,
+              -0.09212511032819748
+            ],
+            "separation_mm": 9.059638744937807,
+            "signed_lite_minus_full_mm": [
+              7.623255252838135,
+              0.0629425048828125,
+              4.89480048418045
+            ]
+          }
+        },
+        "callback_clocks": {
+          "full": {
+            "physics_frame": 32,
+            "process_frame": 31,
+            "time_scale": 1.0
+          },
+          "lite": {
+            "physics_frame": 32,
+            "process_frame": 31,
+            "time_scale": 1.0
+          }
+        },
+        "p10_meets_threshold": true,
+        "p10_minus_p08_m": {
+          "full": [
+            -0.0023542046546936035,
+            0.5444753170013428,
+            0.0008450224995613098
+          ],
+          "lite": [
+            -6.967782974243164e-05,
+            0.5444488525390625,
+            0.0022995248436927795
+          ]
+        },
+        "phase": "ready_to_aiming_pre_spawn",
+        "signed_relative_lite_minus_full_mm": [
+          2.284526824951172,
+          -0.026464462280273438,
+          1.4545023441314697
+        ]
+      }
+    ],
+    "first_sampled_p10_at_or_above_threshold": "loading_to_ready",
+    "threshold_mm": 1.0
+  },
+  "stages": {
+    "full": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p12",
+        "p15"
+      ],
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "f2da3798e12bbc3c5c1a983c22178f45c3d0c58e28d13688a7527d785657566c",
+        "cleanup.json": "409d15f0fc0fc44314974746f4924f4fe40f77464cdf2881b7c00b3dc146b01f",
+        "fixture.json": "f83fb2464d415c5ad2d5a08240cfe13e9e284141d3d0528ef95dcf3eff72a015",
+        "trace.native.json": "79da73ffcd7134443624e5dc1db0f142838997bfbbdb467fc5497ef2bfd2f11b"
+      },
+      "removed_ids": [
+        "p01",
+        "p02"
+      ],
+      "result": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "stock_parity": true,
+      "trace": "full/trace.json",
+      "trace_log": "../alpine_9102_crate_mode_trace/full/trace.log",
+      "verification": "full/verification.json"
+    },
+    "lite": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p09",
+        "p10",
+        "p15"
+      ],
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "5b468006d839fe031c76352375849ce2a51a22ea452b91143b977c6ce78c7539",
+        "cleanup.json": "409d15f0fc0fc44314974746f4924f4fe40f77464cdf2881b7c00b3dc146b01f",
+        "fixture.json": "f83fb2464d415c5ad2d5a08240cfe13e9e284141d3d0528ef95dcf3eff72a015",
+        "trace.native.json": "13504358d1128f821d7382bf2fb8b40c978ce7bdeb2837189d312bea8aaadf28"
+      },
+      "removed_ids": [
+        "p01",
+        "p02",
+        "p10"
+      ],
+      "result": {
+        "removed": [
+          3
+        ],
+        "won": true
+      },
+      "stock_parity": true,
+      "trace": "lite/trace.json",
+      "trace_log": "../alpine_9102_crate_mode_trace/lite/trace.log",
+      "verification": "lite/verification.json"
+    }
+  },
+  "status": "complete"
+}

@@ -1,0 +1,1541 @@
+{
+  "actual_shots_used": 1,
+  "against_archived_v2": {
+    "archived_p10_origin_at_shot_m": [
+      -0.5341436266899109,
+      3.137887477874756,
+      -0.09780425578355789
+    ],
+    "callback_clocks": {
+      "first_contact": {
+        "physics_frame": {
+          "archived": 44,
+          "observed": 44
+        },
+        "process_frame": {
+          "archived": 43,
+          "observed": 43
+        },
+        "time_scale": {
+          "archived": 1.0,
+          "observed": 1.0
+        }
+      },
+      "shot": {
+        "physics_frame": {
+          "archived": 32,
+          "observed": 32
+        },
+        "process_frame": {
+          "archived": 31,
+          "observed": 31
+        },
+        "time_scale": {
+          "archived": 1.0,
+          "observed": 1.0
+        }
+      },
+      "terminal": {
+        "physics_frame": {
+          "archived": 327,
+          "observed": 327
+        },
+        "process_frame": {
+          "archived": 326,
+          "observed": 326
+        },
+        "time_scale": {
+          "archived": 1.0,
+          "observed": 1.0
+        }
+      }
+    },
+    "launch": {
+      "linear_velocity_mps": {
+        "archived": [
+          -1.6304359436035156,
+          1.9127585887908936,
+          -14.787936210632324
+        ],
+        "exact_match": true,
+        "observed": [
+          -1.6304359436035156,
+          1.9127585887908936,
+          -14.787936210632324
+        ]
+      },
+      "position_m": {
+        "archived": [
+          -0.0673922598361969,
+          0.8139962553977966,
+          2.9887571334838867
+        ],
+        "exact_match": true,
+        "observed": [
+          -0.0673922598361969,
+          0.8139962553977966,
+          2.9887571334838867
+        ]
+      }
+    },
+    "p10_observed_minus_archived_at_shot_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "p10_origin_at_shot_m": [
+      -0.5341436266899109,
+      3.137887477874756,
+      -0.09780425578355789
+    ]
+  },
+  "archived_v2_trace_sha256": "e0d5ce8fc81501aa8e5df5df2d6f9d23656530b29a6edfb9061b6fa6db53885a",
+  "checkpoints": {
+    "first_contact": {
+      "bodies": {
+        "p01": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5279178023338318,
+            0.9999839067459106,
+            -0.09972697496414185
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            -0.6647558808326721,
+            -0.019258180633187294,
+            -5.5425190925598145
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5279178023338318,
+            0.9999839067459106,
+            -0.09972697496414185
+          ],
+          "product_id": "ice_cube"
+        },
+        "p02": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5279554724693298,
+            0.99998539686203,
+            -0.09988484531641006
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5279554724693298,
+            0.99998539686203,
+            -0.09988484531641006
+          ],
+          "product_id": "ice_cube"
+        },
+        "p03": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            1.814756979001686e-05,
+            1.2997628450393677,
+            -0.09963065385818481
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            1.814756979001686e-05,
+            1.2997628450393677,
+            -0.09963065385818481
+          ],
+          "product_id": "ice_beam"
+        },
+        "p10": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "product_id": "ice_pillar"
+        },
+        "p14": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "product_id": "wood_crate_small"
+        }
+      },
+      "flow_state": "RESOLVING",
+      "physics_frame": 44,
+      "process_frame": 43,
+      "projectile": {
+        "age_s": 0.21666666666666665,
+        "has_hit": true,
+        "instance_id": "76470552901",
+        "linear_velocity_mps": [
+          -0.596371054649353,
+          -0.01728418841958046,
+          -6.166239261627197
+        ],
+        "position_m": [
+          -0.3748348355293274,
+          0.9847549796104431,
+          0.2002749741077423
+        ],
+        "variant": "normal"
+      },
+      "shots_left": 10,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "shot": {
+      "bodies": {
+        "p01": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5279178023338318,
+            0.9999839067459106,
+            -0.09972697496414185
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5279178023338318,
+            0.9999839067459106,
+            -0.09972697496414185
+          ],
+          "product_id": "ice_cube"
+        },
+        "p02": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5279554724693298,
+            0.99998539686203,
+            -0.09988484531641006
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5279554724693298,
+            0.99998539686203,
+            -0.09988484531641006
+          ],
+          "product_id": "ice_cube"
+        },
+        "p03": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            1.814756979001686e-05,
+            1.2997628450393677,
+            -0.09963065385818481
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            1.814756979001686e-05,
+            1.2997628450393677,
+            -0.09963065385818481
+          ],
+          "product_id": "ice_beam"
+        },
+        "p10": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5341436266899109,
+            3.137887477874756,
+            -0.09780425578355789
+          ],
+          "product_id": "ice_pillar"
+        },
+        "p14": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "product_id": "wood_crate_small"
+        }
+      },
+      "flow_state": "SHOT_IN_FLIGHT",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "projectile": {
+        "age_s": 0.0,
+        "has_hit": false,
+        "instance_id": "76470552901",
+        "linear_velocity_mps": [
+          -1.6304359436035156,
+          1.9127585887908936,
+          -14.787936210632324
+        ],
+        "position_m": [
+          -0.0673922598361969,
+          0.8139962553977966,
+          2.9887571334838867
+        ],
+        "variant": "normal"
+      },
+      "shots_left": 10,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "terminal": {
+      "bodies": {
+        "p01": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -1.50636625289917,
+            0.1999935358762741,
+            -2.303419351577759
+          ],
+          "com_off_platform": true,
+          "counted_removed": true,
+          "destroyed": false,
+          "gone": true,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": true,
+          "position_m": [
+            -1.50636625289917,
+            0.1999935358762741,
+            -2.303419351577759
+          ],
+          "product_id": "ice_cube"
+        },
+        "p02": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            2.8107330799102783,
+            0.1999998688697815,
+            0.02247108332812786
+          ],
+          "com_off_platform": true,
+          "counted_removed": true,
+          "destroyed": false,
+          "gone": true,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": true,
+          "position_m": [
+            2.8107330799102783,
+            0.1999998688697815,
+            0.02247108332812786
+          ],
+          "product_id": "ice_cube"
+        },
+        "p03": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.28488078713417053,
+            0.8902654647827148,
+            0.19332772493362427
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.007329145446419716,
+            -7.2973671549902974e-09,
+            0.022844132035970688
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.28488078713417053,
+            0.8902654647827148,
+            0.19332772493362427
+          ],
+          "product_id": "ice_beam"
+        },
+        "p10": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.39757296442985535,
+            0.9402369856834412,
+            0.5932990908622742
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            1.6639319255773444e-06,
+            -1.661031774347066e-06,
+            8.500037438352592e-06
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.39757296442985535,
+            0.9402369856834412,
+            0.5932990908622742
+          ],
+          "product_id": "ice_pillar"
+        },
+        "p14": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.547299325466156,
+            0.9799997210502625,
+            0.6168836355209351
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.547299325466156,
+            0.9799997210502625,
+            0.6168836355209351
+          ],
+          "product_id": "wood_crate_small"
+        }
+      },
+      "flow_state": "READY",
+      "physics_frame": 327,
+      "process_frame": 326,
+      "projectile": null,
+      "shots_left": 10,
+      "shots_used": 1,
+      "time_scale": 1.0
+    }
+  },
+  "counted_removals": 2,
+  "delivery_order": [
+    {
+      "kind": "flow_changed",
+      "physics_frame": 31,
+      "process_frame": 30,
+      "seq": 1,
+      "subject": "READY",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 2,
+      "subject": "AIMING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 3,
+      "subject": "SHOT_IN_FLIGHT",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "shot_fired",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 4,
+      "subject": "76470552901",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 44,
+      "process_frame": 43,
+      "seq": 5,
+      "subject": "RESOLVING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 44,
+      "process_frame": 43,
+      "seq": 6,
+      "subject": "p01",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 99,
+      "process_frame": 98,
+      "seq": 7,
+      "subject": "p01",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 136,
+      "process_frame": 135,
+      "seq": 8,
+      "subject": "p02",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 326,
+      "process_frame": 325,
+      "seq": 9,
+      "subject": "READY",
+      "time_scale": 1.0
+    }
+  ],
+  "driver_sha256": "a7b5fb368d5f53f47584f88d6a92a0dc981e5f3e44a8e8038bb23591ee75ba33",
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "58586040394",
+      "item_id": "p01",
+      "kind": "product",
+      "node_name": "P_p01",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p01",
+      "product_id": "ice_cube",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 44,
+    "position_m": [
+      -0.37262827157974243,
+      0.984818160533905,
+      0.10027499496936798
+    ],
+    "process_frame": 43,
+    "projectile_id": "76470552901",
+    "seq": 6,
+    "time_scale": 1.0
+  },
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "gone_ids": [
+    "p01",
+    "p02",
+    "p04",
+    "p06",
+    "p07",
+    "p08",
+    "p12",
+    "p15"
+  ],
+  "item_removed_signal_ids": [
+    "p01",
+    "p02"
+  ],
+  "mode": "full",
+  "native_exit": 0,
+  "native_log_sha256": "6d7c761e02de51b3135c5c53c7ded267997b486be50ee5daf6e2d0611c2569cf",
+  "paired_observations": {
+    "counted_in_both": [
+      "p01",
+      "p02"
+    ],
+    "counted_only_full": [],
+    "counted_only_lite": [
+      "p10"
+    ],
+    "first_reported_contact_is_same_authored_product": true,
+    "first_reported_contact_point_equal": false,
+    "initial_projectile_position_equal": true,
+    "initial_projectile_velocity_equal": true,
+    "shot_delivery_frames_and_contact_offsets": {
+      "full": {
+        "contact_physics_frames_after_shot": 12,
+        "contact_process_frames_after_shot": 12,
+        "shot_physics_frame": 32,
+        "shot_process_frame": 31
+      },
+      "lite": {
+        "contact_physics_frames_after_shot": 12,
+        "contact_process_frames_after_shot": 12,
+        "shot_physics_frame": 32,
+        "shot_process_frame": 31
+      }
+    },
+    "terminal_body_state_for_differently_counted": {
+      "p10": {
+        "full": {
+          "body": {
+            "alive": true,
+            "below_kill": false,
+            "com_m": [
+              -0.39757296442985535,
+              0.9402369856834412,
+              0.5932990908622742
+            ],
+            "com_off_platform": false,
+            "counted_removed": false,
+            "destroyed": false,
+            "gone": false,
+            "in_tree": true,
+            "linear_velocity_mps": [
+              1.6639319255773444e-06,
+              -1.661031774347066e-06,
+              8.500037438352592e-06
+            ],
+            "off_platform": false,
+            "position_m": [
+              -0.39757296442985535,
+              0.9402369856834412,
+              0.5932990908622742
+            ],
+            "product_id": "ice_pillar"
+          },
+          "clearances": {
+            "stock_body_origin": {
+              "signed_clearance_above_below_threshold_m": 0.29023698568344114,
+              "signed_clearance_above_kill_plane_m": 3.940236985683441,
+              "signed_clearance_above_under_slab_m": 0.44023698568344116,
+              "signed_radial_clearance_m": -0.36580949791841677
+            },
+            "supplementary_com": {
+              "signed_clearance_above_below_threshold_m": 0.29023698568344114,
+              "signed_clearance_above_kill_plane_m": 3.940236985683441,
+              "signed_clearance_above_under_slab_m": 0.44023698568344116,
+              "signed_radial_clearance_m": -0.36580949791841677
+            }
+          }
+        },
+        "lite": {
+          "body": {
+            "alive": true,
+            "below_kill": false,
+            "com_m": [
+              -0.7350155115127563,
+              0.14999143779277802,
+              2.099004030227661
+            ],
+            "com_off_platform": true,
+            "counted_removed": true,
+            "destroyed": false,
+            "gone": true,
+            "in_tree": true,
+            "linear_velocity_mps": [
+              4.401502273765345e-09,
+              -1.074604433215498e-10,
+              8.558658781687711e-10
+            ],
+            "off_platform": true,
+            "position_m": [
+              -0.7350155115127563,
+              0.14999143779277802,
+              2.099004030227661
+            ],
+            "product_id": "ice_pillar"
+          },
+          "clearances": null
+        }
+      }
+    }
+  },
+  "physics_waits": 327,
+  "pre_spawn": {
+    "loaded_while_loading": {
+      "checkpoint": {
+        "attachment": "level_started",
+        "bodies": {
+          "p08": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p08",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.527999997138977,
+              2.5945000648498535,
+              -0.10199999809265137
+            ],
+            "product_id": "soda_blue",
+            "sleeping": false
+          },
+          "p10": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p10",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.527999997138977,
+              3.1389999389648438,
+              -0.10199999809265137
+            ],
+            "product_id": "ice_pillar",
+            "sleeping": false
+          },
+          "p12": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p12",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.527999997138977,
+              3.61899995803833,
+              -0.10199999809265137
+            ],
+            "product_id": "jam_red",
+            "sleeping": false
+          }
+        },
+        "flow_state": "LOADING",
+        "physics_frame": 0,
+        "process_frame": 0,
+        "projectile_present": false,
+        "shots_used": 0,
+        "time_scale": 1.0
+      },
+      "loaded_origins_against_authored": {
+        "p08": {
+          "authored_origin_m": [
+            -0.528,
+            2.5945,
+            -0.102
+          ],
+          "exact_authored_f32_match": true,
+          "signed_observed_minus_authored_mm": [
+            2.8610229740877458e-06,
+            6.484985348720329e-05,
+            1.9073486262621842e-06
+          ]
+        },
+        "p10": {
+          "authored_origin_m": [
+            -0.528,
+            3.139,
+            -0.102
+          ],
+          "exact_authored_f32_match": true,
+          "signed_observed_minus_authored_mm": [
+            2.8610229740877458e-06,
+            -6.103515604038989e-05,
+            1.9073486262621842e-06
+          ]
+        },
+        "p12": {
+          "authored_origin_m": [
+            -0.528,
+            3.619,
+            -0.102
+          ],
+          "exact_authored_f32_match": true,
+          "signed_observed_minus_authored_mm": [
+            2.8610229740877458e-06,
+            -4.1961670138590534e-05,
+            1.9073486262621842e-06
+          ]
+        }
+      },
+      "p10_minus_p08_m": [
+        0.0,
+        0.5444998741149902,
+        0.0
+      ]
+    },
+    "loading_to_ready": {
+      "checkpoint": {
+        "attachment": "level_started",
+        "bodies": {
+          "p08": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                0.9999909400939941,
+                0.0042589521035552025,
+                -5.299159238347784e-05
+              ],
+              [
+                -0.00425886083394289,
+                0.9999896287918091,
+                0.0016243330901488662
+              ],
+              [
+                5.990899808239192e-05,
+                -0.0016240925760939717,
+                0.9999986886978149
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p08",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.5317894220352173,
+              2.593412160873413,
+              -0.0986492782831192
+            ],
+            "product_id": "soda_blue",
+            "sleeping": true
+          },
+          "p10": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                0.9999897480010986,
+                0.004520276561379433,
+                -0.00015589829126838595
+              ],
+              [
+                -0.004520030692219734,
+                0.9999886155128479,
+                0.0015426946338266134
+              ],
+              [
+                0.0001628699101274833,
+                -0.0015419742558151484,
+                0.9999988079071045
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p10",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.5341436266899109,
+              3.137887477874756,
+              -0.09780425578355789
+            ],
+            "product_id": "ice_pillar",
+            "sleeping": true
+          },
+          "p12": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                0.9999896883964539,
+                0.004541568923741579,
+                -0.00019803254690486938
+              ],
+              [
+                -0.00454130070284009,
+                0.9999887943267822,
+                0.0013345929328352213
+              ],
+              [
+                0.00020409146964084357,
+                -0.0013336797710508108,
+                0.9999991059303284
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p12",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.5360199809074402,
+              3.6177735328674316,
+              -0.09701991081237793
+            ],
+            "product_id": "jam_red",
+            "sleeping": true
+          }
+        },
+        "flow_state": "READY",
+        "physics_frame": 31,
+        "process_frame": 30,
+        "projectile_present": false,
+        "shots_used": 0,
+        "time_scale": 1.0
+      },
+      "p10_minus_p08_m": [
+        -0.0023542046546936035,
+        0.5444753170013428,
+        0.0008450224995613098
+      ]
+    },
+    "ready_to_aiming_pre_spawn": {
+      "checkpoint": {
+        "attachment": "level_started",
+        "bodies": {
+          "p08": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                0.9999909400939941,
+                0.0042589521035552025,
+                -5.299159238347784e-05
+              ],
+              [
+                -0.00425886083394289,
+                0.9999896287918091,
+                0.0016243330901488662
+              ],
+              [
+                5.990899808239192e-05,
+                -0.0016240925760939717,
+                0.9999986886978149
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p08",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.5317894220352173,
+              2.593412160873413,
+              -0.0986492782831192
+            ],
+            "product_id": "soda_blue",
+            "sleeping": true
+          },
+          "p10": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                0.9999897480010986,
+                0.004520276561379433,
+                -0.00015589829126838595
+              ],
+              [
+                -0.004520030692219734,
+                0.9999886155128479,
+                0.0015426946338266134
+              ],
+              [
+                0.0001628699101274833,
+                -0.0015419742558151484,
+                0.9999988079071045
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p10",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.5341436266899109,
+              3.137887477874756,
+              -0.09780425578355789
+            ],
+            "product_id": "ice_pillar",
+            "sleeping": true
+          },
+          "p12": {
+            "angular_velocity_radps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "basis_columns": [
+              [
+                0.9999896883964539,
+                0.004541568923741579,
+                -0.00019803254690486938
+              ],
+              [
+                -0.00454130070284009,
+                0.9999887943267822,
+                0.0013345929328352213
+              ],
+              [
+                0.00020409146964084357,
+                -0.0013336797710508108,
+                0.9999991059303284
+              ]
+            ],
+            "in_tree": true,
+            "item_id": "p12",
+            "linear_velocity_mps": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "origin_m": [
+              -0.5360199809074402,
+              3.6177735328674316,
+              -0.09701991081237793
+            ],
+            "product_id": "jam_red",
+            "sleeping": true
+          }
+        },
+        "flow_state": "AIMING",
+        "physics_frame": 32,
+        "process_frame": 31,
+        "projectile_present": false,
+        "shots_used": 0,
+        "time_scale": 1.0
+      },
+      "p10_minus_p08_m": [
+        -0.0023542046546936035,
+        0.5444753170013428,
+        0.0008450224995613098
+      ]
+    }
+  },
+  "pre_spawn_comparison": {
+    "both_loaded_tracked_origins_match_authored_f32": true,
+    "checkpoints": [
+      {
+        "bodies": {
+          "p08": {
+            "full_origin_m": [
+              -0.527999997138977,
+              2.5945000648498535,
+              -0.10199999809265137
+            ],
+            "lite_origin_m": [
+              -0.527999997138977,
+              2.5945000648498535,
+              -0.10199999809265137
+            ],
+            "separation_mm": 0.0,
+            "signed_lite_minus_full_mm": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "p10": {
+            "full_origin_m": [
+              -0.527999997138977,
+              3.1389999389648438,
+              -0.10199999809265137
+            ],
+            "lite_origin_m": [
+              -0.527999997138977,
+              3.1389999389648438,
+              -0.10199999809265137
+            ],
+            "separation_mm": 0.0,
+            "signed_lite_minus_full_mm": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "p12": {
+            "full_origin_m": [
+              -0.527999997138977,
+              3.61899995803833,
+              -0.10199999809265137
+            ],
+            "lite_origin_m": [
+              -0.527999997138977,
+              3.61899995803833,
+              -0.10199999809265137
+            ],
+            "separation_mm": 0.0,
+            "signed_lite_minus_full_mm": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "callback_clocks": {
+          "full": {
+            "physics_frame": 0,
+            "process_frame": 0,
+            "time_scale": 1.0
+          },
+          "lite": {
+            "physics_frame": 0,
+            "process_frame": 0,
+            "time_scale": 1.0
+          }
+        },
+        "p10_meets_threshold": false,
+        "p10_minus_p08_m": {
+          "full": [
+            0.0,
+            0.5444998741149902,
+            0.0
+          ],
+          "lite": [
+            0.0,
+            0.5444998741149902,
+            0.0
+          ]
+        },
+        "phase": "loaded_while_loading",
+        "signed_relative_lite_minus_full_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "bodies": {
+          "p08": {
+            "full_origin_m": [
+              -0.5317894220352173,
+              2.593412160873413,
+              -0.0986492782831192
+            ],
+            "lite_origin_m": [
+              -0.528208315372467,
+              2.5934970378875732,
+              -0.09645617753267288
+            ],
+            "separation_mm": 4.200145228338556,
+            "signed_lite_minus_full_mm": [
+              3.581106662750244,
+              0.08487701416015625,
+              2.1931007504463196
+            ]
+          },
+          "p10": {
+            "full_origin_m": [
+              -0.5341436266899109,
+              3.137887477874756,
+              -0.09780425578355789
+            ],
+            "lite_origin_m": [
+              -0.5282779932022095,
+              3.1379458904266357,
+              -0.0941566526889801
+            ],
+            "separation_mm": 6.907537663584243,
+            "signed_lite_minus_full_mm": [
+              5.865633487701416,
+              0.05841255187988281,
+              3.6476030945777893
+            ]
+          },
+          "p12": {
+            "full_origin_m": [
+              -0.5360199809074402,
+              3.6177735328674316,
+              -0.09701991081237793
+            ],
+            "lite_origin_m": [
+              -0.528396725654602,
+              3.6178364753723145,
+              -0.09212511032819748
+            ],
+            "separation_mm": 9.059638744937807,
+            "signed_lite_minus_full_mm": [
+              7.623255252838135,
+              0.0629425048828125,
+              4.89480048418045
+            ]
+          }
+        },
+        "callback_clocks": {
+          "full": {
+            "physics_frame": 31,
+            "process_frame": 30,
+            "time_scale": 1.0
+          },
+          "lite": {
+            "physics_frame": 31,
+            "process_frame": 30,
+            "time_scale": 1.0
+          }
+        },
+        "p10_meets_threshold": true,
+        "p10_minus_p08_m": {
+          "full": [
+            -0.0023542046546936035,
+            0.5444753170013428,
+            0.0008450224995613098
+          ],
+          "lite": [
+            -6.967782974243164e-05,
+            0.5444488525390625,
+            0.0022995248436927795
+          ]
+        },
+        "phase": "loading_to_ready",
+        "signed_relative_lite_minus_full_mm": [
+          2.284526824951172,
+          -0.026464462280273438,
+          1.4545023441314697
+        ]
+      },
+      {
+        "bodies": {
+          "p08": {
+            "full_origin_m": [
+              -0.5317894220352173,
+              2.593412160873413,
+              -0.0986492782831192
+            ],
+            "lite_origin_m": [
+              -0.528208315372467,
+              2.5934970378875732,
+              -0.09645617753267288
+            ],
+            "separation_mm": 4.200145228338556,
+            "signed_lite_minus_full_mm": [
+              3.581106662750244,
+              0.08487701416015625,
+              2.1931007504463196
+            ]
+          },
+          "p10": {
+            "full_origin_m": [
+              -0.5341436266899109,
+              3.137887477874756,
+              -0.09780425578355789
+            ],
+            "lite_origin_m": [
+              -0.5282779932022095,
+              3.1379458904266357,
+              -0.0941566526889801
+            ],
+            "separation_mm": 6.907537663584243,
+            "signed_lite_minus_full_mm": [
+              5.865633487701416,
+              0.05841255187988281,
+              3.6476030945777893
+            ]
+          },
+          "p12": {
+            "full_origin_m": [
+              -0.5360199809074402,
+              3.6177735328674316,
+              -0.09701991081237793
+            ],
+            "lite_origin_m": [
+              -0.528396725654602,
+              3.6178364753723145,
+              -0.09212511032819748
+            ],
+            "separation_mm": 9.059638744937807,
+            "signed_lite_minus_full_mm": [
+              7.623255252838135,
+              0.0629425048828125,
+              4.89480048418045
+            ]
+          }
+        },
+        "callback_clocks": {
+          "full": {
+            "physics_frame": 32,
+            "process_frame": 31,
+            "time_scale": 1.0
+          },
+          "lite": {
+            "physics_frame": 32,
+            "process_frame": 31,
+            "time_scale": 1.0
+          }
+        },
+        "p10_meets_threshold": true,
+        "p10_minus_p08_m": {
+          "full": [
+            -0.0023542046546936035,
+            0.5444753170013428,
+            0.0008450224995613098
+          ],
+          "lite": [
+            -6.967782974243164e-05,
+            0.5444488525390625,
+            0.0022995248436927795
+          ]
+        },
+        "phase": "ready_to_aiming_pre_spawn",
+        "signed_relative_lite_minus_full_mm": [
+          2.284526824951172,
+          -0.026464462280273438,
+          1.4545023441314697
+        ]
+      }
+    ],
+    "first_sampled_p10_at_or_above_threshold": "loading_to_ready",
+    "threshold_mm": 1.0
+  },
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "removed_ids": [
+    "p01",
+    "p02"
+  ],
+  "replay": {
+    "removed": [
+      2
+    ],
+    "won": false
+  },
+  "revision": "262244efe88f003904372d868ab27af135277c71",
+  "shot": {
+    "contact_listener_installed": true,
+    "kind": "shot_fired",
+    "physics_frame": 32,
+    "process_frame": 31,
+    "projectile_id": "76470552901",
+    "seq": 4,
+    "shots_left": 10,
+    "shots_used": 1,
+    "time_scale": 1.0,
+    "variant": "normal"
+  },
+  "shot_to_reported_contact_physics_frames": 12,
+  "shot_to_reported_contact_process_frames": 12,
+  "stars": 0,
+  "status": "complete",
+  "terminal_retained_target_clearances": {
+    "p03": {
+      "stock_body_origin": {
+        "signed_clearance_above_below_threshold_m": 0.24026546478271482,
+        "signed_clearance_above_kill_plane_m": 3.890265464782715,
+        "signed_clearance_above_under_slab_m": 0.39026546478271484,
+        "signed_radial_clearance_m": -0.7357142580556151
+      },
+      "supplementary_com": {
+        "signed_clearance_above_below_threshold_m": 0.24026546478271482,
+        "signed_clearance_above_kill_plane_m": 3.890265464782715,
+        "signed_clearance_above_under_slab_m": 0.39026546478271484,
+        "signed_radial_clearance_m": -0.7357142580556151
+      }
+    },
+    "p10": {
+      "stock_body_origin": {
+        "signed_clearance_above_below_threshold_m": 0.29023698568344114,
+        "signed_clearance_above_kill_plane_m": 3.940236985683441,
+        "signed_clearance_above_under_slab_m": 0.44023698568344116,
+        "signed_radial_clearance_m": -0.36580949791841677
+      },
+      "supplementary_com": {
+        "signed_clearance_above_below_threshold_m": 0.29023698568344114,
+        "signed_clearance_above_kill_plane_m": 3.940236985683441,
+        "signed_clearance_above_under_slab_m": 0.44023698568344116,
+        "signed_radial_clearance_m": -0.36580949791841677
+      }
+    }
+  },
+  "trace_sha256": "b2ea27ea9729ba3076b08235dd7ff9e6c5ca4ebd63e2775f7cf9f7e95d2ac228"
+}
