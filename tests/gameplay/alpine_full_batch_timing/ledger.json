@@ -1,0 +1,1038 @@
+{
+  "schema_version": 1,
+  "source_revision": "0573c20e84484c296fa13c3d30b42604faeba7b9",
+  "engine": "4.6.stable.official.89cea1439",
+  "engine_binary_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "fixed_fps": 60,
+  "full_scene": true,
+  "hud": false,
+  "base_cannon": true,
+  "fixture": {
+    "seed": 117,
+    "level": 9108,
+    "arm": "ordinary",
+    "required": 12,
+    "three_star_max_shots": 6,
+    "path": "../alpine_search_repeatability/level_9108.json",
+    "sha256": "390689547a9c6d63af85cb1d0f9e88e2cdd9c5d3964f762bb7ed9d4e248b250f"
+  },
+  "fixed_control": {
+    "path": "../alpine_search_repeatability/beam1_offset5_historical_five_shots.json",
+    "sha256": "b6c8475dfc410b38175758fba9c5e4672f51ecd376a8881f3366b5a221294fc8",
+    "ordered_aim_sha256": "f6bf6c802a2c5ce12f5e00d3cf3e6c0d1f3c88b3c6cd830da702f2b42a41693d"
+  },
+  "experiment_a": {
+    "freeze_sha256": "cd19f4e0c96c1b31aa4c4416608f5cf0f83a4ba5add0ab50ad95d7fb48df31e2",
+    "recorded_results_sha256": "e8f8ba46a209c429cc30ed39ad491f346360e900f94e18c6df83755e51a4c330",
+    "driver_sha256": "32fe948ac48f34ed23c7e48b372f650ec02658184485cdad3e9d8f01d1419b68",
+    "order": [
+      "overlap",
+      "isolated",
+      "isolated",
+      "overlap"
+    ],
+    "trials": [
+      {
+        "slot": 1,
+        "condition": "overlap",
+        "status": "complete",
+        "process": {
+          "exit": 0,
+          "wall_seconds": 1.635,
+          "log_sha256": "bb399dbfcd73830eeeec8ce0957df06d847e4e3776ab513b4141253d85c63a56",
+          "diagnostics": {
+            "warnings": 1,
+            "jolt_job_limit": 0,
+            "cleanup_resources": 1
+          }
+        },
+        "recorded_trace_sha256": "a0f9d7a27488794257ca6f9b301aeff01035bdd47cbd52817408fb17694815d1",
+        "distinct_worlds": true,
+        "idle_sibling": true,
+        "terminal": {
+          "aim_count": 5,
+          "fired": 5,
+          "load_failed": false,
+          "removed": 12,
+          "stars": 3,
+          "victory": true
+        },
+        "timing": {
+          "physics_frame": {
+            "exposed": 191,
+            "total": 1072
+          },
+          "process_frame": {
+            "exposed": 191,
+            "total": 1072
+          }
+        },
+        "scale_at_sibling_creation": 1.0,
+        "scale_after_hitter_teardown": 1.0,
+        "first_exposed_scale": 0.35
+      },
+      {
+        "slot": 2,
+        "condition": "isolated",
+        "status": "complete",
+        "process": {
+          "exit": 0,
+          "wall_seconds": 1.62,
+          "log_sha256": "4d988cc97cafa1bea81935237e697e96fe8e1710fa9a76ce9a1edaaabaa7aec1",
+          "diagnostics": {
+            "warnings": 1,
+            "jolt_job_limit": 0,
+            "cleanup_resources": 1
+          }
+        },
+        "recorded_trace_sha256": "5c359b0931a0ffc27c078b9dbe5bfb5ebca451cafb698a2aea23ed05a86bf8c1",
+        "distinct_worlds": true,
+        "idle_sibling": true,
+        "terminal": {
+          "aim_count": 5,
+          "fired": 5,
+          "load_failed": false,
+          "removed": 12,
+          "stars": 3,
+          "victory": true
+        },
+        "timing": {
+          "physics_frame": {
+            "exposed": 0,
+            "total": 1072
+          },
+          "process_frame": {
+            "exposed": 0,
+            "total": 1072
+          }
+        },
+        "scale_at_sibling_creation": 1.0,
+        "scale_after_hitter_teardown": 1.0,
+        "first_exposed_scale": null
+      },
+      {
+        "slot": 3,
+        "condition": "isolated",
+        "status": "complete",
+        "process": {
+          "exit": 0,
+          "wall_seconds": 1.622,
+          "log_sha256": "4d988cc97cafa1bea81935237e697e96fe8e1710fa9a76ce9a1edaaabaa7aec1",
+          "diagnostics": {
+            "warnings": 1,
+            "jolt_job_limit": 0,
+            "cleanup_resources": 1
+          }
+        },
+        "recorded_trace_sha256": "2141f4da9524ebc64bfef5baa891f73c09191e85af92651b3a88d3760e96b28f",
+        "distinct_worlds": true,
+        "idle_sibling": true,
+        "terminal": {
+          "aim_count": 5,
+          "fired": 5,
+          "load_failed": false,
+          "removed": 12,
+          "stars": 3,
+          "victory": true
+        },
+        "timing": {
+          "physics_frame": {
+            "exposed": 0,
+            "total": 1072
+          },
+          "process_frame": {
+            "exposed": 0,
+            "total": 1072
+          }
+        },
+        "scale_at_sibling_creation": 1.0,
+        "scale_after_hitter_teardown": 1.0,
+        "first_exposed_scale": null
+      },
+      {
+        "slot": 4,
+        "condition": "overlap",
+        "status": "complete",
+        "process": {
+          "exit": 0,
+          "wall_seconds": 1.721,
+          "log_sha256": "3238292f233c8963e60ba30c4a1d2da8475ba77a03b9c820fcd6753ef5b56c14",
+          "diagnostics": {
+            "warnings": 1,
+            "jolt_job_limit": 0,
+            "cleanup_resources": 1
+          }
+        },
+        "recorded_trace_sha256": "31b3b12e0ccdce919d05e1fd23e744d398902860f93d8e3f7a7a6fb78024251b",
+        "distinct_worlds": true,
+        "idle_sibling": true,
+        "terminal": {
+          "aim_count": 5,
+          "fired": 5,
+          "load_failed": false,
+          "removed": 12,
+          "stars": 3,
+          "victory": true
+        },
+        "timing": {
+          "physics_frame": {
+            "exposed": 191,
+            "total": 1072
+          },
+          "process_frame": {
+            "exposed": 191,
+            "total": 1072
+          }
+        },
+        "scale_at_sibling_creation": 1.0,
+        "scale_after_hitter_teardown": 1.0,
+        "first_exposed_scale": 0.35
+      }
+    ]
+  },
+  "experiment_b": {
+    "freeze_sha256": "8fe9664f06759a3b54331254146edf4ba411199f5ce9c2f6f461373b0a935192",
+    "recorded_results_sha256": "4c54aee7697517f92e41965fd02e24e7a15507a5e76e4ca306ee082ba4515aef",
+    "driver_sha256": "ef8e6738485af9da881956c556bc9f454e4bd326a35b2d6884b3f0676cf516d4",
+    "launcher_sha256": "5cb30ce41a255ab82db5fcc86a2110ceffd7e2ef47e59e53e37dae8db4bf7564",
+    "protocol_sha256": "e7f91154c530896925422f0f3144a478f4d056868445ede9fd0ecddbe670dbef",
+    "order": [
+      40,
+      1,
+      1,
+      40,
+      40,
+      1,
+      1,
+      40
+    ],
+    "search_settings": {
+      "beam_width": 1,
+      "offsets_per_body": 5,
+      "max_candidates": 150,
+      "aim_jitter": 0,
+      "seed": 1,
+      "extra_shots": 0
+    },
+    "routes": [
+      {
+        "earliest_slot": 1,
+        "archived_proof": "b_slot_01_batch40.json",
+        "native_proof_sha256": "33abd8ff8d60bb2edcf249077d165d83cd45ee30e4485e0eddc7cffaa3be19f8",
+        "ordered_aim_sha256": "0cc37a0ba1bd07807cdadf10c31b5962bc51a0d9697249e432348a1d719f4e66",
+        "aim_count": 4,
+        "same_aims_as": [
+          "../alpine_search_repeatability/beam1_offset5_slot05_four_shots.json"
+        ]
+      },
+      {
+        "earliest_slot": 2,
+        "archived_proof": "b_slot_02_batch1.json",
+        "native_proof_sha256": "8ec9972d5bed3a00b5795e8939d76b4cf0d8e72e25912b24c23126de5067361e",
+        "ordered_aim_sha256": "97a23cf48aa9157c90090d017d7e18f593e164aa087ce14755772758b25b9d01",
+        "aim_count": 4,
+        "same_aims_as": [
+          "../alpine_search_repeatability/beam1_offset5_historical_four_shots.json"
+        ]
+      },
+      {
+        "earliest_slot": 4,
+        "archived_proof": "b_slot_04_batch40.json",
+        "native_proof_sha256": "d21d7581b7ade6e47c62a272ddd7c71ff9315886f1c278aa408c87869a8d64ef",
+        "ordered_aim_sha256": "f6bf6c802a2c5ce12f5e00d3cf3e6c0d1f3c88b3c6cd830da702f2b42a41693d",
+        "aim_count": 5,
+        "same_aims_as": [
+          "../alpine_search_repeatability/beam1_offset5_historical_five_shots.json"
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "batch_size": 40,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 98.594,
+            "log_sha256": "4c4763880ff8805238cfdd55752ba6f3df0cc198a1df820ca1f901f53a58a93a",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 375,
+          "removed": 12,
+          "shots_fired": 4,
+          "listed_aims": 4,
+          "solver_seconds": 97.743089,
+          "native_proof_sha256": "33abd8ff8d60bb2edcf249077d165d83cd45ee30e4485e0eddc7cffaa3be19f8",
+          "ordered_aim_sha256": "0cc37a0ba1bd07807cdadf10c31b5962bc51a0d9697249e432348a1d719f4e66",
+          "earliest_archived_proof": "b_slot_01_batch40.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "383b01d3ce18c1fc97a967397fff6a61c385591f4494faa6de3418bfd03b1c44",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 412,
+              "exposure": 413,
+              "overlap": 3619,
+              "total": 6229
+            },
+            "process_frame": {
+              "active_sibling_exposure": 420,
+              "exposure": 421,
+              "overlap": 3612,
+              "total": 6230
+            }
+          },
+          "max_live_worlds": 41,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 9,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.03,
+            "log_sha256": "7111e196be40fe7b6d14c613a5672c363a372a1fe81a49fdb68535730e3a3f9e",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 4,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 4.637,
+            "log_sha256": "f9346bf7644bdc145b5d66da4491db27ecf72137126c43a9658db750b5210a0a",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 2,
+        "batch_size": 1,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 88.819,
+            "log_sha256": "4c4763880ff8805238cfdd55752ba6f3df0cc198a1df820ca1f901f53a58a93a",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 375,
+          "removed": 12,
+          "shots_fired": 4,
+          "listed_aims": 4,
+          "solver_seconds": 87.913759,
+          "native_proof_sha256": "8ec9972d5bed3a00b5795e8939d76b4cf0d8e72e25912b24c23126de5067361e",
+          "ordered_aim_sha256": "97a23cf48aa9157c90090d017d7e18f593e164aa087ce14755772758b25b9d01",
+          "earliest_archived_proof": "b_slot_02_batch1.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "7806e60be9a2c1f286133d3a34651381bbab274ab8ec8f4d96ac47ab6a9d4e9a",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64387
+            },
+            "process_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64388
+            }
+          },
+          "max_live_worlds": 2,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 0,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 2.426,
+            "log_sha256": "2cc7f00abdaaa8c4ff5778758e90b89e51c4c44db1826664dc148a93bc82ed6c",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 4,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.479,
+            "log_sha256": "03e927038185d0a6910befca75e54d8609e5ec36ee1efc85b7be7470d59c4ccd",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 3,
+        "batch_size": 1,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 79.654,
+            "log_sha256": "05cd0aac2a7320ac86a527ea9194c25dd6975b488d8c070a46413b216eb3af61",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 375,
+          "removed": 12,
+          "shots_fired": 4,
+          "listed_aims": 4,
+          "solver_seconds": 78.967937,
+          "native_proof_sha256": "b9372dde821348d7d4c5d666fc888cfc649817d40b2bb179b9aaf42807cd401c",
+          "ordered_aim_sha256": "97a23cf48aa9157c90090d017d7e18f593e164aa087ce14755772758b25b9d01",
+          "earliest_archived_proof": "b_slot_02_batch1.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "b1d92a015d9c951bb87b207ae43b07e611d313c7676ae70d8b468a8128cefaee",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64387
+            },
+            "process_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64388
+            }
+          },
+          "max_live_worlds": 2,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 0,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 2.955,
+            "log_sha256": "7111e196be40fe7b6d14c613a5672c363a372a1fe81a49fdb68535730e3a3f9e",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 4,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.428,
+            "log_sha256": "03e927038185d0a6910befca75e54d8609e5ec36ee1efc85b7be7470d59c4ccd",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 4,
+        "batch_size": 40,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 116.674,
+            "log_sha256": "5ba7ec29c89211c502536385d2bba983a5326ed61e97fbd63f371bddb4a57741",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 406,
+          "removed": 12,
+          "shots_fired": 5,
+          "listed_aims": 5,
+          "solver_seconds": 115.963019,
+          "native_proof_sha256": "d21d7581b7ade6e47c62a272ddd7c71ff9315886f1c278aa408c87869a8d64ef",
+          "ordered_aim_sha256": "f6bf6c802a2c5ce12f5e00d3cf3e6c0d1f3c88b3c6cd830da702f2b42a41693d",
+          "earliest_archived_proof": "b_slot_04_batch40.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "8abc194a0f07aa6a24d01d9b91109c0a054c0641104d6b3d94d719515aa556fa",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 674,
+              "exposure": 692,
+              "overlap": 3985,
+              "total": 7623
+            },
+            "process_frame": {
+              "active_sibling_exposure": 685,
+              "exposure": 703,
+              "overlap": 3978,
+              "total": 7624
+            }
+          },
+          "max_live_worlds": 41,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 9,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 4.318,
+            "log_sha256": "03e927038185d0a6910befca75e54d8609e5ec36ee1efc85b7be7470d59c4ccd",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 4.534,
+            "log_sha256": "f9346bf7644bdc145b5d66da4491db27ecf72137126c43a9658db750b5210a0a",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 5,
+        "batch_size": 40,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 106.409,
+            "log_sha256": "4c4763880ff8805238cfdd55752ba6f3df0cc198a1df820ca1f901f53a58a93a",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 375,
+          "removed": 12,
+          "shots_fired": 4,
+          "listed_aims": 4,
+          "solver_seconds": 105.61822,
+          "native_proof_sha256": "74da98004f448bff325402fc9b20609588a3af04bfb6dc2f65dc73f3e7f7ea88",
+          "ordered_aim_sha256": "0cc37a0ba1bd07807cdadf10c31b5962bc51a0d9697249e432348a1d719f4e66",
+          "earliest_archived_proof": "b_slot_01_batch40.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "bfe4bab05e3f9a240881b734048bf760a7fa8c31321b88ab43ddf91fb1803f75",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 581,
+              "exposure": 582,
+              "overlap": 3730,
+              "total": 6340
+            },
+            "process_frame": {
+              "active_sibling_exposure": 590,
+              "exposure": 591,
+              "overlap": 3723,
+              "total": 6341
+            }
+          },
+          "max_live_worlds": 41,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 7,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 2.725,
+            "log_sha256": "7111e196be40fe7b6d14c613a5672c363a372a1fe81a49fdb68535730e3a3f9e",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 4,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.696,
+            "log_sha256": "f9346bf7644bdc145b5d66da4491db27ecf72137126c43a9658db750b5210a0a",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 6,
+        "batch_size": 1,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 98.152,
+            "log_sha256": "4c4763880ff8805238cfdd55752ba6f3df0cc198a1df820ca1f901f53a58a93a",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 375,
+          "removed": 12,
+          "shots_fired": 4,
+          "listed_aims": 4,
+          "solver_seconds": 97.489718,
+          "native_proof_sha256": "42dff89e2b16ca6589e9a0f50c8a9ee330b389312218d11a2ce398dad30678e6",
+          "ordered_aim_sha256": "97a23cf48aa9157c90090d017d7e18f593e164aa087ce14755772758b25b9d01",
+          "earliest_archived_proof": "b_slot_02_batch1.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "25e78d78d8aa67ccc32901b4b14970c143b061b2dbfc57173234af9601b81798",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64387
+            },
+            "process_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64388
+            }
+          },
+          "max_live_worlds": 2,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 0,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.001,
+            "log_sha256": "f7a4629d85d7a3535ed23cb44d7e66f404174b0e2de21a519b986e8c9bebc01c",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 4,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 5.002,
+            "log_sha256": "03e927038185d0a6910befca75e54d8609e5ec36ee1efc85b7be7470d59c4ccd",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 7,
+        "batch_size": 1,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 93.219,
+            "log_sha256": "fc006de8fb046998d24ef89349c117f6d77fcebf11d002f4ddf66189fcf1b8c7",
+            "diagnostics": {
+              "warnings": 0,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 0
+            }
+          },
+          "simulations": 375,
+          "removed": 12,
+          "shots_fired": 4,
+          "listed_aims": 4,
+          "solver_seconds": 92.310304,
+          "native_proof_sha256": "6f3476c9f87db04786d2206012db2218b348b65d4ed63e94fecfd34db38ceb8d",
+          "ordered_aim_sha256": "97a23cf48aa9157c90090d017d7e18f593e164aa087ce14755772758b25b9d01",
+          "earliest_archived_proof": "b_slot_02_batch1.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "cf12eaaf6cb967aea1f430acf1f2db5d6ba67df56dd32d2c05f2aa547bd75f37",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64387
+            },
+            "process_frame": {
+              "active_sibling_exposure": 0,
+              "exposure": 0,
+              "overlap": 0,
+              "total": 64388
+            }
+          },
+          "max_live_worlds": 2,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 0,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 2.875,
+            "log_sha256": "2cc7f00abdaaa8c4ff5778758e90b89e51c4c44db1826664dc148a93bc82ed6c",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 4,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.789,
+            "log_sha256": "491766615b1661177753cf523299d63f56d80f5d77417436a3c65aa456afb099",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      },
+      {
+        "slot": 8,
+        "batch_size": 40,
+        "search": {
+          "status": "reported_three_star_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 108.606,
+            "log_sha256": "f55122a7213d0f3ae5cd87540a1ddfa5272672bf6f909fe1e5ee9c42a22ab389",
+            "diagnostics": {
+              "warnings": 2,
+              "jolt_job_limit": 1,
+              "cleanup_resources": 1
+            }
+          },
+          "simulations": 406,
+          "removed": 12,
+          "shots_fired": 5,
+          "listed_aims": 5,
+          "solver_seconds": 107.854395,
+          "native_proof_sha256": "7cb30d358c105a713afd64791b66be669d081a1f83b23411a32f8acee8e3a4b1",
+          "ordered_aim_sha256": "f6bf6c802a2c5ce12f5e00d3cf3e6c0d1f3c88b3c6cd830da702f2b42a41693d",
+          "earliest_archived_proof": "b_slot_04_batch40.json"
+        },
+        "observer": {
+          "recorded_trace_sha256": "3e6552aa90866cacac62447593e1ef4d570e3cbb033ae12a13377aa4a09a30d4",
+          "frame_samples": {
+            "physics_frame": {
+              "active_sibling_exposure": 605,
+              "exposure": 622,
+              "overlap": 3993,
+              "total": 7631
+            },
+            "process_frame": {
+              "active_sibling_exposure": 612,
+              "exposure": 629,
+              "overlap": 3986,
+              "total": 7632
+            }
+          },
+          "max_live_worlds": 41,
+          "new_game_entries_below_normal": 0,
+          "returns_to_normal_while_local_owner_active": 7,
+          "final_state": {
+            "active_sibling_exposed": false,
+            "exposed": false,
+            "live_worlds": 0,
+            "local_owner_worlds": 0,
+            "scale": 1.0
+          },
+          "trace_entries_dropped": 0
+        },
+        "route_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 3.894,
+            "log_sha256": "491766615b1661177753cf523299d63f56d80f5d77417436a3c65aa456afb099",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        },
+        "fixed_control_replay": {
+          "status": "verified_win",
+          "process": {
+            "exit": 0,
+            "wall_seconds": 4.993,
+            "log_sha256": "3d5142f301af406541d67f0e4a0da48816124bb36e9b707db484be54ddbd4534",
+            "diagnostics": {
+              "warnings": 1,
+              "jolt_job_limit": 0,
+              "cleanup_resources": 1
+            }
+          },
+          "aim_count": 5,
+          "all_aims_fired": true,
+          "prefix_removals": [
+            4,
+            9,
+            11,
+            11,
+            12
+          ],
+          "verified_three_star_win": true
+        }
+      }
+    ]
+  }
+}
