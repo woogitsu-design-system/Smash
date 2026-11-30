@@ -1,0 +1,165 @@
+{
+  "engine": "4.6.stable.official.89cea1439",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "fixed": [
+    {
+      "exit_code": 0,
+      "fixture": "spread",
+      "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+      "listed_aims": 4,
+      "log_sha256": "b6b55f50e087e996ea7ff0092503db1d44db8d682fbaafe7fc6bd23e4789593f",
+      "proof": "spread",
+      "proof_sha256": "897eb2c3c33dd36d509f48d0f433cedd470ed2925209292a07a916cd319163b6",
+      "result": {
+        "removed": [
+          5,
+          6,
+          6,
+          7
+        ],
+        "won": false
+      },
+      "sidecar_sha256": "2174100a6a72df73dd00929e2727cd04acb54a13a1df12fce44d59bdf2b36a6d",
+      "status": "completed_miss"
+    },
+    {
+      "exit_code": 0,
+      "fixture": "spread",
+      "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+      "listed_aims": 4,
+      "log_sha256": "69cca1f33a09bbdc44c437ec240652a40598282b66e187f99d3d34fadebe1461",
+      "proof": "ground",
+      "proof_sha256": "5c758b87263413b330d7114c3de9d746507f88813ae491b8c5fde544b1cab659",
+      "result": {
+        "removed": [
+          3,
+          6,
+          8,
+          9
+        ],
+        "won": false
+      },
+      "sidecar_sha256": "29ef71f190303a2e1c30ca67287d96d8787f93509fb64e9bdb4e947f52ccf62e",
+      "status": "completed_miss"
+    },
+    {
+      "exit_code": 0,
+      "fixture": "ground",
+      "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+      "listed_aims": 4,
+      "log_sha256": "3ac49d763d63579191b574aabb3e96816f1035da99f56b12f9b4d2c8dcc7ae2d",
+      "proof": "spread",
+      "proof_sha256": "897eb2c3c33dd36d509f48d0f433cedd470ed2925209292a07a916cd319163b6",
+      "result": {
+        "removed": [
+          4,
+          5,
+          6,
+          10
+        ],
+        "won": false
+      },
+      "sidecar_sha256": "3916bbefe5439b80948770670f8d49fda884b38616c770bb03eb1343590e360e",
+      "status": "completed_miss"
+    },
+    {
+      "exit_code": 0,
+      "fixture": "ground",
+      "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+      "listed_aims": 4,
+      "log_sha256": "69cca1f33a09bbdc44c437ec240652a40598282b66e187f99d3d34fadebe1461",
+      "proof": "ground",
+      "proof_sha256": "5c758b87263413b330d7114c3de9d746507f88813ae491b8c5fde544b1cab659",
+      "result": {
+        "removed": [
+          3,
+          6,
+          8,
+          9
+        ],
+        "won": false
+      },
+      "sidecar_sha256": "8a165e81fd85baea65c461182ba62725e3dc2105c661124401e6cb2c2fc6655a",
+      "status": "completed_miss"
+    }
+  ],
+  "fixed_fps": 60,
+  "inputs": {
+    "ground": {
+      "fixture": "../generator_ground_target_118_119/seed_118_ground_level_9107.json",
+      "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+      "proof": "../generator_ground_target_118_119/seed_118_ground_solution_9107.json",
+      "proof_sha256": "5c758b87263413b330d7114c3de9d746507f88813ae491b8c5fde544b1cab659",
+      "required": 14,
+      "supply": 15,
+      "three_star_cap": 7
+    },
+    "spread": {
+      "fixture": "../generator_ground_target_118_119/seed_118_spread_level_9107.json",
+      "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+      "proof": "../generator_ground_target_118_119/seed_118_spread_solution_9107.json",
+      "proof_sha256": "897eb2c3c33dd36d509f48d0f433cedd470ed2925209292a07a916cd319163b6",
+      "required": 13,
+      "supply": 14,
+      "three_star_cap": 7
+    }
+  },
+  "last_installed_fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+  "level": 9107,
+  "plan_sha256": "1f5cb2566c924b6a83af02de627720d9f03b6c0cf2ba01a76505abe5442f3065",
+  "revision": "3150fd998c689088454c90b8d1c2d864e43997c6",
+  "search": [
+    {
+      "exit_code": 0,
+      "fixture": "spread",
+      "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+      "listed_aims": 6,
+      "log_sha256": "12fc07ff98ee97caea98de75484fd385bd6accf5d7f570653b3fdb1fb4d7024a",
+      "proof": "seed_118_spread_full_solution_9107.json",
+      "proof_sha256": "fc6ebd9b3faef401b42c3bd917b59174062f2b8213e51a6b199a561841b0787b",
+      "removed": 13,
+      "shots_used": 6,
+      "sidecar_sha256": "3205c3a7e8b8110a94bea7a70b5f36996d370db273153560ea2d220659a57f23",
+      "sims": 121,
+      "stars": 3,
+      "status": "verified_win",
+      "verification": {
+        "exit_code": 0,
+        "fixture": "spread",
+        "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+        "listed_aims": 6,
+        "log_sha256": "a21b6cb89157e6701c50684d39ee912bd78081429d7696cb729264162f301522",
+        "proof": "new_full",
+        "proof_sha256": "fc6ebd9b3faef401b42c3bd917b59174062f2b8213e51a6b199a561841b0787b",
+        "result": {
+          "removed": [
+            4,
+            7,
+            8,
+            8,
+            12,
+            13
+          ],
+          "won": true
+        },
+        "sidecar_sha256": "e86f9b864851e5627ce09602eb0aeab81540c42031e6b810571f740bde3bf533",
+        "status": "verified_win"
+      }
+    },
+    {
+      "exit_code": 1,
+      "fixture": "ground",
+      "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+      "listed_aims": 7,
+      "log_sha256": "ba787db70519d96a7e09297d128483fed9b7a64b8cac61bb6321cedd98e43e92",
+      "proof": "seed_118_ground_full_search_9107.json",
+      "proof_sha256": "3f78872209b87efc1115934cb1344d6bc70f17553cb9bd550c985bd614258df8",
+      "removed": 12,
+      "shots_used": 7,
+      "sidecar_sha256": "0645e9e12d66f6918cb0f552cf2209d9c561944d2e36b681b56b40b5b653b081",
+      "sims": 172,
+      "stars": 0,
+      "status": "bounded_miss"
+    }
+  ]
+}

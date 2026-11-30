@@ -28,6 +28,8 @@ On 119, both first shots passed the first-shot share check. Both profiles reache
 
 The replay column records exact lite routes on Linux. Acceptance counts apply to one selected slot per seed.
 
+The seed-118 fixtures and exact lite aim lists were also tested in a separate full-scene comparison. [Full-scene replays and search results](generator_ground_target_118_full.md)
+
 ## Reproduce the selected arms
 
 Run from the repository root with the pinned Linux Godot build on `PATH`. The commands regenerate both arms, verify the frozen raw fixtures, then print the single-level benchmark receipts. Passing arms store their calibrated fixture and exact lite proof in the numbered output directory.
