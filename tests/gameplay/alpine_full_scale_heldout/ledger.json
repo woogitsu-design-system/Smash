@@ -1,0 +1,1337 @@
+{
+  "archive_schema": 1,
+  "study": "held-out full-solver global time-scale restoration at goal",
+  "freeze_sha256": "cfbff938487641c2ea832a862f024f1e69159fba06244a9a314ac83619c83005",
+  "native_results_sha256": "10c06e80d7031c18187c706e03c805ff905ab9ecc9449019dfb5d3b7343d59ff",
+  "fixture_archive_revision": "226562d70626aaa9c44a778910ca20ff90ec5173",
+  "runtime_revision": "0573c20e84484c296fa13c3d30b42604faeba7b9",
+  "engine": "4.6.stable.official.89cea1439",
+  "engine_binary_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "search": {
+    "scene": "full",
+    "hud": false,
+    "base_cannon": true,
+    "beam_width": 1,
+    "offsets_per_body": 5,
+    "batch_size": 40,
+    "max_candidates": 150,
+    "jitter": 0,
+    "jitter_seed": 1,
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "timeout_seconds": 3600
+  },
+  "runtime": {
+    "tracked_files": 885,
+    "index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "replay_sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+  },
+  "plan_sha256": "a3fea92f69e3f961090f6018a8bb111873a792f1614f0e01a5ff7935418e51c2",
+  "code_sha256": {
+    "fixture-inputs.json": "899c1db1110b28a494477efb626765003a29c3a1622061767e9f2db6b919c1ba",
+    "static-verification.json": "4312deecd91a4bf06ddcda20e6b73c1c2682d7fb403b2ee0fb7fb6ffcf560f98",
+    "formal-protocol.md": "f57b533bc6579c5fb5da1efd234a46e890fc144554ab46b5f7788cfa4a44311c",
+    "run_heldout.py": "4fd1740a965e21178e6cd7b2ea24549fd3a865123b89bac7b2ee89c1ebeafbe2",
+    "check_observer.py": "fd96744e62b315d23cd14a0504b5a6943a4f1c61b580363b47301a5154c0cf20",
+    "prepare_readiness.py": "191852283f9db507137f56933c4d50d3fcf32e81fd715e4d67858928eb5654d6",
+    "105-9103-relocated/experiment.gd": "1df69f8c3ee8db0de3d96b533ac2b0bd8102f6ef23abe01245803cc9ab1af8ea",
+    "111-9105-ordinary/experiment.gd": "0d05fe5e05dca9b2b3015fed83b04797e18622f52a7061a846959ea24fa4267d"
+  },
+  "support_sha256": "709898cc8a2193b64790a08a11e48618e6676151e5a0a44632d5e941eee65d8a",
+  "readiness_sha256": {
+    "105-9103-relocated/observe/command.json": "b564e9d87a2583d5aee9e71f893211911c4dd996bfd0a347bfdc62a5bc1e16f0",
+    "105-9103-relocated/observe/native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "105-9103-relocated/observe/native.log": "e66f0806311c9d233ea95c380cfc220144cad25edb7b24300e86e0e945ab59cc",
+    "105-9103-relocated/observe/receipt.json": "46b2e449c34c12d8e724987670cf8a8dcc0cd8bdbec1fc090e1174fc0369b162",
+    "105-9103-relocated/observe/trace.json": "5f2a2053d72eef89638217f71237c4ad738e86771f5b5dc8a6774b7344abeb71",
+    "105-9103-relocated/observe/validation.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "105-9103-relocated/observe/validation.json": "40a4db72f2eb7230e4bf362538bfddd6230916a5adce30bab10d229d3b92990f",
+    "105-9103-relocated/observe/validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "105-9103-relocated/restore/command.json": "008396f3d9e13540da9a97066ef9a939e8174dcf6ca68112049e40f049bdc2dd",
+    "105-9103-relocated/restore/native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "105-9103-relocated/restore/native.log": "84178e7fce5382a2afed1c945bb733978bc27fb42a0513d8208591cce2bd45a3",
+    "105-9103-relocated/restore/receipt.json": "46b2e449c34c12d8e724987670cf8a8dcc0cd8bdbec1fc090e1174fc0369b162",
+    "105-9103-relocated/restore/trace.json": "20023a768f103ebd89df44e2199e68ee9bce43951c6521eb4c52a0f30888d4e3",
+    "105-9103-relocated/restore/validation.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "105-9103-relocated/restore/validation.json": "ce953f9a391a3b2279619733a0713b7ef07d9a9f6d24e37b4ef72d7281880e92",
+    "105-9103-relocated/restore/validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "111-9105-ordinary/observe/command.json": "6072661946e198a5b8c7704b81a88a7bbf61449fcd434c7f7d4e5bcb7376483f",
+    "111-9105-ordinary/observe/native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "111-9105-ordinary/observe/native.log": "9f6f58de00f21370abacdacd8af540b346c315e174bcbcd27723ec2e3b62ed55",
+    "111-9105-ordinary/observe/receipt.json": "60da0f32f27c11a7c12ae6284a60425e415c1e036368c2f6f8493d63c9d96c82",
+    "111-9105-ordinary/observe/trace.json": "7d7f71768eb6d6af89a97124c98931ba49641972b34ad19ce770907a34393ba0",
+    "111-9105-ordinary/observe/validation.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "111-9105-ordinary/observe/validation.json": "a0180384d0ce290f512152393b4f28da320388874a589de90efdc39f6dd56114",
+    "111-9105-ordinary/observe/validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "111-9105-ordinary/restore/command.json": "d8e7791d47ae35804529084502c8cb41fc42a05b176b0bb8d3aff4258905b81d",
+    "111-9105-ordinary/restore/native.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "111-9105-ordinary/restore/native.log": "95b8bbdbf8dbcecae17785c9a2475e4c3941703b2a6660a5beaafee919b4e724",
+    "111-9105-ordinary/restore/receipt.json": "60da0f32f27c11a7c12ae6284a60425e415c1e036368c2f6f8493d63c9d96c82",
+    "111-9105-ordinary/restore/trace.json": "20a60c2e00ea3a55fad13459021dcc2aa83c81d691583172f937305b3317ba97",
+    "111-9105-ordinary/restore/validation.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "111-9105-ordinary/restore/validation.json": "dcd2142ed1e8278523591e31701966141a3d2a5bbbb5b2f69fd40581481d31f1",
+    "111-9105-ordinary/restore/validation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "import.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "import.log": "7d9561033d50c7921405035893bc18be683ca376b8b18dd9fe60c860e962a320",
+    "input-check.log": "17514179532c21e9d8a138bd698214fd7de76c625a21dc5a05b743e9ffb806ed",
+    "inputs.sha256": "e455741854d877f2487db5adb6c4cbdcd4804c34f2fa725415cd838d85e96860",
+    "results.json": "9706774a758287d3bf4a84bd4c5f911367be49c81f81b429d4949427511a0e4f"
+  },
+  "readiness_manifest_sha256": "07bc5e31a974808ecc0550e28d9c96bba18b6ea7c0c434d304cedc51d27c5f64",
+  "cases": {
+    "105-9103-relocated": {
+      "generator_seed": 105,
+      "fixture_arm": "relocated",
+      "level_id": 9103,
+      "required": 10,
+      "base_shots": 12,
+      "three_star_cap": 6,
+      "fixture": "../alpine_full_solver_matrix/seed_105_level_9103_relocated/level_9103.json",
+      "fixture_sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689",
+      "fixed_proof": "../alpine_full_solver_matrix/seed_105_level_9103_relocated/beam1_offset1_full.json",
+      "fixed_proof_sha256": "02bab0885d15265ea5519fb71aa3177a67ed52db612bc27fcaec2ac2dd964a0f",
+      "fixed_aim_count": 3,
+      "archived_full_replay_removals": [
+        4,
+        7,
+        10
+      ],
+      "driver": "../../../docs/verification/alpine_full_batch_drivers/heldout_105_9103.gd",
+      "driver_sha256": "1df69f8c3ee8db0de3d96b533ac2b0bd8102f6ef23abe01245803cc9ab1af8ea"
+    },
+    "111-9105-ordinary": {
+      "generator_seed": 111,
+      "fixture_arm": "ordinary",
+      "level_id": 9105,
+      "required": 10,
+      "base_shots": 12,
+      "three_star_cap": 6,
+      "fixture": "../alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+      "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+      "fixed_proof": "../alpine_full_solver_matrix/seed_111_level_9105_ordinary/beam1_offset1_full.json",
+      "fixed_proof_sha256": "94c780f9d6adbeee5325eb1f42e6338f6eb7e1722eacae22b6f876a5c220f10d",
+      "fixed_aim_count": 4,
+      "archived_full_replay_removals": [
+        3,
+        7,
+        9,
+        10
+      ],
+      "driver": "../../../docs/verification/alpine_full_batch_drivers/heldout_111_9105.gd",
+      "driver_sha256": "0d05fe5e05dca9b2b3015fed83b04797e18622f52a7061a846959ea24fa4267d"
+    }
+  },
+  "readiness": {
+    "105-9103-relocated": {
+      "observe": {
+        "timing": {
+          "condition": "observe",
+          "mode": "fixed_probe",
+          "mechanism": "observed_reduced_delta_with_sibling",
+          "ordinary_delta_seconds": 0.016666666666666666,
+          "ordinary_reference_samples": 905,
+          "physics_samples": 1100,
+          "qualifying_goals": 1,
+          "trigger_step_reduced_delta_samples": 0,
+          "later_sibling_opportunities": 191,
+          "later_active_sibling_opportunities": 0,
+          "later_normal_sibling_samples": 0,
+          "later_normal_active_sibling_samples": 0,
+          "later_reduced_delta_samples": 191,
+          "later_reduced_owner_samples": 191,
+          "later_reduced_sibling_samples": 191,
+          "later_reduced_active_sibling_samples": 0
+        },
+        "fixed_probe": {
+          "distinct_spaces": true,
+          "idle_sibling_shots": 0,
+          "removed": 10,
+          "requested_aims": 3,
+          "shots_used": 3,
+          "stars": 3,
+          "won": true
+        }
+      },
+      "restore": {
+        "timing": {
+          "condition": "restore",
+          "mode": "fixed_probe",
+          "mechanism": "restored_without_later_reduced_delta",
+          "ordinary_delta_seconds": 0.016666666666666666,
+          "ordinary_reference_samples": 905,
+          "physics_samples": 978,
+          "qualifying_goals": 1,
+          "trigger_step_reduced_delta_samples": 0,
+          "later_sibling_opportunities": 69,
+          "later_active_sibling_opportunities": 0,
+          "later_normal_sibling_samples": 69,
+          "later_normal_active_sibling_samples": 0,
+          "later_reduced_delta_samples": 0,
+          "later_reduced_owner_samples": 0,
+          "later_reduced_sibling_samples": 0,
+          "later_reduced_active_sibling_samples": 0
+        },
+        "fixed_probe": {
+          "distinct_spaces": true,
+          "idle_sibling_shots": 0,
+          "removed": 10,
+          "requested_aims": 3,
+          "shots_used": 3,
+          "stars": 3,
+          "won": true
+        }
+      }
+    },
+    "111-9105-ordinary": {
+      "observe": {
+        "timing": {
+          "condition": "observe",
+          "mode": "fixed_probe",
+          "mechanism": "observed_reduced_delta_with_sibling",
+          "ordinary_delta_seconds": 0.016666666666666663,
+          "ordinary_reference_samples": 528,
+          "physics_samples": 568,
+          "qualifying_goals": 1,
+          "trigger_step_reduced_delta_samples": 0,
+          "later_sibling_opportunities": 36,
+          "later_active_sibling_opportunities": 0,
+          "later_normal_sibling_samples": 0,
+          "later_normal_active_sibling_samples": 0,
+          "later_reduced_delta_samples": 36,
+          "later_reduced_owner_samples": 36,
+          "later_reduced_sibling_samples": 36,
+          "later_reduced_active_sibling_samples": 0
+        },
+        "fixed_probe": {
+          "distinct_spaces": true,
+          "idle_sibling_shots": 0,
+          "removed": 10,
+          "requested_aims": 4,
+          "shots_used": 4,
+          "stars": 3,
+          "won": true
+        }
+      },
+      "restore": {
+        "timing": {
+          "condition": "restore",
+          "mode": "fixed_probe",
+          "mechanism": "restored_without_later_reduced_delta",
+          "ordinary_delta_seconds": 0.016666666666666663,
+          "ordinary_reference_samples": 528,
+          "physics_samples": 545,
+          "qualifying_goals": 1,
+          "trigger_step_reduced_delta_samples": 0,
+          "later_sibling_opportunities": 13,
+          "later_active_sibling_opportunities": 0,
+          "later_normal_sibling_samples": 13,
+          "later_normal_active_sibling_samples": 0,
+          "later_reduced_delta_samples": 0,
+          "later_reduced_owner_samples": 0,
+          "later_reduced_sibling_samples": 0,
+          "later_reduced_active_sibling_samples": 0
+        },
+        "fixed_probe": {
+          "distinct_spaces": true,
+          "idle_sibling_shots": 0,
+          "removed": 10,
+          "requested_aims": 4,
+          "shots_used": 4,
+          "stars": 3,
+          "won": true
+        }
+      }
+    }
+  },
+  "scheduled": 8,
+  "matched_historical_matrix_routes": {
+    "105-9103-relocated": [
+      {
+        "beam": 1,
+        "offsets": 5,
+        "status": "verified_win",
+        "search_sims": 329,
+        "proof_sha256": "22387329dc476e459376c0bc67b2cdf6537f2f19cfa86540dbd2b257f15f5b6a",
+        "replay": {
+          "removed": [
+            3,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+        "replay_input": "slot_01_105-9103-relocated_observe.json",
+        "receipt_sha256": "701af3da02f4028ca23803453e0b26f8fed07fb21790ac817882c474f8230e80",
+        "replay_log_sha256": "3dd76ae33ac7f493db64f9ecf122ee047e92d0c73f5c624b7ea0b1ba77bcb0ed"
+      }
+    ],
+    "111-9105-ordinary": [
+      {
+        "beam": 1,
+        "offsets": 5,
+        "status": "verified_win",
+        "search_sims": 294,
+        "proof_sha256": "2ef778c4359b1b3bdb06364768989367c5d5895136fb8c4bf134b06169ca2a90",
+        "replay": {
+          "removed": [
+            3,
+            7,
+            11
+          ],
+          "won": true
+        },
+        "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+        "replay_input": "slot_05_111-9105-ordinary_observe.json",
+        "receipt_sha256": "199d6e357963635613e7e5ac3cf3244ca39daf1fdcb8cef0338a5f3f4ff290d9",
+        "replay_log_sha256": "d3d62f34358170da6d05543befe46b5afb5c1c6b9b48795b983376251e3dd059"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "case": "105-9103-relocated",
+      "pair": 1,
+      "condition": "observe",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "4cb6e88aef2b95617b40db06538713767aa37dadf926bd2195e0e6eeb03841a0",
+      "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+      "aim_count": 3,
+      "sims": 329,
+      "removed": 10,
+      "shots_fired": 3,
+      "observer_sha256": "2c91bd758df7d747d596f9bc257b56f8a8909e918b72f36cce1cf8d43ddb65ea",
+      "timing": {
+        "condition": "observe",
+        "mode": "search",
+        "mechanism": "observed_reduced_delta_with_sibling",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3912,
+        "physics_samples": 5746,
+        "qualifying_goals": 5,
+        "trigger_step_reduced_delta_samples": 1,
+        "later_sibling_opportunities": 162,
+        "later_active_sibling_opportunities": 162,
+        "later_normal_sibling_samples": 6,
+        "later_normal_active_sibling_samples": 6,
+        "later_reduced_delta_samples": 347,
+        "later_reduced_owner_samples": 347,
+        "later_reduced_sibling_samples": 156,
+        "later_reduced_active_sibling_samples": 156
+      },
+      "native_receipt_sha256": "730d915f18970cbf6a298945bf1c355fb530d4ff3da15d17e60956eca02ec682",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "e3eaeae136976f69a0c08149c6489baf8ca445f5da2e90e6b35eff9f258c82db",
+        "exit": 0,
+        "wall_seconds": 95.263,
+        "warnings": 2,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 1
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 157,
+          "exposure": 157,
+          "overlap": 3496,
+          "total": 5746
+        },
+        "process_frame": {
+          "active_sibling_exposure": 160,
+          "exposure": 160,
+          "overlap": 3490,
+          "total": 5747
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 0,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 5,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 4,
+        "qualifying_with_active_sibling": 4
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 94.473493
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_01_105-9103-relocated_observe.json",
+      "replay_input_sha256": "4cb6e88aef2b95617b40db06538713767aa37dadf926bd2195e0e6eeb03841a0",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "4cb6e88aef2b95617b40db06538713767aa37dadf926bd2195e0e6eeb03841a0",
+        "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "c5a10972b171fb9c395637b6a15da58785ad6c852e2ed62463719c32fb84feaa",
+          "exit": 0,
+          "wall_seconds": 2.077,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "02bab0885d15265ea5519fb71aa3177a67ed52db612bc27fcaec2ac2dd964a0f",
+        "aims_sha256": "b78b9c02d08c0b9efd4945a1b8f9498511a83d8e0eed0ecae6b6629982ef6b4a",
+        "playback": {
+          "removed": [
+            4,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "0721720244c118a24f3458ab4f43e45dd774026f0fb3ac82a9c9fde45f9df4e8",
+          "exit": 0,
+          "wall_seconds": 2.287,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 2,
+      "case": "105-9103-relocated",
+      "pair": 1,
+      "condition": "restore",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "5d6b122004447840c85030d6af8d186644c16a8848af6094c70672bf0b395180",
+      "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+      "aim_count": 3,
+      "sims": 329,
+      "removed": 10,
+      "shots_fired": 3,
+      "observer_sha256": "b47c89ab89a45de25bcead6384e4381caa216c01a73f80b2748cabb2a011f68f",
+      "timing": {
+        "condition": "restore",
+        "mode": "search",
+        "mechanism": "restored_without_later_reduced_delta",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3912,
+        "physics_samples": 5522,
+        "qualifying_goals": 5,
+        "trigger_step_reduced_delta_samples": 0,
+        "later_sibling_opportunities": 101,
+        "later_active_sibling_opportunities": 101,
+        "later_normal_sibling_samples": 101,
+        "later_normal_active_sibling_samples": 101,
+        "later_reduced_delta_samples": 0,
+        "later_reduced_owner_samples": 0,
+        "later_reduced_sibling_samples": 0,
+        "later_reduced_active_sibling_samples": 0
+      },
+      "native_receipt_sha256": "2cebc9bba0ab99f3176016dfda3d65b2f6db02e994b5236b8a6b08b32a7339e2",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "a774169cf4b7d01d81540371c746a935ae899e6cbb16a087e1afbbdf24d98d43",
+        "exit": 0,
+        "wall_seconds": 91.504,
+        "warnings": 2,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 1
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 3394,
+          "total": 5522
+        },
+        "process_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 3388,
+          "total": 5523
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 5,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 5,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 4,
+        "qualifying_with_active_sibling": 4
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 90.711272
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_01_105-9103-relocated_observe.json",
+      "replay_input_sha256": "4cb6e88aef2b95617b40db06538713767aa37dadf926bd2195e0e6eeb03841a0",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "5d6b122004447840c85030d6af8d186644c16a8848af6094c70672bf0b395180",
+        "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "3dd76ae33ac7f493db64f9ecf122ee047e92d0c73f5c624b7ea0b1ba77bcb0ed",
+          "exit": 0,
+          "wall_seconds": 2.983,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "02bab0885d15265ea5519fb71aa3177a67ed52db612bc27fcaec2ac2dd964a0f",
+        "aims_sha256": "b78b9c02d08c0b9efd4945a1b8f9498511a83d8e0eed0ecae6b6629982ef6b4a",
+        "playback": {
+          "removed": [
+            4,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "012f715c02e375b07dceb88e6db9626746c6b604186f35ac4da6ace221742846",
+          "exit": 0,
+          "wall_seconds": 2.399,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 3,
+      "case": "105-9103-relocated",
+      "pair": 2,
+      "condition": "restore",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "a41855fea22e4007ebb3a2319679634827378df688ba1d12493cf780872eab3a",
+      "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+      "aim_count": 3,
+      "sims": 329,
+      "removed": 10,
+      "shots_fired": 3,
+      "observer_sha256": "3b957130092cba02413328ced4bdd4b838e7d53768bf3995c1ff7ca3dd2c5e9d",
+      "timing": {
+        "condition": "restore",
+        "mode": "search",
+        "mechanism": "restored_without_later_reduced_delta",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3912,
+        "physics_samples": 5522,
+        "qualifying_goals": 5,
+        "trigger_step_reduced_delta_samples": 0,
+        "later_sibling_opportunities": 106,
+        "later_active_sibling_opportunities": 106,
+        "later_normal_sibling_samples": 106,
+        "later_normal_active_sibling_samples": 106,
+        "later_reduced_delta_samples": 0,
+        "later_reduced_owner_samples": 0,
+        "later_reduced_sibling_samples": 0,
+        "later_reduced_active_sibling_samples": 0
+      },
+      "native_receipt_sha256": "d55f293c01c77fc4fa35e2e461f7a2bbf62edea2f91d0f1cab11925fd8cb9931",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "66576d0ba8ebbabc23cd0783a4f3bf45b122c85a0ebc3e24bf1e19d4a08b04e1",
+        "exit": 0,
+        "wall_seconds": 103.965,
+        "warnings": 1,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 0
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 3394,
+          "total": 5522
+        },
+        "process_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 3388,
+          "total": 5523
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 5,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 5,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 4,
+        "qualifying_with_active_sibling": 4
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 102.947681
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_01_105-9103-relocated_observe.json",
+      "replay_input_sha256": "4cb6e88aef2b95617b40db06538713767aa37dadf926bd2195e0e6eeb03841a0",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "a41855fea22e4007ebb3a2319679634827378df688ba1d12493cf780872eab3a",
+        "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "be69b363db426fa9b7548eae83e19d984f462c8228ab483d1161a9a55d2774bb",
+          "exit": 0,
+          "wall_seconds": 4.92,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "02bab0885d15265ea5519fb71aa3177a67ed52db612bc27fcaec2ac2dd964a0f",
+        "aims_sha256": "b78b9c02d08c0b9efd4945a1b8f9498511a83d8e0eed0ecae6b6629982ef6b4a",
+        "playback": {
+          "removed": [
+            4,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "0721720244c118a24f3458ab4f43e45dd774026f0fb3ac82a9c9fde45f9df4e8",
+          "exit": 0,
+          "wall_seconds": 2.156,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 4,
+      "case": "105-9103-relocated",
+      "pair": 2,
+      "condition": "observe",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "14eb95099beeb304c4492ea8ffc7567456fee2684ad7db5f924340766a94ce4b",
+      "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+      "aim_count": 3,
+      "sims": 329,
+      "removed": 10,
+      "shots_fired": 3,
+      "observer_sha256": "a94a7c29ff6b99e4f284458694c9d249b7595e335d11cdf6a7d318dc15d60539",
+      "timing": {
+        "condition": "observe",
+        "mode": "search",
+        "mechanism": "observed_reduced_delta_with_sibling",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3912,
+        "physics_samples": 5703,
+        "qualifying_goals": 5,
+        "trigger_step_reduced_delta_samples": 1,
+        "later_sibling_opportunities": 96,
+        "later_active_sibling_opportunities": 96,
+        "later_normal_sibling_samples": 6,
+        "later_normal_active_sibling_samples": 6,
+        "later_reduced_delta_samples": 281,
+        "later_reduced_owner_samples": 281,
+        "later_reduced_sibling_samples": 90,
+        "later_reduced_active_sibling_samples": 90
+      },
+      "native_receipt_sha256": "95cc343866e4217da42cd2d0467a4e95d853adaf0e1561d148dd3f6fbcf648ae",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "a774169cf4b7d01d81540371c746a935ae899e6cbb16a087e1afbbdf24d98d43",
+        "exit": 0,
+        "wall_seconds": 105.915,
+        "warnings": 2,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 1
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 91,
+          "exposure": 91,
+          "overlap": 3453,
+          "total": 5703
+        },
+        "process_frame": {
+          "active_sibling_exposure": 94,
+          "exposure": 94,
+          "overlap": 3447,
+          "total": 5704
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 0,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 5,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 4,
+        "qualifying_with_active_sibling": 4
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 105.295089
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_01_105-9103-relocated_observe.json",
+      "replay_input_sha256": "4cb6e88aef2b95617b40db06538713767aa37dadf926bd2195e0e6eeb03841a0",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "14eb95099beeb304c4492ea8ffc7567456fee2684ad7db5f924340766a94ce4b",
+        "aims_sha256": "dffcf66947d509e66e22f55eff4fd71b59f843d486d086562bbe515285efee2a",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "3dd76ae33ac7f493db64f9ecf122ee047e92d0c73f5c624b7ea0b1ba77bcb0ed",
+          "exit": 0,
+          "wall_seconds": 2.686,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "02bab0885d15265ea5519fb71aa3177a67ed52db612bc27fcaec2ac2dd964a0f",
+        "aims_sha256": "b78b9c02d08c0b9efd4945a1b8f9498511a83d8e0eed0ecae6b6629982ef6b4a",
+        "playback": {
+          "removed": [
+            4,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "1648710e793cd7013051bf4eb300871a6cfb9105375438f034bec7a71dc41203",
+          "exit": 0,
+          "wall_seconds": 2.429,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 5,
+      "case": "111-9105-ordinary",
+      "pair": 1,
+      "condition": "observe",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "27088a86906ea0f8bb517f6715f6ac6342e8f74d35b078fb7398051fd11d592b",
+      "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+      "aim_count": 3,
+      "sims": 294,
+      "removed": 11,
+      "shots_fired": 3,
+      "observer_sha256": "1f09c251ab19c35c709507c274d0d0d5c3f7cff998fc439638c83160eeab7bd7",
+      "timing": {
+        "condition": "observe",
+        "mode": "search",
+        "mechanism": "observed_reduced_delta_with_sibling",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3025,
+        "physics_samples": 4468,
+        "qualifying_goals": 9,
+        "trigger_step_reduced_delta_samples": 2,
+        "later_sibling_opportunities": 199,
+        "later_active_sibling_opportunities": 199,
+        "later_normal_sibling_samples": 23,
+        "later_normal_active_sibling_samples": 23,
+        "later_reduced_delta_samples": 256,
+        "later_reduced_owner_samples": 256,
+        "later_reduced_sibling_samples": 176,
+        "later_reduced_active_sibling_samples": 176
+      },
+      "native_receipt_sha256": "ec581583a3798cecc4729c856d27b475601a6271b49e2c9d863865b7477ee2a2",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "18ba714c5af6e20fa450e9e79cdd86d5c0a2a22f6efbe909adcd8beb9ea8765f",
+        "exit": 0,
+        "wall_seconds": 91.964,
+        "warnings": 1,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 0
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 178,
+          "exposure": 178,
+          "overlap": 3082,
+          "total": 4468
+        },
+        "process_frame": {
+          "active_sibling_exposure": 183,
+          "exposure": 183,
+          "overlap": 3077,
+          "total": 4469
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 0,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 9,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 8,
+        "qualifying_with_active_sibling": 8
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 91.171669
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_05_111-9105-ordinary_observe.json",
+      "replay_input_sha256": "27088a86906ea0f8bb517f6715f6ac6342e8f74d35b078fb7398051fd11d592b",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "27088a86906ea0f8bb517f6715f6ac6342e8f74d35b078fb7398051fd11d592b",
+        "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            11
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "3d83e31041e8a0f5b16c9642024a0261f6636252d503f23c916a9d52ba99802f",
+          "exit": 0,
+          "wall_seconds": 2.073,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 4,
+        "proof_sha256": "94c780f9d6adbeee5325eb1f42e6338f6eb7e1722eacae22b6f876a5c220f10d",
+        "aims_sha256": "c9f859bbe31b4349f072c2d58787d5edf272a36e897b6881899a2877dadf63f1",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "ae3f561486c02ec33d667a3bbe92bd8d727c695c3ef25a39db0ce7fcae8a9db2",
+          "exit": 0,
+          "wall_seconds": 3.799,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 6,
+      "case": "111-9105-ordinary",
+      "pair": 1,
+      "condition": "restore",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "82ddb9b89732254a9eb5b38020de70d91e2d0f54ad3764e69103c910c9d9926f",
+      "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+      "aim_count": 3,
+      "sims": 294,
+      "removed": 11,
+      "shots_fired": 3,
+      "observer_sha256": "331a1269e37fb14f255589fb124e77a1cdfe38ef01d5109fa1234b711199c650",
+      "timing": {
+        "condition": "restore",
+        "mode": "search",
+        "mechanism": "restored_without_later_reduced_delta",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3025,
+        "physics_samples": 4302,
+        "qualifying_goals": 9,
+        "trigger_step_reduced_delta_samples": 0,
+        "later_sibling_opportunities": 193,
+        "later_active_sibling_opportunities": 193,
+        "later_normal_sibling_samples": 193,
+        "later_normal_active_sibling_samples": 193,
+        "later_reduced_delta_samples": 0,
+        "later_reduced_owner_samples": 0,
+        "later_reduced_sibling_samples": 0,
+        "later_reduced_active_sibling_samples": 0
+      },
+      "native_receipt_sha256": "18410a63b596078676348ca1f7e9d942eeb9404b0c1c2bb7474d23df0d25aade",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "c097c57afd8fe78450a3987030ea54e3c0ad0b29d83f56ff3ca5360edee54adc",
+        "exit": 0,
+        "wall_seconds": 76.91,
+        "warnings": 1,
+        "jolt_job_limit_warnings": 0,
+        "script_errors": 0,
+        "cleanup_resource_messages": 1
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 2967,
+          "total": 4302
+        },
+        "process_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 2962,
+          "total": 4303
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 9,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 9,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 8,
+        "qualifying_with_active_sibling": 8
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 76.115365
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_05_111-9105-ordinary_observe.json",
+      "replay_input_sha256": "27088a86906ea0f8bb517f6715f6ac6342e8f74d35b078fb7398051fd11d592b",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "82ddb9b89732254a9eb5b38020de70d91e2d0f54ad3764e69103c910c9d9926f",
+        "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            11
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "d3d62f34358170da6d05543befe46b5afb5c1c6b9b48795b983376251e3dd059",
+          "exit": 0,
+          "wall_seconds": 1.625,
+          "warnings": 0,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 0
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 4,
+        "proof_sha256": "94c780f9d6adbeee5325eb1f42e6338f6eb7e1722eacae22b6f876a5c220f10d",
+        "aims_sha256": "c9f859bbe31b4349f072c2d58787d5edf272a36e897b6881899a2877dadf63f1",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "97ee3db8bebd0f8b79460ad37500e8fbf3932599af9e9c3049c79d47aefe86c2",
+          "exit": 0,
+          "wall_seconds": 1.722,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 7,
+      "case": "111-9105-ordinary",
+      "pair": 2,
+      "condition": "restore",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "1eca54e310934e52b30a221d914ac4c6df2c9fff30748db7c42d532a7d64737c",
+      "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+      "aim_count": 3,
+      "sims": 294,
+      "removed": 11,
+      "shots_fired": 3,
+      "observer_sha256": "597ad6051a358d16def0a477323962a567f9877a3775522b48f7e7f380e719af",
+      "timing": {
+        "condition": "restore",
+        "mode": "search",
+        "mechanism": "restored_without_later_reduced_delta",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3025,
+        "physics_samples": 4302,
+        "qualifying_goals": 9,
+        "trigger_step_reduced_delta_samples": 0,
+        "later_sibling_opportunities": 198,
+        "later_active_sibling_opportunities": 198,
+        "later_normal_sibling_samples": 198,
+        "later_normal_active_sibling_samples": 198,
+        "later_reduced_delta_samples": 0,
+        "later_reduced_owner_samples": 0,
+        "later_reduced_sibling_samples": 0,
+        "later_reduced_active_sibling_samples": 0
+      },
+      "native_receipt_sha256": "c29f31b7abb3736dce7e3414f73c4fb7325746d430b85182652362d811cf44a0",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "0b7f5a6f08c1599dbcacc8c7d107bc558021ba8dd266c2299fb892b9f3fb3435",
+        "exit": 0,
+        "wall_seconds": 69.744,
+        "warnings": 2,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 1
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 2967,
+          "total": 4302
+        },
+        "process_frame": {
+          "active_sibling_exposure": 0,
+          "exposure": 0,
+          "overlap": 2962,
+          "total": 4303
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 9,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 9,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 8,
+        "qualifying_with_active_sibling": 8
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 68.994284
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_05_111-9105-ordinary_observe.json",
+      "replay_input_sha256": "27088a86906ea0f8bb517f6715f6ac6342e8f74d35b078fb7398051fd11d592b",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "1eca54e310934e52b30a221d914ac4c6df2c9fff30748db7c42d532a7d64737c",
+        "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            11
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "3d83e31041e8a0f5b16c9642024a0261f6636252d503f23c916a9d52ba99802f",
+          "exit": 0,
+          "wall_seconds": 1.92,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 4,
+        "proof_sha256": "94c780f9d6adbeee5325eb1f42e6338f6eb7e1722eacae22b6f876a5c220f10d",
+        "aims_sha256": "c9f859bbe31b4349f072c2d58787d5edf272a36e897b6881899a2877dadf63f1",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "97ee3db8bebd0f8b79460ad37500e8fbf3932599af9e9c3049c79d47aefe86c2",
+          "exit": 0,
+          "wall_seconds": 2.329,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    },
+    {
+      "slot": 8,
+      "case": "111-9105-ordinary",
+      "pair": 2,
+      "condition": "observe",
+      "slot_status": "attempted",
+      "phase": "finished",
+      "search_status": "reported_three_star_win",
+      "search_status_source": "native_search",
+      "observer_status": "complete",
+      "proof_sha256": "48c6cb07d9b1ae2f6ab5ad6b2585b4120dd717c7a1e45afd968ebf945d41064a",
+      "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+      "aim_count": 3,
+      "sims": 294,
+      "removed": 11,
+      "shots_fired": 3,
+      "observer_sha256": "c95f36cb701e20794682099d4744aa4e0c5038ca227ae2fd62c6a436a0431656",
+      "timing": {
+        "condition": "observe",
+        "mode": "search",
+        "mechanism": "observed_reduced_delta_with_sibling",
+        "ordinary_delta_seconds": 0.016666666666666666,
+        "ordinary_reference_samples": 3025,
+        "physics_samples": 4479,
+        "qualifying_goals": 9,
+        "trigger_step_reduced_delta_samples": 2,
+        "later_sibling_opportunities": 207,
+        "later_active_sibling_opportunities": 207,
+        "later_normal_sibling_samples": 14,
+        "later_normal_active_sibling_samples": 14,
+        "later_reduced_delta_samples": 273,
+        "later_reduced_owner_samples": 273,
+        "later_reduced_sibling_samples": 193,
+        "later_reduced_active_sibling_samples": 193
+      },
+      "native_receipt_sha256": "00570c278a627911394624c4f1203aa7ae9fe3de7c63060f074561b1e6d29d9a",
+      "search": {
+        "log": "solve.log",
+        "log_sha256": "736ff5d361eb33a3f70a5077c0577406944121e154cb0cab9f2d9ad232a05c04",
+        "exit": 0,
+        "wall_seconds": 81.204,
+        "warnings": 2,
+        "jolt_job_limit_warnings": 1,
+        "script_errors": 0,
+        "cleanup_resource_messages": 1
+      },
+      "frame_samples": {
+        "physics_frame": {
+          "active_sibling_exposure": 195,
+          "exposure": 195,
+          "overlap": 3093,
+          "total": 4479
+        },
+        "process_frame": {
+          "active_sibling_exposure": 200,
+          "exposure": 200,
+          "overlap": 3088,
+          "total": 4480
+        }
+      },
+      "max_live_worlds": 41,
+      "driver_restorations": 0,
+      "independent_observer_readback": {
+        "status": "complete",
+        "coverage_complete": true,
+        "timing_matches_receipt": true
+      },
+      "goal_callbacks": {
+        "total": 9,
+        "nonqualifying": 0,
+        "qualifying_with_sibling": 8,
+        "qualifying_with_active_sibling": 8
+      },
+      "native_proof": {
+        "solved": true,
+        "stars": 3,
+        "seconds": 80.42634
+      },
+      "physics_hash": "78fe3be32d234165",
+      "replay_input": "slot_05_111-9105-ordinary_observe.json",
+      "replay_input_sha256": "27088a86906ea0f8bb517f6715f6ac6342e8f74d35b078fb7398051fd11d592b",
+      "route_replay": {
+        "status": "verified_win",
+        "aim_count": 3,
+        "proof_sha256": "48c6cb07d9b1ae2f6ab5ad6b2585b4120dd717c7a1e45afd968ebf945d41064a",
+        "aims_sha256": "34e4f911c60fe52c5c49db4c6e290e3bd6897406be86211b3a094b617073a5c8",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            11
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "route-replay.log",
+          "log_sha256": "d3d62f34358170da6d05543befe46b5afb5c1c6b9b48795b983376251e3dd059",
+          "exit": 0,
+          "wall_seconds": 1.926,
+          "warnings": 0,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 0
+        }
+      },
+      "fixed_control": {
+        "status": "verified_win",
+        "aim_count": 4,
+        "proof_sha256": "94c780f9d6adbeee5325eb1f42e6338f6eb7e1722eacae22b6f876a5c220f10d",
+        "aims_sha256": "c9f859bbe31b4349f072c2d58787d5edf272a36e897b6881899a2877dadf63f1",
+        "playback": {
+          "removed": [
+            3,
+            7,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "process": {
+          "log": "fixed-replay.log",
+          "log_sha256": "f575bac58fd4bb1e2b249f4fe7d69422dddb620c3e7b38d321e44609ca8aec5b",
+          "exit": 0,
+          "wall_seconds": 2.125,
+          "warnings": 1,
+          "jolt_job_limit_warnings": 0,
+          "script_errors": 0,
+          "cleanup_resource_messages": 1
+        }
+      }
+    }
+  ]
+}
