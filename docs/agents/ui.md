@@ -183,3 +183,21 @@ sandboxes).
 - Font weight is set through the OpenType `wght` tag; Baloo 2 has no "★" / "✓" glyphs — use icons.
 - `-s` test scripts must not reference classes that use autoload identifiers by class name (compile order); load the
   scripts / scenes at run time as the UI tests do.
+
+## 2026-11-29 — map backdrops for Candy Works and Rooftop Fair
+- `scripts/ui/map_backdrop.gd`: `_draw_candy_works()` (mint hall, arched windows, candy-stripe column, gumball
+  machine, conveyor with gift boxes, lollipops, pastel bunting, cream/peach checkered floor) and
+  `_draw_rooftop_fair()` (sunset skyline, ferris wheel, water tower, striped stall, balloons, fair lights, pennants,
+  brick parapet, slate roof tiles); shared `_tiles()` perspective floor. `has_art()` now lists both, so their pages no
+  longer borrow the `fallback_world` drawing. Both worlds have a 3D scene, so the drawing is what shows with
+  `MainMenu.use_3d_backdrop = false` and while another page's 3D world is on screen.
+- Strings: `WORLD_CANDY_WORKS` (Candy Works / Fabryka Słodyczy) and `WORLD_ROOFTOP_FAIR` (Rooftop Fair / Jarmark na
+  Dachach) were already in `i18n/strings.csv`; verified in renders (title + "Ukończ świat … aby odblokować").
+  `data/worlds.json` untouched (palettes / path styles already there).
+- Renders (`UI_WORLDS=all UI_SAVE=sixty UI_LEVELS=100`, `UI_STATE=page:3|page:4`, 540x960):
+  `docs/screenshots/ui/map_candy_works_{pl,en}.png`, `map_rooftop_fair_{pl,en}.png` (3D backdrop, menu camera drift
+  looks right in both scenes), `map_candy_works_drawn_pl.png`, `map_rooftop_fair_drawn_en.png` (`UI_NO3D=1`).
+- Tall / tablet renders of the drawn pages (`UI_NO3D=1`): `map_candy_works_drawn_tall_540x1170_en.png`,
+  `map_candy_works_drawn_tablet_768x1024_pl.png`, `map_rooftop_fair_drawn_tall_540x1170_pl.png`,
+  `map_rooftop_fair_drawn_tablet_768x1024_en.png` - layouts hold at all three aspects.
+- Not done: no new test in `tests/ui` (case F already covers 5 pages); the Rooftop Fair page was only rendered locked (dimmed).

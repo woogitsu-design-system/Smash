@@ -13,6 +13,20 @@ func _check(ok: bool, what: String) -> void:
 		_failed += 1
 
 
+## Collider fingerprint of the platform (shape class, size, transform of every CollisionShape3D).
+func _platform_shapes(platform: Node) -> String:
+	var out := ""
+	for c in platform.find_children("*", "CollisionShape3D", true, false):
+		var cs := c as CollisionShape3D
+		var dims := ""
+		if cs.shape is CylinderShape3D:
+			dims = "%.4f/%.4f" % [(cs.shape as CylinderShape3D).radius, (cs.shape as CylinderShape3D).height]
+		elif cs.shape is BoxShape3D:
+			dims = str((cs.shape as BoxShape3D).size)
+		out += "%s|%s|%s|%s|%s;" % [cs.name, cs.shape.get_class() if cs.shape != null else "-", dims, str(cs.transform), str(cs.disabled)]
+	return out
+
+
 func _emitting(pool: Node, prefix: String) -> int:
 	var n := 0
 	for c in pool.get_children():
@@ -45,8 +59,12 @@ func _initialize() -> void:
 		if top != null and top.shape is CylinderShape3D:
 			top_y = top.position.y + (top.shape as CylinderShape3D).height * 0.5
 		_check(is_equal_approx(top_y, 0.8), "platform collider top at y=0.80 (got %.3f)" % top_y)
-		for id: String in ["boardwalk", "harbor", "alpine", "unknown_world"]:
+		var shape_before := _platform_shapes(platform)
+		for id: String in ["boardwalk", "harbor", "alpine", "candy_works", "rooftop_fair"]:
 			platform.call("set_skin", id)
+			_check(platform.call("get_skin") == id, "platform has the %s skin" % id)
+		_check(_platform_shapes(platform) == shape_before, "platform skins never touch the colliders")
+		platform.call("set_skin", "unknown_world")
 		_check(platform.call("get_skin") == "boardwalk", "platform unknown skin falls back to boardwalk")
 	# ---- ball
 	var ball := _load("res://scenes/projectile/Ball.tscn")
@@ -196,7 +214,7 @@ func _initialize() -> void:
 		var missing: Array[String] = []
 		var ids: Array[String] = ["click", "back", "buy", "error", "star", "coin", "pause", "whoosh", "cannon_fire",
 			"cannon_aim_tick", "victory", "defeat", "combo", "booster_select", "burst", "boing", "chest_open",
-			"daily_reward", "slowmo", "mega_smash", "music_menu", "music_boardwalk", "music_harbor", "music_alpine",
+			"daily_reward", "slowmo", "mega_smash", "music_menu", "music_boardwalk", "music_harbor", "music_alpine", "music_candy_works", "music_rooftop_fair",
 			"break_glass", "break_ice", "break_cardboard", "break_wood", "break_plastic", "break_metal"]
 		for mat: String in ["cardboard", "plastic", "glass", "metal", "ice", "wood", "rubber", "deck"]:
 			ids.append("impact_%s_a" % mat)
@@ -221,6 +239,13 @@ func _initialize() -> void:
 		audio.call("play_music", "boardwalk")
 		_check(str(audio.call("get_music_id")) == "boardwalk", "play_music remembers the track")
 		_check(bool(audio.call("is_music_playing")), "music plays when music_enabled is true")
+		# worlds 4-5: their own file when the lead has dropped it in, the boardwalk track until then
+		for world_music: String in ["candy_works", "rooftop_fair", "no_such_world"]:
+			audio.call("play_music", world_music)
+			_check(str(audio.call("get_music_id")) == world_music, "play_music remembers '%s'" % world_music)
+			_check(bool(audio.call("is_music_playing")), "music '%s' plays (own=%s, else boardwalk fallback)" % [
+				world_music, str(audio.call("has_sound", "music_" + world_music))])
+		audio.call("play_music", "boardwalk")
 		audio.call("_on_setting_changed", "music_enabled", false)
 		for i in 20:
 			await process_frame

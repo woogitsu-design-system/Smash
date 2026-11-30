@@ -159,7 +159,9 @@ func play_ui(id: String) -> void:
 	play_sfx(id)
 
 
-## "menu" | "boardwalk" | "harbor" | "alpine". Re-requesting the playing track is a no-op.
+## "menu" | "boardwalk" | "harbor" | "alpine" | "candy_works" | "rooftop_fair" (the `music` id of data/worlds.json).
+## The file is assets/audio/music_<id>.ogg (or .wav); an id without a file plays the boardwalk track.
+## Re-requesting the playing track is a no-op.
 func play_music(id: String) -> void:
 	if id == _music_id and (_music.playing or not _music_on):
 		return

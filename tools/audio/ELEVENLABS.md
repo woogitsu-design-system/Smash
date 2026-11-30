@@ -31,3 +31,5 @@ stereo OGG q4, 60–75 s loops. `impact_cardboard_a` and `impact_rubber_b` are p
 | splash | small object plopping into sea water, short light splash (added 2026-11-29) |
 | splash_big | heavier object splashing into sea water, bigger splash with droplets (added 2026-11-29) |
 | crack_wood | wooden crate cracking under impact, short dry wood crack, not fully breaking (added 2026-11-29) |
+| music_candy_works | (2026-11-30) toy candy factory loop: pizzicato strings, glockenspiel, celesta, marimba, ukulele, claps, ~110 bpm |
+| music_rooftop_fair | (2026-11-30) rooftop funfair at golden hour: band-organ flavour, accordion, brushed drums, upright bass, guitar, light brass, ~105 bpm |

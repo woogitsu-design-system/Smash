@@ -100,6 +100,16 @@ PLATFORM_SKINS = {
                "rim_b": "2F5FC4", "hoop": "DC382E", "skirt": "2449A0", "mech": "1D2F66", "ped_a": "EC6B36",
                "ped_b": "EC6B36", "collar": GOLD, "base": "DC382E", "base_ring": "2F5FC4",
                "bolt": ("FFD75E", 0.25, 0.8), "sole": "1D2F66"},
+    # candy works: cream top, pink / white candy-stripe rim, mint hoop and drum, pastel pink pedestal
+    "candy_works": {"top_a": "FFF4E6", "top_b": "FBE4D0", "top_ring": "F27FA6", "lip": "FFF4E6", "rim_a": "EE5C8E",
+                    "rim_b": "FFF8F2", "hoop": "7FDDB8", "skirt": "56BFA0", "mech": "2B6B5A", "ped_a": "F9A9BC",
+                    "ped_b": "FFF4E6", "collar": "7FDDB8", "base": "F27FA6", "base_ring": "FFF4E6",
+                    "bolt": "FFF8F2", "sole": "2B6B5A"},
+    # rooftop fair: cream top, orange / cream rim, sky-blue hoop and drum, orange pedestal, gold rivets
+    "rooftop_fair": {"top_a": "FFF1D8", "top_b": "F8E2BC", "top_ring": "28A8DF", "lip": "FFF1D8", "rim_a": "F39832",
+                     "rim_b": "FFF1D8", "hoop": "28A8DF", "skirt": "1E7FB8", "mech": "1B3A5C", "ped_a": "F39832",
+                     "ped_b": "F7B45C", "collar": "FFF1D8", "base": "F39832", "base_ring": "28A8DF",
+                     "bolt": ("FFD75E", 0.25, 0.8), "sole": "1B3A5C"},
 }
 
 BALL_VARIANTS = {
