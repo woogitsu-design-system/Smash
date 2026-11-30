@@ -1171,3 +1171,7 @@ PASS level 60 3★ in 11 shot(s) (limit 12, 38/38 removed, 1442 sims, 283.8s): (
 
 Not run / not done: any device build, a human play-test of the thresholds, a Compatibility-renderer check, a real-scene
 search for levels 1–40, renders of alpine levels other than the 20 start poses and the shots of 45, 50, 60.
+
+## Alpine generator lab (M0)
+
+The seed-41 reference chapter uses lab IDs 9100–9119. Its recipe rebuilds with the existing layout tool. The generation command, novelty thresholds and opt-in Godot pass-rate benchmark are documented in [the generator README](../../tools/gameplay/gen/README.md).
