@@ -26,7 +26,7 @@ The native jobs used separate synchronized import caches and output folders for 
 
 For each verified lite winner, the full-scene check uses the same calibrated bytes and exact stored aim sequence. Its strict outcome requires every recorded aim to fire and a final three-star victory. An earlier terminal state that leaves a later aim unfired is part of the strict result.
 
-| Seed / fixture | Policy uses | Objects / counting | Raw → calibrated goal | Profile removals | Simulations | Effective shot | Terminal gate |
+| Seed / fixture | Policy uses | Objects / counting | Raw goal → computed threshold | Profile removals | Simulations | Effective shot | Terminal gate |
 |---|---|---:|---:|---|---:|---:|---|
 | 112 ordinary | Ordinary, cap 24, exhaustive | 25 / 11 | 10 → 10 | 6, 9, 10, 11 | 302 | 3 | F6 |
 | 113 ordinary | Ordinary, cap 24 | 34 / 7 | 6 → 6 | 4, 5, 6, 6, 7 | 478 | 3 | F5 |
@@ -38,7 +38,7 @@ For each verified lite winner, the full-scene check uses the same calibrated byt
 | 116 exhaustive | cap 24, exhaustive | 24 / 12 | 9 → 11 | 7, 9, 10, 12 | 227 | 4 | Pass |
 | 117 ordinary | Ordinary, cap 24, exhaustive | 29 / 13 | 12 → 12 | 5, 7, 10, 12, 13 | 424 | 4 | Pass |
 
-All nine fixtures passed both stability checks with zero removals and zero damage. Each policy passed all eight gates on **3/6** slots. The five accepted native executions represent five distinct raw fixtures. On seed 113, exhaustive relocation reduced the profile opener from 4/6 to 3/6 and cleared gate 5. The goal still fell on the third shot, so exhaustive failed gate 6.
+All nine fixtures passed both stability checks with zero removals and zero damage. Each policy passed all eight gates on the same **3/6** slots. The five accepted native executions represent five distinct raw fixtures. On seed 113, exhaustive relocation reduced the profile opener from 4/6 to 3/6 and cleared gate 5. The goal still fell on the third shot, so exhaustive failed gate 6.
 
 ## Exact aim sequences
 
@@ -58,10 +58,10 @@ Each row identifies the raw JSON and, where the benchmark reached it, the calibr
 
 | Seed / fixture | Raw SHA-256 | Calibrated SHA-256 |
 |---|---|---|
-| 112 ordinary | `8473b41e61b5312e9d3eee6053ce0042a98bb1a7440ec12610abe9cde90d1cf2` | F6 not passed |
-| 113 ordinary | `6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1` | F6 not passed |
-| 113 exhaustive | `cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2` | F6 not passed |
-| 114 ordinary | `aba5dbd08f0b1f3d3225f80fa26bbc5f4bd3590f600dd82aece5edd65cf73278` | F6 not passed |
+| 112 ordinary | `8473b41e61b5312e9d3eee6053ce0042a98bb1a7440ec12610abe9cde90d1cf2` | F6 rejection |
+| 113 ordinary | `6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1` | F5 rejection |
+| 113 exhaustive | `cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2` | F6 rejection |
+| 114 ordinary | `aba5dbd08f0b1f3d3225f80fa26bbc5f4bd3590f600dd82aece5edd65cf73278` | F6 rejection |
 | 115 ordinary | `86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5` | `86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5` |
 | 115 exhaustive | `590a29367e2fd84ae0a9ffd9070d08d42ab4fc21d17539d50633862547e905a6` | `590a29367e2fd84ae0a9ffd9070d08d42ab4fc21d17539d50633862547e905a6` |
 | 116 ordinary | `2d2ddf9cd83ca968c5891bc172766421f94c5e80a07f731bf286763c0de243ed` | `b0612be2c8226ef8615bf943a000bdcc5ea3efca0bffe5a57d223f0661d43efd` |
