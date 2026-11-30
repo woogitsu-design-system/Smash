@@ -15,6 +15,9 @@ from level_recipes import LEVELS
 from geometry import distance, percentile, signature, visibility
 
 
+LAB_IDS = range(9100, 9120)
+
+
 def candidate(rng, slot, seed, attempt):
     # Independently supported towers, a shared lintel or a single raised deck.
     base = rng.choice(["masts", "gate", "deck", "steps", "pyramid"])
@@ -87,7 +90,7 @@ def candidate(rng, slot, seed, attempt):
         base,
         target,
         dict(
-            id=9100 + slot,
+            id=LAB_IDS[slot],
             world="alpine",
             title=f"Alpine lab {slot+1:02d}",
             design=f"M0 seed={seed}, slot={slot+1}, draw={attempt}, base={base}, tiers={tiers}, target={target}",
@@ -126,7 +129,12 @@ def assess_layout(spec, catalog):
     return 0, items, targets, fraction
 
 
-def generate(seed, out, grammar="v0"):
+def generate(seed, out, grammar="v0", ground_target=None):
+    if ground_target is not None:
+        if grammar != "spread":
+            raise ValueError("--ground-target requires --grammar spread")
+        if ground_target not in LAB_IDS:
+            raise ValueError(f"--ground-target must be a lab ID in {LAB_IDS.start}–{LAB_IDS.stop - 1}")
     catalog = layout.load_products()
     history = [
         signature(layout.build_layout(s["layers"], catalog), catalog)
@@ -145,7 +153,7 @@ def generate(seed, out, grammar="v0"):
     rng = random.Random(seed)
     signatures, bases, recipes, entries = [], [], [], []
     dropped = [0] * 3
-    for slot in range(20):
+    for slot in range(len(LAB_IDS)):
         for attempt in range(1, 10001):
             base, target, spec = candidate(rng, slot, seed, attempt)
             gate, items, targets, fraction = assess_layout(spec, catalog)
@@ -186,6 +194,7 @@ def generate(seed, out, grammar="v0"):
         else:
             raise RuntimeError(f"slot {slot+1} exhausted 10000 draws")
     mutation_report = None
+    ground_report = None
     if grammar == "spread":
         from spread import spread_goals
 
@@ -193,6 +202,13 @@ def generate(seed, out, grammar="v0"):
             seed, recipes, entries, signatures, history, catalog, assess_layout,
             recent, chapter, global_min,
         )
+        if ground_target is not None:
+            from ground_target import add_ground_target
+
+            ground_report = add_ground_target(
+                LAB_IDS.index(ground_target), recipes, entries, mutation_report, signatures,
+                history, catalog, assess_layout, (recent, chapter, global_min),
+            )
         for spec, change in zip(recipes, mutation_report):
             if change["accepted"]:
                 items = layout.build_layout(spec["layers"], catalog)
@@ -205,6 +221,8 @@ def generate(seed, out, grammar="v0"):
                     rejected=dropped, levels=entries)
     if mutation_report is not None:
         metadata.update(grammar=grammar, mutations=mutation_report)
+    if ground_report is not None:
+        metadata["ground_target"] = ground_report
     write_json(out / "generation.json", metadata)
     return entries
 
@@ -214,6 +232,7 @@ def main():
     parser.add_argument("--seed", type=int, default=41)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--grammar", choices=["v0", "spread"], help="default: v0")
+    parser.add_argument("--ground-target", type=int, help="try one extra counting item on this spread lab ID")
     parser.add_argument("--benchmark", action="store_true")
     parser.add_argument("--sandbox", help="use a named benchmark import cache")
     parser.add_argument(
@@ -227,6 +246,11 @@ def main():
     selection.add_argument("--level", type=int, choices=range(9100, 9120), metavar="ID",
                            help="benchmark one lab level (9100–9119)")
     args = parser.parse_args()
+    if args.ground_target is not None:
+        if args.ground_target not in LAB_IDS:
+            parser.error(f"--ground-target must be a lab ID in {LAB_IDS.start}–{LAB_IDS.stop - 1}")
+        if args.grammar != "spread" and not (args.resume and args.grammar is None):
+            parser.error("--ground-target requires --grammar spread")
     out = args.out.resolve()
     root = Path(layout.REPO).resolve()
     if root == out or root in out.parents or out in root.parents:
@@ -260,11 +284,13 @@ def run(args, parser, out, box):
             parser.error("--seed differs from the existing benchmark")
         if args.grammar and args.grammar != generation.get("grammar", "v0"):
             parser.error("--grammar differs from the existing benchmark")
+        if args.ground_target is not None and args.ground_target != generation.get("ground_target", {}).get("id"):
+            parser.error("--ground-target differs from the existing benchmark")
         entries = generation["levels"]
     else:
         if any(out.iterdir()):
             parser.error("--out must be empty for a new run")
-        entries = generate(args.seed, out, args.grammar or "v0")
+        entries = generate(args.seed, out, args.grammar or "v0", args.ground_target)
         print(f"Generated {len(entries)} lab levels in {out}", flush=True)
     if args.benchmark:
         from benchmark import run_benchmark

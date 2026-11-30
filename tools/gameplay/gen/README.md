@@ -22,6 +22,17 @@ The default grammar is `v0`. With `--grammar spread`, the generator first builds
 
 For the same seed, each slot keeps its original goal type, shot target and v0 `draw` count. In `generation.json`, `rejected` and `levels[].draw` describe the v0 search. The separate `mutations` list records each slot's extra proposal attempts and whether one was accepted. When a midpoint is tried, its attempt is included in the slot total and the coordinates and verdict appear in `spacing_proposal`. Compare native gate results by level ID. For the measured slots, `benchmark.json` records the base draws as `attempted_draws`, extra proposals as `mutation_attempts`, their sum as `total_proposals`, and the end-to-end yield as `pass_fraction_of_proposals`.
 
+### Try one additional ground target
+
+Add `--ground-target ID` to a spread run to try one extra counting piece on a selected board. The generator copies the foremost counting product and tries free-standing positions from the farthest to the nearest counting neighbor. Every proposal must pass the whole chapter’s static checks. If no position qualifies, the original board is kept.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 17 --grammar spread --ground-target 9103 \
+  --benchmark --level 9103 --out /tmp/alpine-17-ground
+```
+
+`--ground-target` selects the board to change. `--level` selects the board to measure. The `ground_target` entry in `generation.json` records the original and resulting fixture hashes, product, attempts, rejections and final choice. The selected slot’s mutation count includes every placement tried. A resumed benchmark inherits the original choice. [Paired measurements and full-scene routes](../../../docs/verification/generator_ground_target.md)
+
 ## Measure pass rate with Godot 4.6
 
 ```sh
