@@ -1,0 +1,31 @@
+{
+  "study": "Selected p14 crate stock downstream, 41/9102",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "runtime_compatibility_observed": "30b1187aa7b243b25420c8440e219c1c27c7b35c",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "eligibility": "Selected first stock G1/G2 pass, exact p14 +.520,+.600 geometry; both earlier F4 endpoints passed 9.95 mm; fixed full [0],false is a distinct prior trial only.",
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "inputs_sha256": {
+    "chapter_03.py": "745429f0dcca393993575ab2a6d93768dd2057f1b0de344af63e275fc9882043",
+    "generation.json": "7f496f1d9dad7215b891ae19482cc949eaa1dc79fbf7619f672cd5bdf31cc5b0",
+    "level_9102.json": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+  },
+  "benchmark_fingerprint": "dcb2669934621a9c988b8bae0ea8ffcbf7b0c884a32cce6ea10583c8636dba22",
+  "benchmark_call": {
+    "api": "benchmark_output then run_benchmark",
+    "sandbox_label": "settle-9102-crate-downstream",
+    "out": "run-1",
+    "entries": [
+      {
+        "id": 9102,
+        "target": 4,
+        "draw": 7
+      }
+    ],
+    "timeout": 1200,
+    "resume": false,
+    "targeted": true
+  },
+  "stop": "First failed gate or one terminal pass, stale/changed input or incomplete process. No retries, generator calls, other variants or full-scene search."
+}

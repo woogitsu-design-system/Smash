@@ -1,0 +1,88 @@
+{
+  "study": "Selected p14 crate stock downstream, 41/9102",
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "observed_runtime_revision": "30b1187aa7b243b25420c8440e219c1c27c7b35c",
+  "prior_fixture_archive_revision": "6cfcfcc94e810c885efde2ef450533eabc80dfa0",
+  "native_fingerprint": {
+    "engine": "4.6.stable.official.89cea1439",
+    "fingerprint": "dcb2669934621a9c988b8bae0ea8ffcbf7b0c884a32cce6ea10583c8636dba22"
+  },
+  "launch_manifest_sha256": "1a7a94d5cd5444517e7aff9b04ec80f493967ad1592a814702f13b61bd3f6680",
+  "raw_fixture": {
+    "path": "../alpine_9102_crate_fixed/seed_41_level_9102_crate.json",
+    "sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+  },
+  "stability": [
+    {
+      "ticks": 210,
+      "status": "pass",
+      "displacement_mm": "9.95",
+      "horizontal_mm": "9.9",
+      "vertical_mm": "1.2",
+      "tilt_degrees": "0.25",
+      "removed_or_missing": 0,
+      "damaged": 0,
+      "flow_state": "READY",
+      "worst_component_item": null,
+      "log": "../alpine_9102_crate_fixed/stability-short.log",
+      "sha256": "d08566099b828a8a462c3acad12953c2b7f3dfc34b3981b4fd728848a9e44a8c",
+      "matches_prior_bytes": true
+    },
+    {
+      "ticks": 1200,
+      "status": "pass",
+      "displacement_mm": "9.95",
+      "horizontal_mm": "9.9",
+      "vertical_mm": "1.2",
+      "tilt_degrees": "0.25",
+      "removed_or_missing": 0,
+      "damaged": 0,
+      "flow_state": "READY",
+      "worst_component_item": null,
+      "log": "../alpine_9102_crate_fixed/stability-long.log",
+      "sha256": "f5a94bd033b341e913790d48ba9763121ff5b935564ffafb8d31c84caf91de7e",
+      "matches_prior_bytes": true
+    }
+  ],
+  "profile": [
+    3,
+    3,
+    3,
+    4
+  ],
+  "profile_budget": 5,
+  "profile_coverage": "saturated_short",
+  "profile_sims": 263,
+  "counting_supply": 4,
+  "computed_goal": 3,
+  "first_crossing_from_profile": 1,
+  "opening": {
+    "removed": 3,
+    "required": 3,
+    "max_fraction": 0.65
+  },
+  "failed_filter": 5,
+  "depth_gate_status": "not_reached",
+  "calibrated_fixture_written": false,
+  "solver_status": "not_reached",
+  "replay_status": "not_reached",
+  "overlay_removed": true,
+  "private_files_verified": 1159,
+  "import": {
+    "sha256": "652bc1735c8bf585e257a3c6255d80c1ceec54c1713e1047ff7b0f0d89f38711",
+    "byte_count": 24342,
+    "uid_recreated_warnings": 119,
+    "warnings": 119,
+    "errors": 0
+  },
+  "local_artifact_sha256": {
+    "benchmark.json": "fc0439659d757fe49daf4ba505e9418c5390e7bb4b8802f94fd899e18bd8ea69",
+    "chapter_03.py": "745429f0dcca393993575ab2a6d93768dd2057f1b0de344af63e275fc9882043",
+    "generation.json": "7f496f1d9dad7215b891ae19482cc949eaa1dc79fbf7619f672cd5bdf31cc5b0",
+    "plan.json": "c7e8fa490e1a090268f5400bcb5d62f522035bf91f6abb591a9d4f310b3886a9",
+    "profile.log": "a3283c6533a4c042c2e8cf429bc057ca33b90f91d83069fa3c597dbc4df47286",
+    "result.json": "5825f5d6cbc4246addf2e2e2330b32017f357417cef7f80e0b5c42e9c2001dd6",
+    "run.json": "059917193137ca4dd3d6a86971c372e8a21b1b9d83ef72ed54ab6e6865b51d69",
+    "terminal.json": "ceef96a69886643673dd96c0495f4b703d6863360990331fb8fc4ffeaab95ff4"
+  }
+}

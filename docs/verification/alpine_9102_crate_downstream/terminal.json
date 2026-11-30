@@ -1,0 +1,90 @@
+{
+  "revision": "30b1187aa7b243b25420c8440e219c1c27c7b35c",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "expected_fingerprint": "dcb2669934621a9c988b8bae0ea8ffcbf7b0c884a32cce6ea10583c8636dba22",
+  "status": "complete",
+  "launcher_manifest_sha256": "1a7a94d5cd5444517e7aff9b04ec80f493967ad1592a814702f13b61bd3f6680",
+  "freeze_manifest_sha256": "5804f1e6958b2cfa7837e53e7b5648ec9bbc53a1460c25eb517664752fbb5e41",
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "sandbox": "/tmp/ssbox/lead",
+  "sandbox_note": "Reuse the approved warm private lead cache due workspace disk limits. Original frozen fixture, recipe, metadata, runtime and stock benchmark fingerprint stay identical.",
+  "private_files_verified": 1159,
+  "runtime_environment": {
+    "cleared_prefixes": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_",
+      "PROFILE_LEFT"
+    ],
+    "xdg": "fresh private data, config and cache",
+    "removed": true
+  },
+  "actual_run": {
+    "engine": "4.6.stable.official.89cea1439",
+    "fingerprint": "dcb2669934621a9c988b8bae0ea8ffcbf7b0c884a32cce6ea10583c8636dba22"
+  },
+  "result": {
+    "id": 9102,
+    "long_settle_passed": true,
+    "profile": [
+      3,
+      3,
+      3,
+      4
+    ],
+    "failed_filter": 5
+  },
+  "readback": {
+    "endpoints": {
+      "210": {
+        "status": "pass",
+        "displacement_mm": "9.95",
+        "horizontal_mm": "9.9",
+        "vertical_mm": "1.2",
+        "tilt_degrees": "0.25",
+        "removed_or_missing": 0,
+        "damaged": 0,
+        "flow_state": "READY",
+        "worst_component_item": null
+      },
+      "1200": {
+        "status": "pass",
+        "displacement_mm": "9.95",
+        "horizontal_mm": "9.9",
+        "vertical_mm": "1.2",
+        "tilt_degrees": "0.25",
+        "removed_or_missing": 0,
+        "damaged": 0,
+        "flow_state": "READY",
+        "worst_component_item": null
+      }
+    },
+    "computed_goal": 3,
+    "effective_shot": 1
+  },
+  "cleanup": {
+    "overlay_initially_absent": true,
+    "shadow_initially_absent": true,
+    "installed_sha256_before_cleanup": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+    "overlay_removed": true,
+    "shadow_absent_after": true,
+    "private_files_verified": 1159,
+    "expected_installed_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4"
+  },
+  "benchmark_invoked": true,
+  "artifacts_sha256": {
+    "9102/profile.log": "a3283c6533a4c042c2e8cf429bc057ca33b90f91d83069fa3c597dbc4df47286",
+    "9102/result.json": "5825f5d6cbc4246addf2e2e2330b32017f357417cef7f80e0b5c42e9c2001dd6",
+    "9102/settle.log": "d08566099b828a8a462c3acad12953c2b7f3dfc34b3981b4fd728848a9e44a8c",
+    "9102/settle20.log": "f5a94bd033b341e913790d48ba9763121ff5b935564ffafb8d31c84caf91de7e",
+    "benchmark.json": "fc0439659d757fe49daf4ba505e9418c5390e7bb4b8802f94fd899e18bd8ea69",
+    "chapter_03.py": "745429f0dcca393993575ab2a6d93768dd2057f1b0de344af63e275fc9882043",
+    "generation.json": "7f496f1d9dad7215b891ae19482cc949eaa1dc79fbf7619f672cd5bdf31cc5b0",
+    "level_9102.json": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+    "run.json": "059917193137ca4dd3d6a86971c372e8a21b1b9d83ef72ed54ab6e6865b51d69"
+  }
+}

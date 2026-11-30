@@ -1,0 +1,22 @@
+{
+  "attempted_draws": 7,
+  "validated": 1,
+  "passed": 0,
+  "errors": 0,
+  "pass_fraction_of_draws": 0.0,
+  "pass_fraction_after_static": 0.0,
+  "seed": 41,
+  "levels": [
+    {
+      "id": 9102,
+      "long_settle_passed": true,
+      "profile": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "failed_filter": 5
+    }
+  ]
+}
