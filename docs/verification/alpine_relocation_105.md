@@ -11,7 +11,7 @@ The rule moved p04 from (−0.506, 1.5035, 0.04) to (−0.1, 1.0345, 0.9). Its n
 | Proposal accounting | Count |
 |---|---:|
 | Whole chapter, base draws | 1,896 (1,476 layout, 238 visibility and 162 novelty rejections, 20 accepted) |
-| Whole chapter, spread attempts | 333 (5 replacements, 328 unsuccessful) |
+| Whole chapter, spread attempts | 333 (5 first-pass replacements, 2 accepted spacing refinements on 9112 and 9118, 326 unsuccessful proposals) |
 | Selected slot, original generation | 49 draws + 7 spread attempts = 56 |
 | Selected slot, relocation | 365 eligible destinations, 6 tested (3 layout and 2 visibility rejections, 1 accepted) |
 | Selected slot, total including relocation | 62 proposals |
