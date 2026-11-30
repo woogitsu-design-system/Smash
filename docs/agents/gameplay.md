@@ -2,6 +2,12 @@
 
 The campaign has 100 levels across five worlds. See the chapter notes below for measured difficulty, the validation method, and the remaining phone playtest.
 
+## Stepped turntable
+
+Set `platform.turn_step_degrees` to 45 or 90 in a level to enable a positive world-Y turn. The camera and cannon stay fixed. After a nonterminal verdict, surviving products move together around the platform centre for 0.5 seconds of physics time. The collision slab is circular and stays fixed. A shot can start once the products regain their collision layers and their linear and angular velocities have rotated with the layout. Items already off the table continue falling independently.
+
+Lite simulations use the same physics ticks as the visible scene. A READY snapshot carries the completed step count, body poses, velocities and sleep flags. Restoring that snapshot into a fresh turntable simulation skips the initial tower settle.
+
 ## Rooftop Fair 81–100
 
 The fifth campaign world opens after level 80, including for players whose save had already finished Candy Works. Tin-can pyramids, striped fair planks and sandbag stands share the table with drinks, prizes and ice. Level 90 is the midway milestone and level 100 is the finale.
