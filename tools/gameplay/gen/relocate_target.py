@@ -1,7 +1,6 @@
 """Move one counting leaf away from its nearest counting neighbor on a spread board."""
 
 import math
-import re
 from collections import Counter
 
 import layout_tool as layout
@@ -15,8 +14,12 @@ def moved_layers(layers, donor, index, x, z):
     layers = layers.copy()
     tokens = layers[donor.layer].split()
     local = index - sum(len(layer.split()) for layer in layers[:donor.layer])
-    match = re.fullmatch(r"([^@/!~^+=]+)(?:@[^/!~^+=]+)?(.*)", tokens[local])
-    tokens[local] = f"{match[1]}@{x:.2f},{z:.2f}{match[2]}"
+    token = tokens[local]
+    body = token.rstrip("!~^+=")
+    flags = token[len(body):]
+    placement, separator, yaw = body.partition("/")
+    product = placement.partition("@")[0]
+    tokens[local] = f"{product}@{x:.2f},{z:.2f}{separator}{yaw}{flags}"
     layers[donor.layer] = " ".join(tokens)
     return layers
 
