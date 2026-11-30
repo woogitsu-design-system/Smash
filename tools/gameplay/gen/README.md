@@ -92,7 +92,7 @@ On the measured runs for seeds 41 and 104, the selected seed-105 pair, and the t
 Prepare a private imported sandbox for the calibrated board. Put its JSON under `tests/gameplay/levels/level_ID.json` inside that sandbox. Keep a separate copy as the reference for the launcher. The command checks that both files match.
 
 ```sh
-python3 tools/gameplay/staged_full_solver.py \
+python3 tools/verification/staged_full_solver.py \
   --fixture /tmp/alpine-115/9103/level_9103.json \
   --sandbox /tmp/ssbox/alpine-full \
   --out /tmp/alpine-115-full-search \
