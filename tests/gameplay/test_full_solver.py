@@ -23,6 +23,7 @@ from pathlib import Path
 
 root = Path(__file__).parent
 plan = json.loads((root / 'plan.json').read_text())
+archive = Path(plan['out'])
 args = sys.argv[1:]
 if args == ['--version']:
     print('4.6.stable.official.89cea1439')
@@ -48,7 +49,7 @@ if args[6] == 'res://tests/gameplay/slow_solvability.gd':
     out = Path(args[10])
     beam, offsets = os.environ['SOLVE_BEAM'], os.environ['SOLVE_OFFSETS']
     stage = f'beam{beam}-offset{offsets}'
-    assert out == root / 'out' / stage, (out, stage)
+    assert out == archive / stage, (out, stage)
     for key, value in [('SOLVE_EXTRA', '0'), ('SOLVE_JITTER', '0'), ('SOLVE_SEED', '1')]:
         assert os.environ[key] == value, key
     trace('search', stage)
@@ -74,7 +75,7 @@ if args[6] == 'res://tests/gameplay/slow_solvability.gd':
 assert args[6] == 'res://tools/gameplay/gen/replay_progress.gd', args
 proof = Path(args[9])
 stage = proof.parent.name
-assert proof == root / 'out' / stage / f'solution_{level}.json', proof
+assert proof == archive / stage / f'solution_{level}.json', proof
 assert json.loads(proof.read_text())['shots'] == plan['aims']
 trace('replay', stage)
 behavior = plan['stages'][stage]
@@ -114,7 +115,7 @@ class FullSolverTest(unittest.TestCase):
         self.installed.write_bytes(self.fixture.read_bytes())
 
     def run_solver(self, strategy, stages, exit_code):
-        self.write(self.root / "plan.json", dict(level=LEVEL, stages=stages, aims=AIMS))
+        self.write(self.root / "plan.json", dict(level=LEVEL, stages=stages, aims=AIMS, out=str(self.out)))
         command = [sys.executable, str(SCRIPT), "--fixture", str(self.fixture), "--sandbox",
                    str(self.sandbox), "--out", str(self.out), "--strategy", strategy]
         env = dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ["PATH"],
@@ -200,6 +201,19 @@ class FullSolverTest(unittest.TestCase):
         self.assertIn("empty", process.stderr)
         self.assertEqual(sentinel.read_bytes(), b"existing staged run\n")
         self.assertFalse((self.root / "events.jsonl").exists())
+
+    def test_campaign_index_cannot_shadow_the_lab_fixture_with_a_coerced_id(self):
+        data = self.sandbox / "data/levels"
+        data.mkdir(parents=True)
+        self.write(data / "indexed.json", {"id": LEVEL, "goal": {"required": 2}})
+        for indexed_id in ("09103", "9_103", 9103.5):
+            with self.subTest(indexed_id=indexed_id):
+                self.write(data / "index.json", {"levels": [{"id": indexed_id, "file": "indexed.json"}]})
+                self.out = self.root / f"out-{indexed_id}"
+                process = self.run_solver("width-first", {}, 2)
+                self.assertIn("campaign index", process.stderr)
+                self.assertFalse(self.out.exists())
+                self.assertFalse((self.root / "events.jsonl").exists())
 
 
 if __name__ == "__main__":
