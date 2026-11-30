@@ -55,3 +55,5 @@ The full-scene replay and jitter runs used campaign commit `9df4e9f`. All **20/2
 | 100 | 11 | 11 | 11 (3★) | miss (24/26) |
 
 After the turntable integration at `1406b7f`, a second full-scene replay also passed 20/20. Godot reported resources still in use during headless shutdown after printing the replay results.
+
+A follow-up full-scene probe perturbed the recorded aim points on nine levels. All nine exact routes won three stars. Of 72 perturbed routes, 11 reached victory and 61 ended with ammunition remaining. [Per-level results and reproduction](rooftop_fixed_aim.md)
