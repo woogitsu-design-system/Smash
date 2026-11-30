@@ -20,7 +20,7 @@ Both independent beam searches (lite and full scene) found the reverse order in 
 
 ## A 28-product Alpine layout
 
-A separate study fitted the static, calibrated Alpine lab level 9100 with 45° and 90° steps. The same opening left 24 bodies on the table. Fresh lite and full-scene searches won each rotating variant in three of four allowed shots. All four exact lines fell short when transferred to the other angle in the same mode. [Full results, fixture checksums and exact aim points](../verification/alpine_turntable_9100.md)
+A separate study fitted the static, calibrated Alpine lab level 9100 with 45° and 90° steps. The same opening left 24 bodies on the table. Fresh lite and full-scene searches won each rotating variant in three shots, within the four-shot limit for three stars. The board grants nine shots in total. All four exact lines fell short when transferred to the other angle in the same mode. [Full results, fixture checksums and exact aim points](../verification/alpine_turntable_9100.md)
 
 ## Reproduction
 
