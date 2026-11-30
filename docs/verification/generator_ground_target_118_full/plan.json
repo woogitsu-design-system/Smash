@@ -1,0 +1,51 @@
+{
+  "revision": "3150fd998c689088454c90b8d1c2d864e43997c6",
+  "engine": "4.6.stable.official.89cea1439",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "level": 9107,
+  "fixed_cells": [
+    {
+      "fixture": "spread",
+      "proof": "spread"
+    },
+    {
+      "fixture": "spread",
+      "proof": "ground"
+    },
+    {
+      "fixture": "ground",
+      "proof": "spread"
+    },
+    {
+      "fixture": "ground",
+      "proof": "ground"
+    }
+  ],
+  "fixture_sha256": {
+    "spread": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+    "ground": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453"
+  },
+  "proof_sha256": {
+    "spread": "897eb2c3c33dd36d509f48d0f433cedd470ed2925209292a07a916cd319163b6",
+    "ground": "5c758b87263413b330d7114c3de9d746507f88813ae491b8c5fde544b1cab659"
+  },
+  "search": {
+    "trigger": "Both complete fixed lines on the fixture returned won:false",
+    "environment": {
+      "SOLVE_REAL": "1",
+      "SOLVE_BEAM": "1",
+      "SOLVE_OFFSETS": "1",
+      "SOLVE_JITTER": "0",
+      "SOLVE_SEED": "1",
+      "SOLVE_EXTRA": "0"
+    },
+    "shot_cap": 7,
+    "candidate_cap_per_expansion": 150,
+    "max_searches_per_fixture": 1,
+    "search_timeout_s": 300,
+    "verify_new_win": true
+  },
+  "replay_timeout_s": 120,
+  "archive_sha256": "8e6537c9788077127e136a1c1cae389419098a75297e5d7b168e7ef054a61ca3",
+  "runner_sha256": "261891e1b76b7122a666c54fe2ef4f3e8c1c4b86562a05d98e7fbb9950abff43"
+}
