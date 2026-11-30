@@ -1,0 +1,8 @@
+{
+  "source_revision": "81b3f981232e8953fc6069794c5b0763a9503a8b",
+  "seeds": [118, 119],
+  "lab_slot_order": [9100, 9101, 9102, 9103, 9104, 9105, 9106, 9107, 9108, 9109, 9110, 9111, 9112, 9113, 9114, 9115, 9116, 9117, 9118, 9119],
+  "selection": "For each seed in ascending order, choose the first lab ID whose ordinary spread mutation is accepted. Attempt the canonical one-ground-target amendment at that ID only. Record earlier spread slots with no mutation. If no spread slot qualifies or the selected ground amendment is rejected, retain that case and do not replace it.",
+  "native_endpoints_if_authorized": "Each changed pair contributes separate spread and ground eight-gate lite benchmark results with independent goal calibration. Record supply, cumulative profile, goal and effective shot, first failing gate, and exact replay result if that fixture passes. Unchanged fixtures contribute an explicit no-mutation outcome, with no duplicate benchmark. Compare each pair separately.",
+  "scope": "Two seeds, at most one pair per seed. Static selection uses generation.json only. Historical goal lower bound motivates a structural change and supplies no outcomes for these new fixtures."
+}

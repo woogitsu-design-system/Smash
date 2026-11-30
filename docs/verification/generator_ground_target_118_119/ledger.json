@@ -1,0 +1,345 @@
+{
+  "cases": [
+    {
+      "added_product": {
+        "counts_for_goal": true,
+        "id": "p35",
+        "position": [
+          0.4,
+          0.97,
+          0.8
+        ],
+        "product_id": "jam_orange",
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "arms": {
+        "ground": {
+          "calibrated_goal": {
+            "product_ids": [
+              "soda_blue",
+              "apple_can",
+              "jam_red",
+              "jam_orange"
+            ],
+            "required": 14,
+            "type": "remove_tagged"
+          },
+          "calibrated_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+          "computed_goal": 14,
+          "counting_supply": 15,
+          "draws": 91,
+          "failed_filter": null,
+          "first_crossing": 6,
+          "fixture": "seed_118_ground_level_9107.json",
+          "fixture_sha256": "caa7fba127cd0abf70fee62f79753182fd90e09dceb13c6258f6559175c59453",
+          "mutation_attempts": 10,
+          "objects": 35,
+          "profile": [
+            4,
+            7,
+            9,
+            11,
+            12,
+            14,
+            14
+          ],
+          "profile_sims": 602,
+          "proof": "seed_118_ground_solution_9107.json",
+          "proof_sha256": "5c758b87263413b330d7114c3de9d746507f88813ae491b8c5fde544b1cab659",
+          "proof_sims": 1016,
+          "raw_goal": {
+            "product_ids": [
+              "soda_blue",
+              "apple_can",
+              "jam_red",
+              "jam_orange"
+            ],
+            "required": 14,
+            "type": "remove_tagged"
+          },
+          "replay": {
+            "removed": [
+              4,
+              8,
+              12,
+              14
+            ],
+            "won": true
+          },
+          "reproduce_benchmark": [
+            "python3",
+            "tools/gameplay/gen/alpine_lab.py",
+            "--seed",
+            "118",
+            "--grammar",
+            "spread",
+            "--ground-target",
+            "9107",
+            "--benchmark",
+            "--level",
+            "9107",
+            "--sandbox",
+            "ground-report-118-ground",
+            "--out",
+            "<fresh-118-ground>"
+          ],
+          "run": {
+            "engine": "4.6.stable.official.89cea1439",
+            "fingerprint": "e088bb0e2e043c9f5339c6ee169bc807b574aab6778f1c2eded9dc4eadee02a3"
+          },
+          "settle": "PASS level 9107 stability: 35 objects, 3.5 s, max move h=2.4 mm v=0.4 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY",
+          "settle20": "PASS level 9107 stability: 35 objects, 20.0 s, max move h=2.4 mm v=0.4 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY",
+          "shots_used": 4,
+          "source_sha256": {
+            "benchmark.json": "18eaa9f6eaeba7d26012ef4e7447a9382eda196ac7007ce9c10d51cea69db886",
+            "profile.log": "901b0066e8a060e8451d2f88ae7b88221ff3f262f4fcebcf14277418d743d7eb",
+            "replay.log": "0e7dff8e269509efb88e47143db3d59837ed829ff86ef85151111b78572dd3a8",
+            "result.json": "3d3f361648dd4126be42ca3dabdea8685a55d2cea7a9af7c64bbca7c62096408",
+            "settle.log": "93ce790b510cdf27b6fed50445462af120a111081ffe33b5143ab7c4142b39d0",
+            "settle20.log": "6dfc2ab893d98c741d73004fe6041bca346d0102179bc9e2ac46e77f02ab9a60",
+            "solve.log": "ae733b3a903837afcd5bc7539d12ba7cf4febc4654b73b9edc1edc026cf21df1"
+          },
+          "total_proposals": 101
+        },
+        "spread": {
+          "calibrated_goal": {
+            "product_ids": [
+              "soda_blue",
+              "apple_can",
+              "jam_red",
+              "jam_orange"
+            ],
+            "required": 13,
+            "type": "remove_tagged"
+          },
+          "calibrated_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+          "computed_goal": 13,
+          "counting_supply": 14,
+          "draws": 91,
+          "failed_filter": null,
+          "first_crossing": 5,
+          "fixture": "seed_118_spread_level_9107.json",
+          "fixture_sha256": "2868539eb03ec73badc6a7b51967a151005ca79cc16f8bf9ba7367855b90c9e1",
+          "mutation_attempts": 1,
+          "objects": 34,
+          "profile": [
+            5,
+            6,
+            11,
+            12,
+            13,
+            14
+          ],
+          "profile_sims": 453,
+          "proof": "seed_118_spread_solution_9107.json",
+          "proof_sha256": "897eb2c3c33dd36d509f48d0f433cedd470ed2925209292a07a916cd319163b6",
+          "proof_sims": 936,
+          "raw_goal": {
+            "product_ids": [
+              "soda_blue",
+              "apple_can",
+              "jam_red",
+              "jam_orange"
+            ],
+            "required": 13,
+            "type": "remove_tagged"
+          },
+          "replay": {
+            "removed": [
+              5,
+              9,
+              11,
+              13
+            ],
+            "won": true
+          },
+          "reproduce_benchmark": [
+            "python3",
+            "tools/gameplay/gen/alpine_lab.py",
+            "--seed",
+            "118",
+            "--grammar",
+            "spread",
+            "--benchmark",
+            "--level",
+            "9107",
+            "--sandbox",
+            "ground-report-118-spread",
+            "--out",
+            "<fresh-118-spread>"
+          ],
+          "run": {
+            "engine": "4.6.stable.official.89cea1439",
+            "fingerprint": "59eefaffce6cf62cefd206ab13f6b73505525ba615476fd24ebf5c7bf5a2db53"
+          },
+          "settle": "PASS level 9107 stability: 34 objects, 3.5 s, max move h=2.4 mm v=0.4 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY",
+          "settle20": "PASS level 9107 stability: 34 objects, 20.0 s, max move h=2.4 mm v=0.4 mm, max tilt 0.09 deg, removed=0 damaged=0 state=READY",
+          "shots_used": 4,
+          "source_sha256": {
+            "benchmark.json": "1d943c2c669b3a24fd725d7eed91e475fd2f252d6f5fdedff5900467fb8ac2cc",
+            "profile.log": "aa793594dae91f44563722fda0b7a7aca66570e1eabcc58776fb9bcb7358986e",
+            "replay.log": "7fee3a8b4d0c92f913ddb110ff4f6572d253612e9670061f94cc1a3e65858a21",
+            "result.json": "588a4de209d4885b79f528b194bf16e278497ee0e04a20b2a935eca2c52fe893",
+            "settle.log": "59db75972f09d40de023a3ee81e44d09387a55e1c2e585089d4718b15fe38701",
+            "settle20.log": "04be9f82681ee15024b43ec64858cea5f00e090205257bb175a358beab4b5b16",
+            "solve.log": "43bf11b3cc01595cc1fd1246d2c3277f05d879f3d5ff1400858724f0cc3448ec"
+          },
+          "total_proposals": 92
+        }
+      },
+      "first_crossing_delta": 1,
+      "gate_transition": [
+        null,
+        null
+      ],
+      "ground_attempts": 9,
+      "level": 9107,
+      "pass_delta": 0,
+      "seed": 118,
+      "target": 6
+    },
+    {
+      "added_product": {
+        "counts_for_goal": true,
+        "id": "p29",
+        "position": [
+          0.0,
+          0.97,
+          0.0
+        ],
+        "product_id": "jam_red",
+        "rotation_degrees": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "arms": {
+        "ground": {
+          "computed_goal": 12,
+          "counting_supply": 13,
+          "draws": 184,
+          "failed_filter": 6,
+          "first_crossing": 3,
+          "fixture": "seed_119_ground_level_9105.json",
+          "fixture_sha256": "1f0e2e048db6f21931f068a32b73c047f09dbb4d1de03b5dc31465705ecf1a42",
+          "mutation_attempts": 6,
+          "objects": 29,
+          "profile": [
+            5,
+            9,
+            12,
+            13
+          ],
+          "profile_sims": 374,
+          "raw_goal": {
+            "percent": 75,
+            "required": 10,
+            "type": "remove_percent"
+          },
+          "reproduce_benchmark": [
+            "python3",
+            "tools/gameplay/gen/alpine_lab.py",
+            "--seed",
+            "119",
+            "--grammar",
+            "spread",
+            "--ground-target",
+            "9105",
+            "--benchmark",
+            "--level",
+            "9105",
+            "--sandbox",
+            "ground-report-119-ground",
+            "--out",
+            "<fresh-119-ground>"
+          ],
+          "run": {
+            "engine": "4.6.stable.official.89cea1439",
+            "fingerprint": "b7f7c3220ddd7409fbc3e06ac973f484f7832d356a36aa6f5a275eadec3a339d"
+          },
+          "settle": "PASS level 9105 stability: 29 objects, 3.5 s, max move h=5.1 mm v=0.6 mm, max tilt 0.16 deg, removed=0 damaged=0 state=READY",
+          "settle20": "PASS level 9105 stability: 29 objects, 20.0 s, max move h=5.1 mm v=0.6 mm, max tilt 0.16 deg, removed=0 damaged=0 state=READY",
+          "source_sha256": {
+            "benchmark.json": "904cd2216081998578b08764843a68ce6b1bcdca90cb2d73536bcf31441e7cce",
+            "profile.log": "f98ed666fe2ee6f5f0b6a59cb6c7fb9b812d46b83716f518342ddcea17bbdf50",
+            "result.json": "1e694d6bf482098c5e442b90e32d1f387805448dcd093285cee4fc51b3c64063",
+            "settle.log": "e4649285bc16b5c9370d9875e675f1f58296ed9cc43abff679a83326d7dd5ce5",
+            "settle20.log": "2c3e6d3c1273a36ed38dd259af8aeb12b62e7a3a850fe5bbf9cf4001e094f264"
+          },
+          "total_proposals": 190
+        },
+        "spread": {
+          "computed_goal": 11,
+          "counting_supply": 12,
+          "draws": 184,
+          "failed_filter": 6,
+          "first_crossing": 3,
+          "fixture": "seed_119_spread_level_9105.json",
+          "fixture_sha256": "2cfc024f32db292cee5a03b4747f61f5584690d0dc16ccff648632139a7f6862",
+          "mutation_attempts": 1,
+          "objects": 28,
+          "profile": [
+            5,
+            9,
+            11,
+            12
+          ],
+          "profile_sims": 290,
+          "raw_goal": {
+            "percent": 75,
+            "required": 9,
+            "type": "remove_percent"
+          },
+          "reproduce_benchmark": [
+            "python3",
+            "tools/gameplay/gen/alpine_lab.py",
+            "--seed",
+            "119",
+            "--grammar",
+            "spread",
+            "--benchmark",
+            "--level",
+            "9105",
+            "--sandbox",
+            "ground-report-119-spread",
+            "--out",
+            "<fresh-119-spread>"
+          ],
+          "run": {
+            "engine": "4.6.stable.official.89cea1439",
+            "fingerprint": "c1587350f70824aaf159b689a1c5e51b7e23557b986c6ca3aaa3394284d09b49"
+          },
+          "settle": "PASS level 9105 stability: 28 objects, 3.5 s, max move h=5.1 mm v=0.6 mm, max tilt 0.16 deg, removed=0 damaged=0 state=READY",
+          "settle20": "PASS level 9105 stability: 28 objects, 20.0 s, max move h=5.1 mm v=0.6 mm, max tilt 0.16 deg, removed=0 damaged=0 state=READY",
+          "source_sha256": {
+            "benchmark.json": "8ec3fa44ba9fd1af77d42cb131fdb1e8d70c14ec87ba4560a0aaf7787bc393a3",
+            "profile.log": "cd60527669d582f3293bcea6d1b57fd88554ec18d67cd75c77b8a8f5ac65ddab",
+            "result.json": "5a275308d3d57e7058e6b0cd23dd3521d01fb33bf25f9f1ec7ef7eacde0fa133",
+            "settle.log": "58cff5fb98b575a51eec8f7437a875f498a9ab82fc684d5fda60214cdb28fa36",
+            "settle20.log": "19fcb8a0b6417970bad8097bed31aa07a3bdffd431dff9e4f5cb6c2523032555"
+          },
+          "total_proposals": 185
+        }
+      },
+      "first_crossing_delta": 0,
+      "gate_transition": [
+        6,
+        6
+      ],
+      "ground_attempts": 5,
+      "level": 9105,
+      "pass_delta": 0,
+      "seed": 119,
+      "target": 5
+    }
+  ],
+  "engine": "4.6.stable.official.89cea1439",
+  "plan_sha256": "d9551ce33e1fbf42450971cb0ba5527dec6947db637c1d8a7796a8c5b3cb1081",
+  "revision": "81b3f981232e8953fc6069794c5b0763a9503a8b",
+  "selection_sha256": "68fafda55ead1b8c70bf5d44b7c159707b3f16ff77297454861695af8750317c"
+}

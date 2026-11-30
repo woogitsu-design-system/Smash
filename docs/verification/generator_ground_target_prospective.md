@@ -29,6 +29,8 @@ Seed 101 was the improvement. Its spread control stopped at gate 6, while the am
 
 The earlier four-pair study included three fixtures selected with prior knowledge of their failures and one prospective pair on seed 2026. Both versions on seed 2026 failed gate 5. Pooling that pair with seeds 101–103 gives **1/4 spread and 2/4 ground-target passes across the four prospective pairs**. The sample contains one slot per seed. A chapter-wide acceptance rate or a player win rate would require different measurements. [Earlier four-pair study and placement rule](generator_ground_target.md)
 
+A later frozen comparison applied the same selection rule to seeds 118 and 119. Each arm passed on one of the two selected slots. [Results and exact lite replays for seeds 118–119](generator_ground_target_118_119.md)
+
 ## Full Alpine scene
 
 All three passing lite lines were replayed with the same aim points and calibrated goals in full Alpine Gameplay. Seed 101's amended route removed 3, 4, 6 and 7 of the required 12 targets. Seed 103's spread route removed 4, 6 and 8 of 10. Its amended route removed 2, 2, 5 and 6 of 11. None of the three lines reached its goal in that scene.
