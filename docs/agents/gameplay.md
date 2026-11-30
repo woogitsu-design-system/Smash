@@ -12,7 +12,7 @@ Six seed-41 `spread` layouts have full-scene 3★ routes with the base cannon. T
 
 Set `platform.turn_step_degrees` to 45 or 90 in a level to enable a positive world-Y turn. The camera and cannon stay fixed. After a nonterminal verdict, surviving products move together around the platform centre for 0.5 seconds of physics time. The collision slab is circular and stays fixed. A shot can start once the products regain their collision layers and their linear and angular velocities have rotated with the layout. Items already off the table continue falling independently.
 
-Lite simulations use the same physics ticks as the visible scene. A READY snapshot carries the completed step count, body poses, velocities and sleep flags. Restoring that snapshot into a fresh turntable simulation skips the initial tower settle. Fixture 9200 has 46 regression checks, including two-shot wins at both 45° and 90° in lite and full-scene runs. [Turntable lab results and reproduction](turntable_lab.md)
+Lite simulations use the same physics ticks as the visible scene. A READY snapshot carries the completed step count, body poses, velocities and sleep flags. Restoring that snapshot into a fresh turntable simulation skips the initial tower settle. Fixture 9200 has 51 regression checks, including resume from a mid-turn application pause and two-shot wins at both 45° and 90° in lite and full-scene runs. [Turntable lab results and reproduction](turntable_lab.md)
 
 ## Rooftop Fair 81–100
 
