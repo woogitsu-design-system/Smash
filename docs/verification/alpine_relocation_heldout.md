@@ -84,3 +84,14 @@ for pair in 106-relocated 108-control 108-relocated; do
     "$PWD/tests/gameplay/alpine_relocation_heldout/seed_${seed}_level_${id}_lite.json"
 done
 ```
+
+## Separate full-scene search on 106/9105
+
+After the fixed transfers were evaluated, a full-scene search on the relocated 106 fixture found a different four-shot, three-star route. The search used beam width 1 and one center aim per product. It took 68 simulations. Exact prefix replays in the full scene removed 3, 5, 10 and 13 products, reaching the requirement of 12 on the fourth shot. The fixed lite transfer above still records 7 of 12. [Exact full-scene aims](../../tests/gameplay/alpine_relocation_heldout/seed_106_level_9105_full.json)
+
+```sh
+cp "$study/106-relocated/9105/level_9105.json" "$box/tests/gameplay/levels/"
+SOLVE_REAL=1 godot --headless --path "$box" --fixed-fps 60 \
+  -s res://tools/gameplay/gen/replay_progress.gd -- 9105 \
+  "$PWD/tests/gameplay/alpine_relocation_heldout/seed_106_level_9105_full.json"
+```
