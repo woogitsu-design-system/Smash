@@ -1,0 +1,633 @@
+{
+  "actual_shots_used": 1,
+  "checkpoints": {
+    "first_contact": {
+      "bodies": {
+        "p01": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5279667973518372,
+            0.9997453689575195,
+            -0.09978555887937546
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            -0.665791392326355,
+            -0.019699670374393463,
+            -5.54380989074707
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5279667973518372,
+            0.9997453689575195,
+            -0.09978555887937546
+          ],
+          "product_id": "ice_cube"
+        },
+        "p02": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.527923047542572,
+            0.9999832510948181,
+            -0.0998910441994667
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.527923047542572,
+            0.9999832510948181,
+            -0.0998910441994667
+          ],
+          "product_id": "ice_cube"
+        },
+        "p03": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -5.261779733700678e-05,
+            1.2996101379394531,
+            -0.09968359768390656
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -5.261779733700678e-05,
+            1.2996101379394531,
+            -0.09968359768390656
+          ],
+          "product_id": "ice_beam"
+        },
+        "p10": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "product_id": "ice_pillar"
+        },
+        "p14": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "product_id": "wood_crate_small"
+        }
+      },
+      "flow_state": "RESOLVING",
+      "physics_frame": 44,
+      "process_frame": 43,
+      "projectile": {
+        "age_s": 0.21666666666666665,
+        "has_hit": true,
+        "instance_id": "49140467461",
+        "linear_velocity_mps": [
+          -0.594760537147522,
+          -0.016597431153059006,
+          -6.164231777191162
+        ],
+        "position_m": [
+          -0.3748457729816437,
+          0.9847546219825745,
+          0.20017561316490173
+        ],
+        "variant": "normal"
+      },
+      "shots_left": 10,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "shot": {
+      "bodies": {
+        "p01": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5279667973518372,
+            0.9997453689575195,
+            -0.09978555887937546
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5279667973518372,
+            0.9997453689575195,
+            -0.09978555887937546
+          ],
+          "product_id": "ice_cube"
+        },
+        "p02": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.527923047542572,
+            0.9999832510948181,
+            -0.0998910441994667
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.527923047542572,
+            0.9999832510948181,
+            -0.0998910441994667
+          ],
+          "product_id": "ice_cube"
+        },
+        "p03": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -5.261779733700678e-05,
+            1.2996101379394531,
+            -0.09968359768390656
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -5.261779733700678e-05,
+            1.2996101379394531,
+            -0.09968359768390656
+          ],
+          "product_id": "ice_beam"
+        },
+        "p10": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            -0.5282779932022095,
+            3.1379458904266357,
+            -0.0941566526889801
+          ],
+          "product_id": "ice_pillar"
+        },
+        "p14": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5199999809265137,
+            0.9799999594688416,
+            0.6000000238418579
+          ],
+          "product_id": "wood_crate_small"
+        }
+      },
+      "flow_state": "SHOT_IN_FLIGHT",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "projectile": {
+        "age_s": 0.0,
+        "has_hit": false,
+        "instance_id": "49140467461",
+        "linear_velocity_mps": [
+          -1.6304359436035156,
+          1.9127585887908936,
+          -14.787936210632324
+        ],
+        "position_m": [
+          -0.0673922598361969,
+          0.8139962553977966,
+          2.9887571334838867
+        ],
+        "variant": "normal"
+      },
+      "shots_left": 10,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "terminal": {
+      "bodies": {
+        "p01": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -1.6578750610351562,
+            0.19997750222682953,
+            -2.6091103553771973
+          ],
+          "com_off_platform": true,
+          "counted_removed": true,
+          "destroyed": false,
+          "gone": true,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": true,
+          "position_m": [
+            -1.6578750610351562,
+            0.19997750222682953,
+            -2.6091103553771973
+          ],
+          "product_id": "ice_cube"
+        },
+        "p02": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            2.34675931930542,
+            0.19995777308940887,
+            -0.16744808852672577
+          ],
+          "com_off_platform": true,
+          "counted_removed": true,
+          "destroyed": false,
+          "gone": true,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": true,
+          "position_m": [
+            2.34675931930542,
+            0.19995777308940887,
+            -0.16744808852672577
+          ],
+          "product_id": "ice_cube"
+        },
+        "p03": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.24064533412456512,
+            0.8963804841041565,
+            -0.17701314389705658
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.24064533412456512,
+            0.8963804841041565,
+            -0.17701314389705658
+          ],
+          "product_id": "ice_beam"
+        },
+        "p10": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            -0.7350155115127563,
+            0.14999143779277802,
+            2.099004030227661
+          ],
+          "com_off_platform": true,
+          "counted_removed": true,
+          "destroyed": false,
+          "gone": true,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            4.401502273765345e-09,
+            -1.074604433215498e-10,
+            8.558658781687711e-10
+          ],
+          "off_platform": true,
+          "position_m": [
+            -0.7350155115127563,
+            0.14999143779277802,
+            2.099004030227661
+          ],
+          "product_id": "ice_pillar"
+        },
+        "p14": {
+          "alive": true,
+          "below_kill": false,
+          "com_m": [
+            0.5359171628952026,
+            0.9799989461898804,
+            0.6060267090797424
+          ],
+          "com_off_platform": false,
+          "counted_removed": false,
+          "destroyed": false,
+          "gone": false,
+          "in_tree": true,
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "position_m": [
+            0.5359171628952026,
+            0.9799989461898804,
+            0.6060267090797424
+          ],
+          "product_id": "wood_crate_small"
+        }
+      },
+      "flow_state": "VICTORY",
+      "physics_frame": 268,
+      "process_frame": 267,
+      "projectile": null,
+      "shots_left": 10,
+      "shots_used": 1,
+      "time_scale": 1.0
+    }
+  },
+  "comparator_log_sha256": "6833ac9919e9efc0e02b60f209830857a1e09e1c4f89b65a9a3e0dabebc7ab20",
+  "counted_removals": 3,
+  "delivery_order": [
+    {
+      "kind": "flow_changed",
+      "physics_frame": 31,
+      "process_frame": 30,
+      "seq": 1,
+      "subject": "READY",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 2,
+      "subject": "AIMING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 3,
+      "subject": "SHOT_IN_FLIGHT",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "shot_fired",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 4,
+      "subject": "49140467461",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 44,
+      "process_frame": 43,
+      "seq": 5,
+      "subject": "RESOLVING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 44,
+      "process_frame": 43,
+      "seq": 6,
+      "subject": "p01",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 99,
+      "process_frame": 98,
+      "seq": 7,
+      "subject": "p01",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 139,
+      "process_frame": 138,
+      "seq": 8,
+      "subject": "p02",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 199,
+      "process_frame": 198,
+      "seq": 9,
+      "subject": "p10",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 267,
+      "process_frame": 266,
+      "seq": 10,
+      "subject": "VICTORY",
+      "time_scale": 1.0
+    }
+  ],
+  "driver_sha256": "241ed28a0f0c3d7a79146119c0ade995044ac9bfd62caa6484156ff9984676e7",
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "46741325454",
+      "item_id": "p01",
+      "kind": "product",
+      "node_name": "P_p01",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p01",
+      "product_id": "ice_cube",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 44,
+    "position_m": [
+      -0.3726615905761719,
+      0.9849168658256531,
+      0.10017533600330353
+    ],
+    "process_frame": 43,
+    "projectile_id": "49140467461",
+    "seq": 6,
+    "time_scale": 1.0
+  },
+  "fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "gone_ids": [
+    "p01",
+    "p02",
+    "p04",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p15"
+  ],
+  "item_removed_signal_ids": [
+    "p01",
+    "p02",
+    "p10"
+  ],
+  "mode": "lite",
+  "native_exit": 0,
+  "native_log_sha256": "e104e372d6f749297d67f9f074510ad7e0f4ba4b79ecd155158fd385d543f9be",
+  "physics_waits": 268,
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "removed_ids": [
+    "p01",
+    "p02",
+    "p10"
+  ],
+  "replay": {
+    "removed": [
+      3
+    ],
+    "won": true
+  },
+  "revision": "41c78f7a2b7136656e7bf17d273a2d7421ed1acb",
+  "shot": {
+    "contact_listener_installed": true,
+    "kind": "shot_fired",
+    "physics_frame": 32,
+    "process_frame": 31,
+    "projectile_id": "49140467461",
+    "seq": 4,
+    "shots_left": 10,
+    "shots_used": 1,
+    "time_scale": 1.0,
+    "variant": "normal"
+  },
+  "shot_to_reported_contact_physics_frames": 12,
+  "shot_to_reported_contact_process_frames": 12,
+  "stars": 3,
+  "status": "complete",
+  "terminal_retained_target_clearances": {
+    "p03": {
+      "stock_body_origin": {
+        "signed_clearance_above_below_threshold_m": 0.24638048410415647,
+        "signed_clearance_above_kill_plane_m": 3.8963804841041565,
+        "signed_clearance_above_under_slab_m": 0.3963804841041565,
+        "signed_radial_clearance_m": -0.7812629417895336
+      },
+      "supplementary_com": {
+        "signed_clearance_above_below_threshold_m": 0.24638048410415647,
+        "signed_clearance_above_kill_plane_m": 3.8963804841041565,
+        "signed_clearance_above_under_slab_m": 0.3963804841041565,
+        "signed_radial_clearance_m": -0.7812629417895336
+      }
+    }
+  },
+  "trace_sha256": "accd4b4c9dc50f12e739f2bdcb2ad8c0442a9d24a413195a1e3265f3137e7598"
+}

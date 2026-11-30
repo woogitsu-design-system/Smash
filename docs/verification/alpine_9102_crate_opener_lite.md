@@ -12,6 +12,8 @@ The first row records the exact recheck within the profile search, which overrid
 
 The two ordinary replays report aggregate counts for one aim on one fixture. The separate stock benchmark rejected the fixture at F5 using the lite profile’s first-shot count. The reciprocal full replay used the original crate placement. [Selected fixture](alpine_9102_crate_fixed/seed_41_level_9102_crate.json) · [Exact alternate aim](alpine_9102_crate_opener/one-aim.json) · [F5 benchmark](alpine_9102_crate_downstream.md) · [Reciprocal comparison](alpine_9102_crate_reciprocal.md)
 
+A paired trace recorded the first reported contact and counted body IDs while reproducing both ordinary results. [Paired trace](alpine_9102_crate_mode_trace.md)
+
 ## Reproduction
 
 The measurement ran headless on Linux with Jolt, fixed 60 FPS and Godot `4.6.stable.official.89cea1439`. The measured checkout `c2aa9e04ec81bf3552feacd030d962f959352375` matches pinned source `0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42` outside `docs/`. Run from the report checkout with the pinned Linux Godot binary on `PATH` and no other Godot process running. The command stages exact inputs in a private imported sandbox and runs the stock lite replay once. [Frozen plan](alpine_9102_crate_opener_lite/plan.json) · [Archive checksums](alpine_9102_crate_opener_lite/SHA256SUMS)
