@@ -1,5 +1,9 @@
 # Owner decisions (newest first)
 
+## 2026-11-30 — Rooftop Fair device test
+
+The owner skipped the planned physical Android playtest of Candy Works and Rooftop Fair. Continue laboratory verification. Touch feel, device performance and pause/resume on that build have no physical-device measurements. The physics-freeze decision remains open.
+
 ## 2026-11-30 — Codex sessions
 
 - The owner selected Astra for parallel workers and explicitly requested the maximum number of agents for independent development work. This supersedes the earlier Fable/two-worker preference for Codex sessions.

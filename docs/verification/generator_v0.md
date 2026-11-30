@@ -68,3 +68,20 @@ Each record pairs the calibrated goal with its content hash and exact-float aim 
 </details>
 
 Some Godot processes reported resource-cleanup warnings at exit. All counted proofs reached a recorded three-star win and completed the independent replay.
+
+## Repeat on the 100-level main branch
+
+A clean checkout at `1406b7f` reproduced all 20 terminal outcomes, all 17 removal profiles, and the exact coordinates and replay counts of all four wins. The Godot 4.6 run fingerprint was `650791ee9df9f005cdf3e47ad2806b1f5ed917dd46efce57cb37e274014b6de2`. With the newer gameplay code, the calibrated proof hashes were `3968e0aa9cba97e8` (9100), `62f87c4c15ef264a` (9101), `cf6f7f34ac66201f` (9104) and `bb39b20d0bee35c7` (9110).
+
+## Replay of the four accepted routes in the full scene
+
+Only 9100 reached its goal using the original lite aim points in the full Alpine scene. The other three runs returned to READY with shots still available. The four lite controls reproduced the published removal counts exactly.
+
+| Lab ID | Goal | Lite control · successive target counts | Full scene · successive target counts | Full-scene result |
+|---:|---:|---|---|---|
+| 9100 | 7 | 2 → 6 → 8 | 2 → 7 | 3★ on shot 2 |
+| 9101 | 12 | 5 → 9 → 12 | 5 → 7 → 9 | Ready after shot 3 |
+| 9104 | 18 | 9 → 11 → 16 → 19 | 8 → 10 → 14 → 15 | Ready after shot 4 |
+| 9110 | 7 | 4 → 6 → 7 | 4 → 6 → 6 | Ready after shot 3 |
+
+The cross-check used Godot 4.6 stable on Linux at fixed 60 FPS, with gameplay from `1406b7f`. The four seed-41 recipes were rebuilt with the calibrated goals recorded above. Each prefix of the published route ran from a fresh LevelSim world with default cannon energy, no bonus shots and HUD disabled. Both modes used identical aim points. In full-scene mode (`lite=false`), 9100 ended before its third aim point could fire. No alternative aims were searched. For a candidate intended for campaign use, a separate full-scene solve can establish whether a different route meets its three-star threshold.

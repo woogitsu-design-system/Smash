@@ -52,7 +52,7 @@ def save_json(path, value):
     tmp.replace(path)
 
 
-def write_summary(out, entries, seed, results):
+def write_summary(out, entries, generation, results):
     passed = sum(r.get("failed_filter", "error") is None for r in results)
     recorded = {r["id"] for r in results}
     draws = sum(e["draw"] for e in entries if e["id"] in recorded)
@@ -64,9 +64,21 @@ def write_summary(out, entries, seed, results):
         errors=errors,
         pass_fraction_of_draws=None if errors else passed / draws,
         pass_fraction_after_static=None if errors else passed / len(results),
-        seed=seed,
+        seed=generation["seed"],
         levels=results,
     )
+    if generation.get("grammar") == "spread":
+        mutations = sum(
+            change["attempts"] for change in generation["mutations"]
+            if change["id"] in recorded
+        )
+        proposals = draws + mutations
+        summary.update(
+            grammar="spread",
+            mutation_attempts=mutations,
+            total_proposals=proposals,
+            pass_fraction_of_proposals=None if errors else passed / proposals,
+        )
     save_json(out / "benchmark.json", summary)
     return passed, draws
 
@@ -130,7 +142,7 @@ def run_benchmark(out, entries, timeout, resume, box):
     root = Path(layout.REPO)
     parent = box.parent
     parent.mkdir(exist_ok=True)
-    seed = json.loads((out / "generation.json").read_text())["seed"]
+    generation = json.loads((out / "generation.json").read_text())
     catalog = layout.load_products()
     completed = {}
     with (parent / (box.name + ".lock")).open("a") as lock:
@@ -294,13 +306,13 @@ def run_benchmark(out, entries, timeout, resume, box):
             save_json(outcome, record)
             completed[entry["id"]] = record
             results = [completed[i] for i in sorted(completed)]
-            passed, draws = write_summary(out, entries, seed, results)
+            passed, draws = write_summary(out, entries, generation, results)
             status = record.get("error") or record.get("failed_filter") or "pass"
             print(
                 f"Lab {uid}: {status} ({passed}/{len(results)} passed; {draws} initial draws)",
                 flush=True,
             )
         results = [completed[i] for i in sorted(completed)]
-        write_summary(out, entries, seed, results)
+        write_summary(out, entries, generation, results)
         if any("error" in r for r in results):
             raise RuntimeError(f"Benchmark incomplete; see {out / 'benchmark.json'}")
