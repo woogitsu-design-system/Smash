@@ -49,6 +49,19 @@ For each full-scene route, aim seed 0 repeats its exact points. Aim seeds 1–8 
 
 All three exact controls won. Aim seeds 3 and 8 won on the seed-103 spread route. The other 22 perturbed runs reached the end of the given shots in READY state with ammunition remaining.
 
+## Off-deck placement precheck
+
+The generator now applies the existing footprint rule before rebuilding a proposal that is guaranteed to fail the first static gate. It evaluates the appended item at the same coordinates used in its recipe token. Earlier placements stay in the check so a product resting on another item still receives a full assessment.
+
+The table counts full-board assessments within the ground-target amendment. Each run still charged every ranked placement it visited. The candidate and baseline emitted the same 22 files byte for byte per case, including all 20 levels, the chapter recipe and generation metadata. Seed 17 was a separate existing regression case.
+
+| Seed / level | Charged proposals | Baseline full assessments | Full assessments with precheck |
+|---|---:|---:|---:|
+| 101 / 9112 | 52 | 52 | 14 |
+| 102 / 9103 | 7 | 7 | 1 |
+| 103 / 9108 | 48 | 48 | 15 |
+| 17 / 9103 | 90 | 90 | 75 |
+
 ## Reproduce
 
 Use the selected seed, level and arm from the tables above. Start the spread control and amended benchmark in separate empty output directories. For example, to generate and verify the seed-101 amended fixture and then replay its packaged full-scene route:
