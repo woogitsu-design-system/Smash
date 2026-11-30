@@ -33,7 +33,7 @@ if ! timeout 900 godot --headless --path "$BOX" "$MODE" "Android" "$output" >"$B
     exit 1
 fi
 tail -15 "$BOX/export.log"
-python3 "$BOX/tools/ci/check_android_apk.py" "$BOX/$output"
+python3 "$BOX/tools/ci/check_android_apk.py" "$BOX/$output" --repo "$REPO"
 
 mkdir -p "$REPO/build/android"
 staged="$(mktemp "$REPO/build/android/.SnackSmash.XXXXXX")"
