@@ -199,6 +199,7 @@ def main():
     parser.add_argument("--seed", type=int, default=41)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--benchmark", action="store_true")
+    parser.add_argument("--sandbox", help="use a named benchmark import cache")
     parser.add_argument(
         "--resume", action="store_true", help="continue a matching benchmark output"
     )
@@ -208,11 +209,28 @@ def main():
     parser.add_argument("--limit", type=int, choices=range(1, 21), default=20)
     args = parser.parse_args()
     out = args.out.resolve()
-    if Path(layout.REPO) in [out, *out.parents]:
+    root = Path(layout.REPO).resolve()
+    if root == out or root in out.parents or out in root.parents:
         parser.error("--out must be outside the checkout")
-    out.mkdir(parents=True, exist_ok=True)
     if args.stage_timeout <= 0:
         parser.error("--stage-timeout must be positive")
+    if args.benchmark:
+        from benchmark import benchmark_output, sandbox_path
+
+        try:
+            box = sandbox_path(args.sandbox)
+            with benchmark_output(out, box):
+                run(args, parser, out, box)
+        except ValueError as exc:
+            parser.error(str(exc))
+    else:
+        if args.sandbox is not None:
+            parser.error("--sandbox requires --benchmark")
+        out.mkdir(parents=True, exist_ok=True)
+        run(args, parser, out, None)
+
+
+def run(args, parser, out, box):
     if args.resume:
         if not args.benchmark or not (out / "run.json").is_file():
             parser.error("--resume requires --benchmark and an existing run.json")
@@ -226,9 +244,9 @@ def main():
         entries = generate(args.seed, out)
         print(f"Generated {len(entries)} lab levels in {out}", flush=True)
     if args.benchmark:
-        from benchmark import benchmark
+        from benchmark import run_benchmark
 
-        benchmark(out, entries[: args.limit], args.stage_timeout, args.resume)
+        run_benchmark(out, entries[: args.limit], args.stage_timeout, args.resume, box)
 
 
 if __name__ == "__main__":
