@@ -2,6 +2,8 @@
 
 The archived three-shot route kept its three-star win under **two of four** fixed 20 mm shifts. The −X and −Z shifts won. The +X and +Z replays fired all three shots and came up short with protection intact.
 
+A follow-up tested one changed coordinate at a time for the two short routes. [Isolated aim shifts](alpine_9117_isolated_aim.md)
+
 ## Fixed full-scene replays
 
 The unshifted control uses the exact lite proof that previously transferred to the full scene. Each shifted arm added the same world-space vector to all three aim points and rounded only the changed coordinate to binary32. All five replays used the same fixture, quota of six orange jars, ten rounds and 5/8 star limits. They ran sequentially in independent full-scene stock prefix processes with HUD off, fixed 60 FPS and the base cannon. The control reproduced the archived win before the four shifted arms began. [Original exact route](alpine_9117_customs_marker.md)

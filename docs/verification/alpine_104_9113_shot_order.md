@@ -2,6 +2,8 @@
 
 The archived four-aim order reproduced its three-star win on the 45° stepped board. Two frozen swaps of aims two and three completed four prefixes and finished below the quota of 16. The world-space swap counted 14, and the phase-adjusted swap counted 12. [Archived fixture and control route](alpine_104_9113_step_turn.md)
 
+A later lab board paired a fixed table with a 90° turn and measured the product reached by an identical second aim. [Quarter-turn Customs](alpine_9114_quarter_turn_customs.md)
+
 | Full-scene arm, HUD off | Scheduled aims | Cumulative counted removals | At four shots |
 | --- | --- | --- | --- |
 | Archived control | 1, 2, 3, 4 | `[7,10,15,16]` | Three stars |
