@@ -1,0 +1,48 @@
+{
+  "arm": "111-9105-on",
+  "stage": "replay",
+  "prefix_policy": "on",
+  "status": "completed",
+  "exit": 0,
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/ssbox/lead",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9105",
+    "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/search/solution_9105.json"
+  ],
+  "environment": {
+    "SOLVE_REAL": "1"
+  },
+  "timeout_s": 600,
+  "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "quiet_before_native": true,
+  "quiet_after_native": true,
+  "fixture_sha256_before": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+  "user_data_environment": {
+    "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/replay/.replay-userdata-sb5eylsa/data",
+    "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/replay/.replay-userdata-sb5eylsa/config",
+    "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/replay/.replay-userdata-sb5eylsa/cache"
+  },
+  "proof_sha256_before": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3",
+  "wall_s": 2.724,
+  "fixture_sha256_after": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+  "proof_sha256_after": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3",
+  "log_sha256": "09ff00e50fd66baff56c8fb7c32763ee39d2911495051cb302bd03558c47a2d8",
+  "user_data_removed": true
+}

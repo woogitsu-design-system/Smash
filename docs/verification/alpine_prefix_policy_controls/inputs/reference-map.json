@@ -1,0 +1,304 @@
+{
+  "anchor_revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+  "anchor_tree": "ecdc85c0b8821e78ad64fa31f19fc804f978f92f",
+  "references": [
+    {
+      "location": "git",
+      "path": "data/levels/index.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe"
+    },
+    {
+      "location": "git",
+      "path": "data/products.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_full_solver_matrix.md",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "8e1f5e5115ad084576337a5c26a617624b53a09f8eb45ad8fa85ca9290b8611c"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/audit.stdout.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "93ed0ca0b32630c3c0c1252251f2fe96f3dd53395c1018c7152df8465140e55f"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/110/native-exhaustive/9111/level_9111.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/110/exhaustive/level_9111.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/eligibility.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/0c2af240cf9c42a9e57d18cd6418669e4f6d06f34f427d92b8e7d32920978992",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "0c2af240cf9c42a9e57d18cd6418669e4f6d06f34f427d92b8e7d32920978992"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/native-plan.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/3275af47cd6bc77d11dce754f52e94497e92967d4a8677ce0c9d3bd5c9d8c93a",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "3275af47cd6bc77d11dce754f52e94497e92967d4a8677ce0c9d3bd5c9d8c93a"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/solve.log",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/3de12b2e5d36236dc01d54f5bdb33eaf553e5625710b9b9ee58876e1a71e3cc5",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "3de12b2e5d36236dc01d54f5bdb33eaf553e5625710b9b9ee58876e1a71e3cc5"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/111/ordinary/level_9105.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/427dc39805f99419deab4533d24eda72b3331ee0a0603729f1f94df79f3bacc6",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "427dc39805f99419deab4533d24eda72b3331ee0a0603729f1f94df79f3bacc6"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/protocol.md",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/48f5028f047409a03918dee6ca2cfc98b3b25197421d0524d4f7b33812977cdb",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "48f5028f047409a03918dee6ca2cfc98b3b25197421d0524d4f7b33812977cdb"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/replay.log",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/111/native-ordinary/9105/level_9105.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/111/native-ordinary/generation.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/84d3d9c7434ccd7b745ddb07f89ab8fd0fa4006600c198c946ecff890225cce5",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "84d3d9c7434ccd7b745ddb07f89ab8fd0fa4006600c198c946ecff890225cce5"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/solve.log",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/ad15c590278129ed6c7e545dab16c2d60aed2330bb71a197450de12b3b94aac3",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ad15c590278129ed6c7e545dab16c2d60aed2330bb71a197450de12b3b94aac3"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/110/ordinary/level_9111.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/b11403b8db0106eeb189ea60584ce2e39560e3be1193ecf10ec0d3b52b166b06",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "b11403b8db0106eeb189ea60584ce2e39560e3be1193ecf10ec0d3b52b166b06"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/solution_9111.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/d4a3b9c1efd537a95bdc2ec72210708cb0abd9dc22f0db2851a9fb7d9b8aec21",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "d4a3b9c1efd537a95bdc2ec72210708cb0abd9dc22f0db2851a9fb7d9b8aec21"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/replay.log",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/e113bde41afdccd2127de42f30b1d05c58c65d982d8ee81e6b38df779ec4f165",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "e113bde41afdccd2127de42f30b1d05c58c65d982d8ee81e6b38df779ec4f165"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/111/exhaustive/level_9105.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/ea1645ab5f728c5913a0aaff5d23dfe9151f28bc63fa2c6745882d9425f5c344",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ea1645ab5f728c5913a0aaff5d23dfe9151f28bc63fa2c6745882d9425f5c344"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/result.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/ea5ecd3e71eecfe7a71b0f77c35fa23a119f7f7a09a68eeda525afb657688aa0",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ea5ecd3e71eecfe7a71b0f77c35fa23a119f7f7a09a68eeda525afb657688aa0"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/solution_9105.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/ec344c1144610e45c7abe90f7f742fc8df5409bfe09a2e1d1085bb4d423959b8",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ec344c1144610e45c7abe90f7f742fc8df5409bfe09a2e1d1085bb4d423959b8"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/result.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/ef2992c3a055906b6a2974967291a92f3d0badd0c43353cd820e081d194bcdf5",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ef2992c3a055906b6a2974967291a92f3d0badd0c43353cd820e081d194bcdf5"
+    },
+    {
+      "location": "git",
+      "original_scratch_path": "relocation-budget-prospective/110/native-exhaustive/generation.json",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/blobs/f56db3d6b934579fe8b67f8c4a918f6a3462d4a8d84894e105e51af708194bc9",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "f56db3d6b934579fe8b67f8c4a918f6a3462d4a8d84894e105e51af708194bc9"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/freeze.sha256",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "f5ccffbbf3d1cf18b44eec2c85cbba11431b2654f1955006baf967fef36d6978"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/plan.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ead7effe32ca2ab3a7d18966139415c10e909d857f95647f87863f12283392f4"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/inputs/reference-map.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "c481c00b9490fde5216f05e162e8f7bca2ad680eb1c3361627efd8d539bb44a3"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/launch/ablation_prefix_solver.gd",
+      "resource": "tools/verification/ablation_prefix_solver.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/launch/run_ablation_prefix_solver.gd",
+      "resource": "tools/verification/run_ablation_prefix_solver.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/run/preflight.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "5525515607b81834f280d45dc5174124b78515cdb85411a9bddac3437a2d80a1"
+    },
+    {
+      "location": "git",
+      "path": "docs/verification/alpine_prefix_policy_ablation/run/terminal.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "3c38ba071c2988ebd4ee047fac357cb5cbdabc513e09798c66ed02ef5937b50e"
+    },
+    {
+      "location": "git",
+      "path": "project.godot",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+    },
+    {
+      "location": "git",
+      "path": "scripts/gameplay/gameplay.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057"
+    },
+    {
+      "location": "git",
+      "path": "scripts/gameplay/level_definition.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122"
+    },
+    {
+      "location": "git",
+      "path": "scripts/gameplay/level_loader.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a"
+    },
+    {
+      "location": "git",
+      "path": "tests/gameplay/alpine_full_solver_matrix/SHA256SUMS",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "de2181ad0ce8294bd703610995450287ee289e1d29fc33f33f0a8b4d683d6317"
+    },
+    {
+      "location": "git",
+      "path": "tests/gameplay/alpine_full_solver_matrix/seed_110_level_9111_relocated/level_9111.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+    },
+    {
+      "location": "git",
+      "path": "tests/gameplay/alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+    },
+    {
+      "location": "git",
+      "path": "tests/gameplay/slow_solvability.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4"
+    },
+    {
+      "location": "git",
+      "path": "tests/gameplay/support/level_sim.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037"
+    },
+    {
+      "location": "git",
+      "path": "tests/gameplay/support/solver.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582"
+    },
+    {
+      "location": "git",
+      "path": "tools/gameplay/gen/benchmark.py",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96"
+    },
+    {
+      "location": "git",
+      "path": "tools/gameplay/gen/replay_progress.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+    },
+    {
+      "location": "git",
+      "path": "tools/verification/prefix_full_solver.py",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "c6734d4186f6d05a44a589a5150e162cb7fed46311fe8865bf2d9e4ff5db544d"
+    },
+    {
+      "location": "git",
+      "path": "tools/verification/prefix_route_solver.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "f66d6ed02c7b5457ec8daf45cd36c83bd3d0898343dcc3774615b8744f8e2743"
+    },
+    {
+      "location": "git",
+      "path": "tools/verification/run_prefix_route_solver.gd",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "91f40dbe504fe72da3c9ceb6a6fa06ce273bd36b2a4aaabd40bd4e6596b4ce07"
+    },
+    {
+      "location": "git",
+      "path": "tools/verification/staged_full_solver.py",
+      "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+      "sha256": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+    }
+  ],
+  "schema": 1
+}

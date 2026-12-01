@@ -1,0 +1,218 @@
+{
+  "revision": "c3d9146c291d50b47469e59a3337dbc3e67922e2",
+  "tree": "3612ca689abe44d5e64e869c3af4db822b40b950",
+  "reviewed_101_candidate": "e1547768a7387a922e6d0f35334e01329af0c98a",
+  "canonical_101_runtime_revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248",
+  "canonical_101_runtime_tree": "aef8302207a20d0fd342fc6dfcf5b5b6988efc8a",
+  "merged_base_at_freeze": "09251c97e460b628bf496e9bd3554da9d423f709",
+  "merged_base_tree": "ecdc85c0b8821e78ad64fa31f19fc804f978f92f",
+  "allowed_non_docs_changes": [
+    "tests/gameplay/test_turntable.gd"
+  ],
+  "reuse_runner_sha256": "621d5281ce5fddd62cba410d2d313041cf6b457302a09507134f34287335b2af",
+  "protected_paths": [
+    "assets",
+    "data",
+    "i18n",
+    "project.godot",
+    "scenes",
+    "scripts",
+    "shaders",
+    "tests/gameplay/support",
+    "tests/gameplay/slow_solvability.gd",
+    "tools/gameplay/gen/replay_progress.gd",
+    "tools/gameplay/gen/benchmark.py"
+  ],
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+    "tools/verification/staged_full_solver.py": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0",
+    "tools/verification/prefix_full_solver.py": "c6734d4186f6d05a44a589a5150e162cb7fed46311fe8865bf2d9e4ff5db544d",
+    "tools/verification/prefix_route_solver.gd": "f66d6ed02c7b5457ec8daf45cd36c83bd3d0898343dcc3774615b8744f8e2743",
+    "tools/verification/run_prefix_route_solver.gd": "91f40dbe504fe72da3c9ceb6a6fa06ce273bd36b2a4aaabd40bd4e6596b4ce07"
+  },
+  "launcher_manifest_sha256": "67891282362fe03f0b348c8326ec28072d489e201024cf85a635a1a972f0a6c2",
+  "freeze_sha256": "20aac12ded5b28dd9b6f007240068b63e9d4661f742605b74e4fc4664de000ce",
+  "plan_sha256": "0f47d7a279113e0ca09700e49863964fbae8723c742c8533cdc036088c4b6bbe",
+  "checker_sha256": "eb9a013aebb9472a876377564931f6730c96f91f7fa76a1930d0d1f6058ae1df",
+  "scope": {
+    "110-9111": {
+      "seed": 110,
+      "level": 9111,
+      "fixture": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_110_level_9111_relocated/level_9111.json",
+        "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+        "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      },
+      "controls": {
+        "base_shots": 12,
+        "counting_supply": 10,
+        "effective_target_ids": [
+          "p01",
+          "p02",
+          "p04",
+          "p05",
+          "p06",
+          "p24",
+          "p25",
+          "p26",
+          "p27",
+          "p28"
+        ],
+        "goal_type": "remove_tagged",
+        "object_count": 28,
+        "required": 9,
+        "target_depth": 5,
+        "three_star_cap": 6,
+        "window": [
+          4,
+          6
+        ]
+      }
+    },
+    "111-9105": {
+      "seed": 111,
+      "level": 9105,
+      "fixture": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+        "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+        "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+      },
+      "controls": {
+        "base_shots": 12,
+        "counting_supply": 11,
+        "effective_target_ids": [
+          "p01",
+          "p02",
+          "p03",
+          "p04",
+          "p05",
+          "p06",
+          "p07",
+          "p20",
+          "p21",
+          "p22",
+          "p23"
+        ],
+        "goal_type": "remove_percent",
+        "object_count": 23,
+        "required": 10,
+        "target_depth": 5,
+        "three_star_cap": 6,
+        "window": [
+          4,
+          6
+        ]
+      }
+    }
+  },
+  "command_templates": {
+    "replay": {
+      "argv": [
+        "<engine>",
+        "--headless",
+        "--path",
+        "<sandbox>",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tools/gameplay/gen/replay_progress.gd",
+        "--",
+        "<level>",
+        "<proof>"
+      ],
+      "environment": {
+        "SOLVE_REAL": "1"
+      },
+      "timeout_s": 600
+    },
+    "search": {
+      "argv": [
+        "<engine>",
+        "--headless",
+        "--path",
+        "<sandbox>",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tools/verification/run_ablation_prefix_solver.gd",
+        "--",
+        "<level>",
+        "5",
+        "<fixture-sha256>",
+        "<report>",
+        "<prefix-policy>"
+      ],
+      "environment": {},
+      "timeout_s": 900
+    }
+  },
+  "order": [
+    "110-9111-on",
+    "110-9111-off",
+    "111-9105-off",
+    "111-9105-on"
+  ],
+  "fixed_denominator": 2,
+  "frozen_evidence_files": 46,
+  "sandbox": "/tmp/ssbox/lead",
+  "engine": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "driver_files": {
+    "ablation_prefix_solver.gd": {
+      "source": "/workspace/work/Snack-smash/docs/verification/alpine_prefix_policy_ablation/launch/ablation_prefix_solver.gd",
+      "sha256": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d",
+      "resource": "tools/verification/ablation_prefix_solver.gd"
+    },
+    "run_ablation_prefix_solver.gd": {
+      "source": "/workspace/work/Snack-smash/docs/verification/alpine_prefix_policy_ablation/launch/run_ablation_prefix_solver.gd",
+      "sha256": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+      "resource": "tools/verification/run_ablation_prefix_solver.gd"
+    }
+  },
+  "common": {
+    "base_energy_multiplier": 1.0,
+    "batch_size": 40,
+    "beam": 3,
+    "candidate_cap_per_parent": 150,
+    "exact_cap_per_depth": 5,
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "full": true,
+    "hud": false,
+    "jitter": 0,
+    "max_consecutive_stalls": 1,
+    "offsets": 1,
+    "opening_share_percent": 65,
+    "replay_timeout_s": 600,
+    "search_timeout_s": 900,
+    "seed": 1,
+    "target_depth": 5,
+    "window": [
+      4,
+      6
+    ]
+  },
+  "replay": {
+    "allow_prefix_divergence_reported": true,
+    "driver": "tools/gameplay/gen/replay_progress.gd",
+    "env": {
+      "SOLVE_REAL": "1"
+    },
+    "gate": "One verified fresh exact ordinary three-star search proof, independently decoded with full float32 precision. Valid OFF provisional proofs outside policy still get replayed once.",
+    "retry": false
+  }
+}
