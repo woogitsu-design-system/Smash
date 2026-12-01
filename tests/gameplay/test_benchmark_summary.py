@@ -13,6 +13,25 @@ sys.path[:0] = [str(GAMEPLAY), str(GAMEPLAY / "gen")]
 from benchmark import run_benchmark, solve_passed, write_summary
 
 
+
+def stability_output(level, *, long, passed=True):
+    duration = "20.0" if long else "3.5"
+    verdict, displacement, horizontal, vertical, worst = (
+        ("PASS", "1.07", "1.0", "0.4", "")
+        if passed
+        else ("FAIL", "12.22", "12.0", "2.3", "  worst=p32(ice_cube)")
+    )
+    failures = int(not passed)
+    return (
+        f"LAB level {level} max displacement {displacement} mm\n"
+        f"{verdict} level {level} stability: 24 objects, {duration} s, "
+        f"max move h={horizontal} mm v={vertical} mm, max tilt 0.04 deg, "
+        f"removed=0 damaged=0 state=READY{worst}\n"
+        f"stability: 1 level(s), {failures} failure(s)",
+        failures,
+    )
+
+
 class ProposalSummaryTest(unittest.TestCase):
     def test_partial_completed_error_and_control(self):
         entries = [{"id": 9100, "draw": 7}, {"id": 9101, "draw": 14}]
@@ -78,8 +97,9 @@ class ProposalSummaryTest(unittest.TestCase):
                     uid = command[-1]
                     long = kwargs["env"]["LAB_LONG_SETTLE"] == "1"
                     stages.append((uid, long))
-                    verdict = "FAIL" if (uid, long) == ("9102", True) else "PASS"
-                    kwargs["stdout"].write(f"{verdict} level {uid} stability\n")
+                    line, code = stability_output(uid, long=long, passed=(uid, long) != ("9102", True))
+                    kwargs["stdout"].write(line + "\n")
+                    return subprocess.CompletedProcess(command, code)
                 return subprocess.CompletedProcess(command, 0)
 
             with (
@@ -101,6 +121,88 @@ class ProposalSummaryTest(unittest.TestCase):
             self.assertTrue(summary["levels"][1]["long_settle_passed"])
             self.assertFalse(summary["levels"][2]["long_settle_passed"])
 
+
+
+    def test_stability_load_errors_are_not_cached_as_f4(self):
+        entries = [{"id": uid, "draw": 1, "target": 5} for uid in range(9100, 9104)]
+        measured_fails = {("9100", False), ("9102", True)}
+        invalid_loads = {("9101", False), ("9103", True)}
+        settling = []
+        profiled = []
+        recovering = False
+
+        def fake_run(command, **kwargs):
+            if "-s" not in command:
+                return subprocess.CompletedProcess(command, 0)
+            script_at = command.index("-s")
+            script, _, level = command[script_at + 1 : script_at + 4]
+            if script.endswith("/test_stability.gd"):
+                long = kwargs["env"]["LAB_LONG_SETTLE"] == "1"
+                stage = (level, long)
+                settling.append(stage)
+                if not recovering and stage in invalid_loads:
+                    line = f"FAIL level {level}: level data invalid\nstability: 1 level(s), 1 failure(s)"
+                    code = 1
+                else:
+                    line, code = stability_output(level, long=long, passed=stage not in measured_fails)
+            elif script.endswith("/removal_profile.gd"):
+                profiled.append(level)
+                line = (f"PROFILE L{level} objects=24 counting=7 required=6 stars=6/9  "
+                        "removed-after-shot=[4, 5, 6, 6, 7]  (300 sims, 1s)")
+                code = 0
+            else:
+                self.fail(f"Unexpected native stage: {script}")
+            kwargs["stdout"].write(line + "\n")
+            return subprocess.CompletedProcess(command, code)
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "output"
+            box = Path(directory) / "box"
+            out.mkdir()
+            (box / "tests/gameplay/levels").mkdir(parents=True)
+            (out / "generation.json").write_text(json.dumps({"seed": 41, "levels": entries}))
+            specs = [
+                {"id": entry["id"], "layers": [], "goal": {"type": "remove_count", "required": 6}}
+                for entry in entries
+            ]
+            (out / "chapter_03.py").write_text(f"LEVELS = {specs!r}\n")
+            for entry in entries:
+                (out / f"level_{entry['id']}.json").write_text("{}")
+
+            with (
+                patch("benchmark.run_fingerprint", return_value={}),
+                patch("benchmark.layout.load_products", return_value={}),
+                patch("benchmark.layout.build_layout", return_value=[]),
+                patch("benchmark.layout.counting_items", return_value=7),
+                patch("benchmark.subprocess.run", side_effect=fake_run),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "Benchmark incomplete"):
+                    run_benchmark(out, entries, 5, False, box, targeted=True)
+                self.assertEqual(settling, [
+                    ("9100", False), ("9101", False), ("9102", False), ("9102", True),
+                    ("9103", False), ("9103", True),
+                ])
+                self.assertEqual(profiled, [])
+                result = json.loads((out / "benchmark.json").read_text())
+                self.assertEqual((result["validated"], result["errors"], result["passed"]), (2, 2, 0))
+                self.assertIsNone(result["pass_fraction_after_static"])
+                for row in result["levels"][::2]:
+                    self.assertEqual(row["failed_filter"], 4)
+                    self.assertNotIn("error", row)
+                for row in result["levels"][1::2]:
+                    self.assertTrue(row["error"])
+                    self.assertNotEqual(row.get("failed_filter"), 4)
+                    self.assertFalse(row["long_settle_passed"])
+
+                recovering = True
+                settling.clear()
+                run_benchmark(out, entries, 5, True, box, targeted=True)
+                self.assertEqual(settling, [("9101", False), ("9101", True), ("9103", False), ("9103", True)])
+                self.assertEqual(profiled, ["9101", "9103"])
+                result = json.loads((out / "benchmark.json").read_text())
+                self.assertEqual((result["validated"], result["errors"], result["passed"]), (4, 0, 0))
+                self.assertEqual([row["failed_filter"] for row in result["levels"]], [4, 5, 4, 5])
+                self.assertTrue(all(row["long_settle_passed"] for row in result["levels"][1::2]))
 
     def test_solve_result_requires_complete_native_marker(self):
         path = Path("solve.log")
@@ -130,7 +232,7 @@ class ProposalSummaryTest(unittest.TestCase):
             script_at = command.index("-s")
             script, _, level = command[script_at + 1 : script_at + 4]
             if script.endswith("/test_stability.gd"):
-                line, code = f"PASS level {level} stability", 0
+                line, code = stability_output(level, long=kwargs["env"]["LAB_LONG_SETTLE"] == "1")
             elif script.endswith("/removal_profile.gd"):
                 line = (f"PROFILE L{level} objects=24 counting=7 required=6 stars=6/9  "
                         "removed-after-shot=[2, 3, 4, 5, 6, 7]  (300 sims, 1s)")
@@ -211,7 +313,7 @@ class ProposalSummaryTest(unittest.TestCase):
             script = command[command.index("-s") + 1]
             code = 0
             if script.endswith("/test_stability.gd"):
-                line = f"PASS level {level} stability"
+                line, code = stability_output(level, long=kwargs["env"]["LAB_LONG_SETTLE"] == "1")
             elif script.endswith("/removal_profile.gd"):
                 line = ("PROFILE L9100 objects=24 counting=7 required=6 stars=6/9  "
                         "removed-after-shot=[2, 3, 4, 5, 6, 7]  (300 sims, 1s)")
