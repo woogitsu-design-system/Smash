@@ -169,9 +169,10 @@ func check_grant_after_turn(lite: bool) -> void:
 	profile.free()
 
 
-func push_test_touch(viewport: Viewport, pressed: bool, cancel_release: bool = true) -> void:
+func push_test_touch(viewport: Viewport, pressed: bool, cancel_release: bool = true,
+		position: Vector2 = Vector2(270, 400)) -> void:
 	var touch := InputEventScreenTouch.new()
-	touch.position = Vector2(270, 400)
+	touch.position = position
 	touch.pressed = pressed
 	touch.canceled = not pressed and cancel_release
 	viewport.push_input(touch, true)
@@ -274,11 +275,34 @@ func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, 
 		paused_run.free_sim()
 		await process_frame
 		return
-	paused_run.shots = [second_aim]
+	if degrees == 45:
+		var camera := game.aim.camera
+		var can_target := is_instance_valid(survivor) and is_instance_valid(camera)
+		check(can_target, label + " has a surviving bottle and camera for touch targeting")
+		if not can_target:
+			paused_run.free_sim()
+			await process_frame
+			return
+		var touch_position := camera.unproject_position(survivor.global_position)
+		var fired_shots_left: Array[int] = []
+		game.shot_fired.connect(func(shots_left: int): fired_shots_left.append(shots_left))
+		push_test_touch(paused_run.viewport, true, false, touch_position)
+		check(paused_run.viewport.get_visible_rect().has_point(touch_position)
+				and game.flow.state == GameFlow.State.AIMING and game.aim.aiming
+				and game.aim._touch_index == 0 and not game.aim.cancel_armed
+				and bool(game.aim.last_solution.get("valid", false)),
+				label + " starts a fresh touch aim at the rotated bottle")
+		push_test_touch(paused_run.viewport, false, false, touch_position)
+		check(fired_shots_left == [0] and game.shots_used == 2 and game.shots_left == 0
+				and game.flow.state == GameFlow.State.SHOT_IN_FLIGHT and is_instance_valid(game.projectile),
+				label + " fires exactly one shot on the fresh touch release")
+	else:
+		paused_run.shots = [second_aim]
 	await sim.run_all([paused_run])
 	check(game.flow.state == GameFlow.State.VICTORY and game.shots_used == 2 and game.stars == 3
 			and game.tracker.removed_count() == 2 and game.turntable_steps == 1,
-			label + " wins on the same second shot after Resume")
+			label + (" wins on the second touch-aimed shot after Resume" if degrees == 45
+			else " wins on the same second shot after Resume"))
 	paused_run.free_sim()
 	await process_frame
 
