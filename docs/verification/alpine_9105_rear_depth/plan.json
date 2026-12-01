@@ -1,0 +1,243 @@
+{
+  "purpose": "Does one existing generator rear-depth choice on two complete target-bearing columns preserve F4 and improve the measured F5/F6 profile on the 41/9105 membership fixture?",
+  "revision": "128dea156f8db2a4bb1b3c5a25e62d11c542a608",
+  "tree": "4065ab2be2a02fecbf239a897a9eae5c0560ac82",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "tools/gameplay/gen/benchmark.py": "4dd2df5ee39a50a26becb4fd862e38500760c2e244442398c6c3dd9fc8864f15",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b",
+    "tools/gameplay/gen/chapter_03.py": "e710ba0346a893070b3c5ac7538fd499b359aef39ab57cc1c48f1ad23b40280c",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/gen/alpine_lab.py": "45033662da1861125016a2f067ebc9f5eb7a8c59bad372ac5a2f5da4452ca18d",
+    "tools/gameplay/gen/geometry.py": "2c47dc65ba1c842d9eefb0a3a9f455492f426913feb10bc7488d20547e049fdb"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+  },
+  "fixture": {
+    "seed": 41,
+    "level": 9105,
+    "baseline_source_name": "candidate.json from the frozen target-membership archive and formal run",
+    "baseline_sha256": "7dd767fffd72810a6aed286119420a0c329afd42732ddc1a2cfc1d1a24f2633a",
+    "candidate_path": "candidate.json",
+    "candidate_sha256": "80e27eb8e1eb44875b02a25ac3530ddaaea1ebb97138890438406db94b43508b",
+    "product_prefix": [
+      "p03",
+      "p02",
+      "p01",
+      "p04"
+    ],
+    "objects": 32,
+    "effective_goal_supply": 20,
+    "raw_required": 15,
+    "type": "remove_percent",
+    "raw_percent": 75,
+    "target_depth": 5,
+    "base_ammo": 12,
+    "stars": [
+      6,
+      9
+    ],
+    "counting_changes_from_reversal_preserved": {
+      "p05": {
+        "from": true,
+        "to": false
+      },
+      "p12": {
+        "from": true,
+        "to": false
+      },
+      "p30": {
+        "from": false,
+        "to": true
+      },
+      "p31": {
+        "from": false,
+        "to": true
+      }
+    },
+    "z_only": {
+      "columns": [
+        [
+          "p22",
+          "p26",
+          "p30"
+        ],
+        [
+          "p23",
+          "p27",
+          "p31"
+        ]
+      ],
+      "ids": [
+        "p22",
+        "p23",
+        "p26",
+        "p27",
+        "p30",
+        "p31"
+      ],
+      "from_m": -0.45,
+      "to_m": -0.56,
+      "delta_m": -0.11
+    }
+  },
+  "static_selection": {
+    "rationale": "Use both complete rear columns under p30 and p31. Their counted tops are absent from the archived membership opening's measured roster even though p22 and p23 remain. Choose the next existing rear-depth token -0.56 m from the stock generator's -0.45/-0.56/-0.67 m list, without testing alternative geometry.",
+    "reconstruction": "Use the pinned chapter_03.py 9105 recipe and keep the prior counting flags and p01/p03 exchange. Change only the six named -0.45 Z tokens to -0.56, rebuild using stock layout, and export with the same component rounding and JSON format. This independently matches direct edits of Z only at those six positions in the exact baseline.",
+    "checked": "Object and array order, every X/Y, rotation, product/ID, all counting flags, untouched Z coordinates, header and thresholds are exact. Both G1/G2 pass, all 32 support lists equal and no footprint or support warning. Attach no generator acceptance claim to the diagnostic novelty distance.",
+    "minimum_visibility": {
+      "baseline": 0.49563558249545114,
+      "candidate": 0.49563558249545114
+    },
+    "promoted_target_visibility": {
+      "baseline": {
+        "p30": 0.608662606790297,
+        "p31": 0.6137317603744955
+      },
+      "candidate": {
+        "p30": 0.6034184425438417,
+        "p31": 0.6040459189716112
+      }
+    },
+    "generator_signature_distance_vs_baseline": 0.0078125,
+    "authored_min_X_overlapping_front_to_shifted_rear_AABB_Z_gap_m": {
+      "baseline": 0.115,
+      "candidate": 0.225
+    }
+  },
+  "prior": {
+    "membership_plan_sha256": "a4c38a243e90489e7e61f3368095862eaa9cfa002589edd126197fd640085352",
+    "membership_terminal_sha256": "a47eef81af6190454d68a768e1606037ba09625c156f4e6418346db51781ddad",
+    "membership_stages": {
+      "F4_short": {
+        "log_sha256": "b658c3ee69c300769745e8538462c4978f9288235d721c0009e308fcf08e32c2",
+        "exit": 0,
+        "verdict": "PASS",
+        "displacement_mm": "4.71"
+      },
+      "F4_long": {
+        "log_sha256": "bf60f347d5650d9e3b22d86da940e95467f115d1bf72d17f826e1ae564764df1",
+        "exit": 0,
+        "verdict": "PASS",
+        "displacement_mm": "4.71"
+      },
+      "profile": {
+        "log_sha256": "5197e0fa5c16a4fcd462dc83bd9fecdd37d48a603ff0dec2ce686e2a65d3e8ca",
+        "exit": 0,
+        "counts": [
+          13,
+          16,
+          20
+        ],
+        "simulations": 225,
+        "required": 19,
+        "failed_filter": 5
+      }
+    }
+  },
+  "controls": {
+    "candidate_arms": 1,
+    "retries": 0,
+    "max_native_measurements": 3,
+    "environment": "Preserve stock defaults. Clear inherited LAB_*, SOLVE_* and PROFILE_LEFT. Private imported project, independent fresh XDG for every process, no concurrent Godot and no campaign/index shadow. Hash input before and after each stage. Keep archived baseline as a comparator only.",
+    "stages": [
+      {
+        "name": "F4_short",
+        "ticks": 210,
+        "duration_seconds": "3.5",
+        "argv": [
+          "--headless",
+          "--path",
+          "<private-box>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tests/gameplay/test_stability.gd",
+          "--",
+          "9105"
+        ],
+        "extra_environment": {
+          "LAB_STRICT_SETTLE": "1",
+          "LAB_LONG_SETTLE": "0"
+        },
+        "timeout_seconds": 120,
+        "condition": "always"
+      },
+      {
+        "name": "F4_long",
+        "ticks": 1200,
+        "duration_seconds": "20.0",
+        "argv": [
+          "--headless",
+          "--path",
+          "<private-box>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tests/gameplay/test_stability.gd",
+          "--",
+          "9105"
+        ],
+        "extra_environment": {
+          "LAB_STRICT_SETTLE": "1",
+          "LAB_LONG_SETTLE": "1"
+        },
+        "timeout_seconds": 120,
+        "condition": "short F4 PASS"
+      },
+      {
+        "name": "profile",
+        "argv": [
+          "--headless",
+          "--path",
+          "<private-box>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tools/gameplay/removal_profile.gd",
+          "--",
+          "9105",
+          "9105",
+          "6"
+        ],
+        "depth_cap": 6,
+        "effective": {
+          "mode": "lite",
+          "beam": 2,
+          "offsets": 3,
+          "batch": 40,
+          "max_candidates": 150,
+          "jitter": 0,
+          "seed": 1,
+          "profile_goal_override": 999,
+          "effective_profile_goal": 20,
+          "ammo_override": 6,
+          "energy": 1.0,
+          "bonus": 0
+        },
+        "extra_environment": {},
+        "timeout_seconds": 600,
+        "condition": "short and long F4 PASS"
+      }
+    ]
+  },
+  "readout": {
+    "F4": "Expected stock single strict numeric LAB and measured verdict plus complete footer and matching 0/1 exit in each reached stage. Apply stock printed limits 10/20/20 mm and 2 degrees to PASS, plus READY/zero missing or damaged; equality allowed. Archive measured candidate endpoints and original stock verdicts.",
+    "profile": "One stock exit-0 PROFILE row for L9105 with objects=32 counting=20 required=15 stars=6/9, positive simulations, a count array of 0\u20136 integers 0\u201320, the matching ordered leftover roster rows and no operational errors besides known shutdown diagnostics. Stock profile stores separately chosen exact maxima by depth; leave the array unchanged and do not require monotonicity. A coherent positive-simulation empty array is allowed and fails F5 by stock calibration.",
+    "F5_primary": "Record stock calibrated q = min(19, R(min(5,len(profile)))) for a nonempty profile, else 0. F5 needs q>=1 and R(1)<=0.65q. Compare opening to archived membership 13 and descriptively to common q19 (integer maximum 12).",
+    "F6_conditional": "Only after F5 passes report first j with R(j)>=q and stock window 4..6. At fixed q19 and supply20, two counted survivors at depth3 would defer crossing. Use actual q, observed counts and strict stock gates rather than assuming this counterfactual.",
+    "secondary": "Retain p30/p31 presence in the distinct depth-specific rosters and compare observed profile counts at jointly available depths without padding. A roster does not establish a shared exact route, cause, or detailed contacts. Rounded printed final aims are not depth-one exact witnesses.",
+    "terminal": "Stop on first measured short or long F4 reject, F5 reject, F6 reject or F5/F6 pass, with no added observations or retries. Operational/malformed evidence is incomplete and halts. No other candidates, baseline rerun, calibration install, solver, engine, generator or physics code changes.",
+    "scope": "One selected geometry, archived matched control only, no candidate sweep, repeats, further settings, calibrated output, solver/replay or runtime/generator/physics code change."
+  }
+}
