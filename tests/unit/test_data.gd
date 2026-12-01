@@ -23,8 +23,9 @@ func test_worlds_json_contract() -> void:
 	var res := JsonStore.read("res://data/worlds.json")
 	check(res.ok, "worlds.json parses")
 	var worlds: Array = res.data.worlds
-	eq(worlds.size(), 5, "five declared worlds")
-	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60], "candy_works": [61, 80], "rooftop_fair": [81, 100]}
+	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60],
+		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, 105]}
+	eq(worlds.size(), expected.size(), "six declared campaign pages")
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:
 			check(w.has(field), "world %s has field %s" % [w.get("id", "?"), field])
@@ -37,6 +38,11 @@ func test_worlds_json_contract() -> void:
 	for w: Dictionary in worlds:
 		eq(int(w.levels[0]), next_first, "world %s starts right after the previous one" % w.id)
 		next_first = int(w.levels[1]) + 1
+	var alpine: Dictionary = worlds[2]
+	var alpine_return: Dictionary = worlds[5]
+	eq(alpine_return.fallback_world, alpine.id, "Alpine Return uses the Alpine fallback art")
+	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
+		eq(alpine_return[field], alpine[field], "Alpine Return reuses Alpine %s" % field)
 
 func test_translations_complete_for_pl_and_en() -> void:
 	var translations := Localization.parse_csv("res://i18n/strings.csv")

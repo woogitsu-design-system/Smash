@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless smoke + state test of the menu screens (no rendering needed):
-##   map (MainMenu.tscn): 3 world pages x 20 medallions, node states for given saves, locked world,
+##   map (MainMenu.tscn): campaign pages, node states for given saves, locked world,
 ##   Play CTA, star chest, daily reward, settings, quit dialog;
 ##   workshop (Workshop.tscn): real cannon on the stage, upgrades / boosters / skins transactions.
 ## CI style: prints PASS/FAIL lines, quit(1) on any failure, quit(0) otherwise.
@@ -146,15 +146,16 @@ func _test_map() -> void:
 	_reset_save({})
 	var map := await _open_map(false)
 	var pages: Array = map.get("pages")
-	var world_count: int = (profile.call("get_worlds") as Array).size()
-	_check(world_count >= 3 and pages.size() == world_count, "map has one page per playable world (%d)" % pages.size())
+	var worlds: Array = profile.call("get_worlds")
+	_check(worlds.size() >= 3 and pages.size() == worlds.size(), "map has one page per playable world (%d)" % pages.size())
 	var ids: Array[String] = []
-	var per_page: Array[int] = []
-	for p: Object in pages:
+	for i in mini(pages.size(), worlds.size()):
+		var p: Object = pages[i]
 		ids.append(str(p.get("world_id")))
-		per_page.append((p.get("nodes") as Array).size())
+		var levels: Array = worlds[i].levels
+		_eq((p.get("nodes") as Array).size(), int(levels[1]) - int(levels[0]) + 1,
+			"level nodes cover the declared range of %s" % ids.back())
 	_eq(ids.slice(0, 3), ["boardwalk", "harbor", "alpine"] as Array[String], "pages follow data/worlds.json")
-	_eq(per_page.count(20), pages.size(), "20 level nodes on every page")
 	var bw: Object = pages[0]
 	var st := _states(bw)
 	_eq(st[0], CURRENT, "fresh save: level 1 is the current node")
@@ -335,20 +336,20 @@ func _test_map() -> void:
 		print("SKIP 3D backdrop: %s missing" % boardwalk)
 	page_script.set("debug_levels_exist_until", 0)
 
-	# --- F: more than three worlds (candy_works 61-80, rooftop_fair 81-100 are declared ahead) ---
+	# --- F: later pages, including the return to Alpine after Rooftop Fair ---
 	var progression_script: GDScript = load("res://scripts/meta/progression_service.gd")
 	var real_progression: Variant = profile.get("progression")
 	progression_script.set("include_unbuilt_worlds", true)
 	profile.set("progression", progression_script.new(progression_script.call("load_worlds")))
-	page_script.set("debug_levels_exist_until", 100)
+	page_script.set("debug_levels_exist_until", 105)
 	var sixty: Array = []
 	sixty.resize(60)
 	sixty.fill(3)
 	_reset_save({"highest_unlocked_level": 61, "levels": _levels(sixty)})
 	map = await _open_map(false)
 	pages = map.get("pages")
-	_eq(pages.size(), 5, "five declared worlds give five map pages")
-	if pages.size() == 5:
+	_eq(pages.size(), 6, "six campaign chapters give six map pages")
+	if pages.size() == 6:
 		_eq(str(pages[3].get("world_id")), "candy_works", "page 4 is Candy Works")
 		_eq(str(pages[4].get("world_id")), "rooftop_fair", "page 5 is Rooftop Fair")
 		_eq((pages[3].get("nodes") as Array).size(), 20, "Candy Works page has 20 level nodes")
@@ -358,8 +359,26 @@ func _test_map() -> void:
 		_check(bool(pages[4].get("locked")), "Rooftop Fair is still locked")
 		_eq(int(map.get("page_index")), 3, "map opens on the Candy Works page")
 		_eq((map.find_child("WorldTitle", true, false) as Label).text, "Candy Works", "new world title is translated (en)")
-		map.call("go_to_page", 9, false)
+		map.call("go_to_page", 4, false)
 		_eq(int(map.get("page_index")), 4, "can page to the fifth world")
+		map.call("go_to_page", 9, false)
+		_eq(int(map.get("page_index")), 5, "can page to Alpine Return")
+		_eq(str(pages[5].get("world_id")), "alpine_return", "page 6 is Alpine Return")
+		_eq(str(pages[5].get("backdrop").get("world_id")), "alpine", "Alpine Return borrows the drawn Alpine art")
+		_eq((pages[5].get("nodes") as Array).size(), 5, "Alpine Return has five level nodes")
+		_check(bool(pages[5].get("locked")), "Alpine Return is locked before Rooftop Fair is complete")
+	map.queue_free()
+	await _frames(2)
+	var hundred: Array = []
+	hundred.resize(100)
+	hundred.fill(3)
+	_reset_save({"highest_unlocked_level": 100, "levels": _levels(hundred)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 5, "a save with L100 complete opens on Alpine Return")
+	_eq(int(map.get("selected_level")), 101, "Play selects L101 after L100")
+	_check(bool(map.call("is_selected_playable")), "L101 is playable from the map")
+	_eq((map.find_child("WorldTitle", true, false) as Label).text, "Alpine Return", "Alpine Return title is translated (en)")
+	_check(bool(map.call("has_3d_backdrop")), "Alpine Return loads the real Alpine scene as its backdrop")
 	map.queue_free()
 	await _frames(2)
 	progression_script.set("include_unbuilt_worlds", false)

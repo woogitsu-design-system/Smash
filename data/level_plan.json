@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 100,
+ "level_count": 105,
  "levels": [
   {
    "id": 1,
@@ -1660,6 +1660,94 @@
     "7": "burst",
     "10": "heavy"
    }
+  },
+  {
+   "id": 101,
+   "world": "alpine",
+   "title": "Alpine Supply Run",
+   "objects": 23,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 90,
+    "required": 10
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "A supply delivery opens the Alpine return. Clear the counted goods across the front and back rows.",
+   "file": "res://data/levels/level_101.json"
+  },
+  {
+   "id": 102,
+   "world": "alpine",
+   "title": "Alpine Cargo Tiers",
+   "objects": 28,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 10,
+    "product_ids": [
+     "soda_blue",
+     "apple_can",
+     "jam_red",
+     "jam_orange"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Clear the tagged cargo from low ice masts, rear stacks, and the isolated front target.",
+   "file": "res://data/levels/level_102.json"
+  },
+  {
+   "id": 103,
+   "world": "alpine",
+   "title": "Switchback Ice",
+   "objects": 19,
+   "goal": {
+    "type": "break_ice",
+    "required": 13
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "Six staggered ice stacks climb from the front rim toward the rear. Break thirteen ice pieces through the jam-topped stands and their ice bases.",
+   "file": "res://data/levels/level_103.json"
+  },
+  {
+   "id": 104,
+   "world": "alpine",
+   "title": "Freight Under Ice",
+   "objects": 29,
+   "goal": {
+    "type": "remove_count",
+    "required": 12
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Clear the Alpine freight terraces. The front ice deck and deep rear racks reward clearing separate lanes.",
+   "file": "res://data/levels/level_104.json"
+  },
+  {
+   "id": 105,
+   "world": "alpine",
+   "title": "Glacier Gate",
+   "objects": 37,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 9,
+    "product_ids": [
+     "jam_orange",
+     "jam_red",
+     "apple_can",
+     "soda_blue"
+    ]
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "Break the ice gate, then clear the counted freight on either side while the rear racks stay in play.",
+   "file": "res://data/levels/level_105.json"
   }
  ]
 }

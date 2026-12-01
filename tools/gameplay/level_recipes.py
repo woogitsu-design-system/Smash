@@ -1400,3 +1400,68 @@ level(100, "rooftop_fair", "Rooftop Fair Finale", count(26), 19, (11, 16), merge
         "plush_box@-0.5 plush_box@0.5",
         "fair_plank="]) + can_pyramid(canopy_z, 3)),
     design="Final midway booth: topple the canopy, then clear the wing stalls and the front gallery.", balls={4: "heavy", 7: "burst", 10: "heavy"})
+
+# ========================================================= ALPINE RETURN 101-105 ====
+
+level(101, "alpine", "Alpine Supply Run", percent(90), 12, (6, 9), [
+    "milk_carton@-0.510,-0.10 cookie_box@0.000,-0.10 milk_carton@0.510,-0.10",
+    "apple_can@0.000,-0.10",
+    "ice_cube@0.230,0.55 apple_can@-0.180,0.55 wood_crate_small@-0.670,0.55",
+    "juice_carton@-0.500,-0.56! jam_red@0.000,-0.56! milk_carton@0.500,-0.56!",
+    "cookie_box@-0.500,-0.56! milk_carton@0.000,-0.56! milk_carton@0.500,-0.56!",
+    "cookie_box@-0.500,-0.56! cookie_box@0.000,-0.56! cookie_box@0.500,-0.56!",
+    "juice_carton@-0.500,-0.56! milk_carton@0.000,-0.56! cookie_box@0.500,-0.56!",
+    "juice_carton@-0.500,-0.56 cookie_box@0.000,-0.56 cookie_box@0.500,-0.56",
+    "jam_red@0.66,0.55",
+], design="A supply delivery opens the Alpine return. Clear the counted goods across the front and back rows.")
+
+level(102, "alpine", "Alpine Cargo Tiers",
+      tagged(10, product_ids=["soda_blue", "apple_can", "jam_red", "jam_orange"]),
+      12, (6, 9), [
+    'soda_blue@-0.506,0.04 soda_blue@0.000,0.04 soda_blue@0.506,0.04',
+    'apple_can@-0.10,0.90 cola_glass@0.000,0.04 apple_can@0.506,0.04',
+    'apple_can@0.660,0.55',
+    'jam_orange@-0.600,-0.67! ice_cube@-0.200,-0.67! soda_blue@0.200,-0.67! apple_can@0.600,-0.67!',
+    'soda_blue@-0.600,-0.67! apple_can@-0.200,-0.67! soda_blue@0.200,-0.67! apple_can@0.600,-0.67!',
+    'apple_can@-0.600,-0.67! soda_blue@-0.200,-0.67! apple_can@0.200,-0.67! apple_can@0.600,-0.67!',
+    'soda_blue@-0.600,-0.67! soda_blue@-0.200,-0.67! apple_can@0.200,-0.67! apple_can@0.600,-0.67!',
+    'soda_blue@-0.600,-0.67 soda_blue@-0.200,-0.67 soda_blue@0.200,-0.67 soda_blue@0.600,-0.67',
+    'soda_blue@-0.66,0.55',
+], design='Clear the tagged cargo from low ice masts, rear stacks, and the isolated front target.')
+
+level(103, "alpine", "Switchback Ice", ice(13), 10, (5, 8), [
+    "ice_cube@-0.60,0.50 milk_carton@0.60,0.50 wood_crate_small@-0.73,-0.01 "
+    "ice_cube@0.73,-0.01 milk_carton@-0.32,-0.56 ice_pillar@0.32,-0.56",
+    "ice_cube@-0.60,0.50 ice_pillar@0.60,0.50 ice_pillar@-0.73,-0.01 "
+    "ice_cube@0.73,-0.01 ice_cube@-0.32,-0.56 ice_pillar@0.32,-0.56",
+    "ice_pillar@-0.60,0.50 ice_cube@-0.73,-0.01 ice_pillar@0.73,-0.01 "
+    "ice_pillar@-0.32,-0.56 ice_cube@0.32,-0.56",
+    "jam_orange@-0.73,-0.01 jam_red@-0.32,-0.56",
+], design="Six staggered ice stacks climb from the front rim toward the rear. Break thirteen ice pieces through the jam-topped stands and their ice bases.")
+
+level(104, "alpine", "Freight Under Ice", count(12), 12, (6, 9), [
+    "ice_slab@-0.400,0.04 ice_slab@0.400,0.04",
+    "apple_can@-0.400,0.04 jam_orange@0.400,0.04",
+    "jam_red@-0.400,0.04 cookie_box@0.400,0.04",
+    "jam_red@-0.670,0.55",
+    "jam_orange@-0.600,-0.67! ice_cube@-0.200,-0.67! juice_carton@0.200,-0.67! jam_orange@0.600,-0.67!",
+    "ice_pillar@-0.600,-0.67! cola_glass@-0.200,-0.67! cola_glass@0.200,-0.67! ice_cube@0.600,-0.67!",
+    "ice_pillar@-0.600,-0.67! ice_pillar@-0.200,-0.67! ice_cube@0.200,-0.67! soda_blue@0.600,-0.67!",
+    "juice_carton@-0.600,-0.67! milk_carton@-0.200,-0.67! ice_cube@0.200,-0.67! jam_orange@0.600,-0.67!",
+    "cola_glass@-0.600,-0.67 jam_red@-0.200,-0.67 jam_orange@0.200,-0.67 juice_carton@0.600,-0.67",
+    "jam_red@0.66,0.55 jam_red@0.00,0.76",
+], design="Clear the Alpine freight terraces. The front ice deck and deep rear racks reward clearing separate lanes.")
+
+level(105, "alpine", "Glacier Gate", tagged(9, product_ids=["jam_orange", "jam_red", "apple_can", "soda_blue"]), 14, (7, 10), [
+    "ice_cube@-0.638,0.04 ice_cube@-0.213,0.04 ice_cube@0.213,0.04 ice_cube@0.638,0.04",
+    "ice_beam@0.000,0.04",
+    "ice_pillar@-0.638,0.04 ice_cube@-0.213,0.04 ice_pillar@0.213,0.04 ice_pillar@0.638,0.04",
+    "ice_pillar@-0.638,0.04 jam_orange@-0.213,0.04 ice_pillar@0.213,0.04 jam_red@0.638,0.04",
+    "jam_red@-0.670,0.55 jam_red@0.230,0.55 ice_cube@-0.180,0.55",
+    "soda_blue@-0.600,-0.67! ice_pillar@-0.200,-0.67! milk_carton@0.200,-0.67! jam_orange@0.600,-0.67!",
+    "ice_pillar@-0.600,-0.67! ice_cube@-0.200,-0.67! ice_cube@0.200,-0.67! ice_pillar@0.600,-0.67!",
+    "ice_pillar@-0.600,-0.67! ice_pillar@-0.200,-0.67! ice_pillar@0.200,-0.67! ice_cube@0.600,-0.67!",
+    "ice_pillar@-0.600,-0.67! ice_pillar@-0.200,-0.67! ice_pillar@0.200,-0.67! ice_pillar@0.600,-0.67!",
+    "jam_orange@-0.600,-0.67 jam_orange@-0.200,-0.67 jam_orange@0.200,-0.67 jam_orange@0.600,-0.67",
+    "jam_orange@0.66,0.55",
+], design="Break the ice gate, then clear the counted freight on either side while the rear racks stay in play.")
