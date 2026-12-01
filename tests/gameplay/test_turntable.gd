@@ -275,6 +275,7 @@ func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, 
 		paused_run.free_sim()
 		await process_frame
 		return
+	var postturn_angles: Array[float] = []
 	if degrees == 45:
 		var camera := game.aim.camera
 		var can_target := is_instance_valid(survivor) and is_instance_valid(camera)
@@ -284,6 +285,12 @@ func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, 
 			await process_frame
 			return
 		var touch_position := camera.unproject_position(survivor.global_position)
+		game.turntable_angle_changed.connect(func(angle: float) -> void: postturn_angles.append(angle))
+		var interrupted := await check_postturn_aim_pause(paused_run.viewport, game, survivor, ring, touch_position, label)
+		if not interrupted:
+			paused_run.free_sim()
+			await process_frame
+			return
 		var fired_shots_left: Array[int] = []
 		game.shot_fired.connect(func(shots_left: int): fired_shots_left.append(shots_left))
 		push_test_touch(paused_run.viewport, true, false, touch_position)
@@ -303,8 +310,69 @@ func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, 
 			and game.tracker.removed_count() == 2 and game.turntable_steps == 1,
 			label + (" wins on the second touch-aimed shot after Resume" if degrees == 45
 			else " wins on the same second shot after Resume"))
+	if degrees == 45:
+		check(postturn_angles.is_empty(), label + " never rotates again after the interrupted aim")
 	paused_run.free_sim()
 	await process_frame
+
+
+## A touch acquired after the completed turn must be canceled by application pause.
+func check_postturn_aim_pause(viewport: Viewport, game: Gameplay, survivor: ProductBody, ring: Node3D,
+		touch_position: Vector2, label: String) -> bool:
+	var events: Array[String] = []
+	game.aim.aim_cancelled.connect(func() -> void: events.append("cancel"))
+	game.aim.fire_requested.connect(func(_solution: Dictionary) -> void: events.append("request"))
+	game.shot_fired.connect(func(_shots_left: int) -> void: events.append("shot"))
+	var saved_bottle := survivor.global_transform
+	var saved_ring := ring.basis
+	push_test_touch(viewport, true, false, touch_position)
+	var aiming := (viewport.get_visible_rect().has_point(touch_position)
+			and game.flow.state == GameFlow.State.AIMING and game.aim.aiming
+			and game.aim._touch_index == 0 and game.aim._touches_down == 1
+			and not game.aim.cancel_armed and bool(game.aim.last_solution.get("valid", false)))
+	check(aiming, label + " acquires a valid held aim before application pause")
+	if not aiming:
+		return false
+
+	for background: bool in [true, false]:
+		var notification := (Node.NOTIFICATION_APPLICATION_PAUSED if background
+				else Node.NOTIFICATION_APPLICATION_RESUMED)
+		game.propagate_notification(notification)
+		var held := true
+		for tick in 5:
+			await physics_frame
+			held = held and game.is_paused() and game.flow.state == GameFlow.State.READY \
+					and not game.aim.input_enabled and not game.aim.aiming \
+					and game.aim._touch_index == -1 and game.aim._touches_down == 0 \
+					and events == ["cancel"] and game.shots_used == 1 and game.shots_left == 1 \
+					and game.tracker.removed_count() == 1 and game.turntable_steps == 1 \
+					and not is_instance_valid(game.projectile) and is_instance_valid(survivor) \
+					and saved_bottle.is_equal_approx(survivor.global_transform) and saved_ring.is_equal_approx(ring.basis)
+		check(held, label + (" cancels the held aim on application pause" if background
+				else " keeps the canceled aim and completed pose on foreground return"))
+		if not held:
+			return false
+
+	var resume_button: Button
+	for button: Button in game.hud.find_children("*", "Button", true, false):
+		if button.text == "BTN_RESUME" and button.is_visible_in_tree():
+			resume_button = button
+			break
+	check(resume_button != null, label + " offers Resume after canceling the held aim")
+	if resume_button == null:
+		return false
+	resume_button.pressed.emit()
+	var panel_closed := not is_instance_valid(resume_button) or not resume_button.is_visible_in_tree()
+	push_test_touch(viewport, false, false, touch_position)
+	var clean := (panel_closed and not game.is_paused() and game.is_ready_to_shoot()
+			and game.aim.input_enabled and not game.aim.aiming
+			and game.aim._touch_index == -1 and game.aim._touches_down == 0 and events == ["cancel"]
+			and game.shots_used == 1 and game.shots_left == 1 and game.tracker.removed_count() == 1
+			and game.turntable_steps == 1 and not is_instance_valid(game.projectile)
+			and is_instance_valid(survivor) and close_pose(saved_bottle, survivor.global_transform)
+			and saved_ring.is_equal_approx(ring.basis))
+	check(clean, label + " ignores the held aim's normal release after Resume")
+	return clean
 
 
 func check_45_degree_turn(lite: bool) -> void:
