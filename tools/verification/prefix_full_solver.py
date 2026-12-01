@@ -2,6 +2,7 @@
 """Run one opt-in prefix-constrained full-scene search on an installed lab fixture."""
 
 import argparse
+from collections import Counter
 import hashlib
 import math
 import os
@@ -237,6 +238,66 @@ def check_depths(report, bound):
          report["search_simulations"] == sum(report[key] for key in counts[:3]), "search simulation totals differ")
 
 
+def aim_bits(shots):
+    return tuple(struct.pack(">fff", *vector) for vector in shots)
+
+
+def check_predicted_witness(witness, row, required, supply, window):
+    depth = row["depth"]
+    if not row["predicted_rejections"]["early_win"]:
+        need(witness is None, "unexpected predicted early-win witness")
+        return
+    need(type(witness) is dict and witness.keys() == {"shots", "prefix_counts"},
+         "missing or malformed predicted early-win witness")
+    shots, counts = witness["shots"], witness["prefix_counts"]
+    verify_aims(shots, depth)
+    check_counts(counts, supply)
+    need(len(shots) == len(counts) == depth and depth < window[0], "predicted early-win witness depth differs")
+    checks = route_checks({"removed": counts, "won": True}, required, window, depth)
+    need(all(checks[key] for key in ("goal_first_on_last", "opening_pass", "progress_pass", "nondecreasing")),
+         "predicted early-win witness contradicts its rejection")
+
+
+def check_exact_witnesses(attempts, row, report, required, supply, window):
+    depth = row["depth"]
+    need(type(attempts) is list and len(attempts) == row["exact_replays"], "exact attempt witness count differs")
+    last_win = report["status"] == "provisional_win" and depth == len(report["depth_rows"])
+    outcomes = Counter()
+    for entry in attempts:
+        need(type(entry) is dict and entry.keys() == {"shots", "predicted_removed", "exact_removed", "outcome"},
+             "malformed exact attempt witness")
+        shots, predicted, exact, outcome = (entry[key] for key in ("shots", "predicted_removed", "exact_removed", "outcome"))
+        verify_aims(shots, depth)
+        check_counts([predicted, exact], supply)
+        need(len(shots) == depth and type(outcome) is str and
+             outcome in REJECTIONS | {"retained", "provisional_win"}, "exact attempt witness depth or outcome differs")
+        if depth == 1:
+            need(100 * predicted <= OPENING_PERCENT * required, "exact attempt witness was ineligible at opening")
+        if outcome == "opening":
+            need(depth == 1 and 100 * exact > OPENING_PERCENT * required, "exact opening rejection witness differs")
+        if outcome in {"retained", "decreasing", "stall"}:
+            need(exact < required, "exact attempt witness unexpectedly reaches the goal")
+        if outcome in {"provisional_win", "early_win", "non_three_star"}:
+            need(exact >= required and (depth < window[0]) == (outcome == "early_win"),
+                 "exact winning attempt witness contradicts its outcome")
+        outcomes[outcome] += 1
+    need(outcomes == Counter(row["exact_rejections"]) + Counter(retained=row["retained"], provisional_win=int(last_win)),
+         "exact attempt witness outcomes contradict the search counters")
+    if last_win:
+        winner = attempts[-1]
+        need(winner["outcome"] == "provisional_win" and winner["exact_removed"] == report["prefix_counts"][-1]
+             and aim_bits(winner["shots"]) == aim_bits(report["shots"]), "final exact attempt witness differs from the winner")
+
+
+def check_shortlist_witnesses(report, required, supply, window):
+    for row in report["depth_rows"]:
+        witnesses = row.get("witnesses")
+        need(type(witnesses) is dict and witnesses.keys() == {"first_predicted_early_win", "exact_attempts"},
+             "missing or malformed shortlist witnesses")
+        check_predicted_witness(witnesses["first_predicted_early_win"], row, required, supply, window)
+        check_exact_witnesses(witnesses["exact_attempts"], row, report, required, supply, window)
+
+
 def parse_search(report, lines, code, board, goal_type, summary):
     status = report.get("status")
     need(status in SEARCH_EXITS and SEARCH_EXITS[status] == code and
@@ -265,6 +326,8 @@ def parse_search(report, lines, code, board, goal_type, summary):
         record = {"removed": counts, "won": True}
         need(len(shots) == len(report["depth_rows"]) and route_checks(record, required, window, len(shots))["qualified"],
              "provisional route does not satisfy its own search criteria")
+    if summary.get("trace_shortlist"):
+        check_shortlist_witnesses(report, required, supply, window)
     return report
 
 
@@ -278,6 +341,8 @@ def run(args):
                "goal_type": goal_type, "three_star_max_shots": cap, "target_depth": args.target_depth,
                "target_window": window, "beam": 3, "offsets": 1, "fixed_fps": 60,
                "opening_share_limit": .65, "max_consecutive_stalls": 1}
+    if args.trace_shortlist:
+        summary["trace_shortlist"] = True
 
     def recheck():
         check_project(sandbox, level, fixture_path, fixture, engine, engine_hash, drivers)
@@ -289,6 +354,8 @@ def run(args):
         (out / name).write_bytes(fixture)
         argv = common + [f"res://{SEARCH_SCRIPT}", "--", str(level), str(args.target_depth),
                          summary["fixture_sha256"], str(report_path)]
+        if args.trace_shortlist:
+            argv.append("--trace-shortlist")
         search, output = native("search", argv, out, SEARCH_TIMEOUT, {}, summary, recheck)
         need(search["exit"] in (0, 1, 2), f"search did not complete: {search['exit']}")
         engine_version, lines = validate_native(output)
@@ -343,6 +410,7 @@ def main():
     parser.add_argument("--sandbox", required=True, type=Path, help="prepared private Godot sandbox outside the checkout")
     parser.add_argument("--out", required=True, type=Path, help="fresh evidence directory outside source and sandbox")
     parser.add_argument("--target-depth", required=True, type=int, help="qualify strict replays at this depth ±1")
+    parser.add_argument("--trace-shortlist", action="store_true", help="record shortlist witnesses in the native search report")
     try:
         return run(parser.parse_args())
     except ERRORS as error:

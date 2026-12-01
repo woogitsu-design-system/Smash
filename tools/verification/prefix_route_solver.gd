@@ -14,6 +14,8 @@ const MAX_CONSECUTIVE_STALLS := 1
 const REASONS := ["unfired", "loss", "decreasing", "opening", "stall", "early_win",
 	"non_three_star", "invalid_native"]
 
+var trace_shortlist: bool = false
+
 # The inherited replay calls our state observer, including for the exact root.
 var _required: int
 var _counting_supply: int
@@ -82,11 +84,21 @@ func _reason_counts() -> Dictionary:
 
 
 func _depth_row(depth: int, parents: int) -> Dictionary:
-	return {
+	var row := {
 		"depth": depth, "parents": parents, "candidate_simulations": 0,
 		"predicted_eligible": 0, "predicted_rejections": _reason_counts(),
 		"exact_replays": 0, "exact_eligible": 0, "exact_rejections": _reason_counts(), "retained": 0,
 	}
+	if trace_shortlist:
+		row["witnesses"] = {"first_predicted_early_win": null, "exact_attempts": []}
+	return row
+
+
+func _witness_shots(shots: Array) -> Array:
+	var encoded: Array = []
+	for aim: Vector3 in shots:
+		encoded.append([aim.x, aim.y, aim.z])
+	return encoded
 
 
 func _candidate_states(
@@ -127,6 +139,15 @@ func _candidate_states(
 					children.append(state)
 				else:
 					row["predicted_rejections"][reason] += 1
+					if (
+						trace_shortlist and reason == "early_win"
+						and row["witnesses"]["first_predicted_early_win"] == null
+					):
+						var counts: Array = (parent["prefix_counts"] as Array).duplicate()
+						counts.append(state["removed"])
+						row["witnesses"]["first_predicted_early_win"] = {
+							"shots": _witness_shots(aims), "prefix_counts": counts,
+						}
 				s.free_sim()
 			await tree.process_frame
 			if not error.is_empty():
@@ -197,11 +218,23 @@ func solve_prefix(level: LevelDefinition, catalog: ProductCatalog, target_depth:
 			var before := sims_run
 			var exact: Dictionary = await replay(level.id, child["shots"])
 			row["exact_replays"] += sims_run - before
+			var witness: Dictionary
+			if trace_shortlist:
+				witness = {
+					"shots": _witness_shots(child["shots"]), "predicted_removed": child["removed"],
+					"exact_removed": null, "outcome": "invalid_native",
+				}
+				row["witnesses"]["exact_attempts"].append(witness)
 			if not exact["ok"]:
 				row["exact_rejections"]["invalid_native"] += 1
 				return _result("incomplete", rows, root_replays, {}, exact["error"])
 			var parent: Dictionary = child["parent"]
 			var reason := _rejection(exact, parent, depth, min_depth, exact["all_fired"] and exact["shots_used"] == depth)
+			if trace_shortlist:
+				witness["exact_removed"] = exact["removed"]
+				witness["outcome"] = reason if not reason.is_empty() else (
+					"provisional_win" if exact["won"] else "retained"
+				)
 			if not reason.is_empty():
 				row["exact_rejections"][reason] += 1
 				continue
