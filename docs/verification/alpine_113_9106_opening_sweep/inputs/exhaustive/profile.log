@@ -1,0 +1,12 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PROFILE L9106 objects=34 counting=7 required=6 stars=6/9  removed-after-shot=[3, 5, 6, 6, 7]  (445 sims, 127s)  (0.69,2.57,-0.45) (-0.10,1.91,-0.45) (-0.60,1.72,-0.45) (0.58,0.97,0.04) (-0.04,0.94,0.02)
+     after shot 1 left on the table: p01:jam_orange p02:cola_glass p03:jam_red p04:milk_carton p05:apple_can p07:jam_red p09:jam_orange p12:wood_crate_small p13:jam_red p14:cola_glass p15:jam_orange p17:jam_red p18:juice_carton p19:juice_carton p22:jam_orange p23:jam_orange p26:cola_glass p27:jam_orange p28:jam_orange p30:ice_cube p31:ice_cube p32:ice_cube p34:ice_cube
+     after shot 2 left on the table: p01:jam_orange p02:cola_glass p03:jam_red p05:apple_can p07:jam_red p09:jam_orange p12:wood_crate_small p13:jam_red p15:jam_orange p17:jam_red p19:juice_carton p23:jam_orange p27:jam_orange p28:jam_orange p31:ice_cube p34:ice_cube
+     after shot 3 left on the table: p01:jam_orange p02:cola_glass p03:jam_red p12:wood_crate_small p13:jam_red p15:jam_orange p17:jam_red p34:ice_cube
+     after shot 4 left on the table: p03:jam_red p15:jam_orange p17:jam_red p34:ice_cube
+     after shot 5 left on the table: p01:jam_orange p02:cola_glass p03:jam_red p15:jam_orange p17:jam_red
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

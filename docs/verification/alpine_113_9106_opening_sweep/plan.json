@@ -1,0 +1,426 @@
+{
+  "command": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/probe_first_shot.gd",
+      "--",
+      "9106",
+      "6"
+    ],
+    "clear_env_names": [
+      "PROFILE_LEFT"
+    ],
+    "clear_env_prefixes": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_"
+    ],
+    "environment": {},
+    "fresh_xdg_per_arm": true,
+    "timeout_s_per_arm": 600
+  },
+  "controls": {
+    "base_energy": 1.0,
+    "bonus_shots": 0,
+    "counted_ids": [
+      "p10",
+      "p24",
+      "p30",
+      "p31",
+      "p32",
+      "p33",
+      "p34"
+    ],
+    "counting_supply": 7,
+    "effective_probe_goal": 7,
+    "fixed_fps": 60,
+    "generator_target_depth": 5,
+    "historical_f6_window": [
+      4,
+      6
+    ],
+    "jitter": 0,
+    "jitter_seed": 1,
+    "max_candidates_on_34_bodies": 102,
+    "max_passing_opening_count": 3,
+    "mode": "lite",
+    "object_count": 34,
+    "opening_share_percent": 65,
+    "ordinary_base_shots": 12,
+    "ordinary_goal_type": "break_ice",
+    "ordinary_required": 6,
+    "probe_aims_per_body": 3,
+    "probe_batch_size": 40,
+    "probe_beam_width_metadata": 2,
+    "probe_candidate_cap": 150,
+    "probe_profile_max_shots": 6,
+    "profile_goal_override": 999,
+    "supplied_known_aims": false,
+    "three_star_cap": 6,
+    "two_star_cap": 9
+  },
+  "decision": {
+    "control_confirmed": "ordinary best_removed >= 4",
+    "control_not_confirmed": "complete ordinary best_removed <= 3; mark complete control-not-confirmed, exhaustive blocked by predeclared gate, no comparison",
+    "incomplete": "native error, timeout, malformed/missing output or provenance/cleanup failure; preserve which slots ran",
+    "retry": false,
+    "threshold_separation_lost": "confirmed control and exhaustive best_removed >= 4",
+    "threshold_separation_retained": "confirmed control and exhaustive best_removed <= 3",
+    "widen": false
+  },
+  "engine": {
+    "linux_x86_64_binary": "Godot_v4.6-stable_linux.x86_64",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "fixtures": {
+    "exhaustive": {
+      "historical_profile": {
+        "counts": [
+          3,
+          5,
+          6,
+          6,
+          7
+        ],
+        "simulations": 445,
+        "terminal_filter": 6
+      },
+      "level_9106.json": {
+        "original_path": "relocation-budget-next/113/native-exhaustive/level_9106.json",
+        "path": "inputs/exhaustive/level_9106.json",
+        "sha256": "cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2"
+      },
+      "profile.log": {
+        "original_path": "relocation-budget-next/113/native-exhaustive/9106/profile.log",
+        "path": "inputs/exhaustive/profile.log",
+        "sha256": "4e0a511e1e1285ac288cf3067f4f2fe12b7c66f55b7555f1bffc2efb0fed9517"
+      },
+      "result.json": {
+        "original_path": "relocation-budget-next/113/native-exhaustive/9106/result.json",
+        "path": "inputs/exhaustive/result.json",
+        "sha256": "411748ee1ff67a00fa65d60397e46ce3fab036fe1666c64638b8eff3880df39c"
+      },
+      "settle.log": {
+        "original_path": "relocation-budget-next/113/native-exhaustive/9106/settle.log",
+        "path": "inputs/exhaustive/settle.log",
+        "sha256": "ed184f5924f746ac7c0466372cfa33e855e3345d1fe9061ed3a1da6e8de24229"
+      },
+      "settle20.log": {
+        "original_path": "relocation-budget-next/113/native-exhaustive/9106/settle20.log",
+        "path": "inputs/exhaustive/settle20.log",
+        "sha256": "55672d874b0644ed71fc160151a6739a53c7abc44d80dd7000752f07e4fc3a5f"
+      }
+    },
+    "ordinary": {
+      "historical_profile": {
+        "counts": [
+          4,
+          5,
+          6,
+          6,
+          7
+        ],
+        "simulations": 478,
+        "terminal_filter": 5
+      },
+      "level_9106.json": {
+        "original_path": "relocation-budget-next/113/native-ordinary/level_9106.json",
+        "path": "inputs/ordinary/level_9106.json",
+        "sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+      },
+      "profile.log": {
+        "original_path": "relocation-budget-next/113/native-ordinary/9106/profile.log",
+        "path": "inputs/ordinary/profile.log",
+        "sha256": "cf9a91b3123d53f756d01c520ebc744e26e412aafa1bd45708226b758618b22f"
+      },
+      "result.json": {
+        "original_path": "relocation-budget-next/113/native-ordinary/9106/result.json",
+        "path": "inputs/ordinary/result.json",
+        "sha256": "7d3c18a20086bfac87353749b7d1824eb4f8eaa1173384afa443453b81b6c7b4"
+      },
+      "settle.log": {
+        "original_path": "relocation-budget-next/113/native-ordinary/9106/settle.log",
+        "path": "inputs/ordinary/settle.log",
+        "sha256": "ed184f5924f746ac7c0466372cfa33e855e3345d1fe9061ed3a1da6e8de24229"
+      },
+      "settle20.log": {
+        "original_path": "relocation-budget-next/113/native-ordinary/9106/settle20.log",
+        "path": "inputs/ordinary/settle20.log",
+        "sha256": "55672d874b0644ed71fc160151a6739a53c7abc44d80dd7000752f07e4fc3a5f"
+      }
+    }
+  },
+  "level": 9106,
+  "maximum_native_processes": 2,
+  "order": [
+    "ordinary",
+    "exhaustive"
+  ],
+  "placement_difference": {
+    "exhaustive": [
+      -0.9,
+      1.0,
+      0.1
+    ],
+    "item_id": "p32",
+    "ordinary": [
+      0.2,
+      2.98,
+      -0.45
+    ]
+  },
+  "schema": 1,
+  "scope": "one_matched_fresh_f5_opening_sweep",
+  "seed": 113,
+  "source": {
+    "final_106_merged_revision": null,
+    "final_106_merged_tree": null,
+    "final_107_merged_parent": null,
+    "final_107_merged_revision": null,
+    "final_107_merged_tree": null,
+    "historical_benchmark_revision": "26984ab9a4a0255c7db2e80ab6e21c56e8824b47",
+    "merged_source_binding": {
+      "expected_final_tree_relation": "includes both reviewed scopes and therefore differs from the #107 reviewed-head tree",
+      "final_tree_requirement": "exact disjoint union of both reviewed changed-file scopes over reviewed_common_105_base, with no extras",
+      "first_merge_parent": "82360685664437fa4de3a659f11354b85d70ccd7",
+      "full_tree_equality_to_107_pr_head_required": false,
+      "merge_order": [
+        "106",
+        "107"
+      ],
+      "second_merge_parent": "exact final merged #106"
+    },
+    "pinned_files": {
+      "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+      "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+      "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+      "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+      "tools/gameplay/probe_first_shot.gd": "0568d49ef619aac9f192a3b579fdceb015e00ba693ad5b494d64d5d30a04b151"
+    },
+    "protected_paths": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tools/gameplay/probe_first_shot.gd",
+      "tools/gameplay/gen/benchmark.py"
+    ],
+    "require_final_107_main_push_ci": true,
+    "reviewed_common_105_base": "82360685664437fa4de3a659f11354b85d70ccd7",
+    "reviewed_pull_requests": {
+      "106": {
+        "changed_files": {
+          "docs/verification/alpine_121_9107_early_witness.md": {
+            "blob": "7c6e88473f6d19c947fb92f44e9956aa6db549b4",
+            "mode": "100644",
+            "sha256": "d543fe7cc85eeecb0246ef1eb53fbfe73c9b9802a4858c26225631071635d879",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/README.md": {
+            "blob": "936c50231e9aa03302ead2f2b0507cad69626ad1",
+            "mode": "100644",
+            "sha256": "af531211fee61759677e1c82558c869861795c8193c4192f6dc2d0a8e5862647",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/SHA256SUMS": {
+            "blob": "67731cf4646bb07bff6e3a2fb62777957eead54d",
+            "mode": "100644",
+            "sha256": "09e5955d3094ffd95d6ea5f5ed0057fc9707724b494a546f37d2b5fffe810c6d",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/check.py": {
+            "blob": "45e1e7ad0e3ef75c3266675c2365496f43e2c4cd",
+            "mode": "100644",
+            "sha256": "329c62205cb0df370b4d0f3d9521d272aa4447b2eea509f5888bec3fb87842d7",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/freeze.sha256": {
+            "blob": "dbbec721498b24a7ae90f6dfdbeb758abe213aa8",
+            "mode": "100644",
+            "sha256": "c15edfb448e6db02272cae169b1547ee6153f2359de903dabc76daafc1de8aca",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/105-replay.log": {
+            "blob": "971e88afad529fafbd96f6bd53417c39c33703ab",
+            "mode": "100644",
+            "sha256": "f433be836829fa003c38ebab1a4c98daf20d6fbed96398abe37ac7bf2db1b3ae",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/105-search-report.json": {
+            "blob": "8939af928fc313bbd67181952044a12c943c96a2",
+            "mode": "100644",
+            "sha256": "9cfa1dd8af31abee1ce2e5761d2299d4858536280dc76d24e70161fdb56fe143",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/105-search.log": {
+            "blob": "623d66d4b436a6d21923b15081cc21f481a1db34",
+            "mode": "100644",
+            "sha256": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/105-solution_9107.json": {
+            "blob": "3475a70c5abad84cebfde0dd019370f0165ed367",
+            "mode": "100644",
+            "sha256": "538403aa77e9b20f8f28424f53ce8487464a041d5a4370d87c8878f931da0d7c",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/105-summary.json": {
+            "blob": "5b30390fd67b40fbc2668d582eabb2e91a979b0e",
+            "mode": "100644",
+            "sha256": "58441ec3da5510b9ea61909bddff82295c896f46f819498cd02823b6b601f79e",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/97-stock-proof.json": {
+            "blob": "ce716beb1b74d955e637a323d78b3c331eaaf93e",
+            "mode": "100644",
+            "sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/97-stock-replay.log": {
+            "blob": "49272b031704c26b6b88e6136624061146464a1d",
+            "mode": "100644",
+            "sha256": "50d8553bd946ce53b255251f5fa70fedd06c84b7264d45755cfd6f592e039e95",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/97-stock-result.json": {
+            "blob": "bcb4e8d834f1f9b03988b2fb97c1d21941df5e11",
+            "mode": "100644",
+            "sha256": "c4d942182ac36841239e4502aa194f72c2dafdef983783e3a2591e177ab32f37",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/98-prefix-proof.json": {
+            "blob": "da9b1acfb05e8299dfb8c7cd13c106308960089b",
+            "mode": "100644",
+            "sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/98-prefix-replay.log": {
+            "blob": "1427e3a6e62baf2534466fec5cbb528cb35dc7dc",
+            "mode": "100644",
+            "sha256": "e5461a2b6a8f863363245fe887edbabd9a8d91003f0122160aea4a100d70a2b4",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/level_9107.json": {
+            "blob": "81cdb15e8afe35c259d51630f101a199d85377a0",
+            "mode": "100644",
+            "sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/inputs/witness_9107.json": {
+            "blob": "874272a27373e691c28a6b8a94a6c100743578e1",
+            "mode": "100644",
+            "sha256": "b1d4b4574857bcdb404536229e936970785032cac201c36664d8c64c3630edeb",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/launcher.sha256": {
+            "blob": "7dd834cf2e70ab389c64f99b53d51f5e155b2c7c",
+            "mode": "100644",
+            "sha256": "5d0ea2f4cee8ebaead0f9dcabae7024b795484f393393ac659b181ee08006e11",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/method.md": {
+            "blob": "fc39eae907cffe8b724ed6f2792cdbc14a35aa0a",
+            "mode": "100644",
+            "sha256": "3d97a811f77d48a7998a3a0c57ee71efa3f16b91784313a9c501d30d93ffdf70",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/plan.json": {
+            "blob": "c585ce1b453f56cb21caebafb715ef697fdc8c70",
+            "mode": "100644",
+            "sha256": "b57266e9ec36c4e8f6e5056b99225d83875ab42790ddc5fbe12b1143c02c47d6",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/reproduce.py": {
+            "blob": "9099ca342e81da5686b84b8d63adff031e53ae13",
+            "mode": "100644",
+            "sha256": "fbe55f397051fcc8b66232fddc485e673c9fce331e6ec81568fcb473dbb7d7d6",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/run/fixture.json": {
+            "blob": "9cf1d5fd093cc698e8c8be298ec9b0fe8aed829e",
+            "mode": "100644",
+            "sha256": "bd6c1c9983a0d39e019f03463dc2c3d0cb2a36e74760c68a031ec1c1d3719353",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/run/level_9107.json": {
+            "blob": "81cdb15e8afe35c259d51630f101a199d85377a0",
+            "mode": "100644",
+            "sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/run/preflight.json": {
+            "blob": "b51a61e4d5b5810491bc28acda0f16b22310e980",
+            "mode": "100644",
+            "sha256": "cdaebb6b3a3973418584767af9c39111b28a32a6c14617a2f51e076fa16ddd99",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/run/replay.log": {
+            "blob": "90356fd9f47fe1659ac3667072cf088d4e562eec",
+            "mode": "100644",
+            "sha256": "172481d874e5b023ea75f709da456ba9fa27dfa5087b4c5ce53c2e346f22d212",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/run/terminal.json": {
+            "blob": "b42787c16b67acc566e4615005418795ab649452",
+            "mode": "100644",
+            "sha256": "74a25019b04fb2c1c1723257c6113e969845511f4c5f6720987de48e66a846bd",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_early_witness/run/witness_9107.json": {
+            "blob": "874272a27373e691c28a6b8a94a6c100743578e1",
+            "mode": "100644",
+            "sha256": "b1d4b4574857bcdb404536229e936970785032cac201c36664d8c64c3630edeb",
+            "status": "A"
+          },
+          "docs/verification/alpine_121_9107_prefix_search.md": {
+            "blob": "4d492def51b995a2bcc970b9cd10488dd98de23a",
+            "mode": "100644",
+            "sha256": "2c213e16e5457e13a44821e309cd103699d8610bb4784360b7cc8754b658cc57",
+            "status": "M"
+          }
+        },
+        "head": "3420488924494af8b44a7058f4db21e4b606fe7c",
+        "parent": "82360685664437fa4de3a659f11354b85d70ccd7",
+        "tree": "a5d5559ec6573599af95c855c384b48971eb1bf6"
+      },
+      "107": {
+        "changed_files": {
+          "docs/agents/turntable_lab.md": {
+            "blob": "0ca7e75bde4887f182232bb8b82de9c1dce70f59",
+            "mode": "100644",
+            "sha256": "e60b54e0e399a13c36bc1f558e345fc2a521a7086387759a2a93d2d8c5b8ff45",
+            "status": "M"
+          },
+          "tests/gameplay/test_turntable.gd": {
+            "blob": "3d4b313dc7105d456758a028a2a6bf4219321ba7",
+            "mode": "100644",
+            "sha256": "188d4adf9cc1529564f1752954ed397192fafef6fcd5eb23624496357b386313",
+            "status": "M"
+          }
+        },
+        "head": "cd9ac41b6b471f87e792c1fa47d44675108a6b7f",
+        "parent": "82360685664437fa4de3a659f11354b85d70ccd7",
+        "tree": "b544419f68ff43d3a725ce13b86cf979bdbac829"
+      }
+    }
+  }
+}

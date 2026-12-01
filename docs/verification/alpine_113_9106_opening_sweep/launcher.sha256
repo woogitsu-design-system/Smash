@@ -1,0 +1,6 @@
+f3702f0aae11cc2abbd3a47bdd77583af66877f5916386e38cc31f8b488061b1  run-opening.py
+64c44fd963a1c3d429c6ac058764f05345af1bcf2a77dbc1b9fa78312437eb61  check.py
+44f6b0c643bc9800163a098cb4d085dcd6fc38dd0f3060f7056f489bed8efdd5  ../108-f5-opening-plan/freeze.sha256
+11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a  ../late-settle-preflight/run-stock.py
+a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8  ../9102-opener-full-run/run-full.py
+6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0  ../Snack-smash/tools/verification/staged_full_solver.py
