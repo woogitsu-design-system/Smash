@@ -39,12 +39,12 @@ class SolverDepthTest(unittest.TestCase):
     def replay(self, payload):
         (self.slot / "replay.log").write_text("REPLAY " + json.dumps(payload) + "\n", encoding="utf-8")
 
-    def report(self):
+    def report(self, *arguments):
         self.write(self.slot / "result.json", self.record)
         self.write(self.archive / "benchmark.json",
                    dict(seed=105, grammar="spread", levels=[self.record], validated=1,
                         passed=int(self.record.get("failed_filter") is None), errors=0))
-        process = subprocess.run([sys.executable, str(SCRIPT), str(self.archive)],
+        process = subprocess.run([sys.executable, str(SCRIPT), str(self.archive), *arguments],
                                  capture_output=True, text=True)
         self.assertEqual(process.returncode, 0, process.stderr)
         report = json.loads(process.stdout)
@@ -67,6 +67,101 @@ class SolverDepthTest(unittest.TestCase):
     def test_gate_six_has_no_verified_route(self):
         self.record = dict(id=LEVEL, failed_filter=6, profile=[3, 7])
         self.assertEqual(self.report()["unavailable"], 1)
+
+    def record_profile_rejection(self, gate, counts, *, target=7, objects=12, supply=11, draft=9):
+        self.record = dict(id=LEVEL, failed_filter=gate, profile=counts, long_settle_passed=True)
+        self.write(self.archive / "generation.json", dict(seed=105, grammar="spread",
+                                                         levels=[dict(id=LEVEL, target=target)]))
+        raw_fixture = dict(self.fixture, goal={"required": draft}, products=[{} for _ in range(objects)])
+        self.write(self.archive / f"level_{LEVEL}.json", raw_fixture)
+        (self.slot / f"level_{LEVEL}.json").unlink(missing_ok=True)
+        (self.slot / f"solution_{LEVEL}.json").unlink(missing_ok=True)
+        (self.slot / "replay.log").unlink(missing_ok=True)
+        profile = (f"PROFILE L{LEVEL} objects={objects} counting={supply} required={draft} "
+                   f"stars=6/9  removed-after-shot={json.dumps(counts)}  (120 sims, 18s)  (0.25,1.00,-0.25)")
+        path = self.slot / "profile.log"
+        path.write_text(f"Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org\n\n{profile}\n")
+        return path, profile
+
+    def test_stock_profile_explains_f6_without_inventing_a_route(self):
+        self.record_profile_rejection(6, [4, 6, 8, 11])
+        baseline = self.report()
+        measured = self.report("--stock-profile")
+        row, = measured["levels"]
+        self.assertEqual(row.pop("stock_profile"), dict(available=True, counting_supply=11, sampled_shot=4,
+                         computed_requirement=10, first_crossing=4, window_position="below", filter=6))
+        self.assertEqual(measured, baseline)
+        self.assertIsNone(row["required"])
+        self.assertIsNone(row["profile_depth"])
+        self.assertIsNone(row["replay_depth"])
+        self.assertEqual(measured["compared"], 0)
+
+    def test_stock_profile_preserves_f5_precedence_and_zero_goal(self):
+        for counts, supply, expected in (
+                ([2, 3], 3, dict(sampled_shot=2, computed_requirement=2, first_crossing=1,
+                                 window_position="below")),
+                ([], 3, dict(sampled_shot=None, computed_requirement=0, first_crossing=None,
+                             window_position=None))):
+            with self.subTest(counts=counts):
+                self.record_profile_rejection(5, counts, target=5, objects=4, supply=supply, draft=2)
+                row, = self.report("--stock-profile")["levels"]
+                self.assertEqual(row["stock_profile"], dict(available=True, filter=5,
+                                                           counting_supply=supply, **expected))
+
+    def test_stock_profile_does_not_change_a_verified_route(self):
+        baseline = self.report()
+        measured = self.report("--stock-profile")
+        self.assertEqual(measured, baseline)
+        self.assertEqual(measured["levels"][0]["replay_depth"], 2)
+
+    def test_incomplete_stock_profile_evidence_is_unavailable(self):
+        path, marker = self.record_profile_rejection(6, [4, 6, 8, 11])
+        baseline = self.report()
+        original = path.read_text()
+        variants = {
+            "missing log": None,
+            "duplicate profile": original + marker + "\n",
+            "native error": original + "SCRIPT ERROR: flow state missing\n",
+            "different level": original.replace(f"L{LEVEL}", "L9109"),
+            "different object count": original.replace("objects=12", "objects=13"),
+            "different draft goal": original.replace("required=9", "required=8"),
+            "different counts": original.replace("[4, 6, 8, 11]", "[4, 6, 8, 10]"),
+            "supply below counts": original.replace("counting=11", "counting=10"),
+            "supply above objects": original.replace("counting=11", "counting=13"),
+            "missing marker": original.splitlines()[0] + "\n",
+        }
+        for cause, transcript in variants.items():
+            with self.subTest(cause=cause):
+                if transcript is None:
+                    path.unlink()
+                else:
+                    path.write_text(transcript)
+                measured = self.report("--stock-profile")
+                row, = measured["levels"]
+                unavailable = row.pop("stock_profile")
+                self.assertEqual(unavailable["available"], False)
+                self.assertIsInstance(unavailable["reason"], str)
+                self.assertTrue(unavailable["reason"])
+                self.assertEqual(measured, baseline)
+
+    def test_stock_profile_rejects_gate_mismatch(self):
+        self.record_profile_rejection(6, [5, 7, 8], target=5, objects=9, supply=8, draft=7)
+        row, = self.report("--stock-profile")["levels"]
+        self.assertIs(row["stock_profile"]["available"], False)
+
+    def test_stock_profile_rejects_a_mistyped_stored_requirement(self):
+        for gate, profile, supply, required in ((6, [4, 6, 8, 11], 11, 10.0), (5, [1, 2], 2, True)):
+            with self.subTest(required=required):
+                self.record_profile_rejection(gate, profile, supply=supply)
+                self.record.update(required=required)
+                row, = self.report("--stock-profile")["levels"]
+                self.assertIs(row["stock_profile"]["available"], False)
+
+    def test_stock_profile_handles_nonmonotone_counts(self):
+        self.record_profile_rejection(6, [4, 8, 7, 9], target=6, objects=12, supply=9, draft=8)
+        row, = self.report("--stock-profile")["levels"]
+        self.assertEqual(row["stock_profile"], dict(available=True, counting_supply=9, sampled_shot=4,
+                         computed_requirement=8, first_crossing=2, window_position="below", filter=6))
 
     def test_unfired_or_conflicting_replay_cannot_be_counted(self):
         for log in ({"removed": [3, 7], "won": False, "unfired_prefix": 3},
