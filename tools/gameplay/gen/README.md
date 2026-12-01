@@ -113,6 +113,25 @@ Add `--target-depth N` to continue the selected strategy until an independently 
 
 Use a new output directory for each run. It stores stage logs, exact solver proofs and a summary with the total number of search simulations across attempted stages. A completed search without a selected route exits with status 1. An invalid input or incomplete native stage exits with status 2. [Measured full-scene solver comparison](../../../docs/verification/alpine_full_solver_matrix.md)
 
+## Search full scenery with prefix checks
+
+Use an ordinary lab fixture (ID 9000 or above) with a fixed table, base ammunition and unprotected pieces. From the repository root with `godot` on `PATH`, import a private sandbox from this checkout. Install the exact fixture bytes at `tests/gameplay/levels/level_ID.json` inside the sandbox and leave the corresponding campaign path and index entry vacant. Reserve the sandbox for the search and use a fresh evidence directory outside the checkout and sandbox.
+
+```sh
+work=$(mktemp -d)
+name="alpine-prefix-${work##*/}"
+tools/sandbox.sh "$name" import
+box="/tmp/ssbox/$name"
+fixture=docs/verification/alpine_heldout_f6_shadow/120/calibrated.json
+cp "$fixture" "$box/tests/gameplay/levels/level_9109.json"
+python3 tools/verification/prefix_full_solver.py \
+  --fixture "$fixture" --sandbox "$box" --out "$work/result" --target-depth 7
+```
+
+This opt-in tool runs one full-scene search at beam width 3 with center aims for eligible products. It checks prefixes while building the beam and independently replays the exact aims of a provisional win. Use a positive `--target-depth N` whose `N±1` window overlaps the authored three-star cap. The replay qualifies when every stored aim fires, the first goal crossing is on the final shot within that window, the opening counts at most 65% of the fixture requirement and the count stays nondecreasing with at most one consecutive stall from a zero start.
+
+The evidence directory stores the fixture, native logs, `search-report.json` and `summary.json`. A provisional route also produces an exact `solution_ID.json` for replay. Read the status in `summary.json` before using that proof. Exit 0 means `verified_win`. Exit 1 means `exhausted` or `nonqualifying`. Exit 2 means invalid input or an incomplete run. The result describes the route found within this search's bounds. [Measured stock and prefix comparison](../../../docs/verification/alpine_120_9109_matched_prefix_transfer.md)
+
 ## Resume a benchmark
 
 To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:
