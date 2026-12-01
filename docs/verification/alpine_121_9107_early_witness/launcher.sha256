@@ -1,0 +1,4 @@
+a768dfe87c27ce96c8b10bda9273d2e15eebe5d3c33828fc445c4734aee038f8  run-witness.py
+c15edfb448e6db02272cae169b1547ee6153f2359de903dabc76daafc1de8aca  ../106-early-witness-plan/freeze.sha256
+11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a  ../late-settle-preflight/run-stock.py
+a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8  ../9102-opener-full-run/run-full.py

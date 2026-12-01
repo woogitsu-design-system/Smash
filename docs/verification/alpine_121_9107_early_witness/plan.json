@@ -1,0 +1,219 @@
+{
+  "command": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/gen/replay_progress.gd",
+      "--",
+      "9107",
+      "<exact-witness-proof>"
+    ],
+    "clear_env_names": [
+      "PROFILE_LEFT"
+    ],
+    "clear_env_prefixes": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_"
+    ],
+    "env": {
+      "SOLVE_REAL": "1"
+    },
+    "fresh_isolated_xdg": true,
+    "timeout_s": 600
+  },
+  "comparators": {
+    "97-stock": {
+      "aim_f32_be_hex": [
+        "be3851ec3f7fffff3f0ccccd",
+        "3f198842401e118cbf2ba2b0",
+        "3f198bfe3f78479cbf2b839b",
+        "3e4b878b3f8963fbbf2bcd9e"
+      ],
+      "independent_record": {
+        "removed": [
+          2,
+          5,
+          7,
+          8
+        ],
+        "won": true
+      },
+      "proof": {
+        "path": "inputs/97-stock-proof.json",
+        "sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2",
+        "source_path": "docs/verification/alpine_121_9107_target_depth/beam3-offset1/solution_9107.json",
+        "source_revision": "26c4719f804858b7d30357147e851fddaf9a76bc"
+      },
+      "replay": {
+        "path": "inputs/97-stock-replay.log",
+        "sha256": "50d8553bd946ce53b255251f5fa70fedd06c84b7264d45755cfd6f592e039e95",
+        "source_path": "docs/verification/alpine_121_9107_target_depth/beam3-offset1/replay.log",
+        "source_revision": "26c4719f804858b7d30357147e851fddaf9a76bc"
+      },
+      "shared_positions": [
+        1
+      ],
+      "stage": {
+        "path": "inputs/97-stock-result.json",
+        "sha256": "c4d942182ac36841239e4502aa194f72c2dafdef983783e3a2591e177ab32f37",
+        "source_path": "docs/verification/alpine_121_9107_target_depth/beam3-offset1/result.json",
+        "source_revision": "26c4719f804858b7d30357147e851fddaf9a76bc"
+      }
+    },
+    "98-prefix": {
+      "aim_f32_be_hex": [
+        "be3851ec3f7fffff3f0ccccd",
+        "3f1995903fb99500bf2b8e62",
+        "3f1ea0363f78471bbf2d0d2e",
+        "3e5566e63f8980c3bf45946b",
+        "bf1e4acb3fca0a7fbf2ae875"
+      ],
+      "independent_record": {
+        "removed": [
+          2,
+          5,
+          7,
+          7,
+          8
+        ],
+        "won": true
+      },
+      "proof": {
+        "path": "inputs/98-prefix-proof.json",
+        "sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+        "source_path": "docs/verification/alpine_121_9107_prefix_search/run/search/solution_9107.json",
+        "source_revision": "26c4719f804858b7d30357147e851fddaf9a76bc"
+      },
+      "replay": {
+        "path": "inputs/98-prefix-replay.log",
+        "sha256": "e5461a2b6a8f863363245fe887edbabd9a8d91003f0122160aea4a100d70a2b4",
+        "source_path": "docs/verification/alpine_121_9107_prefix_search/run/replay/replay.log",
+        "source_revision": "26c4719f804858b7d30357147e851fddaf9a76bc"
+      },
+      "shared_positions": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "controls": {
+    "base_shots": 14,
+    "counting_supply": 9,
+    "energy_multiplier": 1.0,
+    "fixed_fps": 60,
+    "hud": false,
+    "maximum_processes": 1,
+    "mode": "full",
+    "required": 8,
+    "target_depth": 6,
+    "three_star_cap": 7,
+    "window": [
+      5,
+      7
+    ]
+  },
+  "engine": {
+    "binary": "Godot_v4.6-stable_linux.x86_64",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "fixture": {
+    "path": "inputs/level_9107.json",
+    "sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "source_path": "docs/verification/alpine_121_9107_target_depth/level_9107.json",
+    "source_revision": "26c4719f804858b7d30357147e851fddaf9a76bc"
+  },
+  "level": 9107,
+  "proof": {
+    "path": "inputs/witness_9107.json",
+    "sha256": "b1d4b4574857bcdb404536229e936970785032cac201c36664d8c64c3630edeb"
+  },
+  "schema": 1,
+  "scope": "single_predicted_early_win_witness",
+  "seed": 121,
+  "source": {
+    "launch_requires_exact_reviewed_tree_and_original_base": true,
+    "original_104_base": "26c4719f804858b7d30357147e851fddaf9a76bc",
+    "pinned_files": {
+      "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+      "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+      "tools/verification/prefix_full_solver.py": "93e8dc4dd5b5140f03f55a9e36be8f3f5dd03b7b131154491e9820b513c5fd1d",
+      "tools/verification/prefix_route_solver.gd": "ff46da27970e15dcca18c1c089631c1038b3f1e58398430a94eb25fc4df1f342",
+      "tools/verification/run_prefix_route_solver.gd": "802fa96e92e95ebdc3960c85eec4c4c4de6b496d14bb2b54cc826a550bad4cc3",
+      "tools/verification/staged_full_solver.py": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+    },
+    "protected_paths": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tools/gameplay/gen/replay_progress.gd"
+    ],
+    "reviewed_105_candidate": "cf37622d29ab072c488809e18b8921c2ffec36f1",
+    "reviewed_105_tree": "ccab15b2fe6f5fb17699c151a29f08bf2ac7a42c",
+    "wait_for_main_CI": true
+  },
+  "trace_source": {
+    "replay.log": {
+      "path": "inputs/105-replay.log",
+      "sha256": "f433be836829fa003c38ebab1a4c98daf20d6fbed96398abe37ac7bf2db1b3ae"
+    },
+    "search-report.json": {
+      "path": "inputs/105-search-report.json",
+      "sha256": "9cfa1dd8af31abee1ce2e5761d2299d4858536280dc76d24e70161fdb56fe143"
+    },
+    "search.log": {
+      "path": "inputs/105-search.log",
+      "sha256": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e"
+    },
+    "solution_9107.json": {
+      "path": "inputs/105-solution_9107.json",
+      "sha256": "538403aa77e9b20f8f28424f53ce8487464a041d5a4370d87c8878f931da0d7c"
+    },
+    "summary.json": {
+      "path": "inputs/105-summary.json",
+      "sha256": "58441ec3da5510b9ea61909bddff82295c896f46f819498cd02823b6b601f79e"
+    }
+  },
+  "witness": {
+    "aim_f32_be_hex": [
+      "be3851ec3f7fffff3f0ccccd",
+      "3f1995903fb99500bf2b8e62",
+      "3f1ea0363f78471bbf2d0d2e",
+      "bf2c04703f7851da3f0d5124"
+    ],
+    "exact_early_win_count": 0,
+    "predicted_early_win_count": 12,
+    "predicted_prefix_counts": [
+      2,
+      5,
+      7,
+      8
+    ],
+    "row_depth": 4,
+    "shared_current_trace_winner_positions": [
+      1,
+      2,
+      3
+    ]
+  }
+}

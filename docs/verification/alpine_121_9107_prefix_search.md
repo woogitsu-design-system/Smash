@@ -28,6 +28,8 @@ The archived stock 3×1 comparison used 240 search simulations and won in four s
 
 A paired transfer test used stock and prefix-constrained 3×1 searches on the same calibrated Alpine 120/9109 fixture. The prefix route met the six-to-eight-shot window in independent replay. [Matched transfer](alpine_120_9109_matched_prefix_transfer.md)
 
+A later shortlist trace captured a distinct four-shot prediction on this board. A fresh stock replay fired the four exact aims and confirmed the predicted counts `[2,5,7,8]`. [Independent witness replay](alpine_121_9107_early_witness.md)
+
 ## Reproduction
 
 The measured source is `c9b6a33ae7e914bc146d5567c4a278d21b0441a1`. The private launcher installs the exact fixture and two experimental scripts over an otherwise clean imported sandbox. The experiment archives its report, exact proof and independent replay only as reached and then restores the overlays. [Evidence archive](alpine_121_9107_prefix_search/README.md) · [Portable reproduction](alpine_121_9107_prefix_search/REPRODUCE.md)
