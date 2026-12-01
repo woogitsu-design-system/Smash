@@ -1,0 +1,254 @@
+{
+  "runtime_commit": "363168943a6dd57b77c6522ed099ffb427f30f97",
+  "runtime_tree": "4c322770e742a124f338a1d5f39dd722dff0b59b",
+  "godot": "4.6.stable.official.89cea1439",
+  "level": 9116,
+  "quota": 7,
+  "base_shots": 10,
+  "match_aims_sha256": "3d5480724739561cf33a5d94091e51c89b4f86ec3afd72cabc72c39a55860243",
+  "native_terminal_sha256": "ec40e41591193893275c1013416c4a505953c42228b3c1ccd3db8362d768e53c",
+  "native_binding_sha256": "3d32bb4f180cd8787ccd71945f9f32d25cd9f074f4d6d073fd4c83fade653aaa",
+  "renderer_observer_sha256": "b3067b2aa16dcc20879edad7014b06e6404e913a296386fdad7641bd45475a76",
+  "render_terminal_sha256": "ef31412f846e54885a6e2bfeb85f6572ce3a2a2f843b953ad0b22e7fb43caf24",
+  "first_attempt": {
+    "terminal_sha256": "9b156e0d432932298bab80b3224946b853d160ce2bcd7bcf0c5779055c1c14ab",
+    "bounce_log_sha256": "dc0f71c5326600c129e90ab951269f0b63bdef4406aeed694a7c23f27ad2631d",
+    "exit": 1,
+    "failure": "The READY observer assigned a freed jar to typed ProductBody before checking validity.",
+    "correction": "Use Variant for lookup and an explicit Quaternion type inside the unchanged live-body guard.",
+    "normal_launched": false,
+    "images_saved": 0
+  },
+  "capture": {
+    "renderer": "Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "fps": 60,
+    "viewport": "full-scene stock LevelSim SubViewport, stock camera and HUD",
+    "full_frame_pixels": [
+      540,
+      960
+    ],
+    "tile_pixels": [
+      270,
+      480
+    ],
+    "order": [
+      "bounce",
+      "normal"
+    ],
+    "hud_clip": "Upper HUD clips at right edge. Quota 5/7 and seven rounds remain readable.",
+    "camera_position_m": [
+      0.0,
+      2.75,
+      7.099999904632568
+    ],
+    "camera_basis": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.987022876739502,
+        -0.16058002412319183
+      ],
+      [
+        0.0,
+        0.16058002412319183,
+        0.987022876739502
+      ]
+    ],
+    "camera_fov_degrees": 46.29341506958008
+  },
+  "arms": {
+    "bounce": {
+      "fixture_sha256": "bf37e09295828d1039f2725fb67ff63dbfaca0061546b522e04f9c2f086fc8d3",
+      "native_trace_sha256": "c06d3cdadd998eba49aca2c7859e7472a208567b840a97166c460939d4e825b6",
+      "ready_physics_tick": 283,
+      "pre_draw_tick": 283,
+      "post_draw_tick": 283,
+      "runner_waits": 284,
+      "shot_cadence": [
+        {
+          "frame": 23,
+          "variant": "normal"
+        },
+        {
+          "frame": 158,
+          "variant": "normal"
+        },
+        {
+          "frame": 231,
+          "variant": "bounce"
+        }
+      ],
+      "third_reported_products": [
+        [
+          243,
+          "p01"
+        ],
+        [
+          245,
+          "p02"
+        ]
+      ],
+      "counted_ids": [
+        "p02",
+        "p04",
+        "p05",
+        "p06",
+        "p09"
+      ],
+      "gone_ids": [
+        "p02",
+        "p04",
+        "p05",
+        "p06",
+        "p09"
+      ],
+      "world_positions_and_quaternions": {
+        "p01": {
+          "position_m": [
+            0.3584953844547272,
+            0.9799887537956238,
+            -0.31868332624435425
+          ],
+          "quaternion_xyzw": [
+            1.5053073184390087e-05,
+            0.03703676164150238,
+            -1.3213127203925978e-05,
+            0.9993138909339905
+          ]
+        },
+        "p03": {
+          "position_m": [
+            -0.5600001215934753,
+            1.0344998836517334,
+            0.06000019982457161
+          ],
+          "quaternion_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "interpolation_fraction": 0.0,
+      "hud_after_two": "bounce",
+      "hud_next_ball": "normal",
+      "png_sha256": "37998dfdc8be4f3cb1bc82cc3fa22c19c446e91476f25f47e0c2e43ac9f88255",
+      "shot_three_credit": "p02",
+      "survivor": "p03",
+      "render_log_sha256": "e2b906d3f64fb3659a59388a459e4cdd9f48f38831360bd8c11246f64a1a70be"
+    },
+    "normal": {
+      "fixture_sha256": "48dc427a0b387216fc239b163feb10552e9cc8fd3ea4cce041c4286bfcfc9543",
+      "native_trace_sha256": "aefac9e185228b2afb3b3e7577092245fa341d75f25eef961c0bca057049061e",
+      "ready_physics_tick": 342,
+      "pre_draw_tick": 342,
+      "post_draw_tick": 342,
+      "runner_waits": 343,
+      "shot_cadence": [
+        {
+          "frame": 23,
+          "variant": "normal"
+        },
+        {
+          "frame": 158,
+          "variant": "normal"
+        },
+        {
+          "frame": 231,
+          "variant": "normal"
+        }
+      ],
+      "third_reported_products": [
+        [
+          243,
+          "p01"
+        ],
+        [
+          248,
+          "p03"
+        ],
+        [
+          250,
+          "p02"
+        ]
+      ],
+      "counted_ids": [
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p09"
+      ],
+      "gone_ids": [
+        "p03",
+        "p04",
+        "p05",
+        "p06",
+        "p09"
+      ],
+      "world_positions_and_quaternions": {
+        "p01": {
+          "position_m": [
+            0.2764894962310791,
+            0.9799931645393372,
+            -0.17178495228290558
+          ],
+          "quaternion_xyzw": [
+            5.244979092822177e-06,
+            -0.1452188342809677,
+            -1.1966082638537046e-05,
+            0.9893995523452759
+          ]
+        },
+        "p02": {
+          "position_m": [
+            -0.6338679194450378,
+            0.9699622988700867,
+            0.7565382719039917
+          ],
+          "quaternion_xyzw": [
+            0.00010974975884892046,
+            0.473881334066391,
+            -1.3988812497700565e-05,
+            0.880588710308075
+          ]
+        },
+        "p03": {
+          "position_m": [
+            -3.540168523788452,
+            0.14982819557189941,
+            -1.8200968503952026
+          ],
+          "quaternion_xyzw": [
+            0.5467102527618408,
+            0.6853511929512024,
+            0.4480164647102356,
+            0.17516548931598663
+          ]
+        }
+      },
+      "interpolation_fraction": 0.0,
+      "hud_after_two": "normal",
+      "hud_next_ball": "normal",
+      "png_sha256": "5334ad473ce7f4be620f1bcd2731f20a0bc861c9da7045e82b93c905dbceca12",
+      "shot_three_credit": "p03",
+      "survivor": "p02",
+      "render_log_sha256": "b7187d4d893b31753fdcf0961c2f0e10f12f3d134d0c51400160c601f9123e94"
+    }
+  },
+  "fixtures_removed": true,
+  "scoped_git_blobs_reverified": 1146,
+  "sheet": {
+    "path": "docs/screenshots/gameplay/alpine_9116_third_ready.png",
+    "sha256": "54eeb0a7ed2c3c614b5fc39b65b74b88805d21f4e9182b997f72736b08caf052",
+    "pixels": [
+      540,
+      480
+    ]
+  }
+}

@@ -21,6 +21,8 @@ The two first-contact callbacks reported identical coordinates, approximately (0
 
 A follow-up counted the two jam jars on the same geometry and exact aims. The bounce arm won in three shots and the ordinary arm finished one jar short. [Jam-goal comparison](alpine_9116_return_bay_jam_goal.md)
 
+Matched first READY captures after shot three on the original fixtures show which product remains in each arm. [Bounce and Normal camera comparison](alpine_9116_third_ready.md)
+
 ## Evidence
 
 The run used source `363168943a6dd57b77c6522ed099ffb427f30f97`, tree `4c322770e742a124f338a1d5f39dd722dff0b59b`, and Godot `4.6.stable.official.89cea1439` with Jolt at fixed 60 FPS. The binary SHA-256 is `9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898`. The private project verified all 1,146 scoped Git blobs before and after measurement. Import and all eight native stages exited zero. The receipts include fixture, raw trace and native log hashes, isolated runtime paths, and verification that the temporary fixture, project and caches were removed. The extracted archive's pair/REPRODUCE.md documents the native sequence. [Evidence archive](alpine_9116_return_bay/receipts.tar.gz)
