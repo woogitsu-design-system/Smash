@@ -1,0 +1,98 @@
+{
+  "clear_env_names": [
+    "PROFILE_LEFT"
+  ],
+  "clear_env_prefixes": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_"
+  ],
+  "forbidden_shadow": "data/levels/level_9109.json",
+  "overlay_paths": [
+    "tools/verification/transfer_case.gd",
+    "tools/verification/prefix_search.gd",
+    "tools/verification/run_prefix_search.gd"
+  ],
+  "prefix_search": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/verification/run_prefix_search.gd",
+      "--",
+      "<absolute-fresh-search-report>"
+    ],
+    "completion_marker": "PREFIX_SEARCH <status>",
+    "environment": {},
+    "exit_status": {
+      "exhausted": 1,
+      "incomplete": 2,
+      "provisional_win": 0
+    },
+    "timeout_s": 900
+  },
+  "replay": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/gen/replay_progress.gd",
+      "--",
+      "9109",
+      "<exact-proof>"
+    ],
+    "blocked_unless": "verified winning search for this arm",
+    "environment": {
+      "SOLVE_REAL": "1"
+    },
+    "timeout_s": 600
+  },
+  "sandbox_level_path": "tests/gameplay/levels/level_9109.json",
+  "schema": 1,
+  "stock_search": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tests/gameplay/slow_solvability.gd",
+      "--",
+      "9109",
+      "9109",
+      "<absolute-search-directory>"
+    ],
+    "completion_marker": "one stock PASS or bounded FAIL and one final solvability summary",
+    "environment": {
+      "SOLVE_BEAM": "3",
+      "SOLVE_EXTRA": "0",
+      "SOLVE_JITTER": "0",
+      "SOLVE_OFFSETS": "1",
+      "SOLVE_REAL": "1",
+      "SOLVE_SEED": "1"
+    },
+    "exit_status": {
+      "exhausted": 1,
+      "stock_win": 0
+    },
+    "timeout_s": 900
+  },
+  "xdg_keys": [
+    "XDG_CACHE_HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME"
+  ]
+}

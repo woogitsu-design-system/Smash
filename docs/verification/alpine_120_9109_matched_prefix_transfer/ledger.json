@@ -1,0 +1,272 @@
+{
+  "archive_status": "independently_verified",
+  "arms": {
+    "prefix": {
+      "cleanup": {
+        "fixture_absent": true,
+        "overlays_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "status": "complete",
+        "user_data_removed": true
+      },
+      "replay": {
+        "completed_prefixes": 6,
+        "criteria": {
+          "all_fired": true,
+          "depth": 6,
+          "first_crossing": 6,
+          "goal_first_on_last": true,
+          "nondecreasing": true,
+          "opening_pass": true,
+          "progress_pass": true,
+          "qualified": true,
+          "strict_win": true,
+          "within_window": true
+        },
+        "native": {
+          "removed": [
+            2,
+            6,
+            8,
+            9,
+            9,
+            11
+          ],
+          "won": true
+        },
+        "prefix_counts_match_provisional": true,
+        "proof_sha256": "a08d8c0ecdd50dfaf94b7b473f03fd76d7ffad1ca8de5b0a492aee315f960968",
+        "provisional_prefix_counts": [
+          2,
+          6,
+          8,
+          9,
+          9,
+          11
+        ],
+        "qualified": true,
+        "unfired_prefix_reported": false
+      },
+      "search": {
+        "candidate_simulations": 195,
+        "exact_replays": 17,
+        "prefix_counts": [
+          2,
+          6,
+          8,
+          9,
+          9,
+          11
+        ],
+        "proof_sha256": "a08d8c0ecdd50dfaf94b7b473f03fd76d7ffad1ca8de5b0a492aee315f960968",
+        "report_sha256": "6582d28c4402f0dee688d4c37861fddf4bd8b3c21d9d1760e5bf857868ff6c6c",
+        "root_replays": 1,
+        "search_simulations": 213,
+        "status": "provisional_win"
+      },
+      "status": "qualified"
+    },
+    "stock": {
+      "cleanup": {
+        "fixture_absent": true,
+        "overlays_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "status": "complete",
+        "user_data_removed": true
+      },
+      "replay": {
+        "completed_prefixes": 4,
+        "criteria": {
+          "all_fired": true,
+          "depth": 4,
+          "first_crossing": 4,
+          "goal_first_on_last": true,
+          "nondecreasing": true,
+          "opening_pass": true,
+          "progress_pass": true,
+          "qualified": false,
+          "strict_win": true,
+          "within_window": false
+        },
+        "native": {
+          "removed": [
+            3,
+            7,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "prefix_counts_match_provisional": null,
+        "proof_sha256": "7098409d286fbe48c7ee8ecee6518635980a3366644d62a157b5e633a01d8329",
+        "provisional_prefix_counts": null,
+        "qualified": false,
+        "unfired_prefix_reported": false
+      },
+      "search": {
+        "aim_count": 4,
+        "proof_sha256": "7098409d286fbe48c7ee8ecee6518635980a3366644d62a157b5e633a01d8329",
+        "search_removed": 10,
+        "search_simulations": 153,
+        "shots_used": 4,
+        "simulation_breakdown": "not_reported_by_stock_driver",
+        "status": "stock_win"
+      },
+      "status": "nonqualifying"
+    }
+  },
+  "earlier_evidence_and_engine_references": [
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/SHA256SUMS",
+      "sha256": "fc1e182c32e24962a7320c6b76c391bf0035b1083a0514202566f6871284c51f"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/plan.json",
+      "sha256": "e634ec92c8fd338834d6e7de0579751d1deebe97d205c30131c33b5e95b61c93"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/raw.json",
+      "sha256": "a4db77e5797abb4087f8ba1dd329cc0036cb8310c29cb3402c04982931e1f5a7"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/calibrated.json",
+      "sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/calibration.json",
+      "sha256": "322063793907e0bb209054cb72f35dd498e488d98d69e601471e142628798e94"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/stock/result.json",
+      "sha256": "f8208dbc0cd1471a0e9a914bf6486f92d32f8b17241cc8b1ad1780ce7aabb705"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/stock/profile.log",
+      "sha256": "083c14b7475dc1d556216add1894d5da2c81a35faace3762818f0e88ee4860a0"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/stock/settle.log",
+      "sha256": "014ed961d62aaf0693d21642709325e6aa758fa7b9bfd1498039a37abfd38078"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/stock/settle20.log",
+      "sha256": "10e8559247308b02292b62bf7d3941b96b4fc68a42ee370483f00a348343c401"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/beam1-offset1/solution_9109.json",
+      "sha256": "26e60dd63e10e4dfa25694d7221ad09628d505bbedce1853aa7a25bcf0e3e9cb"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/beam1-offset1/result.json",
+      "sha256": "1a2f6a498d6f000065b2d70868cea9791b34cf02f5bb01bd2c2686860ed5b097"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/beam1-offset1/replay.log",
+      "sha256": "5eb6d27c1c7dbebeda19554e72d846fa1f6feb0113f4cf1f16393d7b4638903f"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/verification.json",
+      "sha256": "3a672b650c1ea0fd0c606428a919c0b0d5ea50d90cde3b59d7e9fc7a07e5eb9e"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/SHA256SUMS",
+      "sha256": "895fca481e2798ac028a018c85335c430528ba32af1e05460f19a5ad10e37305"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/run/terminal.json",
+      "sha256": "d036561659b013d0f5d8a15bb87bad6b71d35777820cd03239699c213ce5f17b"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/launch/prefix_search.gd",
+      "sha256": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/launch/run_prefix_search.gd",
+      "sha256": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+    },
+    {
+      "recorded_name": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+    }
+  ],
+  "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "freeze_sha256": "d18620298e1bf637a9b5df271433ed21a063f2d5262c38bb348ae1b39978346c",
+  "independent_readback": {
+    "exit": 0,
+    "pair_outcome": "only_prefix_qualifies",
+    "primary_success": true,
+    "semantic_status": "complete",
+    "stdout": "audit.stdout.json",
+    "verifier": "launch/check_run.py"
+  },
+  "launcher_path_remap": {
+    "../100-transfer-audit/check_run.py": {
+      "archive_path": "launch/check_run.py",
+      "sha256": "e77bf53c8b97f276b44b1889c01ada436bfb5a66383d2171d748cfc92dcdb93e"
+    },
+    "../100-transfer-native/prefix_search.gd": {
+      "archive_path": "launch/prefix_search.gd",
+      "sha256": "5a85597d26efeb02d0746a26f8a8e64ddaedf880448b48a068bb6ea9ec43b318"
+    },
+    "../100-transfer-native/run_prefix_search.gd": {
+      "archive_path": "launch/run_prefix_search.gd",
+      "sha256": "c1fdd188583133e9f34b7b18f642ab62934c98be4d7ef6ddf14d6bac32dad477"
+    },
+    "../100-transfer-native/transfer_case.gd": {
+      "archive_path": "launch/transfer_case.gd",
+      "sha256": "7bd56610a4383ed93128a0e1a6af0c685631121bd4e677ee90da1221e313f876"
+    },
+    "../100-transfer-plan/freeze.sha256": {
+      "archive_path": "inputs/freeze.sha256",
+      "sha256": "d18620298e1bf637a9b5df271433ed21a063f2d5262c38bb348ae1b39978346c"
+    },
+    "../9102-opener-full-run/run-full.py": {
+      "archive_path": "launch/run-full.py",
+      "sha256": "a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8"
+    },
+    "../98-prefix-runner/run-prefix.py": {
+      "archive_path": "launch/run-prefix.py",
+      "sha256": "cd51312c3840f7375d37556b32eca3046fb8c197ab4c8047c34cfa7a32993430"
+    },
+    "../late-settle-preflight/run-stock.py": {
+      "archive_path": "launch/run-stock.py",
+      "sha256": "11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a"
+    },
+    "run-transfer.py": {
+      "archive_path": "launch/run-transfer.py",
+      "sha256": "1f88e602b8e13cceb67345b6f7783a8402905983207950c6c9246084646612bf"
+    }
+  },
+  "native_launcher_sha256": "21912a9f6e3ab7a4b972c6282d8d4ea3023484b6bca1ec9b8e313b20f78a5fa2",
+  "original_native_sources_from_git": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/verification/staged_full_solver.py": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+  },
+  "revision": "9234ddc919f3f8c0320a18cb496abcb2401d75b9",
+  "scope": {
+    "level": 9109,
+    "seed": 120
+  },
+  "terminal": {
+    "archive_path": "run/terminal.json",
+    "exit": 0,
+    "fixed_denominator": 1,
+    "pair_outcome": "only_prefix_qualifies",
+    "sealed_artifacts": 21,
+    "sha256": "425177c77e3a18d839c313ce6588c05326c07a1d7c636cf5449f39f22a42ce42",
+    "status": "complete"
+  }
+}

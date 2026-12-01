@@ -1,0 +1,51 @@
+{
+  "arm": "stock",
+  "stage": "search",
+  "status": "completed",
+  "exit": 0,
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/ssbox/lead",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tests/gameplay/slow_solvability.gd",
+    "--",
+    "9109",
+    "9109",
+    "/workspace/work/100-transfer-runner/run-1/stock/search"
+  ],
+  "environment": {
+    "SOLVE_BEAM": "3",
+    "SOLVE_EXTRA": "0",
+    "SOLVE_JITTER": "0",
+    "SOLVE_OFFSETS": "1",
+    "SOLVE_REAL": "1",
+    "SOLVE_SEED": "1"
+  },
+  "timeout_s": 900,
+  "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "quiet_before_native": true,
+  "quiet_after_native": true,
+  "fixture_sha256_before": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "user_data_environment": {
+    "XDG_DATA_HOME": "/workspace/work/100-transfer-runner/run-1/stock/search/.search-userdata-_4tv4z6d/data",
+    "XDG_CONFIG_HOME": "/workspace/work/100-transfer-runner/run-1/stock/search/.search-userdata-_4tv4z6d/config",
+    "XDG_CACHE_HOME": "/workspace/work/100-transfer-runner/run-1/stock/search/.search-userdata-_4tv4z6d/cache"
+  },
+  "fixture_sha256_after": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "log_sha256": "d9589c8f524082598c67b22162a0ad0bc5f13b2fbb18ca486acb7a73f2051958",
+  "user_data_removed": true,
+  "proof_sha256": "7098409d286fbe48c7ee8ecee6518635980a3366644d62a157b5e633a01d8329"
+}

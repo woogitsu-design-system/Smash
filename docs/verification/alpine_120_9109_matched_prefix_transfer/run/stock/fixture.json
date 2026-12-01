@@ -1,0 +1,7 @@
+{
+  "source": "/workspace/work/100-transfer-runner/run-1/fixture.input.json",
+  "path": "/tmp/ssbox/lead/tests/gameplay/levels/level_9109.json",
+  "installed_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "previous_sha256": null,
+  "restored": true
+}

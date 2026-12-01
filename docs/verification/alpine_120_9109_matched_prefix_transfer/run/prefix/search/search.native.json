@@ -1,0 +1,52 @@
+{
+  "arm": "prefix",
+  "stage": "search",
+  "status": "completed",
+  "exit": 0,
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/ssbox/lead",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/verification/run_prefix_search.gd",
+    "--",
+    "/workspace/work/100-transfer-runner/run-1/prefix/search/report.json"
+  ],
+  "environment": {},
+  "timeout_s": 900,
+  "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "quiet_before_native": true,
+  "quiet_after_native": true,
+  "fixture_sha256_before": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "driver_sha256_before": {
+    "prefix_search.gd": "5a85597d26efeb02d0746a26f8a8e64ddaedf880448b48a068bb6ea9ec43b318",
+    "run_prefix_search.gd": "c1fdd188583133e9f34b7b18f642ab62934c98be4d7ef6ddf14d6bac32dad477",
+    "transfer_case.gd": "7bd56610a4383ed93128a0e1a6af0c685631121bd4e677ee90da1221e313f876"
+  },
+  "user_data_environment": {
+    "XDG_DATA_HOME": "/workspace/work/100-transfer-runner/run-1/prefix/search/.search-userdata-3y8_mcj3/data",
+    "XDG_CONFIG_HOME": "/workspace/work/100-transfer-runner/run-1/prefix/search/.search-userdata-3y8_mcj3/config",
+    "XDG_CACHE_HOME": "/workspace/work/100-transfer-runner/run-1/prefix/search/.search-userdata-3y8_mcj3/cache"
+  },
+  "fixture_sha256_after": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "driver_sha256_after": {
+    "prefix_search.gd": "5a85597d26efeb02d0746a26f8a8e64ddaedf880448b48a068bb6ea9ec43b318",
+    "run_prefix_search.gd": "c1fdd188583133e9f34b7b18f642ab62934c98be4d7ef6ddf14d6bac32dad477",
+    "transfer_case.gd": "7bd56610a4383ed93128a0e1a6af0c685631121bd4e677ee90da1221e313f876"
+  },
+  "log_sha256": "ead7a756ff411b152c452f91bcab2bccf7560eaf3f6f9aca3488d29fe00dcc90",
+  "user_data_removed": true,
+  "report_sha256": "6582d28c4402f0dee688d4c37861fddf4bd8b3c21d9d1760e5bf857868ff6c6c"
+}
