@@ -16,7 +16,24 @@ from geometry import distance, percentile, signature, visibility
 
 
 LAB_IDS = range(9100, 9120)
+TARGET_DEPTHS = (3, 4, 4, 5, 4, 5, 5, 6, 5, 7, 4, 5, 6, 5, 6, 6, 5, 7, 6, 8)
 MIN_PIECES, MAX_PIECES = 22, 40
+
+
+def shot_schedule(target):
+    return round(1.35 * target + 5.4), [target + 1, target + 4]
+
+
+def cap_shot_metadata(cap_shots):
+    if cap_shots is None:
+        return None
+    uid, shots = cap_shots
+    if type(uid) is not int or uid not in LAB_IDS:
+        raise ValueError(f"--cap-shots requires a lab ID in {LAB_IDS.start}–{LAB_IDS.stop - 1}")
+    original, (_, two_star) = shot_schedule(TARGET_DEPTHS[LAB_IDS.index(uid)])
+    if type(shots) is not int or not two_star <= shots < original:
+        raise ValueError(f"--cap-shots for level {uid} requires an integer from {two_star} to {original - 1}")
+    return dict(id=uid, original=original, shots=shots)
 
 
 def candidate(rng, slot, seed, attempt):
@@ -86,7 +103,8 @@ def candidate(rng, slot, seed, attempt):
         goal["percent"] = 75
     if goal_type == "remove_tagged":
         goal["product_ids"] = ["soda_blue", "apple_can", "jam_red", "jam_orange"]
-    target = [3, 4, 4, 5, 4, 5, 5, 6, 5, 7, 4, 5, 6, 5, 6, 6, 5, 7, 6, 8][slot]
+    target = TARGET_DEPTHS[slot]
+    shots, stars = shot_schedule(target)
     return (
         base,
         target,
@@ -97,8 +115,8 @@ def candidate(rng, slot, seed, attempt):
             design=f"M0 seed={seed}, slot={slot+1}, draw={attempt}, base={base}, tiers={tiers}, target={target}",
             layers=layers,
             goal=goal,
-            shots=round(1.35 * target + 5.4),
-            stars=[target + 1, target + 4],
+            shots=shots,
+            stars=stars,
         ),
     )
 
@@ -148,10 +166,12 @@ def validate_relocation_budget(budget, target, *, resume=False):
         raise ValueError("--relocation-budget requires --relocate-target")
 
 
-def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, *, relocation_budget=None):
+def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, *, relocation_budget=None,
+             cap_shots=None):
     if ground_target is not None and relocate_target is not None:
         raise ValueError("--ground-target and --relocate-target are mutually exclusive")
     validate_relocation_budget(relocation_budget, relocate_target)
+    shot_cap = cap_shot_metadata(cap_shots)
     for name, target in (("--ground-target", ground_target), ("--relocate-target", relocate_target)):
         if target is not None:
             validate_target(name, target, grammar)
@@ -252,6 +272,11 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
                 items = layout.build_layout(spec["layers"], catalog)
                 write_json(out / layout.level_file_name(spec["id"]),
                            layout.to_level_json(spec, items, catalog))
+    if shot_cap is not None:
+        spec = recipes[LAB_IDS.index(shot_cap["id"])]
+        spec["shots"] = shot_cap["shots"]
+        items = layout.build_layout(spec["layers"], catalog)
+        write_json(out / layout.level_file_name(spec["id"]), layout.to_level_json(spec, items, catalog))
     (out / "chapter_03.py").write_text(
         "LEVELS = " + pprint.pformat(recipes, sort_dicts=False, width=105) + "\n"
     )
@@ -261,6 +286,8 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
         metadata.update(grammar=grammar, mutations=mutation_report)
     if target_report is not None:
         metadata[target_key] = target_report
+    if shot_cap is not None:
+        metadata["cap_shots"] = shot_cap
     write_json(out / "generation.json", metadata)
     return entries
 
@@ -278,6 +305,8 @@ def main():
     parser.add_argument("--relocation-budget", type=int, metavar="N",
                         help="try at most N ranked proposals for --relocate-target; "
                              "resume inherits the saved budget")
+    parser.add_argument("--cap-shots", type=int, nargs=2, metavar=("ID", "N"),
+                        help="reduce the base ammunition of one lab board while preserving its star limits")
     parser.add_argument("--benchmark", action="store_true")
     parser.add_argument("--random-play", action="store_true",
                         help="measure random-play difficulty after a benchmark pass")
@@ -297,6 +326,7 @@ def main():
     args = parser.parse_args()
     try:
         validate_relocation_budget(args.relocation_budget, args.relocate_target, resume=args.resume)
+        cap_shot_metadata(args.cap_shots)
         for name, target in (("--ground-target", args.ground_target), ("--relocate-target", args.relocate_target)):
             if target is not None:
                 validate_target(name, target, args.grammar or ("spread" if args.resume else "v0"))
@@ -346,13 +376,15 @@ def run(args, parser, out, box):
         saved_budget = generation.get("relocate_target", {}).get("budget")
         if args.relocation_budget is not None and args.relocation_budget != saved_budget:
             parser.error("--relocation-budget differs from the existing benchmark")
+        if args.cap_shots is not None and cap_shot_metadata(args.cap_shots) != generation.get("cap_shots"):
+            parser.error("--cap-shots differs from the existing benchmark")
         entries = generation["levels"]
     else:
         if any(out.iterdir()):
             parser.error("--out must be empty for a new run")
         entries = generate(
             args.seed, out, args.grammar or "v0", args.ground_target, args.relocate_target,
-            relocation_budget=args.relocation_budget,
+            relocation_budget=args.relocation_budget, cap_shots=args.cap_shots,
         )
         print(f"Generated {len(entries)} lab levels in {out}", flush=True)
     if args.benchmark:

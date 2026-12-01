@@ -53,6 +53,19 @@ The `relocate_target` entry records the requested `budget`. Its `budget_exhauste
 
 The optional first-shot probe fires every opening point from the bounded profile search in its own fresh simulation. It can also replay known aim points at full precision. [Audit of 11 accepted boards and three comparison fixtures](../../../docs/verification/generator_first_shot_sweep.md)
 
+## Cap ammunition on one lab board
+
+Use `--cap-shots ID N` to lower the base ammunition of one generated board. It works with either grammar and can be combined with a geometry amendment. `--cap-shots` selects the board to change. The separate `--level` option selects the board to measure in a benchmark.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 124 --grammar spread --cap-shots 9105 9 \
+  --benchmark --level 9105 --out /tmp/alpine-124-9105-cap9
+```
+
+Choose `N` at least as large as the board's two-star limit and below its original base ammo. The original star limits and target-depth window govern the amended board. If ammo equals the two-star limit, every win earns at least two stars.
+
+The `cap_shots` entry in `generation.json` records `id`, `original` and `shots`. A geometry amendment's fixture hash describes its result before the cap is applied. Resume inherits the saved cap. If you supply `--cap-shots` on resume, both the ID and ammo must match the saved values.
+
 ## Measure pass rate with Godot 4.6
 
 ```sh
