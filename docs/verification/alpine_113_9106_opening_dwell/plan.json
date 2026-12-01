@@ -1,0 +1,209 @@
+{
+  "archived_108_return": {
+    "first_max_aim_f32_be_hex": "bea416e04027a7d3bee5e940",
+    "generated": {
+      "best_aim": [
+        -0.32048702239990234,
+        2.6196181774139404,
+        -0.44904518127441406
+      ],
+      "best_removed": 5,
+      "count": 102,
+      "tie_count": 1
+    },
+    "has_first_maximum_ordinal": false,
+    "has_ordered_per_aim_records": false,
+    "known": []
+  },
+  "archived_stock_profiler": {
+    "counts": [
+      4,
+      5,
+      6,
+      6,
+      7
+    ],
+    "f5_pass": false,
+    "first_shot": 4,
+    "simulations": 478
+  },
+  "command": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "<private-observer-script>",
+      "--",
+      "9106",
+      "6"
+    ],
+    "clear_env_names": [
+      "PROFILE_LEFT"
+    ],
+    "clear_env_prefixes": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_"
+    ],
+    "environment": {},
+    "fresh_xdg_per_arm": true,
+    "timeout_s": 600
+  },
+  "controls": {
+    "base_energy": 1.0,
+    "bonus_shots": 0,
+    "counted_ids": [
+      "p10",
+      "p24",
+      "p30",
+      "p31",
+      "p32",
+      "p33",
+      "p34"
+    ],
+    "counting_supply": 7,
+    "effective_probe_goal": 7,
+    "fixed_fps": 60,
+    "generator_target_depth": 5,
+    "jitter": 0,
+    "jitter_seed": 1,
+    "max_passing_opening_count": 3,
+    "mode": "lite",
+    "object_count": 34,
+    "opening_share_percent": 65,
+    "ordinary_base_shots": 12,
+    "ordinary_goal_type": "break_ice",
+    "ordinary_required": 6,
+    "probe_aims_per_body": 3,
+    "probe_batch_size": 40,
+    "probe_beam_width_metadata": 2,
+    "probe_candidate_cap": 150,
+    "probe_profile_max_shots": 6,
+    "profile_goal_override": 999,
+    "supplied_known_aims": false,
+    "three_star_cap": 6,
+    "two_star_cap": 9
+  },
+  "decision": {
+    "archived_aggregate_parity": "compare generated count, batch-return max, tie count, exact binary32 first max aim",
+    "archived_aim_lookup": "list matching current ordinals and counts at both reads; archived ordinal/full order were absent",
+    "candidate_count_drift": "valid count differs from 102; preserve within-run result and mark pinned archive count mismatch",
+    "invalid": "timeout, provenance/cleanup failure, malformed, missing or contradictory raw rows; incomplete only",
+    "maximum_increase": "batch-return max greater than scheduler-completion max, on same aims",
+    "no_opportunity": "no positive scheduler-step gap between read times",
+    "none_observed": "zero changed rows with positive opportunity",
+    "retry": false,
+    "row_gain_only": "at least one row gained but maxima equal",
+    "threshold": "report max>=4 independently at each read; historical stock first count stays 4",
+    "widen": false
+  },
+  "design": {
+    "expected_archived_generated_count": 102,
+    "expected_batch_group_sizes": [
+      40,
+      40,
+      22
+    ],
+    "generated_count_valid_range": [
+      1,
+      102
+    ],
+    "instrumented_read_times": [
+      "scheduler_completion",
+      "batch_return"
+    ],
+    "maximizers": "maximum, tie count, first occurrence in native current list order, exact binary32 aim",
+    "native_process_cap": 1,
+    "no_extra_shots_or_physics_awaits": true,
+    "per_aim": "complete raw records required to compare both read times and audit order within this run",
+    "readout_count_range": [
+      0,
+      7
+    ],
+    "same_world_count_cannot_decrease": true
+  },
+  "engine": {
+    "linux_x86_64_binary": "Godot_v4.6-stable_linux.x86_64",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "fixture": {
+    "original_path": "108-f5-opening-launcher/run-1/ordinary/level_9106.json",
+    "path": "inputs/level_9106.json",
+    "sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+  },
+  "inputs": {
+    "108-ordinary-probe.log": {
+      "original_path": "108-f5-opening-launcher/run-1/ordinary/probe.log",
+      "path": "inputs/108-ordinary-probe.log",
+      "sha256": "3ba0a760a9d9526ba44404a9bac77e0f3eabfccfaab7a9e9d5032624f8237ba7"
+    },
+    "108-ordinary-receipt.json": {
+      "original_path": "108-f5-opening-launcher/run-1/ordinary/receipt.json",
+      "path": "inputs/108-ordinary-receipt.json",
+      "sha256": "d041aee3ca2652fc95243a07b4ad7b69ba93397be24846ecbc9793ebb8ddaef3"
+    },
+    "108-terminal.json": {
+      "original_path": "108-f5-opening-launcher/run-1/terminal.json",
+      "path": "inputs/108-terminal.json",
+      "sha256": "e0eb4b7d512a118fe31ef52e4d0680ce4d9a07c94b73367867278af3ee712033"
+    },
+    "historical-stock-profile.log": {
+      "original_path": "108-f5-opening-plan/inputs/ordinary/profile.log",
+      "path": "inputs/historical-stock-profile.log",
+      "sha256": "cf9a91b3123d53f756d01c520ebc744e26e412aafa1bd45708226b758618b22f"
+    },
+    "level_9106.json": {
+      "original_path": "108-f5-opening-launcher/run-1/ordinary/level_9106.json",
+      "path": "inputs/level_9106.json",
+      "sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+    }
+  },
+  "level": 9106,
+  "schema": 1,
+  "scope": "ordinary_single_sweep_completion_vs_batch_return",
+  "seed": 113,
+  "source": {
+    "actual_launch_parent_and_tree": null,
+    "actual_launch_revision": null,
+    "launch_changes_allowed": "documentation only",
+    "measured_108_runtime_revision": "f2dcdbbe78d27f37d02a8764a4d258c64473bc83",
+    "measured_108_runtime_tree": "1c0ecead32f817ebd18c7e21305af3485b6d6689",
+    "observer_artifact_path_sha256": null,
+    "pinned_files": {
+      "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+      "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+      "scripts/gameplay/game_flow.gd": "bbfd48a0b326a381d63cd11e7f60c2cb890aaef11053c3d92afab1cae68007fa",
+      "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+      "scripts/gameplay/goal_tracker.gd": "b9356a86fa1262c21ff15028ab2ac679e27700ba56657862588b709226a8da11",
+      "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+      "tools/gameplay/probe_first_shot.gd": "0568d49ef619aac9f192a3b579fdceb015e00ba693ad5b494d64d5d30a04b151"
+    },
+    "protected_paths": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tools/gameplay/probe_first_shot.gd",
+      "tools/gameplay/gen/benchmark.py",
+      "tests/gameplay/test_turntable.gd"
+    ],
+    "require_final_108_main_push_ci": true
+  }
+}

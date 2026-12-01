@@ -17,6 +17,8 @@ The frozen plan ran the ordinary fixture first and admitted the relocated fixtur
 
 The ordinary sweep exceeded its historical opening by one, and the relocated maximum matched its historical opening. Each probe records the exact first maximizing aim in stock list order. Both native processes exited zero and reported a Jolt job-limit warning. The fixture hashes matched before and after each arm, and both arms restored the private project and removed their isolated user data. The result covers the two finite generated lists on this matched pair. Continuous aim coverage, timing, depth and later generator gates remain outside the sweep. [Terminal receipt](alpine_113_9106_opening_sweep/run/terminal.json)
 
+A later ordinary-only sweep read each candidate's removal count at scheduler completion and at batch return. All 102 counts matched between the two reads. The unique maximum at both reads was five at the same exact aim as the earlier ordinary sweep. [Paired readout](alpine_113_9106_opening_dwell.md)
+
 ## Reproduction
 
 The measured revision was `f2dcdbbe78d27f37d02a8764a4d258c64473bc83` with headless Linux/Jolt and Godot 4.6 stable (`89cea1439`) at fixed 60 FPS. The archive documents offline verification and fresh private-sandbox reproduction under the same gate. [Reproduction and checks](alpine_113_9106_opening_sweep/README.md)
