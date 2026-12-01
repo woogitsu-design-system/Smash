@@ -1,0 +1,35 @@
+{
+  "stage_results": {
+    "import": {
+      "exit": 0,
+      "log_sha256": "62064ca54eb929bdfdd73afbeaca75830b5e184abd68c525f5e65a659f574139"
+    },
+    "9105": {
+      "log_sha256": "6aaee2e2d4de766eb54e641c077f75ddc50ada53efd404069493d2500cdfea9c",
+      "exit": 0,
+      "renderer": "Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "frame_sha256": "56767ae6471bf35c67c8f1b1076f2b9d6e93249d828cea1bddd41a6a70409743"
+    },
+    "9106": {
+      "log_sha256": "6aaee2e2d4de766eb54e641c077f75ddc50ada53efd404069493d2500cdfea9c",
+      "exit": 0,
+      "renderer": "Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "frame_sha256": "2be15c9fd9244954609ec04fec515e2e352f401c3c07f3dd06f7c080558931b8"
+    },
+    "9113": {
+      "log_sha256": "6aaee2e2d4de766eb54e641c077f75ddc50ada53efd404069493d2500cdfea9c",
+      "exit": 0,
+      "renderer": "Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)",
+      "frame_sha256": "e9221d6bff702839bcbb4e2dfa8a7b6186a2b1d0f6f5500df32ca2395d8dcf66"
+    },
+    "sheet": {
+      "file": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/frames/alpine-9105-9106-9113.png",
+      "sha256": "125dde07df07d87661338842a51996d58ee4988458f9dde80f7a026b9b0f1016",
+      "pixels": [
+        810,
+        480
+      ]
+    }
+  },
+  "fixtures_removed": true
+}
