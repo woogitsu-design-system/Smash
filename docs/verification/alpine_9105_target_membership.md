@@ -14,6 +14,8 @@ The three stages used separate headless stock Godot processes with isolated user
 
 The outcome covers one exact membership exchange and ends at the F5 rejection. It leaves the source of the profile difference unresolved.
 
+A separate candidate changes the depth of two rear columns on this fixture. [Rear-column depth experiment](alpine_9105_rear_depth.md)
+
 ## Verify the archived results
 
 Run these commands from the repository root to verify the checksums, recompute the gate decision from the native logs, and reproduce the archived arithmetic.
