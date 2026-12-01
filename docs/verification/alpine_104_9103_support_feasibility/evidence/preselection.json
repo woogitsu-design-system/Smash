@@ -1,0 +1,33 @@
+{
+  "archive_measurement_revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "clearance_improving_rank_cap": 24,
+  "donor": "p32",
+  "expected_control": {
+    "failed_filter": 6,
+    "minimum_visibility": 0.9660761343705601,
+    "nearest_campaign": 0.4247916666666667,
+    "profile": [
+      3,
+      5,
+      7,
+      8
+    ],
+    "q": 7,
+    "supply": 8,
+    "target": 5
+  },
+  "grammar": "spread",
+  "level": 9103,
+  "order": "Canonical ground_target.ranked_positions with all effective targets except p32, filter strict d\u00b2 improvement versus base rounded to 10 decimals, retain first 24, stop at first qualifying rank.",
+  "placement": "Same canonical G1/G2 and final completed chapter/campaign G3. Grounded donor, no dependent bodies, decoded JSON identical apart from donor XYZ, exact single authored dependency loss, visibility caliper. No fallback.",
+  "proposal_observed_revision": "800f43a68613bc534c66d543b0c124e89db734fe",
+  "proposal_sha256": "b6d105a7419af1c1d34a14c591330bec3d9e8264c0481d94a4b6a93b58506406",
+  "removed_dependency": [
+    "p16",
+    "p32"
+  ],
+  "schema": 1,
+  "seed": 104,
+  "static_source_revision": "fb4063b16d571966dc9ba88a9320e677f2e24bd8",
+  "visibility_caliper_absolute": 0.05
+}
