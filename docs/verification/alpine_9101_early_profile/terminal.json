@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "plan_sha256": "a904b50c3b1c9c83d77c68ad96fc4d2376a271239848e901fd9cbe87e7bd3548",
+  "adapter_sha256": "57338c9987c645a127a6c36f9649ca18e73bd6fadadf7bb69c37be3d37859251",
+  "revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "tree": "bb78b349d88fe4daf42d5cebb574a3c634275b1a",
+  "cohort_commit": "6457bea20fc2a422130d6268121a308321c583c8",
+  "import": {
+    "exit": 0,
+    "log_sha256": "59947a23599b4ba972637be796f936124bec16d9b40c601f98ebf266531a3cd9"
+  },
+  "profile_argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/dev/shm/ss-9101-prefix-0tik6tbh/project",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "/workspace/work/124-early-profile-certificate-plan/prefix_profile.gd",
+    "--",
+    "9101",
+    "5",
+    "2"
+  ],
+  "fixture_sha256_before": "11fd1e2b268caa1c84d0c618d84690aead71764796a81a3b0ac535a79a7061c6",
+  "profile_exit": 0,
+  "profile_log_sha256": "f181267306ee717ec5ad979b3d7d26fffdb228f147a3ac12fef555004a90a6d8",
+  "fixture_sha256_after": "11fd1e2b268caa1c84d0c618d84690aead71764796a81a3b0ac535a79a7061c6",
+  "readback": {
+    "validation": "prefix_parity",
+    "prefix": [
+      3,
+      6
+    ],
+    "left_rosters": [
+      [
+        "p01:ice_slab",
+        "p02:ice_slab",
+        "p05:cola_glass",
+        "p07:ice_cube",
+        "p09:soda_blue",
+        "p10:apple_can",
+        "p11:soda_blue",
+        "p15:soda_blue",
+        "p19:juice_carton",
+        "p23:apple_can",
+        "p25:cola_glass",
+        "p27:juice_carton"
+      ],
+      [
+        "p07:ice_cube",
+        "p09:soda_blue",
+        "p10:apple_can",
+        "p11:soda_blue",
+        "p15:soda_blue",
+        "p19:juice_carton",
+        "p23:apple_can",
+        "p27:juice_carton"
+      ]
+    ],
+    "early_joint_rejection_depth": 2,
+    "capped_simulations": 176,
+    "archived_full_simulations": 207,
+    "comparable_simulation_cost": {
+      "delta_capped_minus_archived": -31,
+      "relation": "fewer"
+    }
+  },
+  "project_unchanged_after_import": true
+}

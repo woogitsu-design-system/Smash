@@ -1,0 +1,10 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PROFILE L9101 objects=27 counting=7 required=6 stars=5/8  removed-after-shot=[3, 6, 7]  (207 sims, 75s)  (-0.20,1.50,-0.45) (0.69,1.03,-0.45) (0.02,1.03,-0.52)
+     after shot 1 left on the table: p01:ice_slab p02:ice_slab p05:cola_glass p07:ice_cube p09:soda_blue p10:apple_can p11:soda_blue p15:soda_blue p19:juice_carton p23:apple_can p25:cola_glass p27:juice_carton
+     after shot 2 left on the table: p07:ice_cube p09:soda_blue p10:apple_can p11:soda_blue p15:soda_blue p19:juice_carton p23:apple_can p27:juice_carton
+     after shot 3 left on the table: 
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

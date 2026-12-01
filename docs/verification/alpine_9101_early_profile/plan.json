@@ -1,0 +1,349 @@
+{
+  "purpose": "Does a two-depth stock-solver truncation preserve the exact archived prefix and demonstrate fewer charged candidate/replay simulations where the joint F5/F6 rejection is already decidable?",
+  "revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "tree": "bb78b349d88fe4daf42d5cebb574a3c634275b1a",
+  "stock_source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tools/gameplay/gen/benchmark.py": "712d9d9c61a8330c13ce7951e7c92fd20254eee9832edb974400d711d76bc2d8"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "platform": "Linux x86_64"
+  },
+  "selection": {
+    "cohort_repo_path": "docs/verification/generator_goal_limits/profiles.json",
+    "cohort_sha256": "36e4b65ea57829f34e65d80e327ea5d1776e96f05b5f7759cf93524faea06831",
+    "upstream_scan_sha256": "3ecd02c8cde146b99d24d24811181cdb932de19865660655d1c6ff6df5286c2f",
+    "row_count": 75,
+    "rule": "Keep rows with archived failed_filter=6, deduplicate by seed/level/fixture SHA, and find the smallest observed one-based depth d with R(d)>=N-1. Retain cases with d<T-1 and a later logged depth. Sort candidates by d, seed, level, fixture SHA and test only the first.",
+    "distinct_archived_F6_fixtures": 24,
+    "eligible_with_later_observed_depth": 15,
+    "sorted_eligible": [
+      {
+        "d": 2,
+        "seed": 104,
+        "level": 9101,
+        "sha256": "11fd1e2b268caa1c84d0c618d84690aead71764796a81a3b0ac535a79a7061c6",
+        "arm": "v0",
+        "target": 4,
+        "supply": 7,
+        "profile": [
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "d": 2,
+        "seed": 104,
+        "level": 9119,
+        "sha256": "ddaacc9ee399b754112a81fec80dfe454e331903c49927fda038ae6583cc8bab",
+        "arm": "v0",
+        "target": 8,
+        "supply": 5,
+        "profile": [
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 99,
+        "level": 9106,
+        "sha256": "5dc98d098d312b2dc8a032206315fd898fee3ba19118f7fa18c1af530e55160e",
+        "arm": "depth99/trial",
+        "target": 5,
+        "supply": 10,
+        "profile": [
+          5,
+          8,
+          9,
+          9,
+          10
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 99,
+        "level": 9106,
+        "sha256": "68ad08d3bfc92b04d91e9f3cade8dedbb0b1643439ba7f780ba04cb118ff7f62",
+        "arm": "heldout-99-spread/output",
+        "target": 5,
+        "supply": 9,
+        "profile": [
+          5,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 102,
+        "level": 9103,
+        "sha256": "a84680b65f433c189042ecaa55e1d04436759078cc7905f64fbeca54e4563676",
+        "arm": "prospective102/ground",
+        "target": 5,
+        "supply": 15,
+        "profile": [
+          8,
+          11,
+          14,
+          15
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 104,
+        "level": 9103,
+        "sha256": "714766c7a7b1b3f6a196fe7ded1903636a591eba252f2b84f6a25c1afd8be11a",
+        "arm": "spread",
+        "target": 5,
+        "supply": 8,
+        "profile": [
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 104,
+        "level": 9105,
+        "sha256": "25a80aae951c777c9e3ff4a3ea6ca09bc8916076a0cbe3ffbab8f6539d6f3a0c",
+        "arm": "v0",
+        "target": 5,
+        "supply": 30,
+        "profile": [
+          12,
+          25,
+          29,
+          30
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 104,
+        "level": 9108,
+        "sha256": "bf7751505843696ba1eedb557bc69684ad9222a4eba23a1b50ded6af18c9c36e",
+        "arm": "v0",
+        "target": 5,
+        "supply": 10,
+        "profile": [
+          4,
+          6,
+          9,
+          10
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 104,
+        "level": 9109,
+        "sha256": "2eca3f23f8e2792eb8c2cd61b5fccc8e3ea8ed3be73459535bc20a5857be1739",
+        "arm": "v0",
+        "target": 7,
+        "supply": 7,
+        "profile": [
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 104,
+        "level": 9112,
+        "sha256": "35a0d7d8fea9f413b25f3b90349a221986457d2ea1921e9e71978521614246e0",
+        "arm": "v0",
+        "target": 6,
+        "supply": 10,
+        "profile": [
+          4,
+          6,
+          9,
+          10
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 104,
+        "level": 9119,
+        "sha256": "0e9df39b6e8f18ae1dc97e2f94d9083ec26891195b15e3dae4facebfe87b7bee",
+        "arm": "spread",
+        "target": 8,
+        "supply": 9,
+        "profile": [
+          2,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 106,
+        "level": 9105,
+        "sha256": "90999f88e518e83532200703d107367fa7ab1e2598ac94b346e697481d5efef0",
+        "arm": "relocation-heldout/106/native-control",
+        "target": 5,
+        "supply": 13,
+        "profile": [
+          5,
+          10,
+          12,
+          13
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 110,
+        "level": 9111,
+        "sha256": "b11403b8db0106eeb189ea60584ce2e39560e3be1193ecf10ec0d3b52b166b06",
+        "arm": "relocation-budget-prospective/110/native-ordinary",
+        "target": 5,
+        "supply": 10,
+        "profile": [
+          4,
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 112,
+        "level": 9103,
+        "sha256": "8473b41e61b5312e9d3eee6053ce0042a98bb1a7440ec12610abe9cde90d1cf2",
+        "arm": "relocation-budget-next/112/native-ordinary",
+        "target": 5,
+        "supply": 11,
+        "profile": [
+          6,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "d": 3,
+        "seed": 113,
+        "level": 9106,
+        "sha256": "cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2",
+        "arm": "relocation-budget-next/113/native-exhaustive",
+        "target": 5,
+        "supply": 7,
+        "profile": [
+          3,
+          5,
+          6,
+          6,
+          7
+        ]
+      }
+    ],
+    "scope": "Prior measured logs determine this single control and tested cap before the new run. This is a feasibility case with known expected prefix, not a held-out prevalence or savings estimate."
+  },
+  "fixture": {
+    "seed": 104,
+    "level": 9101,
+    "arm": "v0",
+    "objects": 27,
+    "counting_supply": 7,
+    "raw_required": 6,
+    "target_depth": 4,
+    "accepted_window": [
+      3,
+      5
+    ],
+    "raw_stars": [
+      5,
+      8
+    ],
+    "archive_path_relative_to_evidence_root": "chapter104/engine/v0",
+    "archive_sha256": {
+      "level_9101.json": "11fd1e2b268caa1c84d0c618d84690aead71764796a81a3b0ac535a79a7061c6",
+      "9101/settle.log": "203d7592dfa13d7c48cbfeaf3258b04bc96be218b7ead5c1e2ffeac20f6087a3",
+      "9101/settle20.log": "83683be890951d56fa1bd6a25220fe2263d191600336eb2e65f0c367388ea077",
+      "9101/profile.log": "9e6e34fa8ad8348166d0339c27d4576bddf808a694152ecd3a1c45cfea861592",
+      "9101/result.json": "35beb8851fdf2d2aad654c61016dd044034746366bb16ae0db6e130e5a0d5a25"
+    },
+    "matched_spread_note": "An archived spread run had identical fixture bytes, profile, simulations and ordered rosters. It remains contextual; the v0 archive alone is the comparison.",
+    "archived_profile": [
+      3,
+      6,
+      7
+    ],
+    "archived_search_simulations": 207,
+    "archived_first_failed_filter": 6,
+    "expected_prefix": [
+      3,
+      6
+    ],
+    "expected_ordered_left_rosters": [
+      [
+        "p01:ice_slab",
+        "p02:ice_slab",
+        "p05:cola_glass",
+        "p07:ice_cube",
+        "p09:soda_blue",
+        "p10:apple_can",
+        "p11:soda_blue",
+        "p15:soda_blue",
+        "p19:juice_carton",
+        "p23:apple_can",
+        "p25:cola_glass",
+        "p27:juice_carton"
+      ],
+      [
+        "p07:ice_cube",
+        "p09:soda_blue",
+        "p10:apple_can",
+        "p11:soda_blue",
+        "p15:soda_blue",
+        "p19:juice_carton",
+        "p23:apple_can",
+        "p27:juice_carton"
+      ]
+    ]
+  },
+  "controls": {
+    "new_native_measurements": 1,
+    "retries": 0,
+    "timeout_seconds": 600,
+    "mode": "Stock lite GamePlay, Linux/Jolt, fixed 60 fps, base energy 1.0, no boosters or bonuses",
+    "solver": {
+      "beam_width": 2,
+      "offsets_per_body": 3,
+      "batch_size": 40,
+      "max_candidates": 150,
+      "jitter": 0,
+      "jitter_seed": 1,
+      "profile_goal_override": 999,
+      "effective_goal": 7,
+      "base_shots_override": 5,
+      "archived_depth_cap": 5,
+      "new_depth_cap": 2
+    },
+    "implementation_constraint": "Use a separate scratch profiler adapter over unchanged Solver.gd. Preserve stock removal-profile options, root replay, ordering, exact recheck policy, per-depth roster collection and native scheduling. The only modified search setting is call depth cap 2; retain ammo 5. The public stock removal_profile.gd CLI couples ammo to its depth argument, so do not simply run it with max_shots=2.",
+    "preflight": "Use approved exact historical source/engine/fixture digests, clean private import and fresh XDG. Clear inherited SOLVE_*, LAB_* and PROFILE_LEFT. Verify no campaign/index shadow, exact named raw fixture before and after the single call and cleanup. Pin the scratch adapter before execution in a separate review.",
+    "out_of_scope": "No F4 rerun, default benchmark, ordinary solve/replay, dynamic production stopping change, new fixtures or timing comparison."
+  },
+  "readout": {
+    "validity": "A single native process with exact expected fixture metadata, effective ammo/goal and cap, exit 0, positive integer sim count, at most two observed depth results and matched raw roster rows; engine/load/parser anomalies separately incomplete and halt. An operational result is not a negative feasibility comparison.",
+    "parity": "Require the two actual prefix counts and order-sensitive per-depth rosters to exactly match the specified archive. An observed mismatch, including fewer valid depths, is a completed validation miss; preserve raw logs and do not claim costs saved for equivalent work.",
+    "joint_rejection": "If any observed R(d)>=N-1 at d<T-1, all eventual legal q in 1..N-1 would be crossed no later than that early depth; q=0 fails F5. Therefore the unchanged prefix precludes jointly passing F5 and F6 under any full continuation. This certificate assigns neither first failing filter nor final calibration q.",
+    "charged_cost": "Record native Solver.sims_run count, including root, candidate sims and internal exact replays as counted by the stock solver. Compare against historical 207 only after prefix+roster parity. Report fewer/equal/more simulations and raw difference; no wall-time or general savings claim."
+  }
+}

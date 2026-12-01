@@ -1,0 +1,429 @@
+{
+ "schema_version": 2,
+ "id": 9101,
+ "world": "alpine",
+ "title": "Alpine lab 02",
+ "design": "M0 seed=104, slot=2, draw=13, base=deck, tiers=2, target=4",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_percent",
+  "required": 6,
+  "percent": 75
+ },
+ "base_shots": 11,
+ "stars": {
+  "three_star_max_shots": 5,
+  "two_star_max_shots": 8
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "ice_slab",
+   "position": [
+    -0.4,
+    0.9,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "ice_slab",
+   "position": [
+    0.4,
+    0.9,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "cola_glass",
+   "position": [
+    -0.4,
+    1.31,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "soda_blue",
+   "position": [
+    0.4,
+    1.2345,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "cola_glass",
+   "position": [
+    -0.4,
+    1.93,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "apple_can",
+   "position": [
+    0.4,
+    1.7035,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "ice_cube",
+   "position": [
+    0.66,
+    1.0,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "cola_glass",
+   "position": [
+    -0.6,
+    1.11,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "soda_blue",
+   "position": [
+    -0.2,
+    1.0345,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    1.0345,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "soda_blue",
+   "position": [
+    0.6,
+    1.0345,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "soda_blue",
+   "position": [
+    -0.6,
+    1.6545,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "soda_blue",
+   "position": [
+    -0.2,
+    1.5035,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    1.5035,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "soda_blue",
+   "position": [
+    0.6,
+    1.5035,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p16",
+   "product_id": "cola_glass",
+   "position": [
+    -0.6,
+    2.199,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p17",
+   "product_id": "cookie_box",
+   "position": [
+    -0.2,
+    1.988,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    1.9725,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "juice_carton",
+   "position": [
+    0.6,
+    2.038,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p20",
+   "product_id": "cookie_box",
+   "position": [
+    -0.6,
+    2.759,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p21",
+   "product_id": "soda_blue",
+   "position": [
+    -0.2,
+    2.4725,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p22",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    2.4415,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p23",
+   "product_id": "apple_can",
+   "position": [
+    0.6,
+    2.5725,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p24",
+   "product_id": "milk_carton",
+   "position": [
+    -0.6,
+    3.284,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p25",
+   "product_id": "cola_glass",
+   "position": [
+    -0.2,
+    3.017,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p26",
+   "product_id": "soda_blue",
+   "position": [
+    0.2,
+    2.9105,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p27",
+   "product_id": "juice_carton",
+   "position": [
+    0.6,
+    3.107,
+    -0.45
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}
