@@ -29,6 +29,8 @@ Each opening ran in its own full-scene process with the HUD off and a normal bal
 | Cookie | `bf0f5c293f8666663f0a3d71` → `3f23d70a3f7851eb3e800000` |
 | Slab | `3f23d70a3f7851ec3e800000` → `3ed70a3d3f7fffffbee147ae` → `bf0a3d733f8e147a3e6b8529` |
 
+A separate stock replay used the saved aim words and reproduced both credit sequences and three-star wins. [Independent fixed-aim proof](alpine_9112_frost_fork_fixed.md)
+
 ## Evidence and scope
 
 The measured trial launched seven ordinary balls across four isolated opening and route processes. All six native stages exited zero. The shot-stage logs retain stock shutdown resource diagnostics. Source was `06f11f393c52a7192d43b225d9988f8f8087807a`, tree `417e507e0ca3d7bcc270db3361b6206a7c0f5614`, with Godot 4.6 at fixed 60 FPS. The runner verified 1,146 scoped blobs and removed the private fixture and project. These are headless world-space aiming and scoring observations. Manual touch, device play, visual readability and broad route robustness remain unmeasured. [Source, runtime and cleanup receipts](alpine_9112_frost_fork_cracked/receipts.tar.gz)
