@@ -1,0 +1,56 @@
+{
+  "arm": "109-9105-on",
+  "stage": "search",
+  "prefix_policy": "on",
+  "status": "completed",
+  "exit": 0,
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/ssbox/lead",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/verification/run_ablation_prefix_solver.gd",
+    "--",
+    "9105",
+    "5",
+    "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24",
+    "/workspace/work/102-prefix-ablation-runner/run-1/109-9105-on/search/report.json",
+    "on"
+  ],
+  "environment": {},
+  "timeout_s": 900,
+  "fixture_sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "quiet_before_native": true,
+  "quiet_after_native": true,
+  "fixture_sha256_before": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24",
+  "driver_sha256_before": {
+    "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+    "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+  },
+  "user_data_environment": {
+    "XDG_DATA_HOME": "/workspace/work/102-prefix-ablation-runner/run-1/109-9105-on/search/.search-userdata-c7fpth_d/data",
+    "XDG_CONFIG_HOME": "/workspace/work/102-prefix-ablation-runner/run-1/109-9105-on/search/.search-userdata-c7fpth_d/config",
+    "XDG_CACHE_HOME": "/workspace/work/102-prefix-ablation-runner/run-1/109-9105-on/search/.search-userdata-c7fpth_d/cache"
+  },
+  "wall_s": 47.133,
+  "fixture_sha256_after": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24",
+  "driver_sha256_after": {
+    "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+    "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+  },
+  "log_sha256": "8947300dfc4b55e4504875a529366c2de4a13b978aebc54af07b30421e103fc5",
+  "report_sha256": "563df4ad01d78d18570b30fd1d86a83d74c66fd5e306c4b494e328e9efa9b73f",
+  "user_data_removed": true
+}

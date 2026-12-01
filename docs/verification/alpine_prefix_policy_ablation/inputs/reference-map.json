@@ -1,0 +1,667 @@
+{
+  "merged_revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248",
+  "references": [
+    {
+      "frozen": {
+        "location": "git",
+        "path": "data/levels/index.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "data/levels/index.json",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "data/products.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "data/products.json",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "docs/verification/alpine_full_solver_matrix.md",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "8e1f5e5115ad084576337a5c26a617624b53a09f8eb45ad8fa85ca9290b8611c"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "docs/verification/alpine_full_solver_matrix.md",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "project.godot",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "project.godot",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "scripts/gameplay/gameplay.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "scripts/gameplay/gameplay.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "scripts/gameplay/level_definition.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "scripts/gameplay/level_definition.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "scripts/gameplay/level_loader.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "scripts/gameplay/level_loader.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/SHA256SUMS",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "de2181ad0ce8294bd703610995450287ee289e1d29fc33f33f0a8b4d683d6317"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/SHA256SUMS",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_105_level_9103_relocated/level_9103.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_105_level_9103_relocated/level_9103.json",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_109_level_9105_relocated/level_9105.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_109_level_9105_relocated/level_9105.json",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_110_level_9111_relocated/level_9111.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_110_level_9111_relocated/level_9111.json",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/slow_solvability.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/slow_solvability.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/support/level_sim.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/support/level_sim.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tests/gameplay/support/solver.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tests/gameplay/support/solver.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tools/gameplay/gen/benchmark.py",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tools/gameplay/gen/benchmark.py",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tools/gameplay/gen/replay_progress.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tools/gameplay/gen/replay_progress.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tools/verification/prefix_full_solver.py",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "c6734d4186f6d05a44a589a5150e162cb7fed46311fe8865bf2d9e4ff5db544d"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tools/verification/prefix_full_solver.py",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tools/verification/prefix_route_solver.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "f66d6ed02c7b5457ec8daf45cd36c83bd3d0898343dcc3774615b8744f8e2743"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tools/verification/prefix_route_solver.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tools/verification/run_prefix_route_solver.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "91f40dbe504fe72da3c9ceb6a6fa06ce273bd36b2a4aaabd40bd4e6596b4ce07"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tools/verification/run_prefix_route_solver.gd",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "git",
+        "path": "tools/verification/staged_full_solver.py",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+      },
+      "resolved": {
+        "location": "git",
+        "path": "tools/verification/staged_full_solver.py",
+        "revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/replay.log",
+        "sha256": "1648710e793cd7013051bf4eb300871a6cfb9105375438f034bec7a71dc41203"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/1648710e793cd7013051bf4eb300871a6cfb9105375438f034bec7a71dc41203"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/result.json",
+        "sha256": "5695dd8ec4eccbfe8e3cb5aaa51c8fd1a5b5e785cdcf378d3dc2ed0a1d7bb95e"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/5695dd8ec4eccbfe8e3cb5aaa51c8fd1a5b5e785cdcf378d3dc2ed0a1d7bb95e"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/solution_9103.json",
+        "sha256": "abef22976f702ae2c3e8d20f3b0e2f8789ee833a9985380f1bfae0e7e4dfcc22"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/abef22976f702ae2c3e8d20f3b0e2f8789ee833a9985380f1bfae0e7e4dfcc22"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/solve.log",
+        "sha256": "e7629c2f5698975c3311239a2cd0d5dc286f14f390948e45741fdc376fa12ee1"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/e7629c2f5698975c3311239a2cd0d5dc286f14f390948e45741fdc376fa12ee1"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/replay.log",
+        "sha256": "127d56bf1352ac9bac2185449687fe1ed52f8f9a081f355ec638f4a5be5ab796"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/127d56bf1352ac9bac2185449687fe1ed52f8f9a081f355ec638f4a5be5ab796"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/result.json",
+        "sha256": "e9fb96b040376e5be9073a1f20ef6ad4ae0b484b9abe1685fc23ad9de7b7c4c4"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/e9fb96b040376e5be9073a1f20ef6ad4ae0b484b9abe1685fc23ad9de7b7c4c4"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/solution_9105.json",
+        "sha256": "be58ea393b3067710198e9e793b06af46c099da755d90b695cf239bb50be2875"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/be58ea393b3067710198e9e793b06af46c099da755d90b695cf239bb50be2875"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/solve.log",
+        "sha256": "4ab36d64c37423c15f0ab2ff1423aa0a697f52d6358ce4a9c982cef6ce037e92"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/4ab36d64c37423c15f0ab2ff1423aa0a697f52d6358ce4a9c982cef6ce037e92"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/replay.log",
+        "sha256": "e113bde41afdccd2127de42f30b1d05c58c65d982d8ee81e6b38df779ec4f165"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/e113bde41afdccd2127de42f30b1d05c58c65d982d8ee81e6b38df779ec4f165"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/result.json",
+        "sha256": "ef2992c3a055906b6a2974967291a92f3d0badd0c43353cd820e081d194bcdf5"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/ef2992c3a055906b6a2974967291a92f3d0badd0c43353cd820e081d194bcdf5"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/solution_9111.json",
+        "sha256": "d4a3b9c1efd537a95bdc2ec72210708cb0abd9dc22f0db2851a9fb7d9b8aec21"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/d4a3b9c1efd537a95bdc2ec72210708cb0abd9dc22f0db2851a9fb7d9b8aec21"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/solve.log",
+        "sha256": "ad15c590278129ed6c7e545dab16c2d60aed2330bb71a197450de12b3b94aac3"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/ad15c590278129ed6c7e545dab16c2d60aed2330bb71a197450de12b3b94aac3"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/replay.log",
+        "sha256": "59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/result.json",
+        "sha256": "ea5ecd3e71eecfe7a71b0f77c35fa23a119f7f7a09a68eeda525afb657688aa0"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/ea5ecd3e71eecfe7a71b0f77c35fa23a119f7f7a09a68eeda525afb657688aa0"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/solution_9105.json",
+        "sha256": "ec344c1144610e45c7abe90f7f742fc8df5409bfe09a2e1d1085bb4d423959b8"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/ec344c1144610e45c7abe90f7f742fc8df5409bfe09a2e1d1085bb4d423959b8"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/solve.log",
+        "sha256": "3de12b2e5d36236dc01d54f5bdb33eaf553e5625710b9b9ee58876e1a71e3cc5"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/3de12b2e5d36236dc01d54f5bdb33eaf553e5625710b9b9ee58876e1a71e3cc5"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/eligibility.json",
+        "sha256": "0c2af240cf9c42a9e57d18cd6418669e4f6d06f34f427d92b8e7d32920978992"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/0c2af240cf9c42a9e57d18cd6418669e4f6d06f34f427d92b8e7d32920978992"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/native-plan.json",
+        "sha256": "3275af47cd6bc77d11dce754f52e94497e92967d4a8677ce0c9d3bd5c9d8c93a"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/3275af47cd6bc77d11dce754f52e94497e92967d4a8677ce0c9d3bd5c9d8c93a"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "alpine-full-solver-next/protocol.md",
+        "sha256": "48f5028f047409a03918dee6ca2cfc98b3b25197421d0524d4f7b33812977cdb"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/48f5028f047409a03918dee6ca2cfc98b3b25197421d0524d4f7b33812977cdb"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "phone-native-treatment/native-output/9103/level_9103.json",
+        "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "phone-native-treatment/native-output/generation.json",
+        "sha256": "22e879b59f9bc9cd76eeaf403a91a3df5f9932efde2dc07371b1152482f86cf2"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/22e879b59f9bc9cd76eeaf403a91a3df5f9932efde2dc07371b1152482f86cf2"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "phone-native-treatment/native-output/level_9103.json",
+        "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/109/exhaustive/level_9105.json",
+        "sha256": "74913b94233b4d3f9e3e13f6c50544ca6df52de46f0b8e384ac79c912525e8ab"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/74913b94233b4d3f9e3e13f6c50544ca6df52de46f0b8e384ac79c912525e8ab"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/109/native-exhaustive/9105/level_9105.json",
+        "sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/109/native-exhaustive/generation.json",
+        "sha256": "dcd85cf93f336249702fed810c6f47b70118ef4aba54880815478e2c004cb2bf"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/dcd85cf93f336249702fed810c6f47b70118ef4aba54880815478e2c004cb2bf"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/109/ordinary/level_9105.json",
+        "sha256": "ca74962541531cdba665f371015dd37d950c20b444c8c00fd87b5266267dd706"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/ca74962541531cdba665f371015dd37d950c20b444c8c00fd87b5266267dd706"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/110/exhaustive/level_9111.json",
+        "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/110/native-exhaustive/9111/level_9111.json",
+        "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/110/native-exhaustive/generation.json",
+        "sha256": "f56db3d6b934579fe8b67f8c4a918f6a3462d4a8d84894e105e51af708194bc9"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/f56db3d6b934579fe8b67f8c4a918f6a3462d4a8d84894e105e51af708194bc9"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/110/ordinary/level_9111.json",
+        "sha256": "b11403b8db0106eeb189ea60584ce2e39560e3be1193ecf10ec0d3b52b166b06"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/b11403b8db0106eeb189ea60584ce2e39560e3be1193ecf10ec0d3b52b166b06"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/111/exhaustive/level_9105.json",
+        "sha256": "ea1645ab5f728c5913a0aaff5d23dfe9151f28bc63fa2c6745882d9425f5c344"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/ea1645ab5f728c5913a0aaff5d23dfe9151f28bc63fa2c6745882d9425f5c344"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/111/native-ordinary/9105/level_9105.json",
+        "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/111/native-ordinary/generation.json",
+        "sha256": "84d3d9c7434ccd7b745ddb07f89ab8fd0fa4006600c198c946ecff890225cce5"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/84d3d9c7434ccd7b745ddb07f89ab8fd0fa4006600c198c946ecff890225cce5"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "relocation-budget-prospective/111/ordinary/level_9105.json",
+        "sha256": "427dc39805f99419deab4533d24eda72b3331ee0a0603729f1f94df79f3bacc6"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/427dc39805f99419deab4533d24eda72b3331ee0a0603729f1f94df79f3bacc6"
+      }
+    },
+    {
+      "frozen": {
+        "location": "scratch-relative-to-work",
+        "path": "seed105-prereg/spread/level_9103.json",
+        "sha256": "a728293bac4ce97a214a27c4ca2d0091a2be5e6b1ac9cd83bb95d68d2380bc2b"
+      },
+      "resolved": {
+        "location": "archive-relative",
+        "path": "inputs/blobs/a728293bac4ce97a214a27c4ca2d0091a2be5e6b1ac9cd83bb95d68d2380bc2b"
+      }
+    }
+  ],
+  "reviewed_candidate": "e1547768a7387a922e6d0f35334e01329af0c98a",
+  "schema": 1,
+  "shared_base": "842340ae4c94cb74b45c5e1a0458aa141f2d7c37",
+  "tree": "aef8302207a20d0fd342fc6dfcf5b5b6988efc8a"
+}

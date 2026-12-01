@@ -1,0 +1,7 @@
+{
+  "source": "/workspace/work/102-prefix-ablation-runner/run-1/fixtures/109-9105.json",
+  "path": "/tmp/ssbox/lead/tests/gameplay/levels/level_9105.json",
+  "installed_sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24",
+  "previous_sha256": null,
+  "restored": true
+}

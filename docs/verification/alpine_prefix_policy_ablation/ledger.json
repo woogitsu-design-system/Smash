@@ -1,0 +1,55 @@
+{
+  "engine": {
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "measured_revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248",
+  "measured_tree": "aef8302207a20d0fd342fc6dfcf5b5b6988efc8a",
+  "measurement": {
+    "exact_raw_file_count_including_terminal": 48,
+    "fixtures": {
+      "105-9103": {
+        "path": "run/fixtures/105-9103.json",
+        "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+      },
+      "109-9105": {
+        "path": "run/fixtures/109-9105.json",
+        "sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24"
+      }
+    },
+    "order": [
+      "105-9103-off",
+      "105-9103-on",
+      "109-9105-on",
+      "109-9105-off"
+    ],
+    "pair_outcomes": {
+      "105-9103": "only_on",
+      "109-9105": "both"
+    },
+    "paired_denominator": 2,
+    "status": "complete"
+  },
+  "pins": {
+    "REPRODUCE.md": "ccadccf6c9fa09235e7296de6f7436bdc11a5b6a9b5d9ba19446434d445ec601",
+    "audit.stdout.json": "93ed0ca0b32630c3c0c1252251f2fe96f3dd53395c1018c7152df8465140e55f",
+    "inputs/freeze.sha256": "f5ccffbbf3d1cf18b44eec2c85cbba11431b2654f1955006baf967fef36d6978",
+    "inputs/plan.json": "ead7effe32ca2ab3a7d18966139415c10e909d857f95647f87863f12283392f4",
+    "inputs/reference-map.json": "c481c00b9490fde5216f05e162e8f7bca2ad680eb1c3361627efd8d539bb44a3",
+    "launch/check_run.py": "51ddadc5a3ed7f6b2448dc085a3cbb54d934fd8251ebddbd0a16b43b15869f9f",
+    "launch/launcher.sha256": "7a7f4363c38ab8b9e411fe5f43ca3ec12f73a94ad3caad03bd1289d62043c684",
+    "reproduce.py": "4f91cf1f02b24deaae4d5911e772448246c29e16e8793d890ee67104fc9cf9da",
+    "run/preflight.json": "5525515607b81834f280d45dc5174124b78515cdb85411a9bddac3437a2d80a1",
+    "run/terminal.json": "3c38ba071c2988ebd4ee047fac357cb5cbdabc513e09798c66ed02ef5937b50e"
+  },
+  "references": {
+    "distinct_scratch_blobs": 33,
+    "frozen_total": 56,
+    "git": 21,
+    "map": "inputs/reference-map.json",
+    "scratch": 35
+  },
+  "reviewed_candidate": "e1547768a7387a922e6d0f35334e01329af0c98a",
+  "schema": 1,
+  "shared_base": "842340ae4c94cb74b45c5e1a0458aa141f2d7c37"
+}

@@ -1,0 +1,54 @@
+# Full-scene Alpine solver comparison
+
+## Fixed fixtures and runtime
+
+Use the four specified calibrated fixtures. Their archived lite aim lists completed in the full scene below the requirement. This study searches for new full-scene routes. It uses those four fixed boards as a focused sample and does not estimate performance across Alpine or revise the earlier fixed transfers.
+
+| Fixture | Required | Archived fixed transfer | Calibrated fixture SHA-256 |
+|---|---:|---|---|
+| 105 relocated / 9103 | 10 | 3, 8 | `54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689` |
+| 109 relocated / 9105 | 12 | 4, 7, 9, 10 | `d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24` |
+| 110 relocated / 9111 | 9 | 2, 3, 4, 8 | `0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4` |
+| 111 ordinary / 9105 | 10 | 4, 4, 6, 8 | `7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365` |
+
+Sources under `/workspace/work`, in table order
+
+- `phone-native-treatment/native-output/9103/level_9103.json`
+- `relocation-budget-prospective/109/native-exhaustive/9105/level_9105.json`
+- `relocation-budget-prospective/110/native-exhaustive/9111/level_9111.json`
+- `relocation-budget-prospective/111/native-ordinary/9105/level_9105.json`
+
+Pin `07f768f898fd7141450f8b748eec76aa020209db`, the merged main revision at drafting. The gameplay, solver, and replay sources are unchanged from `26984ab` used for the earlier full-scene follow-ups. Use Godot `4.6.stable.official.89cea1439` on Linux, Jolt, 60 fixed frames per second, the full scene with HUD disabled, base cannon, no boosters or bonus shots, zero extra shots and zero jitter. Fix the seed at 1 and retain the unmodified solver batch and candidate limits. Verify each source hash and fixture-authored cap of six before running. Keep a manifest with fixture hashes, runtime revision, engine, configuration and recorded run order before the first search.
+
+## Complete comparison
+
+Run one official search in a fresh Godot process for every fixture and every (beam width, candidate offsets per product) cell. Use the four cyclic rotations of `(1,1), (3,1), (1,5), (3,5)` in table order to vary position in the run without using any new outcomes. Use imported private sandboxes. Keep jobs serial within each sandbox, and verify the installed fixture before the search and replay. Use a separate output folder per cell so the two 9105 boards and repeated configurations retain distinct records. Archive the unfiltered logs, exit statuses, search JSON, independent replay record and exact route coordinates.
+
+Run from a shell with inherited `SOLVE_*` and `LAB_*` settings removed. Set an external timeout of 3600 seconds per Godot process and record wall elapsed time independently for search and replay.
+
+```sh
+SOLVE_REAL=1 SOLVE_BEAM="$beam" SOLVE_OFFSETS="$offsets" SOLVE_EXTRA=0 SOLVE_JITTER=0 SOLVE_SEED=1 \
+  godot --headless --path "$box" --fixed-fps 60 \
+  -s res://tests/gameplay/slow_solvability.gd -- "$id" "$id" "$out"
+SOLVE_REAL=1 godot --headless --path "$box" --fixed-fps 60 \
+  -s res://tools/gameplay/gen/replay_progress.gd -- "$id" "$out/solution_$id.json"
+```
+
+Run the second command only after a reported three-star solve. Reuse the exact JSON aim floats. A **verified win** requires a nonempty line of at most six aims, successful three-star search, then an independent replay with one valid `REPLAY ` record, exit zero, `won:true`, one removal count per aim and no `unfired_prefix`. Record shot count, full prefix counts and proof SHA-256. The search's internal exact check is followed by this separate replay process.
+
+- A valid native no-solution result is a completed miss under that search configuration. Record the best removal total where reported.
+- If the independent replay fires all aims and reports `won:false`, record an unverified route. If `unfired_prefix:N` appears, label it early terminal and retain the first `N-1` reported counts. The marker can mean victory or defeat and the tool omits the incomplete prefix's count. An exact truncated route may be rerun separately after the matrix closes and reported as a secondary observation.
+- A timeout, load failure, nonterminal stall, script error, missing or malformed output, or unexpected exit is incomplete. Preserve diagnostics and rerun at most once with the same configuration after resolving a transient execution problem. Label reruns and retain both attempts. Incomplete cells remain visible in the four-fixture denominator and their gameplay outcome stays unknown.
+
+Primary endpoint is each configuration's verified wins over the four fixtures. Show cell-level results and paired changes when increasing beam width at each offset count and when increasing offsets at each beam width. Distinguish verified route depth from the six-shot limit. The secondary cost measure is the solver's `sims` counter, which includes simulated candidates and the solver's internal exact replays. Record independent verification workload and search/replay wall times separately. Wall times describe this execution environment and may vary with host load. Report comparisons over eligible paired cells and identify missing outcomes.
+
+## Two fixed staged heuristics
+
+Evaluate both predefined sequences from the complete matrix.
+
+- Increase candidate offsets first. `(1,1) → (1,5) → (3,5)`.
+- Increase beam width first. `(1,1) → (3,1) → (3,5)`.
+
+For each sequence, start at `(1,1)`. Advance after a completed miss or unverified route. Stop at the first independently verified win, after the third stage, or when a stage remains incomplete after its permitted retry. Each stage starts a fresh search and inherits the six-shot limit. All four configurations still run independently on each fixture in the balanced matrix order.
+
+For each sequence, sum the solver's reported `sims` across the stages it reaches, including completed misses and unverified routes. Include a retry's reported simulations if available and mark the total partial when an attempt has no usable count. Track independent verification work and wall time separately, including retries. Report both sequences' verified wins and per-fixture costs together with the single `(3,5)` configuration. The complete matrix supplies these comparisons without new runs. Both sequences are fixed before measurement. Report both regardless of outcomes, and use a separate study to validate any preference or later ordering suggested by these four fixtures.

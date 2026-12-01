@@ -1,0 +1,8 @@
+# Same-driver Alpine prefix policy ablation
+
+This evidence supports the [study report](../alpine_prefix_policy_ablation.md). The frozen order is 105/9103 OFF then ON, followed by 109/9105 ON then OFF. Each provisional route enters a fresh stock full-scene replay and both policies use the same final criteria. Seeds 110 and 111 remain in the selection inventory.
+
+- [Prospective method](inputs/method.md) and [plan](inputs/plan.json) preserve the original study freeze. The [reference map](inputs/reference-map.json) resolves all 56 original references. Thirty-five scratch references map to 33 distinct SHA-256 files in `inputs/blobs/`. Twenty-one Git references resolve to the same paths in the measured squash merge. Its complete tree matches the reviewed commit and both share the documented base. Each reference keeps its original expected digest.
+- [Launch manifest](launch/launcher.sha256) and the original launcher files preserve the execution inputs. The manifest retains the execution-time relative paths. Its scientific freeze entry maps to `inputs/freeze.sha256` and the other entries map by file name to `launch/`.
+- [Preflight](run/preflight.json), [terminal](run/terminal.json), the exact calibrated fixtures, raw logs, reports and any proof and replay receipts preserve the measured files. [Independent readback](audit.stdout.json) records the qualification and simulation accounting derived from those files.
+- [Ledger](ledger.json) records the source identities and evidence inventory. [SHA256SUMS](SHA256SUMS) covers each archived file. From this directory, `sha256sum -c SHA256SUMS` verifies the archive bytes. See [REPRODUCE.md](REPRODUCE.md) for portable verification and replay.

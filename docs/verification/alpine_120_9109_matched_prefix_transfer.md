@@ -36,6 +36,8 @@ All four native processes exited zero. Both searches logged a Jolt job-limit war
 
 Only the prefix route qualified in this bounded, ordered comparison. The stock arm stopped at its first win. Its ability to find a different route with additional search remains unresolved. The pair describes the returned routes and charged search costs on one board. A population success rate, a causal account of individual pruning decisions, minimum winning depth, generator acceptance and device behavior remain outside its scope.
 
+A later comparison used one common driver with the prefix policy enabled and disabled on two boards selected from the historical solver matrix. [Common-driver comparison](alpine_prefix_policy_ablation.md)
+
 ## Reproduction
 
 The measured checkout was `9234ddc919f3f8c0320a18cb496abcb2401d75b9`. The protected engine and search paths match the runtime anchor `c9b6a33ae7e914bc146d5567c4a278d21b0441a1`. The private launcher isolates each native process, verifies the fixture SHA-256 and restores the original private sandbox after each arm. The archived plan binds the exact Linux Godot 4.6 stable executable (`89cea1439`). [Evidence archive](alpine_120_9109_matched_prefix_transfer/README.md) · [Portable reproduction](alpine_120_9109_matched_prefix_transfer/REPRODUCE.md)

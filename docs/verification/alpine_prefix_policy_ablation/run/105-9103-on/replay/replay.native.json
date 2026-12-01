@@ -1,0 +1,48 @@
+{
+  "arm": "105-9103-on",
+  "stage": "replay",
+  "prefix_policy": "on",
+  "status": "completed",
+  "exit": 0,
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/ssbox/lead",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9103",
+    "/workspace/work/102-prefix-ablation-runner/run-1/105-9103-on/search/solution_9103.json"
+  ],
+  "environment": {
+    "SOLVE_REAL": "1"
+  },
+  "timeout_s": 600,
+  "fixture_sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "quiet_before_native": true,
+  "quiet_after_native": true,
+  "fixture_sha256_before": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689",
+  "user_data_environment": {
+    "XDG_DATA_HOME": "/workspace/work/102-prefix-ablation-runner/run-1/105-9103-on/replay/.replay-userdata-u46j06zh/data",
+    "XDG_CONFIG_HOME": "/workspace/work/102-prefix-ablation-runner/run-1/105-9103-on/replay/.replay-userdata-u46j06zh/config",
+    "XDG_CACHE_HOME": "/workspace/work/102-prefix-ablation-runner/run-1/105-9103-on/replay/.replay-userdata-u46j06zh/cache"
+  },
+  "proof_sha256_before": "74be7e8f4fe4c407d60145dd9cd26961ac7e104068e4b92ad781dd90ffa1b871",
+  "wall_s": 2.833,
+  "fixture_sha256_after": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689",
+  "proof_sha256_after": "74be7e8f4fe4c407d60145dd9cd26961ac7e104068e4b92ad781dd90ffa1b871",
+  "log_sha256": "c04c5a8209264f33161ad4965b685801e44c449c47ba1507a620eba1fd7eb6df",
+  "user_data_removed": true
+}
