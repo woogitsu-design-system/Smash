@@ -3,12 +3,12 @@
 Status of the project at hand-over to a new machine/session, how it is organised, how to set up a new
 environment, and what to do next. Written by the lead session that coordinated the agents.
 
-Repository: https://github.com/woogitsugames/Snack-smash — `main` is the integration branch (every merge passed CI).
-Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main` via PRs #1–#9 and later).
+The repository is `https://github.com/woogitsu-design-system/Smash.git`. The default and integration branch is `main`.
+Historical PR links refer to the original repository, where `ccr-a943878f-tivv81` was merged into `main` through PRs #1–#9 and later.
 
 ## 0. Przekazanie projektu do nowej sesji Codex — 30.11.2026
 
-**Gałąź integracyjna to `main`.** GitHub może nadal wskazywać historyczną gałąź jako domyślną. Przy klonowaniu użyj `--branch main`, a przy otwieraniu PR ustaw bazę `main`. Gotowy prompt dla nowej sesji jest w [docs/CODEX_START.md](CODEX_START.md).
+**Domyślna gałąź i baza PR-ów to `main`.** Polecenie klonowania znajduje się w §4. Gotowy prompt dla nowej sesji jest w [docs/CODEX_START.md](CODEX_START.md).
 
 | Część | Co można uruchomić | Dowód lub instrukcja |
 |---|---|---|
@@ -17,9 +17,11 @@ Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main
 | Obrotnica | Poziom laboratoryjny 9200 sprawdza skoki o 45° i 90°, w tym pauzę w połowie ruchu. Celowanie wraca po zakończeniu ruchu, a migawka solwera zachowuje krok obrotu. | [PR #18](https://github.com/woogitsugames/Snack-smash/pull/18), [test i instrukcja laboratoryjna](agents/turntable_lab.md), [obrót po strzale](screenshots/cannon/turntable_lab_9200.jpg) |
 | Atlas produktów | Generator potrafi rozmieścić kolejne produkty na następnej stronie. Test przekracza granicę pojemności i sprawdza wygląd produktu. | [PR #17](https://github.com/woogitsugames/Snack-smash/pull/17), [opis atlasu](agents/products.md), [render testowy](screenshots/products/atlas_page_2_fixture.png) |
 
-**Stan weryfikacji.** Po dodaniu obrotnicy ponownie odtworzono wszystkie 100 dotychczasowych tras. Ich nowe hashe zapisano dopiero po 100 zwycięstwach na trzy gwiazdki. Lokalnie przeszło 16 zestawów testów. PR-y #15–#18 przeszły testy GitHuba i eksport Androida.
+**Weryfikacja historyczna.** Po dodaniu obrotnicy ponownie odtworzono wszystkie 100 dotychczasowych tras. Ich nowe hashe zapisano dopiero po 100 zwycięstwach na trzy gwiazdki. Lokalnie przeszło 16 zestawów testów. PR-y #15–#18 przeszły testy GitHuba i eksport Androida.
 
-**Najnowsza weryfikacja.** Wszystkie 100 zapisanych tras kampanii ponownie dało trzy gwiazdki. W pełnej scenie odtworzono także 31 zwycięskich tras referencyjnych (20 w Rooftop Fair i 11 na planszach laboratoryjnych Alpine). Test obrotnicy w pełnej scenie potwierdził pauzę i wznowienie przy skokach o 45° i 90°. Na 11 zaakceptowanych planszach Alpine żaden ze sprawdzonych pierwszych strzałów nie przekroczył progu 65% celu stosowanego w filtrze 5. W osobnej próbie dla ziarna 2026 standardowy profil wykazał 4/7, a strzał z nowo uruchomionej sceny usunął 5/7. Ta plansza już wcześniej odpadła na filtrze 6. [Przebieg kaskady](verification/generator_first_shot.md) · [Porównanie pierwszych strzałów](verification/generator_first_shot_sweep.md)
+**Weryfikacja przed rozdziałem „Powrót w Alpy”.** Wszystkie 100 zapisanych tras kampanii ponownie dało trzy gwiazdki. W pełnej scenie odtworzono także 31 zwycięskich tras referencyjnych (20 w Rooftop Fair i 11 na planszach laboratoryjnych Alpine). Test obrotnicy w pełnej scenie potwierdził pauzę i wznowienie przy skokach o 45° i 90°. Na 11 zaakceptowanych planszach Alpine żaden ze sprawdzonych pierwszych strzałów nie przekroczył progu 65% celu stosowanego w filtrze 5. W osobnej próbie dla ziarna 2026 standardowy profil wykazał 4/7, a strzał z nowo uruchomionej sceny usunął 5/7. Ta plansza już wcześniej odpadła na filtrze 6. [Przebieg kaskady](verification/generator_first_shot.md) · [Porównanie pierwszych strzałów](verification/generator_first_shot_sweep.md)
+
+**Obrót na planszy 104/9113.** W pełnej scenie zapisane pięć strzałów dało trzy gwiazdki na nieruchomym stole, a po włączeniu obrotu o 45° usunęło 10 z 16 wymaganych produktów. Osobne wyszukiwanie na obracanym stole znalazło inną trasę. Jej dokładna czterostrzałowa powtórka dała trzy gwiazdki. [Porównanie i dowody](verification/alpine_104_9113_step_turn.md)
 
 **Rooftop Fair.** Zapisane rozwiązania lite wymagają kolejno 5, 5, 5, 5, 6, 6, 6, 7, 7, 8 oraz 6, 6, 7, 8, 8, 8, 8, 9, 10, 10 strzałów. W pełnej scenie początek wymagał 6 strzałów, poziom 90 wymagał 9, a finał 11. Celem finału jest 26 z 27 przedmiotów. To wyniki konkretnych tras. Inne punkty trafienia mogą dać krótsze zwycięstwo. Zapisano próby z odchyleniem celowania oraz trasy dla pełnej sceny. [Weryfikacja Rooftop Fair](verification/rooftop.md)
 
@@ -150,7 +152,7 @@ Screenshots of everything: `docs/screenshots/<area>/` (e.g. `environment/alpine_
 ## 4. New-machine setup
 
 ### Required on any OS
-1. **Git** and access to the repo: `git clone https://github.com/woogitsugames/Snack-smash.git && cd Snack-smash`
+1. **Git** and access to the repo: `git clone --branch main https://github.com/woogitsu-design-system/Smash.git && cd Smash`
    (work on a new branch off `main`).
 2. **Godot 4.6 stable** (standard, not .NET): https://github.com/godotengine/godot/releases/tag/4.6-stable —
    put the binary on PATH as `godot`. Open the project once in the editor (or `godot --headless --path . --import`).
