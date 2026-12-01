@@ -2,6 +2,8 @@
 
 Moving two targets off the right mast prevented the previously witnessed three-shot route from reaching nine. A fresh stock lite profile still reached nine on shot three and failed F6. Both moved targets fell on the first shot of the fixed replay, contradicting the preregistered survival prediction. [Original shifted-crate experiment](alpine_123_127_f5_perturbations.md) · [Exact control route](alpine_123_9105_f6_route.md)
 
+A further trial moved the same pair farther left. Both fixed openings cleared it, and the fresh stock profile crossed quota on shot two. [Left-flank comparison](alpine_123_9105_flank_support.md)
+
 ## Authored change
 
 The control is shifted-crate fixture B, SHA-256 `bb02c55763ad93b46bd319b4998bebf439e0b707ba03308e65ace974f11c2741`. The candidate moves the juice carton `p06` and the ice cube `p09` from X/Z `(0.633, 0.04)` to `(−0.250, 0.77)`. The carton moves down 0.34 m onto the deck and the cube follows it, still supported by the carton. The candidate SHA-256 is `77628fe2b11aafc039dd8aa3a86fbb99671eb828231767cee118f7cb1a9ae38f`. Both fixtures count `p01`–`p10` and have the shifted foreground crate `p10` at X 0.33 m.
