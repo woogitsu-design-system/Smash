@@ -1,0 +1,173 @@
+{
+ "batch_size": 40,
+ "beam": 2,
+ "counting_supply": 4,
+ "depth_one_updates": [
+  {
+   "aim": [
+    0.5539998412132263,
+    1.0999999046325684,
+    0.04000018537044525
+   ],
+   "all_fired": true,
+   "fired": 1,
+   "gone_ids": [
+    "p03",
+    "p12",
+    "p13",
+    "p17",
+    "p21",
+    "p25"
+   ],
+   "left": [
+    "p01:cookie_box",
+    "p02:juice_carton",
+    "p04:juice_carton",
+    "p05:milk_carton",
+    "p06:cookie_box",
+    "p07:cookie_box",
+    "p08:cookie_box",
+    "p09:cookie_box",
+    "p10:juice_carton",
+    "p11:cookie_box",
+    "p14:jam_red",
+    "p15:milk_carton",
+    "p16:milk_carton",
+    "p18:juice_carton",
+    "p19:milk_carton",
+    "p20:cookie_box",
+    "p22:milk_carton",
+    "p23:apple_can",
+    "p24:soda_blue",
+    "p26:juice_carton",
+    "p27:jam_red"
+   ],
+   "removed": 2,
+   "removed_ids": [
+    "p03",
+    "p13"
+   ],
+   "required": 4,
+   "shots_used": 1
+  }
+ ],
+ "draft_required": 3,
+ "expected_profile_override": {
+  "base_shots_override": 7,
+  "goal_required": 999
+ },
+ "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+ "jitter": 0.0,
+ "jitter_seed": 1,
+ "level": 9115,
+ "lite": true,
+ "max_candidates": 150,
+ "offsets": 3,
+ "profile": [
+  2,
+  4
+ ],
+ "profile_budget": 7,
+ "profile_left": [
+  [
+   "p01:cookie_box",
+   "p02:juice_carton",
+   "p04:juice_carton",
+   "p05:milk_carton",
+   "p06:cookie_box",
+   "p07:cookie_box",
+   "p08:cookie_box",
+   "p09:cookie_box",
+   "p10:juice_carton",
+   "p11:cookie_box",
+   "p14:jam_red",
+   "p15:milk_carton",
+   "p16:milk_carton",
+   "p18:juice_carton",
+   "p19:milk_carton",
+   "p20:cookie_box",
+   "p22:milk_carton",
+   "p23:apple_can",
+   "p24:soda_blue",
+   "p26:juice_carton",
+   "p27:jam_red"
+  ],
+  [
+   "p01:cookie_box",
+   "p02:juice_carton",
+   "p04:juice_carton",
+   "p05:milk_carton",
+   "p06:cookie_box",
+   "p07:cookie_box",
+   "p08:cookie_box",
+   "p09:cookie_box",
+   "p11:cookie_box",
+   "p15:milk_carton",
+   "p16:milk_carton",
+   "p18:juice_carton",
+   "p19:milk_carton",
+   "p20:cookie_box",
+   "p22:milk_carton",
+   "p23:apple_can",
+   "p24:soda_blue",
+   "p25:juice_carton",
+   "p26:juice_carton"
+  ]
+ ],
+ "search_sims": 211,
+ "seed": 119,
+ "shots": [
+  [
+   0.5539998412132263,
+   1.0999999046325684,
+   0.04000018537044525
+  ]
+ ],
+ "witness": {
+  "aim": [
+   0.5539998412132263,
+   1.0999999046325684,
+   0.04000018537044525
+  ],
+  "all_fired": true,
+  "fired": 1,
+  "gone_ids": [
+   "p03",
+   "p12",
+   "p13",
+   "p17",
+   "p21",
+   "p25"
+  ],
+  "left": [
+   "p01:cookie_box",
+   "p02:juice_carton",
+   "p04:juice_carton",
+   "p05:milk_carton",
+   "p06:cookie_box",
+   "p07:cookie_box",
+   "p08:cookie_box",
+   "p09:cookie_box",
+   "p10:juice_carton",
+   "p11:cookie_box",
+   "p14:jam_red",
+   "p15:milk_carton",
+   "p16:milk_carton",
+   "p18:juice_carton",
+   "p19:milk_carton",
+   "p20:cookie_box",
+   "p22:milk_carton",
+   "p23:apple_can",
+   "p24:soda_blue",
+   "p26:juice_carton",
+   "p27:jam_red"
+  ],
+  "removed": 2,
+  "removed_ids": [
+   "p03",
+   "p13"
+  ],
+  "required": 4,
+  "shots_used": 1
+ }
+}

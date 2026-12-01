@@ -1,0 +1,190 @@
+{
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "f5": {
+    "computed_goal": 3,
+    "descriptive_count_threshold": 1.95,
+    "share_max": 0.65
+  },
+  "fixed_fps": 60,
+  "fixture": "../generator_ground_target_119_low_supply/seed_119_ground_level_9115.json",
+  "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+  "freeze_manifest_sha256": "bc6716f0efe15f1721e19a1d0562157dfa1a6cee184f191547210620b766ab50",
+  "full_trigger": "Independently verified ordinary lite one-prefix result and restored resources.",
+  "installed_fixture": "tests/gameplay/levels/level_9115.json",
+  "launch_revision": "29d4447bad89092c75a343e6ff1e9dc964751095",
+  "launcher_manifest_sha256": "a3203859f4c6d25a64cdf4ba36af7a8c7f71e559d9404a54b0023d77878d050c",
+  "level": 9115,
+  "lite_trigger": "Independent stock profile parity and the exact two-count first-depth witness.",
+  "maximum_processes": 3,
+  "observer": {
+    "install_dir": "opener_trace",
+    "profiler": "profile_observer.gd",
+    "profiler_source": "../alpine_9102_opener/profile_observer.gd",
+    "profiler_source_sha256": "866134572bf6fe06518fa9bcd989ad0750c1ecfa6ca08edce23fd23df7db7bac",
+    "sha256": {
+      "profile_observer.gd": "c4dcc5944f161376fd735df230913bec96465f375aabb4b5bf8856971df8c856",
+      "solver_observer.gd": "550b912d4548ba81a44a768f79827b17b45e840e44a2968668c7745d8601f79c"
+    },
+    "solver": "../alpine_9102_opener/solver_observer.gd"
+  },
+  "observer_manifest_sha256": "2d0252e534544a9abb7ba69db1485f4289089c7c23da175779a5dfda00f0fce4",
+  "order": [
+    "profile",
+    "lite",
+    "full"
+  ],
+  "ordinary": {
+    "base_shots": 14,
+    "hud": false,
+    "required": 3,
+    "three_star_cap": 7
+  },
+  "original_plan_sha256": "3c32ecbabd6ba0cfda3b81c735c62fb885244b658140606f54d2029951d3f4db",
+  "prior_benchmark": "../generator_ground_target_119_low_supply/ledger.json",
+  "profile": {
+    "batch_size": 40,
+    "beam": 2,
+    "budget": 7,
+    "counting_ids": [
+      "p03",
+      "p13",
+      "p14",
+      "p27"
+    ],
+    "effective_required": 4,
+    "expected": [
+      2,
+      4
+    ],
+    "jitter": 0,
+    "jitter_seed": 1,
+    "max_candidates": 150,
+    "offsets": 3,
+    "overrides": {
+      "base_shots_override": 7,
+      "goal_required": 999
+    },
+    "rosters": [
+      [
+        "p01:cookie_box",
+        "p02:juice_carton",
+        "p04:juice_carton",
+        "p05:milk_carton",
+        "p06:cookie_box",
+        "p07:cookie_box",
+        "p08:cookie_box",
+        "p09:cookie_box",
+        "p10:juice_carton",
+        "p11:cookie_box",
+        "p14:jam_red",
+        "p15:milk_carton",
+        "p16:milk_carton",
+        "p18:juice_carton",
+        "p19:milk_carton",
+        "p20:cookie_box",
+        "p22:milk_carton",
+        "p23:apple_can",
+        "p24:soda_blue",
+        "p26:juice_carton",
+        "p27:jam_red"
+      ],
+      [
+        "p01:cookie_box",
+        "p02:juice_carton",
+        "p04:juice_carton",
+        "p05:milk_carton",
+        "p06:cookie_box",
+        "p07:cookie_box",
+        "p08:cookie_box",
+        "p09:cookie_box",
+        "p11:cookie_box",
+        "p15:milk_carton",
+        "p16:milk_carton",
+        "p18:juice_carton",
+        "p19:milk_carton",
+        "p20:cookie_box",
+        "p22:milk_carton",
+        "p23:apple_can",
+        "p24:soda_blue",
+        "p25:juice_carton",
+        "p26:juice_carton"
+      ]
+    ],
+    "sims": 211,
+    "stock_log_sha256": "8eaa7c542b1294072a909eb47d1807b2f8766e9d955ec143e8a4b236fc988212",
+    "stock_receipt_sha256": "e15013df98398479385af6bcefd919e1f846286a19c4ed1ef8f198a4feaa8b08",
+    "stock_result_sha256": "e60d359c8c473401f706fb144f71f8f941f6a2f45d84f784205952f0ca8e5988"
+  },
+  "profile_command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://opener_trace/profile_observer.gd",
+    "--",
+    "9115",
+    "9115",
+    "7",
+    "<fresh-profile.json>"
+  ],
+  "replay_command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/gen/replay_progress.gd",
+    "--",
+    "9115",
+    "<validated-one-aim.json>"
+  ],
+  "replay_environment": {
+    "full": {
+      "SOLVE_REAL": "1"
+    },
+    "lite": {
+      "SOLVE_REAL": "0"
+    }
+  },
+  "seed": 119,
+  "separate_user_data": true,
+  "source_revision": "81b3f981232e8953fc6069794c5b0763a9503a8b",
+  "source_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/world/alpine/Alpine.tscn": "0cb3755e1e25b6b13b54b5daff4a40bb2a34b0872b16147c4191167f63c9ba26",
+    "scripts/gameplay/destruction_service.gd": "5a662751969eea943a73797bd1d1de77636156a77078794e367e91205579f2d1",
+    "scripts/gameplay/game_flow.gd": "bbfd48a0b326a381d63cd11e7f60c2cb890aaef11053c3d92afab1cae68007fa",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/goal_tracker.gd": "b9356a86fa1262c21ff15028ab2ac679e27700ba56657862588b709226a8da11",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/product_body.gd": "3e15cefcc28ef52ca35f9f4d1cf25d09c275f83a08a1da2fe38ec49cbea84dcc",
+    "scripts/gameplay/projectile.gd": "60d75a6cc347d41a60e3c1f7ee47b3b797618e831b46a254a5ff1ca889375de5",
+    "scripts/gameplay/projectile_factory.gd": "2738737c62a8621dca65c2af728820dbb9860a4f227b685663998900335e1bdc",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198"
+  },
+  "stock_profile_revision": "d2f0aaefdc320beb8b1f6adbc4bdfcdbef734d05",
+  "stock_replay_sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+  "timeout_s": 1200,
+  "validator_sha256": "f12b77014dfc655dad197649fd25e793ba0c29adf11577263096e834b9b50a21"
+}
