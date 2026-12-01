@@ -17,7 +17,7 @@ Each replay fired one normal projectile and returned READY under the stock lite 
 
 The one beam-two, three-offset, six-shot profile with witness capture recorded [4,9,10] in 234 simulations. The four-removal opening passed F5 against quota nine. The first crossing on shot two failed the four-to-six-shot F6 window. The previous paired position C reached quota on shot three with [5,7,9,10]. Its separate fixed three-shot replay was `[5,7,7]`. [Previous paired relocation](alpine_123_9105_paired_support.md)
 
-D's stock witness for depth one uses the exact archived crate aim. The depth-two witness appends 8658a0bd8230733fae41013f. The depth-three witness appends 0036073fa0de7a3f47844abe to that same prefix. The profile's internal exact witnesses were preserved. No independent multishot replay or full-scene test formed part of this trial.
+D's stock witness for depth one uses the exact archived crate aim. The depth-two witness appends 8658a0bd8230733fae41013f. The depth-three witness appends 0036073fa0de7a3f47844abe to that same prefix. The profile's internal exact witnesses were preserved. A separate exact two-aim replay reproduced `[4,9]` and showed five credits across two authored groups on shot two. [Fixed depth-two replay](alpine_123_9105_flank_depth_two.md)
 
 The left-carton observation and profile logged a Jolt job-limit warning. Both observations completed and the engine reported resource diagnostics on observation shutdown. All five native stages exited zero. The runner removed fixture and observer overlays, rechecked all 1,147 source blobs, and the launcher removed the private project and import. The scratch archive preserves original logs, both traces, terminal metadata, the exact input freeze and the independent helper readback.
 
