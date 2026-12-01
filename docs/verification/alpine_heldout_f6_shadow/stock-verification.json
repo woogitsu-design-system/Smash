@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "f5": true,
+      "failed_filter": 6,
+      "first_crossing": 4,
+      "level": 9109,
+      "opening_limit": 6.5,
+      "profile": [
+        4,
+        6,
+        8,
+        11
+      ],
+      "q_stock": 10,
+      "seed": 120,
+      "sims": 317,
+      "stock_early_f6": true,
+      "supply": 11,
+      "target": 7,
+      "window": [
+        6,
+        8
+      ]
+    },
+    {
+      "f5": true,
+      "failed_filter": 6,
+      "first_crossing": 3,
+      "level": 9107,
+      "opening_limit": 5.2,
+      "profile": [
+        4,
+        6,
+        8,
+        9
+      ],
+      "q_stock": 8,
+      "seed": 121,
+      "sims": 485,
+      "stock_early_f6": true,
+      "supply": 9,
+      "target": 6,
+      "window": [
+        5,
+        7
+      ]
+    }
+  ],
+  "file_count": 56,
+  "terminal_sha256": "d85eb17d9e8c9424f017b8e735560084b2f202618e1d9dfd9f29f30474833890"
+}

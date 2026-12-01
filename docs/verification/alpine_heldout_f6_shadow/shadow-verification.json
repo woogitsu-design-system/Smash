@@ -1,0 +1,246 @@
+{
+  "artifact_count": 34,
+  "cases": [
+    {
+      "calibrated_goal": {
+        "percent": 90,
+        "required": 10,
+        "type": "remove_percent"
+      },
+      "calibrated_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+      "cap": 8,
+      "full_primary_success": false,
+      "full_search_sims": 68,
+      "full_stages": [
+        {
+          "aim_f32_be_hex": [
+            "3f199a8d3fb79836bf0f4e28",
+            "bf22ba513ffc5d00bf161564",
+            "bd4b51d23f7332b83d2b74ca",
+            "bf1528643f72db703eb5e7c2"
+          ],
+          "beam": 1,
+          "offsets": 1,
+          "proof_sha256": "26e60dd63e10e4dfa25694d7221ad09628d505bbedce1853aa7a25bcf0e3e9cb",
+          "replay": {
+            "aim_count": 4,
+            "depth": 4,
+            "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+            "full_route_opening": {
+              "first_prefix_removed": 3,
+              "max_removed": 6.5,
+              "passes_f5_opening_rule": true
+            },
+            "in_window_and_f8": false,
+            "level": 9109,
+            "mode": "full",
+            "native_exit": 0,
+            "outcome": "verified_win",
+            "passes_f8": true,
+            "proof_sha256": "26e60dd63e10e4dfa25694d7221ad09628d505bbedce1853aa7a25bcf0e3e9cb",
+            "replay": {
+              "removed": [
+                3,
+                5,
+                8,
+                10
+              ],
+              "won": true
+            },
+            "replay_log_sha256": "5eb6d27c1c7dbebeda19554e72d846fa1f6feb0113f4cf1f16393d7b4638903f",
+            "required": 10,
+            "strict_win": true,
+            "three_star_cap": 8,
+            "window": [
+              6,
+              8
+            ],
+            "within_window": false
+          },
+          "search_sims": 68,
+          "solve_log_sha256": "2e4d18fc665e3d3fc8370eca74712c2ef8e0466a92a19ce2f1b9d233e4720ecf",
+          "status": "verified_win"
+        }
+      ],
+      "full_status": "verified_win",
+      "level": 9109,
+      "lite_aim_f32_be_hex": [
+        "becd48383fc0723bbdccc031",
+        "bee7efb13f966cf83d350c8e",
+        "3f28f5c33f8f5c283f0ccccd"
+      ],
+      "lite_proof_sha256": "88fcfd63f50424e026923550aab6d1d2e42212ddddd65ea937539c773cbd87b7",
+      "lite_replay": {
+        "aim_count": 3,
+        "depth": 3,
+        "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+        "full_route_opening": null,
+        "in_window_and_f8": false,
+        "level": 9109,
+        "mode": "lite",
+        "native_exit": 0,
+        "outcome": "verified_win",
+        "passes_f8": true,
+        "proof_sha256": "88fcfd63f50424e026923550aab6d1d2e42212ddddd65ea937539c773cbd87b7",
+        "replay": {
+          "removed": [
+            4,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "replay_log_sha256": "594fc36b4e9515eb711ec9df859aaaf7a67e559d06378c97e39e19532cd63b4d",
+        "required": 10,
+        "strict_win": true,
+        "three_star_cap": 8,
+        "window": [
+          6,
+          8
+        ],
+        "within_window": false
+      },
+      "lite_search_sims": 608,
+      "lite_solve_log_sha256": "f70172ba9c2f7f1a4bcfb50bfd73f6f5abe53c5fe082ceffa01aa6312ad2dbb2",
+      "lite_status": "passed",
+      "raw_goal": {
+        "percent": 75,
+        "required": 9,
+        "type": "remove_percent"
+      },
+      "seed": 120,
+      "status": "complete"
+    },
+    {
+      "calibrated_goal": {
+        "product_ids": [
+          "soda_blue",
+          "apple_can",
+          "jam_red",
+          "jam_orange"
+        ],
+        "required": 8,
+        "type": "remove_tagged"
+      },
+      "calibrated_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "cap": 7,
+      "full_primary_success": false,
+      "full_search_sims": 163,
+      "full_stages": [
+        {
+          "aim_f32_be_hex": [
+            "3e4d1d703fc6569bbf2ba522",
+            "3e87f0a83faa23b83eca3962",
+            "3f09103d3faf5a47be139eab",
+            "3f16c09b3f7846f7bf40f4c5",
+            "bda564873f7ff934bef1038c",
+            "be6746423f8e0a4dbf4cbd09"
+          ],
+          "beam": 1,
+          "offsets": 1,
+          "proof_sha256": "6fd6404eae144504a8adb7cf8cbc1b24566193bc5980ac4cdbc9bea3dc419394",
+          "replay": {
+            "aim_count": 6,
+            "depth": 6,
+            "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+            "full_route_opening": {
+              "first_prefix_removed": 2,
+              "max_removed": 5.2,
+              "passes_f5_opening_rule": true
+            },
+            "in_window_and_f8": false,
+            "level": 9107,
+            "mode": "full",
+            "native_exit": 0,
+            "outcome": "verified_win",
+            "passes_f8": false,
+            "proof_sha256": "6fd6404eae144504a8adb7cf8cbc1b24566193bc5980ac4cdbc9bea3dc419394",
+            "replay": {
+              "removed": [
+                2,
+                2,
+                2,
+                4,
+                5,
+                8
+              ],
+              "won": true
+            },
+            "replay_log_sha256": "b6a31512270d67df21ec589a33180c57014c0650d5ad454200df00286e707324",
+            "required": 8,
+            "strict_win": true,
+            "three_star_cap": 7,
+            "window": [
+              5,
+              7
+            ],
+            "within_window": true
+          },
+          "search_sims": 163,
+          "solve_log_sha256": "85ce1b8912cfc7ad3ff3e13985b943c58d549c38335ded39319e9fc1c78e7815",
+          "status": "verified_win"
+        }
+      ],
+      "full_status": "verified_win",
+      "level": 9107,
+      "lite_aim_f32_be_hex": [
+        "3e5a0a853fc30f693d245390",
+        "3e0ed9193f77988abedcf903",
+        "bec2df553fcf5150bf45688f"
+      ],
+      "lite_proof_sha256": "29de3803422a4d79dd27aeacaaff431c183543c491e72bfa6c3cb415fae1d269",
+      "lite_replay": {
+        "aim_count": 3,
+        "depth": 3,
+        "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+        "full_route_opening": null,
+        "in_window_and_f8": false,
+        "level": 9107,
+        "mode": "lite",
+        "native_exit": 0,
+        "outcome": "verified_win",
+        "passes_f8": true,
+        "proof_sha256": "29de3803422a4d79dd27aeacaaff431c183543c491e72bfa6c3cb415fae1d269",
+        "replay": {
+          "removed": [
+            4,
+            6,
+            8
+          ],
+          "won": true
+        },
+        "replay_log_sha256": "d2b76594af37cc79bcdf5ee1b6a92cb9db59810e712a5552a8b4aad9c0b7f781",
+        "required": 8,
+        "strict_win": true,
+        "three_star_cap": 7,
+        "window": [
+          5,
+          7
+        ],
+        "within_window": false
+      },
+      "lite_search_sims": 833,
+      "lite_solve_log_sha256": "7ebb1c01c3e5d54f98ecfa5f2cfdebdae4bdff7ecdbadf49ddc796d6d74f0283",
+      "lite_status": "passed",
+      "raw_goal": {
+        "product_ids": [
+          "soda_blue",
+          "apple_can",
+          "jam_red",
+          "jam_orange"
+        ],
+        "required": 8,
+        "type": "remove_tagged"
+      },
+      "seed": 121,
+      "status": "complete"
+    }
+  ],
+  "primary": {
+    "eligible_slots": 2,
+    "registered_slots": 2,
+    "verified_successes": 0
+  },
+  "status": "complete",
+  "terminal_sha256": "5c3d8f24b9264adff124bbfed78732ace64c34036fc5fd0ae611d6f1355b41f5"
+}

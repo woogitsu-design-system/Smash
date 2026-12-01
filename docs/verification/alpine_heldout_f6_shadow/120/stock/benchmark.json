@@ -1,0 +1,26 @@
+{
+  "attempted_draws": 322,
+  "validated": 1,
+  "passed": 0,
+  "errors": 0,
+  "pass_fraction_of_draws": 0.0,
+  "pass_fraction_after_static": 0.0,
+  "seed": 120,
+  "levels": [
+    {
+      "id": 9109,
+      "long_settle_passed": true,
+      "profile": [
+        4,
+        6,
+        8,
+        11
+      ],
+      "failed_filter": 6
+    }
+  ],
+  "grammar": "spread",
+  "mutation_attempts": 4,
+  "total_proposals": 326,
+  "pass_fraction_of_proposals": 0.0
+}

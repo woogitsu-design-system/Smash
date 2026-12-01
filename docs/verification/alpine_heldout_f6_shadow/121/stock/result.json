@@ -1,0 +1,11 @@
+{
+  "id": 9107,
+  "long_settle_passed": true,
+  "profile": [
+    4,
+    6,
+    8,
+    9
+  ],
+  "failed_filter": 6
+}

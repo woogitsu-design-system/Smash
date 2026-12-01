@@ -1,0 +1,35 @@
+{
+  "engine": "4.6.stable.official.89cea1439",
+  "fixture": "121/raw.json",
+  "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "level": 9107,
+  "search_simulations": 163,
+  "search_simulations_complete": true,
+  "stages": [
+    {
+      "aim_count": 6,
+      "beam": 1,
+      "offsets": 1,
+      "proof_sha256": "6fd6404eae144504a8adb7cf8cbc1b24566193bc5980ac4cdbc9bea3dc419394",
+      "replay": {
+        "removed": [
+          2,
+          2,
+          2,
+          4,
+          5,
+          8
+        ],
+        "won": true
+      },
+      "replay_exit": 0,
+      "search_exit": 0,
+      "search_removed": 8,
+      "search_sims": 163,
+      "status": "verified_win"
+    }
+  ],
+  "status": "verified_win",
+  "strategy": "width-first",
+  "three_star_max_shots": 7
+}

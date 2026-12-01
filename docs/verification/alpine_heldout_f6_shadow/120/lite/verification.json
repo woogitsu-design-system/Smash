@@ -1,0 +1,30 @@
+{
+  "aim_count": 3,
+  "depth": 3,
+  "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "full_route_opening": null,
+  "in_window_and_f8": false,
+  "level": 9109,
+  "mode": "lite",
+  "native_exit": 0,
+  "outcome": "verified_win",
+  "passes_f8": true,
+  "proof_sha256": "88fcfd63f50424e026923550aab6d1d2e42212ddddd65ea937539c773cbd87b7",
+  "replay": {
+    "removed": [
+      4,
+      7,
+      10
+    ],
+    "won": true
+  },
+  "replay_log_sha256": "594fc36b4e9515eb711ec9df859aaaf7a67e559d06378c97e39e19532cd63b4d",
+  "required": 10,
+  "strict_win": true,
+  "three_star_cap": 8,
+  "window": [
+    6,
+    8
+  ],
+  "within_window": false
+}

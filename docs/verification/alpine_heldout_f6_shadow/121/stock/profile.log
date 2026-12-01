@@ -1,0 +1,13 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PROFILE L9107 objects=37 counting=9 required=8 stars=7/10  removed-after-shot=[4, 6, 8, 9]  (485 sims, 88s)  (0.32,1.55,-0.67) (0.35,0.97,0.59) (-0.32,3.23,-0.70) (-0.67,0.97,0.55)
+     after shot 1 left on the table: p01:ice_cube p02:ice_cube p03:ice_cube p04:ice_cube p05:ice_beam p07:ice_cube p14:jam_red p15:jam_red p16:ice_cube p17:soda_blue p18:ice_pillar p20:jam_orange p21:ice_pillar p22:ice_cube p25:ice_pillar p26:ice_pillar p27:ice_pillar p29:ice_pillar p30:ice_pillar p31:ice_pillar p33:jam_orange p34:jam_orange p37:jam_orange
+     after shot 2 left on the table: p01:ice_cube p02:ice_cube p03:ice_cube p04:ice_cube p05:ice_beam p07:ice_cube p14:jam_red p16:ice_cube p17:soda_blue p18:ice_pillar p20:jam_orange p21:ice_pillar p22:ice_cube p25:ice_pillar p26:ice_pillar p27:ice_pillar p29:ice_pillar p30:ice_pillar p31:ice_pillar p33:jam_orange p34:jam_orange
+     after shot 3 left on the table: p01:ice_cube p02:ice_cube p03:ice_cube p04:ice_cube p05:ice_beam p07:ice_cube p14:jam_red p16:ice_cube p17:soda_blue p18:ice_pillar p20:jam_orange p21:ice_pillar p22:ice_cube p25:ice_pillar p26:ice_pillar p27:ice_pillar p29:ice_pillar
+     after shot 4 left on the table: p01:ice_cube p02:ice_cube p03:ice_cube p04:ice_cube p05:ice_beam p07:ice_cube p16:ice_cube p17:soda_blue p18:ice_pillar p20:jam_orange p21:ice_pillar p22:ice_cube p25:ice_pillar p26:ice_pillar p27:ice_pillar p29:ice_pillar
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

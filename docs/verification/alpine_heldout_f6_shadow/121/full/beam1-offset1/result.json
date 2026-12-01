@@ -1,0 +1,22 @@
+{
+  "aim_count": 6,
+  "beam": 1,
+  "offsets": 1,
+  "proof_sha256": "6fd6404eae144504a8adb7cf8cbc1b24566193bc5980ac4cdbc9bea3dc419394",
+  "replay": {
+    "removed": [
+      2,
+      2,
+      2,
+      4,
+      5,
+      8
+    ],
+    "won": true
+  },
+  "replay_exit": 0,
+  "search_exit": 0,
+  "search_removed": 8,
+  "search_sims": 163,
+  "status": "verified_win"
+}
