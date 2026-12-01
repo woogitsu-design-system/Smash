@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "fixture_absent": true,
+  "shadow_absent": true,
+  "overlays_absent": true,
+  "user_data_removed": true,
+  "quiet": true,
+  "private_files_verified": 1159
+}

@@ -1,0 +1,38 @@
+{
+  "base_shots": 15,
+  "counting_supply": 11,
+  "fixture_resource": "res://tests/gameplay/levels/level_9109.json",
+  "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "goal_percent": 90,
+  "goal_type": "remove_percent",
+  "granted_balls": false,
+  "level": 9109,
+  "max_consecutive_stalls": 1,
+  "objects": 27,
+  "opening_share_limit": 0.65,
+  "protected_pieces": false,
+  "required": 10,
+  "schema": 1,
+  "seed": 120,
+  "target_depth": 7,
+  "target_ids": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p23",
+    "p24",
+    "p25",
+    "p26",
+    "p27"
+  ],
+  "three_star_cap": 8,
+  "turn_step_degrees": 0,
+  "window": [
+    6,
+    8
+  ],
+  "world": "alpine"
+}

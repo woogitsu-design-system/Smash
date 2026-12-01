@@ -26,6 +26,8 @@ The search stopped at its first provisional win, at depth five. The 278 search s
 
 The archived stock 3×1 comparison used 240 search simulations and won in four shots. Its first aim was byte-equal as a float32 triple to the new route's first aim. The later exact aims differed, including shots two and three despite matching count totals at those depths. The 15 predicted early wins and 18 predicted stalls describe snapshot screening. None of those screened paths entered the selected exact replay set. The result describes two observed searches on one fixture. General search cost, minimum winning depth, generator acceptance and device behavior remain outside the experiment. [Stock 3×1 proof](alpine_121_9107_target_depth/beam3-offset1/solution_9107.json) · [Exact proof](alpine_121_9107_prefix_search/run/search/solution_9107.json)
 
+A paired transfer test used stock and prefix-constrained 3×1 searches on the same calibrated Alpine 120/9109 fixture. The prefix route met the six-to-eight-shot window in independent replay. [Matched transfer](alpine_120_9109_matched_prefix_transfer.md)
+
 ## Reproduction
 
 The measured source is `c9b6a33ae7e914bc146d5567c4a278d21b0441a1`. The private launcher installs the exact fixture and two experimental scripts over an otherwise clean imported sandbox. The experiment archives its report, exact proof and independent replay only as reached and then restores the overlays. [Evidence archive](alpine_121_9107_prefix_search/README.md) · [Portable reproduction](alpine_121_9107_prefix_search/REPRODUCE.md)

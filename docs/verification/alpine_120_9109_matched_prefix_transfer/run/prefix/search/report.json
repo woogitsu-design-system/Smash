@@ -1,0 +1,240 @@
+{
+ "batch_size": 40,
+ "beam": 3,
+ "candidate_simulations": 195,
+ "depth_rows": [
+  {
+   "candidate_simulations": 27,
+   "depth": 1,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 1,
+   "predicted_eligible": 27,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 61,
+   "depth": 2,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 61,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 39,
+   "depth": 3,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 1,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 4,
+   "parents": 3,
+   "predicted_eligible": 39,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 26,
+   "depth": 4,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 20,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 4,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 2,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 23,
+   "depth": 5,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 12,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 10,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 1,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 19,
+   "depth": 6,
+   "exact_eligible": 1,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 1,
+   "parents": 3,
+   "predicted_eligible": 17,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 2,
+    "unfired": 0
+   },
+   "retained": 0
+  }
+ ],
+ "exact_replays": 17,
+ "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+ "hud": false,
+ "level": 9109,
+ "max_consecutive_stalls": 1,
+ "mode": "full",
+ "offsets": 1,
+ "opening_share_limit": 0.65,
+ "prefix_counts": [
+  2,
+  6,
+  8,
+  9,
+  9,
+  11
+ ],
+ "required": 10,
+ "root_replays": 1,
+ "search_simulations": 213,
+ "seed": 120,
+ "shots": [
+  [
+   -0.6002252101898193,
+   1.9722083806991577,
+   -0.5593904256820679
+  ],
+  [
+   0.20008043944835663,
+   1.034414291381836,
+   -0.5604069828987122
+  ],
+  [
+   -0.20441697537899017,
+   1.03449547290802,
+   -0.8148320317268372
+  ],
+  [
+   -0.6700000166893005,
+   0.9699999690055847,
+   0.550000011920929
+  ],
+  [
+   -0.27413418889045715,
+   1.0338259935379028,
+   -0.9214293956756592
+  ],
+  [
+   0.6914635896682739,
+   0.9989156126976013,
+   0.6183015704154968
+  ]
+ ],
+ "status": "provisional_win",
+ "target_depth": 7,
+ "target_window": [
+  6,
+  8
+ ],
+ "three_star_max_shots": 8
+}

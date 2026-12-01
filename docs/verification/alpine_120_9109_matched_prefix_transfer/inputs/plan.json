@@ -1,0 +1,190 @@
+{
+  "arm_order": [
+    "stock",
+    "prefix"
+  ],
+  "capture_main_revision": "f3c1539cdccb5a377f7a4788337af8c583eb0fcf",
+  "controls": {
+    "base_shots": 15,
+    "counting_supply": 11,
+    "goal_percent": 90,
+    "goal_type": "remove_percent",
+    "granted_balls": false,
+    "max_consecutive_stalls": 1,
+    "objects": 27,
+    "opening_share_limit": 0.65,
+    "protected_pieces": false,
+    "required": 10,
+    "target_depth": 7,
+    "target_ids": [
+      "p01",
+      "p02",
+      "p03",
+      "p04",
+      "p05",
+      "p06",
+      "p23",
+      "p24",
+      "p25",
+      "p26",
+      "p27"
+    ],
+    "three_star_cap": 8,
+    "turn_step_degrees": 0,
+    "window": [
+      6,
+      8
+    ],
+    "world": "alpine"
+  },
+  "development_provenance": {
+    "adapter": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/launch/run_prefix_search.gd",
+      "sha256": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+    },
+    "archive_manifest": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/SHA256SUMS",
+      "sha256": "895fca481e2798ac028a018c85335c430528ba32af1e05460f19a5ad10e37305"
+    },
+    "solver": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/launch/prefix_search.gd",
+      "sha256": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab"
+    },
+    "terminal": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_prefix_search/run/terminal.json",
+      "sha256": "d036561659b013d0f5d8a15bb87bad6b71d35777820cd03239699c213ce5f17b"
+    }
+  },
+  "eligible_slots": [
+    [
+      120,
+      9109
+    ]
+  ],
+  "engine": {
+    "path": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "excluded_development_slots": [
+    [
+      121,
+      9107
+    ]
+  ],
+  "fallback": false,
+  "fixed_fps": 60,
+  "fixture": {
+    "path": "/workspace/work/100-transfer-plan/level_9109.json",
+    "sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b"
+  },
+  "level": 9109,
+  "maximum_attempts_per_arm": 1,
+  "maximum_independent_replays_per_arm": 1,
+  "prior_historical_context": {
+    "archive_manifest": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/SHA256SUMS",
+      "sha256": "fc1e182c32e24962a7320c6b76c391bf0035b1083a0514202566f6871284c51f"
+    },
+    "archive_plan": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/plan.json",
+      "sha256": "e634ec92c8fd338834d6e7de0579751d1deebe97d205c30131c33b5e95b61c93"
+    },
+    "calibration": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/calibration.json",
+      "sha256": "322063793907e0bb209054cb72f35dd498e488d98d69e601471e142628798e94"
+    },
+    "log": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/beam1-offset1/replay.log",
+      "sha256": "5eb6d27c1c7dbebeda19554e72d846fa1f6feb0113f4cf1f16393d7b4638903f"
+    },
+    "mode": [
+      1,
+      1
+    ],
+    "outcome": "strict_win_outside_depth_window",
+    "prefix_counts": [
+      3,
+      5,
+      8,
+      10
+    ],
+    "proof": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/beam1-offset1/solution_9109.json",
+      "sha256": "26e60dd63e10e4dfa25694d7221ad09628d505bbedce1853aa7a25bcf0e3e9cb"
+    },
+    "result": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/beam1-offset1/result.json",
+      "sha256": "1a2f6a498d6f000065b2d70868cea9791b34cf02f5bb01bd2c2686860ed5b097"
+    },
+    "search_simulations": 68,
+    "stock_profile": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/stock/profile.log",
+      "sha256": "083c14b7475dc1d556216add1894d5da2c81a35faace3762818f0e88ee4860a0"
+    },
+    "stock_result": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/stock/result.json",
+      "sha256": "f8208dbc0cd1471a0e9a914bf6486f92d32f8b17241cc8b1ad1780ce7aabb705"
+    },
+    "verification": {
+      "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/full/verification.json",
+      "sha256": "3a672b650c1ea0fd0c606428a919c0b0d5ea50d90cde3b59d7e9fc7a07e5eb9e"
+    }
+  },
+  "published_calibrated_fixture": {
+    "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/calibrated.json",
+    "sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b"
+  },
+  "published_raw_fixture": {
+    "path": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/120/raw.json",
+    "sha256": "a4db77e5797abb4087f8ba1dd329cc0036cb8310c29cb3402c04982931e1f5a7"
+  },
+  "replay": {
+    "decrease_or_prior_crossing": "valid_nonqualification",
+    "gate": "verified_search_win_only",
+    "mode": "full",
+    "prefix_divergence": "report_even_if_independently_qualified",
+    "proof_transfer": "same_exact_float32_order",
+    "script": "tools/gameplay/gen/replay_progress.gd",
+    "timeout_s": 600
+  },
+  "schema": 1,
+  "search": {
+    "batch_size": 40,
+    "beam": 3,
+    "cap_candidates": 150,
+    "energy_multiplier": 1.0,
+    "exact_per_depth_cap": 5,
+    "extra_shots": 0,
+    "hud": false,
+    "jitter": 0,
+    "mode": "full",
+    "offsets": 1,
+    "seed": 1,
+    "timeout_s": 900
+  },
+  "seed": 120,
+  "slot_denominator": 1,
+  "source_equivalence": {
+    "allowed_non_docs_changes": [
+      "tests/gameplay/test_turntable.gd"
+    ],
+    "freeze_exact_launch_revision": true,
+    "identical_paths": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tests/gameplay/slow_solvability.gd",
+      "tools/gameplay/gen/replay_progress.gd",
+      "tools/verification/staged_full_solver.py"
+    ],
+    "require_anchor_ancestry": true,
+    "require_clean_actual_checkout": true
+  },
+  "source_revision": "c9b6a33ae7e914bc146d5567c4a278d21b0441a1"
+}
