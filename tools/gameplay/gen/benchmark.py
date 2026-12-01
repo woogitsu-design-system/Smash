@@ -9,6 +9,7 @@ import re
 import runpy
 import shutil
 import subprocess
+import tempfile
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
@@ -320,12 +321,24 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
                 dest.write_text(data)
                 (logs / name).write_text(data)
                 record["required"] = required
-                log, exit_code = run(
-                    "solve", "tests/gameplay/slow_solvability.gd", [uid, uid, str(logs)]
-                )
-                if not solve_passed(log, exit_code, uid, logs / "solve.log"):
-                    return 7
                 proof = logs / f"solution_{uid}.json"
+                try:
+                    with tempfile.TemporaryDirectory(prefix=".solve-", dir=logs) as stage:
+                        # The solver can report PASS without writing its proof.
+                        proof.unlink(missing_ok=True)
+                        log, exit_code = run(
+                            "solve", "tests/gameplay/slow_solvability.gd", [uid, uid, stage]
+                        )
+                        passed = solve_passed(log, exit_code, uid, logs / "solve.log")
+                        fresh_proof = Path(stage) / proof.name
+                        if fresh_proof.is_file() and fresh_proof.stat().st_size:
+                            fresh_proof.replace(proof)
+                        elif passed:
+                            raise RuntimeError(f"Missing fresh solve proof: {proof}")
+                except OSError as exc:
+                    raise RuntimeError(f"Solve artifact error in {logs}: {exc}") from exc
+                if not passed:
+                    return 7
                 replay, _ = run(
                     "replay", "tools/gameplay/gen/replay_progress.gd", [uid, str(proof)]
                 )
