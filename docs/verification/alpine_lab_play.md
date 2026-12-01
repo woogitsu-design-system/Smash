@@ -2,18 +2,26 @@
 
 Open the existing `Gameplay.tscn` directly with `SS_LEVEL` set to the lab ID. `Gameplay._resolve_level_id()` reads that environment variable in a debug build. The scene uses full gameplay and the normal HUD by default and stays open for mouse input. The prototypes use their lab IDs outside the campaign map. [Gameplay entry and debug selector](../../scripts/gameplay/gameplay.gd#L140) · [9112 proof](alpine_9112_frost_fork_cracked.md) · [9114 proof](alpine_9114_quarter_turn_completion.md) · [9116 proof](alpine_9116_side_pocket_shot_two.md) · [9117 proof](alpine_9117_customs_marker.md)
 
-Run from the repository root on a Linux desktop with Godot 4.6 stable. The command uses `GODOT_BIN` when set, otherwise `godot` on `PATH`. The verified runs used Linux build `4.6.stable.official.89cea1439`, SHA-256 `9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898`. Set `TMPDIR` to put the private project on another filesystem. These commands import revision `363168943a6dd57b77c6522ed099ffb427f30f97`, whose runtime files match the revisions used to test these four fixtures.
+Run from the repository root on a Linux desktop with Godot 4.6 stable. The command uses `GODOT_BIN` when set, otherwise `godot` on `PATH`. The verified runs used Linux build `4.6.stable.official.89cea1439`, SHA-256 `9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898`. Set `TMPDIR` to put the private project on another filesystem. These commands use gameplay revision `ec56f6908f27e8db91ddd49a9ce0fc4738c66b66` with the verified slab visuals from this checkout. [Ice slab visual comparison](alpine_9112_ice_slab_crack.md)
 
 ```bash
 set -euo pipefail
 godot=${GODOT_BIN:-$(command -v godot)}
 repo=$PWD
-runtime=363168943a6dd57b77c6522ed099ffb427f30f97
+runtime=ec56f6908f27e8db91ddd49a9ce0fc4738c66b66
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/snack-lab-play.XXXXXXXX")
 box="$scratch/project"
 mkdir "$box"
 git -C "$repo" archive "$runtime" assets data i18n scenes scripts shaders tests tools project.godot \
   | tar -xf - -C "$box"
+
+slab_mesh=assets/products/meshes/ice_slab_damaged.res
+slab_scene=scenes/products/visual/ice_slab.tscn
+printf '%s  %s\n' \
+  d8d94fcd23fb54b1104a2715bbb6780c40a18d46b7fdec4c16b242838aa35eea "$repo/$slab_mesh" \
+  e4d12b6c764e19d3cb3c112b16e3be3d87eef74a5012f7d1a17c7b1981eba649 "$repo/$slab_scene" | sha256sum -c -
+install -m 0644 "$repo/$slab_mesh" "$box/$slab_mesh"
+install -m 0644 "$repo/$slab_scene" "$box/$slab_scene"
 
 fixtures="$box/tests/gameplay/levels"
 for id in 9112 9114 9116 9117; do

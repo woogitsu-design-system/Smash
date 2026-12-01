@@ -1558,9 +1558,9 @@ def _ice_rects(size, seed):
     return out
 
 
-def _ice_block(size, seed, r=0.034, cell=0.13):
+def _ice_block(size, seed, r=0.034, cell=0.13, bev=3):
     grid = tuple(max(1, int(round((s_ - 2 * r) / cell))) for s_ in size)
-    m = rbox(size, r, "ice", _ice_rects(size, seed), bev=3, grid=grid)
+    m = rbox(size, r, "ice", _ice_rects(size, seed), bev=bev, grid=grid)
     half = np.array(size) / 2
     nz = ml.Noise(seed, 7.0, 5)
     nz2 = ml.Noise(seed + 100, 16.0, 4)
@@ -1601,6 +1601,37 @@ def ice_chunk(size, seed):
     return m
 
 
+def _cracked_ice_slab(size, seed):
+    """Two aligned ice faces separated by one tapered, irregular fracture."""
+    w, h, d = size
+    half_size = (w / 2, h, d)
+    seam_z = np.array([-1.0, -0.55, -0.15, 0.25, 0.55, 1.0])
+    seam_x = np.array([0.02, -0.065, 0.015, -0.055, 0.06, 0.025]) * w
+    halves = []
+    for side in (-1, 1):
+        half = _ice_block(half_size, seed + 20 + side, r=0.026, cell=0.12, bev=2)
+
+        def fracture_weight(points):
+            # 0 at the slab's outside edge and 1 on the exposed fracture wall.
+            return 0.5 - side * points[:, 0] / half_size[0]
+
+        def tint_wall(points, colors):
+            edge = np.clip((fracture_weight(points) - 0.82) / 0.18, 0, 1)
+            return colors * (1.0 - 0.36 * edge[:, None])
+
+        def fit_half(points):
+            fitted = points.copy()
+            weight = fracture_weight(points)
+            seam = np.interp(2 * points[:, 2] / d, seam_z, seam_x)
+            gap = w * (0.010 + 0.013 * (points[:, 1] / h + 0.5))
+            outside = side * w / 2
+            fitted[:, 0] = outside + weight * (seam + side * gap - outside)
+            return fitted
+
+        halves.append(half.tint(tint_wall).deform(fit_half))
+    return merge(halves)
+
+
 def _ice_product(pid, seed, n_chunks):
     def build():
         size = tuple(dims(pid))
@@ -1618,7 +1649,10 @@ def _ice_product(pid, seed, n_chunks):
             else:
                 pos = np.array([fx * w, rng.uniform(-0.1, 0.1) * h, rng.uniform(-0.15, 0.15) * d])
             deb.append(piece(f"Chunk{i + 1}", ice_chunk(tuple(cs), seed * 10 + i).translate(*pos)))
-        return {"intact": intact, "debris": deb}
+        result = {"intact": intact, "debris": deb}
+        if pid == "ice_slab":
+            result["damaged"] = _cracked_ice_slab(size, seed)
+        return result
     PRODUCTS[pid] = build
 
 
