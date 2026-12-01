@@ -1,0 +1,176 @@
+{
+  "archived_driver": "../alpine_115_9103_first_prefix/trace.gd",
+  "archived_driver_sha256": "382a066e0374414942257b632d410261f7f3d842c69bb2a53cd22e23bc88b9d9",
+  "arm": "ordinary",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "<trace.gd>",
+    "--",
+    "9103",
+    "<lite|full>",
+    "<two-aim.json>",
+    "<fresh-trace.json>"
+  ],
+  "comparators": {
+    "full": {
+      "archive_record": {
+        "removed": [
+          4,
+          5,
+          6
+        ],
+        "won": false
+      },
+      "expected_replay": {
+        "removed": [
+          5
+        ],
+        "won": false
+      },
+      "isolated": {
+        "original_gate_receipt_sha256": "0ba1e5be9adfd09e1ec197e98290663f11d94c64f2ea4f230ce256fe7d17bbf7",
+        "trace": "../alpine_115_9103_first_prefix/full/trace.json",
+        "trace_sha256": "84b57fd35f87c49315f9397e66bca765c1c7920ed532508492f6d45f39fd4b57",
+        "verification": "../alpine_115_9103_first_prefix/full/verification.json",
+        "verification_sha256": "4c3296d272777f388935cccd6318ec9f3c6dbda906083b165f3d4c49b41a0ed2"
+      },
+      "log_sha256": "7091769f44c748cb9aa7556ce7b7e06af6cb36d02b92a43d96a653fd42a9380f"
+    },
+    "lite": {
+      "archive_record": {
+        "removed": [
+          3,
+          6,
+          7
+        ],
+        "won": true
+      },
+      "expected_replay": {
+        "removed": [
+          6
+        ],
+        "won": false
+      },
+      "isolated": {
+        "original_gate_receipt_sha256": "d67bd09e086775520b757f55f83d00f648597f296f07e952b884850ca4602f1e",
+        "trace": "../alpine_115_9103_first_prefix/lite/trace.json",
+        "trace_sha256": "f080b8a70cfd500a5e0a0a21cca47cf8b017959ac36403843a76374cf63185d6",
+        "verification": "../alpine_115_9103_first_prefix/lite/verification.json",
+        "verification_sha256": "9b9ea5cb8f92d639ef4b41e81ea7a7eaa36de3c6e4bcb9ceb8cdd073aa0be77a"
+      },
+      "log_sha256": "bc43053d9a81bc9a262ddc8ec13e25fd62ffcfd417b45d3708d9156fcb012965"
+    }
+  },
+  "driver": "trace.gd",
+  "driver_manifest_sha256": "8f7fbef65da52f659b9bb9e356d41731c9e9cb9f82d2c886933408ceee0c3c35",
+  "driver_sha256": "5c98771cf62237ca1fe363b9f427c09db76ad30492ae2bb1dfb4b7d60355bcfb",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "environment": {},
+  "fixed_fps": 60,
+  "fixture": "../alpine_115_9103_first_prefix/level_9103.json",
+  "fixture_counted_ids": [
+    "p02",
+    "p04",
+    "p06",
+    "p07",
+    "p20",
+    "p21",
+    "p22",
+    "p23"
+  ],
+  "fixture_sha256": "86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5",
+  "freeze_manifest_sha256": "859fbf6fe77a9e93d16802a16859fcd0d5f993563497f8aecd012676312ee437",
+  "full_trigger": "Independent lite parity complete and cleanup verified",
+  "historical_route_report": "../alpine_relocation_cap24.md",
+  "historical_runtime_paths": [
+    "assets",
+    "data",
+    "i18n",
+    "project.godot",
+    "scenes",
+    "scripts",
+    "shaders",
+    "tests/gameplay/support",
+    "tools/gameplay/gen/replay_progress.gd"
+  ],
+  "installed_fixture": "tests/gameplay/levels/level_9103.json",
+  "isolated_terminal_sha256": "9b8dbf58abacbe62415a08a78c8ef581a49c45e003e28deae1b0b18695027c33",
+  "isolated_user_data_per_process": true,
+  "launch_revision": "fb4063b16d571966dc9ba88a9320e677f2e24bd8",
+  "launcher_manifest_sha256": "ab360f47eb63108a3c4126cdcf9d8b4aa8acae3caa9a557258bdb8027c9983bf",
+  "level": 9103,
+  "max_processes": 2,
+  "order": [
+    "lite",
+    "full"
+  ],
+  "ordered_aim_f32_be_hex": [
+    "bf0003483f9a9826bf2b7da6",
+    "3eca9af43fa7a800bf2b83e5"
+  ],
+  "ordinary": {
+    "base_shots": 12,
+    "hud": false,
+    "required": 7,
+    "three_star_cap": 6
+  },
+  "original_historical_receipt_sha256": "2a8b2df8d405feb783794116a05e70d99a8eb7590c3a94bc0a6d6550b685f0df",
+  "original_measured_proof_sha256": "e1380795fb5551aea02e902d488754e808637828ea930b96fa6f03e73c1c7bea",
+  "original_plan_sha256": "3c25705cb90be608478ffd6b99a10c5bdc11467d4b89201bfa9e323136d03c9f",
+  "pre_second": {
+    "counted_ids_are_measured": true,
+    "required_boundaries": [
+      "RESOLVING\u2192READY with shots_used=1",
+      "READY\u2192AIMING with shots_used=1 and projectile absent"
+    ]
+  },
+  "prefix_length": 2,
+  "proof": "two-aim.json",
+  "proof_sha256": "1cec7a7b6b417290c73d58263fa865e8e7bd5920d789fdf69df69ebe432fd4fb",
+  "protocol": "isolated_fresh_two_aim_prefix_per_mode",
+  "seed": 115,
+  "source_proof": "../../../tests/gameplay/alpine_relocation_cap24/seed_115_level_9103_ordinary_lite.json",
+  "source_proof_sha256": "bbb9a650f383524a20159e3a81d631ad201578eb9396c37a5d7d810c38a7ef77",
+  "source_revision": "26984ab9a4a0255c7db2e80ab6e21c56e8824b47",
+  "source_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/world/alpine/Alpine.tscn": "0cb3755e1e25b6b13b54b5daff4a40bb2a34b0872b16147c4191167f63c9ba26",
+    "scripts/gameplay/destruction_service.gd": "5a662751969eea943a73797bd1d1de77636156a77078794e367e91205579f2d1",
+    "scripts/gameplay/game_flow.gd": "bbfd48a0b326a381d63cd11e7f60c2cb890aaef11053c3d92afab1cae68007fa",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/goal_tracker.gd": "b9356a86fa1262c21ff15028ab2ac679e27700ba56657862588b709226a8da11",
+    "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/product_body.gd": "3e15cefcc28ef52ca35f9f4d1cf25d09c275f83a08a1da2fe38ec49cbea84dcc",
+    "scripts/gameplay/projectile.gd": "60d75a6cc347d41a60e3c1f7ee47b3b797618e831b46a254a5ff1ca889375de5",
+    "scripts/gameplay/projectile_factory.gd": "2738737c62a8621dca65c2af728820dbb9860a4f227b685663998900335e1bdc",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+  },
+  "stage_timeout_s": 1200,
+  "stop": {
+    "full_requires_valid_lite_and_cleanup": true,
+    "retry": false
+  },
+  "validator_sha256": "9a54eea9c65502362da0a589c3cd70f0451c5d792fb6f4a0bc9fc76978551507"
+}

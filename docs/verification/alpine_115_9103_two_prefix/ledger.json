@@ -1,0 +1,322 @@
+{
+  "full_pair_verification": "full/verification.json",
+  "original_preflight_sha256": "1e56a98787f31b9ae0b1e3c847daaa99065d6cc7ac03930b22471835990e74ba",
+  "original_terminal_sha256": "0a8dd1bc48b6466946cd7aab3206f180e83d3808db4b5493dcfa32eb293dce48",
+  "paired_observations": {
+    "phase_differences_lite_to_full": {
+      "after_first_ready": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        }
+      },
+      "before_second_spawn": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        }
+      },
+      "newly_counted_after_boundary": {
+        "in_both": [
+          "p22"
+        ],
+        "only_observed": [],
+        "only_previous": [
+          "p07",
+          "p21"
+        ],
+        "relation": "previous_strict_superset"
+      },
+      "newly_gone_after_boundary": {
+        "in_both": [
+          "p19",
+          "p22"
+        ],
+        "only_observed": [],
+        "only_previous": [
+          "p07",
+          "p21"
+        ],
+        "relation": "previous_strict_superset"
+      },
+      "terminal": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p21",
+            "p22",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [
+            "p07"
+          ],
+          "relation": "previous_strict_superset"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p19",
+            "p21",
+            "p22",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [
+            "p07"
+          ],
+          "relation": "previous_strict_superset"
+        }
+      }
+    },
+    "shots": [
+      {
+        "contact_observed": {
+          "full": true,
+          "lite": true
+        },
+        "first_reported_contact_is_same_authored_product": true,
+        "first_reported_world_point_separation_m": 0.0,
+        "launch_position_equal": true,
+        "launch_velocity_equal": true,
+        "ordinal": 1
+      },
+      {
+        "contact_observed": {
+          "full": true,
+          "lite": true
+        },
+        "first_reported_contact_is_same_authored_product": true,
+        "first_reported_world_point_separation_m": 0.02453302159423067,
+        "launch_position_equal": true,
+        "launch_velocity_equal": true,
+        "ordinal": 2
+      }
+    ]
+  },
+  "plan": "plan.json",
+  "plan_sha256": "6023a672f8c3bebefed5ee8f1cf8affd9d64fcc90b9ea0f8014f642bab310b9b",
+  "stages": {
+    "full": {
+      "before_second_spawn_vs_isolated": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p21",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [],
+          "relation": "equal"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p21",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [],
+          "relation": "equal"
+        }
+      },
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "1cec7a7b6b417290c73d58263fa865e8e7bd5920d789fdf69df69ebe432fd4fb",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "gone_ids": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p19",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "native_exit": 0,
+      "newly_counted_after_boundary": [
+        "p22"
+      ],
+      "newly_counted_flags_after_boundary": {
+        "p22": true
+      },
+      "original_receipt_sha256": {
+        "check.gate.json": "f7e2f28c87e88a4173bd581bea0327e20b96342aadca09a89162779c6956125f",
+        "cleanup.json": "386a4003aa5408a4531516b25e6fe4b0f3fa1db3ee60872be1ce7924d6c740a8",
+        "fixture.json": "aa9917d22a99b2729466e77be8be9fef64922074ff954c240f1d0f0fe67dcb24",
+        "trace.native.json": "0f4e0464bd0bce53439264b2a5b686e3b4b4760d7c092e1d9a7d39fa34e6d27f"
+      },
+      "parity": true,
+      "removed_ids": [
+        "p04",
+        "p06",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "result": {
+        "removed": [
+          5
+        ],
+        "won": false
+      },
+      "trace": "full/trace.json",
+      "trace_log": "full/trace.log",
+      "verification": "full/verification.json"
+    },
+    "lite": {
+      "before_second_spawn_vs_isolated": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [],
+          "relation": "equal"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [],
+          "relation": "equal"
+        }
+      },
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "1cec7a7b6b417290c73d58263fa865e8e7bd5920d789fdf69df69ebe432fd4fb",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "gone_ids": [
+        "p04",
+        "p05",
+        "p06",
+        "p07",
+        "p12",
+        "p15",
+        "p18",
+        "p19",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "native_exit": 0,
+      "newly_counted_after_boundary": [
+        "p07",
+        "p21",
+        "p22"
+      ],
+      "newly_counted_flags_after_boundary": {
+        "p07": true,
+        "p21": false,
+        "p22": true
+      },
+      "original_receipt_sha256": {
+        "check.gate.json": "aa538cd7c45ed0e1c023b0745ecd01f095996dc6b269f73a0afda45f46cad248",
+        "cleanup.json": "386a4003aa5408a4531516b25e6fe4b0f3fa1db3ee60872be1ce7924d6c740a8",
+        "fixture.json": "aa9917d22a99b2729466e77be8be9fef64922074ff954c240f1d0f0fe67dcb24",
+        "trace.native.json": "57e56db68de27be7161d8587ca95f30d9409f3a70afe596fd54ab3fc9c0a0237"
+      },
+      "parity": true,
+      "removed_ids": [
+        "p04",
+        "p06",
+        "p07",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "result": {
+        "removed": [
+          6
+        ],
+        "won": false
+      },
+      "trace": "lite/trace.json",
+      "trace_log": "lite/trace.log",
+      "verification": "lite/verification.json"
+    }
+  },
+  "status": "complete"
+}

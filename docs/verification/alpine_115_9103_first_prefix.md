@@ -17,6 +17,8 @@ Both native stages and independent gates exited zero. Full started after the lit
 
 The earlier three-aim replay of the same proof progressed through `[3, 6, 7]` in lite with a three-star win and `[4, 5, 6]` in full without a win. The new traces cover the first aim of that route. [Historical replay comparison](alpine_relocation_cap24.md)
 
+The two-aim follow-up recorded both removal sets before the second spawn and at the end of the run. [Two-aim trace](alpine_115_9103_two_prefix.md)
+
 ## Reproduction
 
 The measurement ran at `684a1dcf915fa4d42b458cc565dd855339be6238`. The gameplay and replay paths matched the historical `26984ab9a4a0255c7db2e80ab6e21c56e8824b47` source. Run from the report checkout with Godot `4.6.stable.official.89cea1439` on `PATH` and no other Godot process running. The command keeps separate overlay and user-data lifetimes and starts full only after validating the reproduced lite stage. Both run headless on Linux with Jolt at fixed 60 FPS and a 1,200-second deadline. [Frozen plan](alpine_115_9103_first_prefix/plan.json) · [Archive checksums](alpine_115_9103_first_prefix/SHA256SUMS) · [Exact fixture](alpine_115_9103_first_prefix/level_9103.json)
