@@ -46,6 +46,39 @@ def run_fingerprint(root, out):
     return {"engine": engine, "fingerprint": digest.hexdigest()}
 
 
+def solve_passed(output, exit_code, uid, path):
+    lines = output.splitlines()
+    for line in lines:
+        if line.startswith("ERROR:") and not re.fullmatch(
+            r"ERROR: \d+ resources still in use at exit \(run with --verbose for details\)\.",
+            line,
+        ):
+            raise RuntimeError(f"Godot error in {path}")
+    results = [line.strip() for line in lines if line.startswith(("PASS level ", "FAIL level "))]
+    if len(results) == 1:
+        result = results[0]
+        if exit_code == 0 and re.fullmatch(
+            rf"PASS level {uid} 3★ in [1-9]\d* shot\(s\) "
+            r"\(limit [1-9]\d*, \d+/[1-9]\d* removed, [1-9]\d* sims, \d+\.\d+s\): .+",
+            result,
+        ):
+            return True
+        if exit_code == 1 and (
+            re.fullmatch(
+                rf"FAIL level {uid} no solution within [1-9]\d* shots "
+                r"\(best \d+/[1-9]\d* removed, [1-9]\d* sims, \d+\.\d+s\)",
+                result,
+            )
+            or re.fullmatch(
+                rf"FAIL level {uid} solved but only [12]★ in [1-9]\d* shots "
+                r"\(3★ limit [1-9]\d*\): .+",
+                result,
+            )
+        ):
+            return False
+    raise RuntimeError(f"Invalid solve result: {path}")
+
+
 def save_json(path, value):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(value, indent=2) + "\n")
@@ -219,7 +252,7 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
                 output = path.read_text()
                 if "SCRIPT ERROR:" in output or proc.returncode not in (0, 1):
                     raise RuntimeError(f"Godot error in {logs}/{label}.log")
-                return output
+                return output, proc.returncode
 
             def evaluate():
                 stages = [] if cached else [False]
@@ -227,7 +260,7 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
                     stages.append(True)
                     record["long_settle_passed"] = False
                 for long in stages:
-                    log = run(
+                    log, _ = run(
                         "settle20" if long else "settle",
                         "tests/gameplay/test_stability.gd",
                         [uid],
@@ -244,7 +277,7 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
                     record.update(old, long_settle_passed=True)
                     return old["failed_filter"]
                 target = entry["target"]
-                log = run(
+                log, _ = run(
                     "profile",
                     "tools/gameplay/removal_profile.gd",
                     [uid, uid, str(target + 1)],
@@ -287,15 +320,13 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
                 dest.write_text(data)
                 (logs / name).write_text(data)
                 record["required"] = required
-                log = run(
+                log, exit_code = run(
                     "solve", "tests/gameplay/slow_solvability.gd", [uid, uid, str(logs)]
                 )
-                if f"FAIL level {uid}" in log:
+                if not solve_passed(log, exit_code, uid, logs / "solve.log"):
                     return 7
-                if f"PASS level {uid} 3★" not in log:
-                    raise RuntimeError(f"Missing solve result: {logs}")
                 proof = logs / f"solution_{uid}.json"
-                replay = run(
+                replay, _ = run(
                     "replay", "tools/gameplay/gen/replay_progress.gd", [uid, str(proof)]
                 )
                 line = next(
