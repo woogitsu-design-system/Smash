@@ -1,0 +1,9 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PROFILE L9103 objects=36 counting=8 required=7 stars=6/9  removed-after-shot=[3, 5, 7, 8]  (437 sims, 75s)  (-0.12,2.85,-0.67) (0.35,1.00,0.55) (-0.46,0.94,-0.62) (0.27,1.10,0.23)
+     after shot 1 left on the table: p01:juice_carton p02:milk_carton p03:juice_carton p04:milk_carton p05:cookie_box p06:cola_glass p07:juice_carton p08:apple_can p09:cookie_box p10:cookie_box p11:juice_carton p13:apple_can p14:ice_cube p15:jam_red p16:juice_carton p20:milk_carton p24:juice_carton p28:milk_carton p32:apple_can p36:apple_can
+     after shot 2 left on the table: p01:juice_carton p02:milk_carton p04:milk_carton p05:cookie_box p06:cola_glass p07:juice_carton p09:cookie_box p10:cookie_box p11:juice_carton p13:apple_can p15:jam_red p16:juice_carton p20:milk_carton p24:juice_carton p28:milk_carton p32:apple_can
+     after shot 3 left on the table: p01:juice_carton p02:milk_carton p04:milk_carton p05:cookie_box p06:cola_glass p07:juice_carton p09:cookie_box p10:cookie_box p11:juice_carton p16:juice_carton p20:milk_carton p24:juice_carton p28:milk_carton p32:apple_can
+     after shot 4 left on the table: p01:juice_carton p04:milk_carton p07:juice_carton p10:cookie_box

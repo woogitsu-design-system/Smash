@@ -1,0 +1,34 @@
+{
+ "id": 9103,
+ "world": "alpine",
+ "title": "Alpine lab 04",
+ "design": "M0 seed=104, slot=4, draw=193, base=masts, tiers=4, target=5, grammar=spread",
+ "layers": [
+  "juice_carton@-0.516,0.04 milk_carton@0.000,0.04 juice_carton@0.516,0.04",
+  "milk_carton@-0.516,0.04 cookie_box@0.000,0.04 cola_glass@0.516,0.04",
+  "juice_carton@-0.516,0.04 apple_can@0.000,0.04 cookie_box@0.516,0.04",
+  "cookie_box@-0.516,0.04 juice_carton@0.000,0.04 ice_cube@0.516,0.04",
+  "apple_can@-0.670,0.55 ice_cube@0.230,0.55 jam_red@-0.180,0.55",
+  "juice_carton@-0.600,-0.67 juice_carton@-0.200,-0.67 cookie_box@0.200,-0.67 juice_carton@0.600,-0.67",
+  "milk_carton@-0.600,-0.67 milk_carton@-0.200,-0.67 juice_carton@0.200,-0.67 milk_carton@0.600,-0.67",
+  "juice_carton@-0.600,-0.67 juice_carton@-0.200,-0.67 juice_carton@0.200,-0.67 juice_carton@0.600,-0.67",
+  "milk_carton@-0.600,-0.67 juice_carton@-0.200,-0.67 juice_carton@0.200,-0.67 milk_carton@0.600,-0.67",
+  "apple_can@-0.59,-0.67 apple_can@-0.200,-0.67 apple_can@0.200,-0.67 apple_can@0.600,-0.67",
+  "apple_can@0.66,0.55"
+ ],
+ "goal": {
+  "type": "remove_tagged",
+  "required": 7,
+  "product_ids": [
+   "soda_blue",
+   "apple_can",
+   "jam_red",
+   "jam_orange"
+  ]
+ },
+ "shots": 12,
+ "stars": [
+  6,
+  9
+ ]
+}

@@ -1,0 +1,569 @@
+{
+ "schema_version": 2,
+ "id": 9103,
+ "world": "alpine",
+ "title": "Alpine lab 04",
+ "design": "M0 seed=104, slot=4, draw=193, base=masts, tiers=4, target=5, grammar=spread",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_tagged",
+  "required": 7,
+  "product_ids": [
+   "soda_blue",
+   "apple_can",
+   "jam_red",
+   "jam_orange"
+  ]
+ },
+ "base_shots": 12,
+ "stars": {
+  "three_star_max_shots": 6,
+  "two_star_max_shots": 9
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "juice_carton",
+   "position": [
+    -0.516,
+    1.1,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "milk_carton",
+   "position": [
+    0.0,
+    1.075,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "juice_carton",
+   "position": [
+    0.516,
+    1.1,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "milk_carton",
+   "position": [
+    -0.516,
+    1.675,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "cookie_box",
+   "position": [
+    0.0,
+    1.6,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "cola_glass",
+   "position": [
+    0.516,
+    1.71,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "juice_carton",
+   "position": [
+    -0.516,
+    2.25,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "apple_can",
+   "position": [
+    0.0,
+    2.0845,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "cookie_box",
+   "position": [
+    0.516,
+    2.27,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "cookie_box",
+   "position": [
+    -0.516,
+    2.8,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p11",
+   "product_id": "juice_carton",
+   "position": [
+    0.0,
+    2.619,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "ice_cube",
+   "position": [
+    0.516,
+    2.72,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "apple_can",
+   "position": [
+    -0.67,
+    1.0345,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "ice_cube",
+   "position": [
+    0.23,
+    1.0,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "jam_red",
+   "position": [
+    -0.18,
+    0.97,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "juice_carton",
+   "position": [
+    -0.6,
+    1.1,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "juice_carton",
+   "position": [
+    -0.2,
+    1.1,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "cookie_box",
+   "position": [
+    0.2,
+    1.05,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "juice_carton",
+   "position": [
+    0.6,
+    1.1,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "milk_carton",
+   "position": [
+    -0.6,
+    1.675,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "milk_carton",
+   "position": [
+    -0.2,
+    1.675,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "juice_carton",
+   "position": [
+    0.2,
+    1.6,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "milk_carton",
+   "position": [
+    0.6,
+    1.675,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "juice_carton",
+   "position": [
+    -0.6,
+    2.25,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p25",
+   "product_id": "juice_carton",
+   "position": [
+    -0.2,
+    2.25,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p26",
+   "product_id": "juice_carton",
+   "position": [
+    0.2,
+    2.2,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p27",
+   "product_id": "juice_carton",
+   "position": [
+    0.6,
+    2.25,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p28",
+   "product_id": "milk_carton",
+   "position": [
+    -0.6,
+    2.825,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p29",
+   "product_id": "juice_carton",
+   "position": [
+    -0.2,
+    2.85,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p30",
+   "product_id": "juice_carton",
+   "position": [
+    0.2,
+    2.8,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p31",
+   "product_id": "milk_carton",
+   "position": [
+    0.6,
+    2.825,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p32",
+   "product_id": "apple_can",
+   "position": [
+    -0.6,
+    3.3345,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p33",
+   "product_id": "apple_can",
+   "position": [
+    -0.2,
+    3.3845,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p34",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    3.3345,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p35",
+   "product_id": "apple_can",
+   "position": [
+    0.6,
+    3.3345,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p36",
+   "product_id": "apple_can",
+   "position": [
+    0.66,
+    1.0345,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

@@ -1,0 +1,224 @@
+{
+  "actual_native_processes": 9,
+  "archived_runtime_revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "arms": [
+    {
+      "arm": "neutral",
+      "derived": {
+        "depth": 3,
+        "depth_provenance": "observed",
+        "fixed": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        },
+        "profile_nondecreasing": true,
+        "removed_at_depth": 7,
+        "stock": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        }
+      },
+      "f4": {
+        "long": {
+          "damaged": 0,
+          "displacement_mm": "2.15",
+          "flow_state": "READY",
+          "horizontal_mm": "2.1",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "tilt_degrees": "0.07",
+          "vertical_mm": "0.5",
+          "worst_component_item": null
+        },
+        "short": {
+          "damaged": 0,
+          "displacement_mm": "2.15",
+          "flow_state": "READY",
+          "horizontal_mm": "2.1",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "tilt_degrees": "0.07",
+          "vertical_mm": "0.5",
+          "worst_component_item": null
+        }
+      },
+      "fixture_sha256": "714766c7a7b1b3f6a196fe7ded1903636a591eba252f2b84f6a25c1afd8be11a",
+      "profile": {
+        "authored_required": 7,
+        "counting_supply": 8,
+        "counts": [
+          3,
+          5,
+          7,
+          8
+        ],
+        "objects": 36,
+        "reported_elapsed_seconds": 75,
+        "simulations": 437,
+        "three_star_cap": 6,
+        "two_star_cap": 9
+      },
+      "status": "profile_complete"
+    },
+    {
+      "arm": "minus",
+      "derived": {
+        "depth": 3,
+        "depth_provenance": "observed",
+        "fixed": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        },
+        "profile_nondecreasing": true,
+        "removed_at_depth": 7,
+        "stock": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        }
+      },
+      "f4": {
+        "long": {
+          "damaged": 0,
+          "displacement_mm": "2.15",
+          "flow_state": "READY",
+          "horizontal_mm": "2.1",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "tilt_degrees": "0.07",
+          "vertical_mm": "0.5",
+          "worst_component_item": null
+        },
+        "short": {
+          "damaged": 0,
+          "displacement_mm": "2.15",
+          "flow_state": "READY",
+          "horizontal_mm": "2.1",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "tilt_degrees": "0.07",
+          "vertical_mm": "0.5",
+          "worst_component_item": null
+        }
+      },
+      "fixture_sha256": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "profile": {
+        "authored_required": 7,
+        "counting_supply": 8,
+        "counts": [
+          3,
+          5,
+          7,
+          8
+        ],
+        "objects": 36,
+        "reported_elapsed_seconds": 92,
+        "simulations": 500,
+        "three_star_cap": 6,
+        "two_star_cap": 9
+      },
+      "status": "profile_complete"
+    },
+    {
+      "arm": "plus",
+      "derived": {
+        "depth": 3,
+        "depth_provenance": "observed",
+        "fixed": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        },
+        "profile_nondecreasing": true,
+        "removed_at_depth": 7,
+        "stock": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        }
+      },
+      "f4": {
+        "long": {
+          "damaged": 0,
+          "displacement_mm": "2.15",
+          "flow_state": "READY",
+          "horizontal_mm": "2.1",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "tilt_degrees": "0.08",
+          "vertical_mm": "0.5",
+          "worst_component_item": null
+        },
+        "short": {
+          "damaged": 0,
+          "displacement_mm": "2.15",
+          "flow_state": "READY",
+          "horizontal_mm": "2.1",
+          "removed_or_missing": 0,
+          "status": "pass",
+          "tilt_degrees": "0.08",
+          "vertical_mm": "0.5",
+          "worst_component_item": null
+        }
+      },
+      "fixture_sha256": "a1cb7167555779237284dd1faa829260adff14b9ab9bdb825992487a0a1c3e2e",
+      "profile": {
+        "authored_required": 7,
+        "counting_supply": 8,
+        "counts": [
+          3,
+          5,
+          7,
+          8
+        ],
+        "objects": 36,
+        "reported_elapsed_seconds": 88,
+        "simulations": 441,
+        "three_star_cap": 6,
+        "two_star_cap": 9
+      },
+      "status": "profile_complete"
+    }
+  ],
+  "launcher_sha256": {
+    "benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+    "manifest": "522ae53f4058404bd59dfb5e546a684389b9af0a6ac82b25c1688debb328cea0",
+    "run-alignment.py": "ed143a513636e183dbea26ab4a91cc763ce592514bb13a7fbd098cbae243e94c",
+    "run-full.py": "a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8",
+    "run-stock.py": "11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a"
+  },
+  "level": 9103,
+  "original_terminal_sha256": "e069c03ecd4c0a81d11083a4074e074a72d54d02c3590735c5aa87d18d97ea16",
+  "revision": "90aeeb07aaea9530e1874bfa894377e49e2575ac",
+  "scope": "Three exact fixtures, stock F4 and stock bounded lite profiles",
+  "seed": 104,
+  "source_revision": "8b105eda65fe14caa600a20d8ee83aead87ed385",
+  "status": "complete"
+}

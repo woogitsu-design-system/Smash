@@ -1,0 +1,33 @@
+{
+  "seed": 104,
+  "level": 9103,
+  "source_revision": "8b105eda65fe14caa600a20d8ee83aead87ed385",
+  "archived_runtime_revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "static_freeze_sha256": "04bd5680b53cdccdda9d92629f1aa85d3706832231eaeeefc27d2535fe2e9a99",
+  "static_results_sha256": "573796b153792a4f5449a07204720238d19b0e0994b6688aece2b39faf0023e0",
+  "arm_order": ["neutral", "minus", "plus"],
+  "stability_order_ticks": [210, 1200],
+  "profile_max_shots": 6,
+  "target": 5,
+  "counting_supply": 8,
+  "fixed_q": 7,
+  "archived_neutral": {
+    "profile": [3, 5, 7, 8],
+    "stock_q": 7,
+    "stock_gate": 6
+  },
+  "profile_requires_both_f4_passes": true,
+  "neutral_requires_archived_stability_metrics_and_profile": true,
+  "retain_variant_f4_failures": true,
+  "max_native_processes": 9,
+  "time_limit_per_process_s": 1200,
+  "fixed_fps": 60,
+  "ambient_flags": "Sanitize inherited SOLVE_, LAB_, SS_, UI_, SNACK_, GODOT_ and PROFILE_LEFT. Set only stock strict short or long flags for F4.",
+  "fixture_files": {
+    "neutral": "input/level_9103.json",
+    "minus": "level_9103_minus.json",
+    "plus": "level_9103_plus.json"
+  },
+  "engine_version": "4.6.stable.official.89cea1439",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+}

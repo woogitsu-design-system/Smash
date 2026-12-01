@@ -1,0 +1,136 @@
+{
+  "archived_runtime_revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "archived_static_source_revision": "fb4063b16d571966dc9ba88a9320e677f2e24bd8",
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "cases": [
+    {
+      "arm": "neutral",
+      "fixture": "neutral/level_9103.json",
+      "fixture_sha256": "714766c7a7b1b3f6a196fe7ded1903636a591eba252f2b84f6a25c1afd8be11a",
+      "position_m": [
+        -0.6,
+        3.3345,
+        -0.67
+      ]
+    },
+    {
+      "arm": "minus",
+      "fixture": "minus/level_9103.json",
+      "fixture_sha256": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "position_m": [
+        -0.61,
+        3.3345,
+        -0.67
+      ]
+    },
+    {
+      "arm": "plus",
+      "fixture": "plus/level_9103.json",
+      "fixture_sha256": "a1cb7167555779237284dd1faa829260adff14b9ab9bdb825992487a0a1c3e2e",
+      "position_m": [
+        -0.59,
+        3.3345,
+        -0.67
+      ]
+    }
+  ],
+  "engine": {
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "launcher_sha256": "522ae53f4058404bd59dfb5e546a684389b9af0a6ac82b25c1688debb328cea0",
+  "native_plan_sha256": "d0f8b64977843ab05db9fa63a2072542ec1ab6c9984c015af02406dab8be7a9c",
+  "native_source_sha256": {
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198"
+  },
+  "original_receipt_sha256": "f2bbc25007d33efd2635ae8d645241c4711d5645f2879b2d612f61c8d810069c",
+  "reference": {
+    "long": {
+      "log_sha256": "c057d1cb47dce47e1e66edd78a9c2701c1b51b4f4ebdb01bef393fe9d2816650",
+      "metrics": {
+        "damaged": 0,
+        "displacement_mm": "2.15",
+        "flow_state": "READY",
+        "horizontal_mm": "2.1",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "tilt_degrees": "0.07",
+        "vertical_mm": "0.5",
+        "worst_component_item": null
+      }
+    },
+    "profile": {
+      "log_sha256": "4effd1a28186846bd7e3b93b29fa89aaeb00cb6861474a1c2586439996b8a5f1",
+      "metrics": {
+        "depth": 3,
+        "depth_provenance": "observed",
+        "fixed": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        },
+        "profile_nondecreasing": true,
+        "removed_at_depth": 7,
+        "stock": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        }
+      },
+      "record": {
+        "authored_required": 7,
+        "counting_supply": 8,
+        "counts": [
+          3,
+          5,
+          7,
+          8
+        ],
+        "objects": 36,
+        "reported_elapsed_seconds": 183,
+        "simulations": 437,
+        "three_star_cap": 6,
+        "two_star_cap": 9
+      },
+      "result_sha256": "8acfa55c99648e97848ab60ef0bb21a0fc4ca697b56312df9d65c79a0d1166ff"
+    },
+    "short": {
+      "log_sha256": "ef3feedd244ac1ea0f33aef67d2502a1ef5ca37a1574857ab1ac8387827864f0",
+      "metrics": {
+        "damaged": 0,
+        "displacement_mm": "2.15",
+        "flow_state": "READY",
+        "horizontal_mm": "2.1",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "tilt_degrees": "0.07",
+        "vertical_mm": "0.5",
+        "worst_component_item": null
+      }
+    }
+  },
+  "revision": "90aeeb07aaea9530e1874bfa894377e49e2575ac",
+  "runtime_equality_paths": [
+    "assets",
+    "data",
+    "i18n",
+    "project.godot",
+    "scenes",
+    "scripts",
+    "shaders",
+    "tests/gameplay/support",
+    "tests/gameplay/test_stability.gd",
+    "tools/gameplay/removal_profile.gd"
+  ],
+  "source_revision": "8b105eda65fe14caa600a20d8ee83aead87ed385"
+}
