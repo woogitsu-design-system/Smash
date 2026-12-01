@@ -11,7 +11,7 @@ This follow-up used the exact 32-product files from the earlier short trial. The
 
 All printed endpoint metrics matched those of the corresponding 210-tick arm, apart from the duration label. Both long runs reported READY with zero damaged, missing or removed products. The original order reported `p19(soda_blue)` as the stock worst-component witness.
 
-The two durations were sampled in separate processes. Agreement at the printed endpoints leaves the settling trajectory and contact mechanism unresolved. This follow-up covers one exact fixture pair at the long endpoint. Downstream profiling and solver gates remain outside its scope.
+The two durations were sampled in separate processes. Agreement at the printed endpoints leaves the settling trajectory and contact mechanism unresolved. This follow-up covers one exact fixture pair at the long endpoint. A separate stock removal profile measures the reordered fixture against F5. [Removal profile](alpine_9105_product_order_profile.md)
 
 ## Verify the archived results
 
