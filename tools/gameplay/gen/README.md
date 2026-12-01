@@ -77,6 +77,21 @@ A targeted level that passes the 3.5-second check also gets the 20-second check.
 
 The summary counts each measured ID once, including draws and mutation attempts for just those IDs. Targeted resumes retain earlier measurements outside the requested ID. A prefix resume still requires a limit large enough to include all previous results. A stored engine error keeps the aggregate incomplete until its ID is retried.
 
+## Screen for easy wins under random play
+
+Add `--random-play` to an Alpine `--benchmark` run to measure F9 for selected boards that pass F8. The screen uses the exact calibrated fixture in lite mode with its ordinary ammunition and star limits. It starts one fresh world for each of seeds 1–20 in order. For every shot it draws uniformly from the currently eligible bodies, including noncounting props, then independently from five aim offsets on that body. A complete sample passes with at most nine wins and at most one three-star win.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 104 --grammar spread \
+  --benchmark --random-play --level 9100 --out /tmp/alpine-104-9100-f9
+```
+
+The stock `benchmark.json` still reports the F4–F8 results. Check the current case result for an F8 pass before using the separate F9 result in `<case>/random-play.json`. A previous F9 receipt is historical if a newly required long stability check rejects the case at F4. Each attempted sample has its own `random-play-attempt-*` archive. An incomplete sample has no F9 verdict.
+
+Use `--benchmark --random-play --resume` with a matching benchmark fingerprint to validate and reuse complete receipts. Resume retries an incomplete sample in a new attempt from seed 1 using the same 20 seeds. Use a fresh output directory after a source upgrade changes the fingerprint.
+
+The screen measures difficulty for this policy, which adapts its aim choices to the live bodies. Player behavior, full-scene difficulty and physical-device play require separate measurements. [Paired random-play evidence](../../../docs/verification/alpine_111_9105_random_play.md)
+
 ## Compare a verified lite route with its target window
 
 ```sh
