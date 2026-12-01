@@ -27,3 +27,5 @@ out=$(mktemp -d)
 tar -xzf "$bundle" -C "$out"
 (cd "$out" && sha256sum -c SHA256SUMS && python3 -B readback.py)
 ```
+
+[Freight Dividend](alpine_9119_freight_dividend.md) followed with a separate fixture and a stock Heavy purchased in each private game profile.
