@@ -1,0 +1,449 @@
+{
+ "schema_version": 2,
+ "id": 102,
+ "world": "alpine",
+ "title": "Alpine Cargo Tiers",
+ "design": "Clear the tagged cargo from low ice masts, rear stacks, and the isolated front target.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_tagged",
+  "required": 10,
+  "product_ids": [
+   "soda_blue",
+   "apple_can",
+   "jam_red",
+   "jam_orange"
+  ]
+ },
+ "base_shots": 12,
+ "stars": {
+  "three_star_max_shots": 6,
+  "two_star_max_shots": 9
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "soda_blue",
+   "position": [
+    -0.506,
+    1.0345,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "soda_blue",
+   "position": [
+    0.0,
+    1.0345,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "soda_blue",
+   "position": [
+    0.506,
+    1.0345,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "apple_can",
+   "position": [
+    -0.1,
+    1.0345,
+    0.9
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "cola_glass",
+   "position": [
+    0.0,
+    1.579,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "apple_can",
+   "position": [
+    0.506,
+    1.5035,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "apple_can",
+   "position": [
+    0.66,
+    1.0345,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "jam_orange",
+   "position": [
+    -0.6,
+    0.97,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "ice_cube",
+   "position": [
+    -0.2,
+    1.0,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "soda_blue",
+   "position": [
+    0.2,
+    1.0345,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "apple_can",
+   "position": [
+    0.6,
+    1.0345,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "soda_blue",
+   "position": [
+    -0.6,
+    1.3745,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "apple_can",
+   "position": [
+    -0.2,
+    1.4345,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "soda_blue",
+   "position": [
+    0.2,
+    1.5035,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "apple_can",
+   "position": [
+    0.6,
+    1.5035,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p16",
+   "product_id": "apple_can",
+   "position": [
+    -0.6,
+    1.8435,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p17",
+   "product_id": "soda_blue",
+   "position": [
+    -0.2,
+    1.9035,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    1.9725,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "apple_can",
+   "position": [
+    0.6,
+    1.9725,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p20",
+   "product_id": "soda_blue",
+   "position": [
+    -0.6,
+    2.3125,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p21",
+   "product_id": "soda_blue",
+   "position": [
+    -0.2,
+    2.3725,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p22",
+   "product_id": "apple_can",
+   "position": [
+    0.2,
+    2.4415,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p23",
+   "product_id": "apple_can",
+   "position": [
+    0.6,
+    2.4415,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p24",
+   "product_id": "soda_blue",
+   "position": [
+    -0.6,
+    2.7815,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p25",
+   "product_id": "soda_blue",
+   "position": [
+    -0.2,
+    2.8415,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p26",
+   "product_id": "soda_blue",
+   "position": [
+    0.2,
+    2.9105,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p27",
+   "product_id": "soda_blue",
+   "position": [
+    0.6,
+    2.9105,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p28",
+   "product_id": "soda_blue",
+   "position": [
+    -0.66,
+    1.0345,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

@@ -136,6 +136,34 @@
         "veil_bottom": "#F5E8D3",
         "path_style": "rope"
       }
+    },
+    {
+      "id": "alpine_return",
+      "name_key": "WORLD_ALPINE_RETURN",
+      "name": "Alpine Return",
+      "levels": [
+        101,
+        105
+      ],
+      "environment_scene": "res://scenes/world/alpine/Alpine.tscn",
+      "fallback_world": "alpine",
+      "music": "alpine",
+      "platform_skin": "alpine",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "rooftop_fair"
+      },
+      "mechanic": "Alpine Station layouts",
+      "palette": {
+        "primary": "#3E8F5A",
+        "accent": "#C8372D",
+        "path": "#EAD2A6",
+        "path_dark": "#7B5632",
+        "veil_top": "#58B4E8",
+        "veil_bottom": "#EAF4FA",
+        "path_style": "rails"
+      }
     }
   ]
 }

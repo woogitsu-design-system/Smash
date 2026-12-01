@@ -1,6 +1,22 @@
 # Gameplay agent — status
 
-The campaign has 100 levels across five worlds. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 105 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Return 101–105
+
+The sixth map chapter opens after Rooftop Fair. A save that already cleared level 100 resumes at level 101. The chapter uses the Alpine Station environment and introduces five layouts with four goal types.
+
+| Level | Title | Goal | Lite 3★ shots | Full-scene 3★ shots | 3★ limit | Base shots | Settle displacement |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 101 | Alpine Supply Run | Remove 90% of the counted goods | 4 | 4 | 6 | 12 | 1.67 mm |
+| 102 | Alpine Cargo Tiers | Remove 10 tagged products | 2 | 3 | 6 | 12 | 1.92 mm |
+| 103 | Switchback Ice | Break 13 ice pieces | 3 | 4 | 5 | 10 | 0.71 mm |
+| 104 | Freight Under Ice | Remove 12 counted products | 4 | 4 | 6 | 12 | 5.59 mm |
+| 105 | Glacier Gate | Remove all 9 tagged products | 4 | 5 | 7 | 14 | 2.08 mm |
+
+Both no-shot checks at 210 and 1,200 ticks passed on every layout. The shot counts are from recorded wins with the base cannon, ordinary energy and no boosters. Switchback Ice was authored for this chapter. The other four levels adapt measured Alpine lab layouts to campaign progression. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_101-105.png)
+
+To replay in a private imported project, use `tests/gameplay/slow_solutions_replay.gd -- 101 105` for lite. For each full-scene route pass `SOLVE_REAL=1` to Godot's `tools/gameplay/gen/replay_progress.gd`, followed by the level ID and the path to its stored aim JSON. A successful full-scene result has `won:true` and one removal count per stored shot.
 
 ## Alpine generator lab
 
