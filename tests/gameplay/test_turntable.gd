@@ -169,6 +169,14 @@ func check_grant_after_turn(lite: bool) -> void:
 	profile.free()
 
 
+func push_test_touch(viewport: Viewport, pressed: bool) -> void:
+	var touch := InputEventScreenTouch.new()
+	touch.position = Vector2(270, 400)
+	touch.pressed = pressed
+	touch.canceled = not pressed
+	viewport.push_input(touch, true)
+
+
 func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, second_aim: Vector3,
 		control_pose: Transform3D) -> void:
 	var paused_run := sim.create(LAB, {}, {"lite": false, "hud": true})
@@ -229,11 +237,27 @@ func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, 
 	resume_button.pressed.emit()
 	check(not game.is_paused() and (not is_instance_valid(resume_button) or not resume_button.is_visible_in_tree()),
 			label + " closes the pause panel on Resume")
+	push_test_touch(paused_run.viewport, true)
+	var turn_rejected_touch := game.flow.state == GameFlow.State.TURNING and not game.aim.aiming
+	push_test_touch(paused_run.viewport, false)
+	check(turn_rejected_touch and game.shots_used == 1 and game.shots_left == 1,
+			label + " keeps touch aiming locked until the turn finishes")
 	await sim.run_all([paused_run])
 	check(game.is_ready_to_shoot() and game.turntable_steps == 1 and game.shots_left == 1
 			and is_instance_valid(survivor) and close_pose(control_pose, survivor.global_transform)
 			and ring.basis.is_equal_approx(Basis(Vector3.UP, radians)),
 			label + " finishes in the uninterrupted pose after Resume")
+	push_test_touch(paused_run.viewport, true)
+	check(game.aim.aiming and game.flow.state == GameFlow.State.AIMING,
+			label + " accepts touch aiming when the resumed turn reaches READY")
+	push_test_touch(paused_run.viewport, false)
+	var cancelled := game.is_ready_to_shoot() and not game.aim.aiming and game.shots_used == 1 \
+			and game.shots_left == 1 and not is_instance_valid(game.projectile)
+	check(cancelled, label + " cancels the restored touch aim without spending the second shot")
+	if not cancelled:
+		paused_run.free_sim()
+		await process_frame
+		return
 	paused_run.shots = [second_aim]
 	await sim.run_all([paused_run])
 	check(game.flow.state == GameFlow.State.VICTORY and game.shots_used == 2 and game.stars == 3
