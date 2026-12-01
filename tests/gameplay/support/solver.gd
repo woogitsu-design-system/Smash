@@ -27,6 +27,8 @@ var sims_run: int = 0
 var extra_options: Dictionary = {}  ## passed to every simulated Gameplay (e.g. {"goal_required": 99} for profiling)
 var profile: Array = []            ## best exact removed count after each shot of the last solve()
 var profile_left: Array = []       ## ... and what was still on the table in that state ("id:product")
+var capture_profile_witnesses: bool = false
+var profile_witnesses: Dictionary = {}  ## exact replay that set each depth's recorded maximum
 const CRACKED_CRATE_BONUS := 3.0   ## tie-break score for a cracked (first crumble stage) wooden crate, see _score()
 
 
@@ -156,6 +158,7 @@ func solve(level_id: int, max_shots: int) -> Dictionary:
 	var best: Dictionary = root_state
 	profile = []
 	profile_left = []
+	profile_witnesses.clear()
 	for depth in max_shots:
 		var children: Array = []
 		for st: Dictionary in beam:
@@ -199,12 +202,19 @@ func solve(level_id: int, max_shots: int) -> Dictionary:
 				continue
 			tried += 1
 			var exact: Dictionary = await replay(level_id, ch["shots"])
-			if profile.size() <= depth:
-				profile.append(exact["removed"])
-				profile_left.append(exact["left"])
-			elif exact["removed"] > profile[depth]:
-				profile[depth] = exact["removed"]
-				profile_left[depth] = exact["left"]
+			var first_at_depth := profile.size() <= depth
+			if first_at_depth or exact["removed"] > profile[depth]:
+				if first_at_depth:
+					profile.append(exact["removed"])
+					profile_left.append(exact["left"])
+				else:
+					profile[depth] = exact["removed"]
+					profile_left[depth] = exact["left"]
+				if capture_profile_witnesses:
+					profile_witnesses[depth + 1] = {
+						"depth": depth + 1, "removed": exact["removed"], "required": exact["required"],
+						"shots_used": exact["shots_used"], "won": exact["won"], "shots": exact["shots"],
+					}
 			if exact["won"]:
 				exact["solved"] = true
 				exact["sims"] = sims_run
