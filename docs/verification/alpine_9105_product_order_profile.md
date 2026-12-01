@@ -14,7 +14,7 @@ The benchmark's target depth was five. The profile has three entries, so the goa
 
 The profile used the pinned Linux Godot `4.6.stable.official.89cea1439` and Jolt at fixed 60 FPS on source revision `128dea156f8db2a4bb1b3c5a25e62d11c542a608`. The native process exited zero. Its log includes a Jolt job-limit warning and ObjectDB and two-resource shutdown diagnostics.
 
-The recorded result applies stock gate arithmetic to one native profile and stops with the F5 rejection.
+The recorded result applies stock gate arithmetic to one native profile and stops with the F5 rejection. A separate diagnostic profile examines the original fixture after its F4 rejection. [Comparison of both orders](alpine_9105_product_order_profile_neutral.md)
 
 ## Verify the archived results
 
