@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "base_main_revision": "8b105eda65fe14caa600a20d8ee83aead87ed385",
+  "static_source_revision": "fb4063b16d571966dc9ba88a9320e677f2e24bd8",
+  "archived_runtime_revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "seed": 104,
+  "level": 9103,
+  "donor": "p32",
+  "direct_support": "p28",
+  "arm_order": ["neutral", "minus", "plus"],
+  "positions_m": {"neutral": [-0.600, 3.3345, -0.670], "minus": [-0.610, 3.3345, -0.670], "plus": [-0.590, 3.3345, -0.670]},
+  "visibility_caliper_absolute": 0.05,
+  "same_full_authored_support_graph": true,
+  "same_effective_targets": true,
+  "same_decoded_fields_except_donor_x": true,
+  "both_signs_required": true,
+  "fallback": false,
+  "prior_profile": [3, 5, 7, 8],
+  "prior_gate": 6,
+  "prior_target_depth": 5,
+  "ordinary": {"counting_supply": 8, "required": 7, "base_shots": 12, "three_star_cap": 6}
+}

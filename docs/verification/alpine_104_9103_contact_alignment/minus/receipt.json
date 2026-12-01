@@ -1,0 +1,223 @@
+{
+  "arm": "minus",
+  "cleanup": {
+    "fixture_absent": true,
+    "original_receipt_sha256": "14c6a72f2c89d0c6121d9e9433b4945e6eb3ba7fa392ce247d33448ccaa9eb1c",
+    "private_files_verified": 1159,
+    "quiet": true,
+    "shadow_absent": true,
+    "status": "complete",
+    "user_data_removed": true
+  },
+  "fixture_sha256": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+  "position_m": [
+    -0.61,
+    3.3345,
+    -0.67
+  ],
+  "restoration": {
+    "original_receipt_sha256": "f36d0903cc79a0b705149d907e0b2a89019f418e056545e232a51640de9818b3",
+    "previous_sha256": null,
+    "restored": true
+  },
+  "stages": {
+    "long": {
+      "arm": "minus",
+      "cleared_environment": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_",
+        "PROFILE_LEFT"
+      ],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "<private-project>",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tests/gameplay/test_stability.gd",
+        "--",
+        "9103"
+      ],
+      "environment": {
+        "LAB_LONG_SETTLE": "1",
+        "LAB_STRICT_SETTLE": "1"
+      },
+      "exit": 0,
+      "fixture_sha256": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fixture_sha256_after": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fixture_sha256_before": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fresh_user_data": [
+        "XDG_CACHE_HOME",
+        "XDG_CONFIG_HOME",
+        "XDG_DATA_HOME"
+      ],
+      "level": 9103,
+      "log_sha256": "c057d1cb47dce47e1e66edd78a9c2701c1b51b4f4ebdb01bef393fe9d2816650",
+      "metrics": {
+        "damaged": 0,
+        "displacement_mm": "2.15",
+        "flow_state": "READY",
+        "horizontal_mm": "2.1",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "tilt_degrees": "0.07",
+        "vertical_mm": "0.5",
+        "worst_component_item": null
+      },
+      "original_receipt_sha256": "996f1377e042b15f4631591f036776ce613735444b818d10893e506a4cabab94",
+      "seed": 104,
+      "stage": "long",
+      "status": "pass",
+      "ticks": 1200,
+      "timeout_s": 1200,
+      "user_data_removed": true
+    },
+    "profile": {
+      "arm": "minus",
+      "cleared_environment": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_",
+        "PROFILE_LEFT"
+      ],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "<private-project>",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tools/gameplay/removal_profile.gd",
+        "--",
+        "9103",
+        "9103",
+        "6"
+      ],
+      "derived": {
+        "depth": 3,
+        "depth_provenance": "observed",
+        "fixed": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        },
+        "profile_nondecreasing": true,
+        "removed_at_depth": 7,
+        "stock": {
+          "crossing_in_window": false,
+          "f5_pass": true,
+          "f6_comparison": "out_of_window",
+          "first_crossing": 3,
+          "first_profile_gate": 6,
+          "opening": 3,
+          "q": 7
+        }
+      },
+      "environment": {},
+      "exit": 0,
+      "fixture_sha256": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fixture_sha256_after": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fixture_sha256_before": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fresh_user_data": [
+        "XDG_CACHE_HOME",
+        "XDG_CONFIG_HOME",
+        "XDG_DATA_HOME"
+      ],
+      "level": 9103,
+      "log_sha256": "4ce7f7a0a9a5b736ff787e2ef7dc2b3907a76e958e6426d441356f9cb61ba1f7",
+      "metrics": {
+        "authored_required": 7,
+        "counting_supply": 8,
+        "counts": [
+          3,
+          5,
+          7,
+          8
+        ],
+        "objects": 36,
+        "reported_elapsed_seconds": 92,
+        "simulations": 500,
+        "three_star_cap": 6,
+        "two_star_cap": 9
+      },
+      "original_receipt_sha256": "9707fda03fe95e2a9e3faab8bdb3050e86ae538e565d8fac868c18a6f0a7243a",
+      "seed": 104,
+      "stage": "profile",
+      "status": "complete",
+      "timeout_s": 1200,
+      "user_data_removed": true
+    },
+    "short": {
+      "arm": "minus",
+      "cleared_environment": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_",
+        "PROFILE_LEFT"
+      ],
+      "command": [
+        "godot",
+        "--headless",
+        "--path",
+        "<private-project>",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tests/gameplay/test_stability.gd",
+        "--",
+        "9103"
+      ],
+      "environment": {
+        "LAB_LONG_SETTLE": "0",
+        "LAB_STRICT_SETTLE": "1"
+      },
+      "exit": 0,
+      "fixture_sha256": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fixture_sha256_after": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fixture_sha256_before": "62ae3fc9eac27ff32a90a320603afe689d58879f50489448a411ae956ad7d6f9",
+      "fresh_user_data": [
+        "XDG_CACHE_HOME",
+        "XDG_CONFIG_HOME",
+        "XDG_DATA_HOME"
+      ],
+      "level": 9103,
+      "log_sha256": "ef3feedd244ac1ea0f33aef67d2502a1ef5ca37a1574857ab1ac8387827864f0",
+      "metrics": {
+        "damaged": 0,
+        "displacement_mm": "2.15",
+        "flow_state": "READY",
+        "horizontal_mm": "2.1",
+        "removed_or_missing": 0,
+        "status": "pass",
+        "tilt_degrees": "0.07",
+        "vertical_mm": "0.5",
+        "worst_component_item": null
+      },
+      "original_receipt_sha256": "357faa82f2bd08ef4b34aa3acfeb8b3b2445e6c8ac6fb150ebcdf1013bd48712",
+      "seed": 104,
+      "stage": "short",
+      "status": "pass",
+      "ticks": 210,
+      "timeout_s": 1200,
+      "user_data_removed": true
+    }
+  },
+  "status": "profile_complete"
+}

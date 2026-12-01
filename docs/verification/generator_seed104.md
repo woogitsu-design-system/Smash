@@ -54,6 +54,8 @@ Both versions of 9118 failed the short no-shot test at 12.55 mm displacement fro
 
 A later static check inspected 24 possible placements for one dependent target on 9103. Four met the stock layout checks. All four exceeded the prespecified visibility difference for a paired physics measurement. [Static feasibility](alpine_104_9103_support_feasibility/README.md)
 
+A separate trial kept the authored supports and shifted a single counting item by 10 mm in either X direction. All three profiles reached the requirement on shot three. [Symmetric offset trial](alpine_104_9103_contact_alignment.md)
+
 ## Exact routes in the full Alpine scene
 
 The ten winning lite lines came from five distinct calibrated layouts. Both arms of every pair had the same fixture and exact aim sequence, and each arm was independently replayed in the full scene. On 9104 the three recorded shots achieved three stars in both arms. The other four distinct lines finished below the requirement. This check measured direct route transfer. A separate follow-up found and replayed three-star routes on the four boards whose original aims fell short. [All five full-scene routes and exact aim files](generator_seed104_full.md)

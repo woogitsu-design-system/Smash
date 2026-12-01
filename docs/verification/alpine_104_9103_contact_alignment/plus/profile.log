@@ -1,0 +1,13 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PROFILE L9103 objects=36 counting=8 required=7 stars=6/9  removed-after-shot=[3, 5, 7, 8]  (441 sims, 88s)  (-0.20,2.25,-0.67) (0.52,1.10,0.04) (-0.39,1.10,0.02) (-0.28,1.67,-0.68)
+     after shot 1 left on the table: p01:juice_carton p02:milk_carton p03:juice_carton p04:milk_carton p05:cookie_box p06:cola_glass p09:cookie_box p11:juice_carton p12:ice_cube p13:apple_can p14:ice_cube p15:jam_red p17:juice_carton p18:cookie_box p21:milk_carton p25:juice_carton p29:juice_carton p32:apple_can p33:apple_can p36:apple_can
+     after shot 2 left on the table: p01:juice_carton p02:milk_carton p03:juice_carton p04:milk_carton p05:cookie_box p06:cola_glass p11:juice_carton p13:apple_can p14:ice_cube p15:jam_red p17:juice_carton p18:cookie_box p21:milk_carton p25:juice_carton p29:juice_carton p33:apple_can
+     after shot 3 left on the table: p01:juice_carton p02:milk_carton p03:juice_carton p04:milk_carton p05:cookie_box p11:juice_carton p14:ice_cube p17:juice_carton p18:cookie_box p21:milk_carton p25:juice_carton p29:juice_carton p33:apple_can
+     after shot 4 left on the table: p01:juice_carton p02:milk_carton p03:juice_carton p11:juice_carton p14:ice_cube
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)
