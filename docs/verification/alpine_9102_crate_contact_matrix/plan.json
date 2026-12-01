@@ -1,0 +1,183 @@
+{
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "command": [
+    "godot",
+    "--headless",
+    "--path",
+    "<sandbox>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "<trace.gd>",
+    "--",
+    "9102",
+    "<exact-one-aim.json>",
+    "<fresh-trace.json>"
+  ],
+  "comparator_contacts": {
+    "alternate_aim_selected_fixture": {
+      "contact_frame": 44,
+      "contact_point_m": [
+        -0.37262827157974243,
+        0.984818160533905,
+        0.10027499496936798
+      ],
+      "contact_process_frame": 43,
+      "counted_ids": [
+        "p01",
+        "p02"
+      ],
+      "first_reported_item": "p01",
+      "log": {
+        "path": "../alpine_9102_crate_mode_trace/full/trace.log",
+        "sha256": "6d7c761e02de51b3135c5c53c7ded267997b486be50ee5daf6e2d0611c2569cf"
+      },
+      "shot_frame": 32,
+      "trace": {
+        "path": "../alpine_9102_crate_mode_trace/full/trace.json",
+        "sha256": "e0d5ce8fc81501aa8e5df5df2d6f9d23656530b29a6edfb9061b6fa6db53885a"
+      },
+      "verification": {
+        "path": "../alpine_9102_crate_mode_trace/full/verification.json",
+        "sha256": "f87d5ac9901c2ac34e4718a94532213dd573be65b7ca2395277cd7ec45bf75d0"
+      }
+    },
+    "original_aim_original_fixture": {
+      "contact_frame": 44,
+      "contact_point_m": [
+        0.5438406467437744,
+        1.083144187927246,
+        0.1001141220331192
+      ],
+      "contact_process_frame": 43,
+      "counted_ids": [
+        "p01",
+        "p02",
+        "p10"
+      ],
+      "first_reported_item": "p02",
+      "log": {
+        "path": "../alpine_9102_opener_contact/trace.log",
+        "sha256": "b6eb62728dbe9dd4fcec0d47f982044a79fe92c3199ab673b45b0881f9f6b09d"
+      },
+      "shot_frame": 32,
+      "trace": {
+        "path": "../alpine_9102_opener_contact/trace.json",
+        "sha256": "a1b47beb8a0aaafa8daf00e74ac3c5d8390f36c4ed8583a7d284eb24779252b2"
+      },
+      "verification": {
+        "path": "../alpine_9102_opener_contact/verification.json",
+        "sha256": "02504ba32ff76a156ead9019f9a088af5cb7874e338634998895ff976a93c4fd"
+      }
+    },
+    "original_aim_selected_fixture": {
+      "contact_frame": 41,
+      "contact_point_m": [
+        0.43444299697875977,
+        1.0540642738342285,
+        0.7800000309944153
+      ],
+      "contact_process_frame": 40,
+      "counted_ids": [],
+      "first_reported_item": "p14",
+      "log": {
+        "path": "../alpine_9102_crate_original_aim_contact/trace.log",
+        "sha256": "f0ee9cea34fd112c72deb5212e9e12e73bd067f267d09791f63c49ee36f9ad6a"
+      },
+      "shot_frame": 32,
+      "trace": {
+        "path": "../alpine_9102_crate_original_aim_contact/trace.json",
+        "sha256": "9125fcee04f441a2c49cc11186c6f44051a1528f8baf3ddb3d5f43e71b5d44e1"
+      },
+      "verification": {
+        "path": "../alpine_9102_crate_original_aim_contact/verification.json",
+        "sha256": "0b53e73f0804b5a0d8ed010e8c5eb3ab4bc643e28bdc7508bfb4bee1f4043d18"
+      }
+    }
+  },
+  "controls": {
+    "base_cannon": true,
+    "bonus_shots": 0,
+    "fresh_user_data": true,
+    "full_scene": true,
+    "hud": false,
+    "profile_overrides": false
+  },
+  "driver": "trace.gd",
+  "driver_basis": {
+    "path": "../alpine_9102_crate_original_aim_contact/trace.gd",
+    "sha256": "fbecf5a638a7ba70c42e9efef26f9a365842bfbdcb60e110cbd10233289f71a6"
+  },
+  "driver_sha256": "f2302d30c790ead28f0dcc871183aed1bb404a558bcd23113ec3f15b40c04063",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "engine_version": "4.6.stable.official.89cea1439",
+  "fixed_fps": 60,
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "freeze_manifest_sha256": "43f5fe645696606d8e3c3902ab8d6d49ca8db36dabaff2b059ad8ca840816a88",
+  "frozen_markdown_sha256": "d784e7164038ae62b9dfdda76e162bc5489f9e6fc117ea5a54bbae343a504fd8",
+  "installed_fixture": "tests/gameplay/levels/level_9102.json",
+  "launch_revision": "2c5562463db559aee28767955b07b3cd2b2b702f",
+  "launcher_manifest_sha256": "170c84b6ce96642e96aee00951e9dce9438adeb89fd6a9cca00509b1a52b633e",
+  "level": 9102,
+  "observer_manifest_sha256": "5885612b2f2dcdc88cf6fe55e113b8210da1174fc91be5f1d747d75f40b520f6",
+  "ordinary": {
+    "base_shots": 11,
+    "hud": false,
+    "required": 3,
+    "three_star_cap": 5
+  },
+  "original_aim": "../alpine_9102_opener/one-aim.json",
+  "original_aim_sha256": "98845c5a226267ed0415d39a0f5725506ea90fac41957d9326a8cbc18beb01f5",
+  "original_plan_sha256": "66f1c3a2f48eb5e787ca7463c4f0b6de6755acc68b3f92f0ea43435c3f6acca9",
+  "proof": "../alpine_9102_crate_opener/one-aim.json",
+  "proof_original_fixture": "../alpine_9102_crate_fixed/seed_41_level_9102_crate.json",
+  "proof_original_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "runtime_sha256": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/world/alpine/Alpine.tscn": "0cb3755e1e25b6b13b54b5daff4a40bb2a34b0872b16147c4191167f63c9ba26",
+    "scripts/gameplay/destruction_service.gd": "5a662751969eea943a73797bd1d1de77636156a77078794e367e91205579f2d1",
+    "scripts/gameplay/game_flow.gd": "bbfd48a0b326a381d63cd11e7f60c2cb890aaef11053c3d92afab1cae68007fa",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/goal_tracker.gd": "b9356a86fa1262c21ff15028ab2ac679e27700ba56657862588b709226a8da11",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/product_body.gd": "3e15cefcc28ef52ca35f9f4d1cf25d09c275f83a08a1da2fe38ec49cbea84dcc",
+    "scripts/gameplay/projectile.gd": "60d75a6cc347d41a60e3c1f7ee47b3b797618e831b46a254a5ff1ca889375de5",
+    "scripts/gameplay/projectile_factory.gd": "2738737c62a8621dca65c2af728820dbb9860a4f227b685663998900335e1bdc",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+  },
+  "scope": "One exact full-scene callback tape. Three prior full traces are linked for the common four-cell comparison.",
+  "seed": 41,
+  "source_revision": "0eaea9ac93fa3f430d0052201feb9ee9fcc7ab42",
+  "stock_reciprocal": {
+    "log": {
+      "path": "../alpine_9102_crate_reciprocal/replay.log",
+      "sha256": "175151c5b8ebe0505a0a5fff8de6103ced56e098d3b9dc1f07e887a15f4700f3"
+    },
+    "raw_terminal_sha256": "12edb2e5fa2e8fb0f8268ec7b8b80d3de5b3d271e46947c005b68d60d2471ceb",
+    "receipt": {
+      "path": "../alpine_9102_crate_reciprocal/ledger.json",
+      "sha256": "9d43c70cb05ac05a288d51c0d92e3bc6faa1b439284842504341e201ce1b19bc"
+    },
+    "record": {
+      "removed": [
+        0
+      ],
+      "won": false
+    }
+  },
+  "timeout_s": 1200
+}

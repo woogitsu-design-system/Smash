@@ -1,0 +1,345 @@
+{
+  "actual_shots_used": 1,
+  "cleanup": {
+    "fixture_absent": true,
+    "original_proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+    "private_files_verified": 1159,
+    "quiet": true,
+    "shadow_absent": true,
+    "user_data_removed": true
+  },
+  "cleanup_receipt_sha256": "89c61021ffa1c5a5d0db308274bc13614dd6451e34a6c77c11261b0d8f865a70",
+  "counted_ids": [],
+  "counted_removals": 0,
+  "event_counts": {
+    "first_contact": 1,
+    "item_removed": 0,
+    "product_dented": 1,
+    "product_destroyed": 0,
+    "shot_fired": 1
+  },
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "63283660969",
+      "item_id": "p14",
+      "kind": "product",
+      "node_name": "P_p14",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+      "product_id": "wood_crate_small",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 41,
+    "position_m": [
+      -0.30319973826408386,
+      0.9760318994522095,
+      0.7300000190734863
+    ],
+    "process_frame": 40,
+    "projectile_id": "75749132611",
+    "seq": 3
+  },
+  "fixture": "../alpine_9102_column_offset/seed_41_level_9102_minus.json",
+  "fixture_receipt_sha256": "0f2f4b72597036eb682603a180125c0af49cbb81d583ed3f307a8e2650780a5b",
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "flow_state": "READY",
+  "gone_ids": [],
+  "launch_revision": "2c5562463db559aee28767955b07b3cd2b2b702f",
+  "matrix": {
+    "alternate_aim_original_fixture": {
+      "contact_after_shot": {
+        "physics_frame": 9,
+        "process_frame": 9
+      },
+      "contact_frame": {
+        "physics_frame": 41,
+        "process_frame": 40
+      },
+      "files": {
+        "log": {
+          "path": "../alpine_9102_crate_original_aim_contact/trace.log",
+          "sha256": "f0ee9cea34fd112c72deb5212e9e12e73bd067f267d09791f63c49ee36f9ad6a"
+        },
+        "trace": {
+          "path": "trace.json",
+          "sha256": "a85c3b1ac255e009dfd09d8e51ff58563a97e897f5a2c405b3b179961765d00e"
+        },
+        "verification": {
+          "path": "verification.json",
+          "sha256": "a7c165a4e9bf1b9d540266410a828fad77e04c9fa6484bfa95cf6fd624ada67b"
+        }
+      },
+      "first_reported_collider": {
+        "engine_class": "RigidBody3D",
+        "instance_id": "63283660969",
+        "item_id": "p14",
+        "kind": "product",
+        "node_name": "P_p14",
+        "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+        "product_id": "wood_crate_small",
+        "status": "resolved"
+      },
+      "first_reported_contact_point_m": [
+        -0.30319973826408386,
+        0.9760318994522095,
+        0.7300000190734863
+      ],
+      "gone_ids": [],
+      "observed_callback_families": [
+        "first_contact",
+        "item_removed",
+        "product_dented",
+        "product_destroyed",
+        "shot_fired"
+      ],
+      "removed_ids": [],
+      "shot_frame": {
+        "physics_frame": 32,
+        "process_frame": 31
+      },
+      "stock_aggregate": {
+        "removed": [
+          0
+        ],
+        "won": false
+      }
+    },
+    "alternate_aim_selected_fixture": {
+      "contact_after_shot": {
+        "physics_frame": 12,
+        "process_frame": 12
+      },
+      "contact_frame": {
+        "physics_frame": 44,
+        "process_frame": 43
+      },
+      "files": {
+        "log": {
+          "path": "../alpine_9102_crate_mode_trace/full/trace.log",
+          "sha256": "6d7c761e02de51b3135c5c53c7ded267997b486be50ee5daf6e2d0611c2569cf"
+        },
+        "trace": {
+          "path": "../alpine_9102_crate_mode_trace/full/trace.json",
+          "sha256": "e0d5ce8fc81501aa8e5df5df2d6f9d23656530b29a6edfb9061b6fa6db53885a"
+        },
+        "verification": {
+          "path": "../alpine_9102_crate_mode_trace/full/verification.json",
+          "sha256": "f87d5ac9901c2ac34e4718a94532213dd573be65b7ca2395277cd7ec45bf75d0"
+        }
+      },
+      "first_reported_collider": {
+        "engine_class": "RigidBody3D",
+        "instance_id": "58552485962",
+        "item_id": "p01",
+        "kind": "product",
+        "node_name": "P_p01",
+        "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p01",
+        "product_id": "ice_cube",
+        "status": "resolved"
+      },
+      "first_reported_contact_point_m": [
+        -0.37262827157974243,
+        0.984818160533905,
+        0.10027499496936798
+      ],
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p12",
+        "p15"
+      ],
+      "observed_callback_families": [
+        "first_contact",
+        "flow_changed",
+        "item_removed",
+        "shot_fired"
+      ],
+      "removed_ids": [
+        "p01",
+        "p02"
+      ],
+      "shot_frame": {
+        "physics_frame": 32,
+        "process_frame": 31
+      },
+      "stock_aggregate": {
+        "removed": [
+          2
+        ],
+        "won": false
+      }
+    },
+    "original_aim_original_fixture": {
+      "contact_after_shot": {
+        "physics_frame": 12,
+        "process_frame": 12
+      },
+      "contact_frame": {
+        "physics_frame": 44,
+        "process_frame": 43
+      },
+      "files": {
+        "log": {
+          "path": "../alpine_9102_opener_contact/trace.log",
+          "sha256": "b6eb62728dbe9dd4fcec0d47f982044a79fe92c3199ab673b45b0881f9f6b09d"
+        },
+        "trace": {
+          "path": "../alpine_9102_opener_contact/trace.json",
+          "sha256": "a1b47beb8a0aaafa8daf00e74ac3c5d8390f36c4ed8583a7d284eb24779252b2"
+        },
+        "verification": {
+          "path": "../alpine_9102_opener_contact/verification.json",
+          "sha256": "02504ba32ff76a156ead9019f9a088af5cb7874e338634998895ff976a93c4fd"
+        }
+      },
+      "first_reported_collider": {
+        "engine_class": "RigidBody3D",
+        "instance_id": "58737035343",
+        "item_id": "p02",
+        "kind": "product",
+        "node_name": "P_p02",
+        "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p02",
+        "product_id": "ice_cube",
+        "status": "resolved"
+      },
+      "first_reported_contact_point_m": [
+        0.5438406467437744,
+        1.083144187927246,
+        0.1001141220331192
+      ],
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p05",
+        "p07",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p18"
+      ],
+      "observed_callback_families": [
+        "first_contact",
+        "item_removed",
+        "product_dented",
+        "product_destroyed",
+        "shot_fired"
+      ],
+      "removed_ids": [
+        "p01",
+        "p02",
+        "p10"
+      ],
+      "shot_frame": {
+        "physics_frame": 32,
+        "process_frame": 31
+      },
+      "stock_aggregate": {
+        "removed": [
+          3
+        ],
+        "won": true
+      }
+    },
+    "original_aim_selected_fixture": {
+      "contact_after_shot": {
+        "physics_frame": 9,
+        "process_frame": 9
+      },
+      "contact_frame": {
+        "physics_frame": 41,
+        "process_frame": 40
+      },
+      "files": {
+        "log": {
+          "path": "../alpine_9102_crate_original_aim_contact/trace.log",
+          "sha256": "f0ee9cea34fd112c72deb5212e9e12e73bd067f267d09791f63c49ee36f9ad6a"
+        },
+        "trace": {
+          "path": "../alpine_9102_crate_original_aim_contact/trace.json",
+          "sha256": "9125fcee04f441a2c49cc11186c6f44051a1528f8baf3ddb3d5f43e71b5d44e1"
+        },
+        "verification": {
+          "path": "../alpine_9102_crate_original_aim_contact/verification.json",
+          "sha256": "0b53e73f0804b5a0d8ed010e8c5eb3ab4bc643e28bdc7508bfb4bee1f4043d18"
+        }
+      },
+      "first_reported_collider": {
+        "engine_class": "RigidBody3D",
+        "instance_id": "63283660969",
+        "item_id": "p14",
+        "kind": "product",
+        "node_name": "P_p14",
+        "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+        "product_id": "wood_crate_small",
+        "status": "resolved"
+      },
+      "first_reported_contact_point_m": [
+        0.43444299697875977,
+        1.0540642738342285,
+        0.7800000309944153
+      ],
+      "gone_ids": [],
+      "observed_callback_families": [
+        "first_contact",
+        "item_removed",
+        "product_dented",
+        "product_destroyed",
+        "shot_fired"
+      ],
+      "removed_ids": [],
+      "shot_frame": {
+        "physics_frame": 32,
+        "process_frame": 31
+      },
+      "stock_aggregate": {
+        "removed": [
+          0
+        ],
+        "won": false
+      }
+    }
+  },
+  "native_exit": 0,
+  "native_log": "../alpine_9102_crate_original_aim_contact/trace.log",
+  "native_log_sha256": "f0ee9cea34fd112c72deb5212e9e12e73bd067f267d09791f63c49ee36f9ad6a",
+  "native_receipt_sha256": "c595660f59383c7d87bc0e38d9852eef69882d6ec888caeefa73b8d51b64bb6f",
+  "preflight_sha256": "871c049006884bc576e3749ad66c31891a3e61f7fa1013bbedfd42900f755520",
+  "proof": "../alpine_9102_crate_opener/one-aim.json",
+  "proof_original_fixture": "../alpine_9102_crate_fixed/seed_41_level_9102_crate.json",
+  "proof_original_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "raw_tape": "trace.json",
+  "raw_tape_sha256": "a85c3b1ac255e009dfd09d8e51ff58563a97e897f5a2c405b3b179961765d00e",
+  "stars": 0,
+  "status": "complete",
+  "stock_reciprocal": {
+    "log": {
+      "path": "../alpine_9102_crate_reciprocal/replay.log",
+      "sha256": "175151c5b8ebe0505a0a5fff8de6103ced56e098d3b9dc1f07e887a15f4700f3"
+    },
+    "raw_terminal_sha256": "12edb2e5fa2e8fb0f8268ec7b8b80d3de5b3d271e46947c005b68d60d2471ceb",
+    "receipt": {
+      "path": "../alpine_9102_crate_reciprocal/ledger.json",
+      "sha256": "9d43c70cb05ac05a288d51c0d92e3bc6faa1b439284842504341e201ce1b19bc"
+    },
+    "record": {
+      "removed": [
+        0
+      ],
+      "won": false
+    }
+  },
+  "strict_win": false,
+  "terminal_sha256": "6c43873619b1fe2cda2694e542204adbd08bbe82211f6f2dcba3e4931b096a9b",
+  "validator_sha256": "c9529e4cc07950da771482e59a16bb285b3d00c8e4d83add91b1156b1b75d961",
+  "verification": "verification.json",
+  "verification_receipt_sha256": "613ee50049054e1745ca368f23f02776f78a53590dc3c4bd77b126b7f287c73d",
+  "verification_sha256": "a7c165a4e9bf1b9d540266410a828fad77e04c9fa6484bfa95cf6fd624ada67b"
+}

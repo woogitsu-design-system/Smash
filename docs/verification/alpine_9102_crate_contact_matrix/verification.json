@@ -1,0 +1,490 @@
+{
+  "actual_shots_used": 1,
+  "archived_contact_cells": {
+    "alternate_aim_selected_fixture": {
+      "aggregate": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "contact_after_shot": {
+        "physics_frame": 12,
+        "process_frame": 12
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "58552485962",
+          "item_id": "p01",
+          "kind": "product",
+          "node_name": "P_p01",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p01",
+          "product_id": "ice_cube",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 44,
+        "position_m": [
+          -0.37262827157974243,
+          0.984818160533905,
+          0.10027499496936798
+        ],
+        "process_frame": 43,
+        "projectile_id": "76436998469",
+        "seq": 6,
+        "time_scale": 1.0
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p12",
+        "p15"
+      ],
+      "item_removed_callbacks": [
+        {
+          "destroyed": false,
+          "item_id": "p01",
+          "kind": "item_removed",
+          "physics_frame": 99,
+          "position_m": [
+            -1.2393230199813843,
+            0.29495561122894287,
+            -1.6060397624969482
+          ],
+          "process_frame": 98,
+          "product_id": "ice_cube",
+          "seq": 7,
+          "time_scale": 1.0
+        },
+        {
+          "destroyed": false,
+          "item_id": "p02",
+          "kind": "item_removed",
+          "physics_frame": 136,
+          "position_m": [
+            1.9781546592712402,
+            0.22792156040668488,
+            -0.02619042992591858
+          ],
+          "process_frame": 135,
+          "product_id": "ice_cube",
+          "seq": 8,
+          "time_scale": 1.0
+        }
+      ],
+      "observed_callback_families": [
+        "first_contact",
+        "flow_changed",
+        "item_removed",
+        "shot_fired"
+      ],
+      "removed_ids": [
+        "p01",
+        "p02"
+      ],
+      "shot": {
+        "physics_frame": 32,
+        "process_frame": 31
+      }
+    },
+    "original_aim_original_fixture": {
+      "aggregate": {
+        "removed": [
+          3
+        ],
+        "won": true
+      },
+      "contact_after_shot": {
+        "physics_frame": 12,
+        "process_frame": 12
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "58737035343",
+          "item_id": "p02",
+          "kind": "product",
+          "node_name": "P_p02",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p02",
+          "product_id": "ice_cube",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 44,
+        "position_m": [
+          0.5438406467437744,
+          1.083144187927246,
+          0.1001141220331192
+        ],
+        "process_frame": 43,
+        "projectile_id": "75749132611",
+        "seq": 3
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p05",
+        "p07",
+        "p09",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p18"
+      ],
+      "item_removed_callbacks": [
+        {
+          "destroyed": false,
+          "item_id": "p02",
+          "kind": "item_removed",
+          "physics_frame": 91,
+          "position_m": [
+            1.2077192068099976,
+            0.24541442096233368,
+            -2.19470477104187
+          ],
+          "process_frame": 90,
+          "product_id": "ice_cube",
+          "seq": 5
+        },
+        {
+          "destroyed": false,
+          "item_id": "p01",
+          "kind": "item_removed",
+          "physics_frame": 140,
+          "position_m": [
+            -1.785779356956482,
+            0.20904694497585297,
+            -0.07246344536542892
+          ],
+          "process_frame": 139,
+          "product_id": "ice_cube",
+          "seq": 8
+        },
+        {
+          "destroyed": false,
+          "item_id": "p10",
+          "kind": "item_removed",
+          "physics_frame": 178,
+          "position_m": [
+            -2.2626287937164307,
+            0.2147628664970398,
+            0.5499666333198547
+          ],
+          "process_frame": 177,
+          "product_id": "ice_pillar",
+          "seq": 9
+        }
+      ],
+      "observed_callback_families": [
+        "first_contact",
+        "item_removed",
+        "product_dented",
+        "product_destroyed",
+        "shot_fired"
+      ],
+      "removed_ids": [
+        "p01",
+        "p02",
+        "p10"
+      ],
+      "shot": {
+        "physics_frame": 32,
+        "process_frame": 31
+      }
+    },
+    "original_aim_selected_fixture": {
+      "aggregate": {
+        "removed": [
+          0
+        ],
+        "won": false
+      },
+      "contact_after_shot": {
+        "physics_frame": 9,
+        "process_frame": 9
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "63283660969",
+          "item_id": "p14",
+          "kind": "product",
+          "node_name": "P_p14",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+          "product_id": "wood_crate_small",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 41,
+        "position_m": [
+          0.43444299697875977,
+          1.0540642738342285,
+          0.7800000309944153
+        ],
+        "process_frame": 40,
+        "projectile_id": "75749132611",
+        "seq": 3
+      },
+      "gone_ids": [],
+      "item_removed_callbacks": [],
+      "observed_callback_families": [
+        "first_contact",
+        "item_removed",
+        "product_dented",
+        "product_destroyed",
+        "shot_fired"
+      ],
+      "removed_ids": [],
+      "shot": {
+        "physics_frame": 32,
+        "process_frame": 31
+      }
+    }
+  },
+  "comparator": {
+    "removed": [
+      0
+    ],
+    "won": false
+  },
+  "comparator_log_sha256": "175151c5b8ebe0505a0a5fff8de6103ced56e098d3b9dc1f07e887a15f4700f3",
+  "counted_removals": 0,
+  "delivery_order": [
+    {
+      "kind": "shot_fired",
+      "physics_frame": 32,
+      "process_frame": 31,
+      "seq": 1,
+      "subject": "75749132611"
+    },
+    {
+      "kind": "product_dented",
+      "physics_frame": 41,
+      "process_frame": 40,
+      "seq": 2,
+      "subject": "p14"
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 41,
+      "process_frame": 40,
+      "seq": 3,
+      "subject": "p14"
+    }
+  ],
+  "driver_sha256": "f2302d30c790ead28f0dcc871183aed1bb404a558bcd23113ec3f15b40c04063",
+  "event_counts": {
+    "first_contact": 1,
+    "item_removed": 0,
+    "product_dented": 1,
+    "product_destroyed": 0,
+    "shot_fired": 1
+  },
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "63283660969",
+      "item_id": "p14",
+      "kind": "product",
+      "node_name": "P_p14",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+      "product_id": "wood_crate_small",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 41,
+    "position_m": [
+      -0.30319973826408386,
+      0.9760318994522095,
+      0.7300000190734863
+    ],
+    "process_frame": 40,
+    "projectile_id": "75749132611",
+    "seq": 3
+  },
+  "fixture_sha256": "0914c4307392b7def6bd902e7deea66184588b9c430a206b164e8f6a8744f368",
+  "flow_state": "READY",
+  "gone_ids": [],
+  "item_removed_signal_ids": [],
+  "native_exit": 0,
+  "native_log_sha256": "f0ee9cea34fd112c72deb5212e9e12e73bd067f267d09791f63c49ee36f9ad6a",
+  "proof_original_fixture_sha256": "bc37ebca20c83935e0a351780c6e3b7bc44ffa307b0e50c47ea97258367fdbb4",
+  "proof_sha256": "3c6721de4726f3bb85aa7d36a18511d0357666a34baef8169b835be2264439dd",
+  "removed_ids": [],
+  "revision": "2c5562463db559aee28767955b07b3cd2b2b702f",
+  "same_aim_contact_comparison": {
+    "distance_between_reported_world_points_m": 0.6336017089663598,
+    "original": {
+      "aggregate": {
+        "removed": [
+          0
+        ],
+        "won": false
+      },
+      "contact_after_shot": {
+        "physics_frame": 9,
+        "process_frame": 9
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "63283660969",
+          "item_id": "p14",
+          "kind": "product",
+          "node_name": "P_p14",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p14",
+          "product_id": "wood_crate_small",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 41,
+        "position_m": [
+          -0.30319973826408386,
+          0.9760318994522095,
+          0.7300000190734863
+        ],
+        "process_frame": 40,
+        "projectile_id": "75749132611",
+        "seq": 3
+      },
+      "gone_ids": [],
+      "item_removed_callbacks": [],
+      "observed_callback_families": [
+        "first_contact",
+        "item_removed",
+        "product_dented",
+        "product_destroyed",
+        "shot_fired"
+      ],
+      "removed_ids": [],
+      "shot": {
+        "physics_frame": 32,
+        "process_frame": 31
+      }
+    },
+    "same_authored_product": false,
+    "selected": {
+      "aggregate": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "contact_after_shot": {
+        "physics_frame": 12,
+        "process_frame": 12
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "58552485962",
+          "item_id": "p01",
+          "kind": "product",
+          "node_name": "P_p01",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p01",
+          "product_id": "ice_cube",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 44,
+        "position_m": [
+          -0.37262827157974243,
+          0.984818160533905,
+          0.10027499496936798
+        ],
+        "process_frame": 43,
+        "projectile_id": "76436998469",
+        "seq": 6,
+        "time_scale": 1.0
+      },
+      "gone_ids": [
+        "p01",
+        "p02",
+        "p04",
+        "p06",
+        "p07",
+        "p08",
+        "p12",
+        "p15"
+      ],
+      "item_removed_callbacks": [
+        {
+          "destroyed": false,
+          "item_id": "p01",
+          "kind": "item_removed",
+          "physics_frame": 99,
+          "position_m": [
+            -1.2393230199813843,
+            0.29495561122894287,
+            -1.6060397624969482
+          ],
+          "process_frame": 98,
+          "product_id": "ice_cube",
+          "seq": 7,
+          "time_scale": 1.0
+        },
+        {
+          "destroyed": false,
+          "item_id": "p02",
+          "kind": "item_removed",
+          "physics_frame": 136,
+          "position_m": [
+            1.9781546592712402,
+            0.22792156040668488,
+            -0.02619042992591858
+          ],
+          "process_frame": 135,
+          "product_id": "ice_cube",
+          "seq": 8,
+          "time_scale": 1.0
+        }
+      ],
+      "observed_callback_families": [
+        "first_contact",
+        "flow_changed",
+        "item_removed",
+        "shot_fired"
+      ],
+      "removed_ids": [
+        "p01",
+        "p02"
+      ],
+      "shot": {
+        "physics_frame": 32,
+        "process_frame": 31
+      }
+    },
+    "shared_callback_families": [
+      "first_contact",
+      "item_removed",
+      "shot_fired"
+    ],
+    "world_point_original_minus_selected_m": [
+      0.06942853331565857,
+      -0.008786261081695557,
+      0.6297250241041183
+    ]
+  },
+  "shot": {
+    "body_listeners_installed": true,
+    "contact_listener_installed": true,
+    "kind": "shot_fired",
+    "physics_frame": 32,
+    "process_frame": 31,
+    "projectile_id": "75749132611",
+    "seq": 1,
+    "shots_left": 10,
+    "shots_used": 1,
+    "variant": "normal"
+  },
+  "stars": 0,
+  "status": "complete",
+  "strict_win": false,
+  "trace_sha256": "a85c3b1ac255e009dfd09d8e51ff58563a97e897f5a2c405b3b179961765d00e"
+}
