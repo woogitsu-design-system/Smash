@@ -1,0 +1,24 @@
+{
+  "seed": 110,
+  "level": 9111,
+  "beam": 3,
+  "offsets": 1,
+  "search_exit": 0,
+  "search_wall_s": 47.671,
+  "status": "verified_win",
+  "search_sims": 178,
+  "search_removed": 10,
+  "aim_count": 4,
+  "proof_sha256": "d4a3b9c1efd537a95bdc2ec72210708cb0abd9dc22f0db2851a9fb7d9b8aec21",
+  "replay_exit": 0,
+  "replay_wall_s": 3.104,
+  "replay": {
+    "removed": [
+      4,
+      6,
+      7,
+      10
+    ],
+    "won": true
+  }
+}

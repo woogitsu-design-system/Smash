@@ -1,0 +1,113 @@
+{
+  "source": "07f768f898fd7141450f8b748eec76aa020209db",
+  "engine": "4.6.stable.official.89cea1439",
+  "protocol_sha256": "48f5028f047409a03918dee6ca2cfc98b3b25197421d0524d4f7b33812977cdb",
+  "eligibility_sha256": "0c2af240cf9c42a9e57d18cd6418669e4f6d06f34f427d92b8e7d32920978992",
+  "runner_sha256": "c3dd1943b703efcfdd2917c61c0dc4f29cfa0e42f3af2a938d19a3f6207e3ce5",
+  "fixtures": [
+    {
+      "seed": 105,
+      "level": 9103,
+      "arm": "relocated",
+      "fixture": "105-9103-relocated/level_9103.json",
+      "fixture_sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689",
+      "sandbox": "lead-turn45",
+      "order": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "seed": 109,
+      "level": 9105,
+      "arm": "relocated",
+      "fixture": "109-9105-relocated/level_9105.json",
+      "fixture_sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24",
+      "sandbox": "mech-lab",
+      "order": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "seed": 110,
+      "level": 9111,
+      "arm": "relocated",
+      "fixture": "110-9111-relocated/level_9111.json",
+      "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+      "sandbox": "phone-review",
+      "order": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "seed": 111,
+      "level": 9105,
+      "arm": "ordinary",
+      "fixture": "111-9105-ordinary/level_9105.json",
+      "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+      "sandbox": "opening-review",
+      "order": [
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    }
+  ]
+}

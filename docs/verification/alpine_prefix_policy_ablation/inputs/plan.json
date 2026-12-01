@@ -1,0 +1,718 @@
+{
+  "cohort": {
+    "eligible_slots": [
+      [
+        105,
+        9103
+      ],
+      [
+        109,
+        9105
+      ]
+    ],
+    "inventory": [
+      {
+        "arm_order": [
+          "off",
+          "on"
+        ],
+        "controls": {
+          "base_shots": 12,
+          "counting_supply": 11,
+          "effective_target_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p06",
+            "p07",
+            "p24",
+            "p25",
+            "p26",
+            "p27",
+            "p28"
+          ],
+          "goal_type": "remove_tagged",
+          "object_count": 28,
+          "required": 10,
+          "target_depth": 5,
+          "three_star_cap": 6,
+          "window": [
+            4,
+            6
+          ]
+        },
+        "fixture": {
+          "location": "git",
+          "path": "tests/gameplay/alpine_full_solver_matrix/seed_105_level_9103_relocated/level_9103.json",
+          "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+          "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+        },
+        "fixture_provenance": {
+          "chosen_raw_identical_to_calibrated": true,
+          "chosen_raw_layout": "relocated",
+          "generation": {
+            "location": "scratch-relative-to-work",
+            "path": "phone-native-treatment/native-output/generation.json",
+            "sha256": "22e879b59f9bc9cd76eeaf403a91a3df5f9932efde2dc07371b1152482f86cf2"
+          },
+          "original_calibrated": {
+            "location": "scratch-relative-to-work",
+            "path": "phone-native-treatment/native-output/9103/level_9103.json",
+            "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+          },
+          "raw_ordinary": {
+            "location": "scratch-relative-to-work",
+            "path": "seed105-prereg/spread/level_9103.json",
+            "sha256": "a728293bac4ce97a214a27c4ca2d0091a2be5e6b1ac9cd83bb95d68d2380bc2b"
+          },
+          "raw_relocated": {
+            "location": "scratch-relative-to-work",
+            "path": "phone-native-treatment/native-output/level_9103.json",
+            "sha256": "54371fe23c38fea087a5bbaaa44d4f173d26b4e8d00bf29b238b9acd160c2689"
+          },
+          "single_raw_relocation": {
+            "id": "p04",
+            "ordinary_xyz": [
+              -0.506,
+              1.5035,
+              0.04
+            ],
+            "relocated_xyz": [
+              -0.1,
+              1.0345,
+              0.9
+            ]
+          }
+        },
+        "historical_matrix_3x1": {
+          "ordered_aim_f32_be_hex": [
+            "bf1999713f78509fbf2b80ac",
+            "3e3b75203f84628abf350d9e",
+            "3ed360bd3f846635be95e7bc"
+          ],
+          "proof": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/solution_9103.json",
+            "sha256": "abef22976f702ae2c3e8d20f3b0e2f8789ee833a9985380f1bfae0e7e4dfcc22"
+          },
+          "replay_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/replay.log",
+            "sha256": "1648710e793cd7013051bf4eb300871a6cfb9105375438f034bec7a71dc41203"
+          },
+          "result": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/result.json",
+            "sha256": "5695dd8ec4eccbfe8e3cb5aaa51c8fd1a5b5e785cdcf378d3dc2ed0a1d7bb95e"
+          },
+          "result_record": {
+            "removed": [
+              4,
+              7,
+              10
+            ],
+            "won": true
+          },
+          "search_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/105-9103-relocated/matrix/beam3-offset1/solve.log",
+            "sha256": "e7629c2f5698975c3311239a2cd0d5dc286f14f390948e45741fdc376fa12ee1"
+          },
+          "search_simulations": 152,
+          "shooting_depth": 3,
+          "source": "07f768f898fd7141450f8b748eec76aa020209db"
+        },
+        "layout": "relocated",
+        "level": 9103,
+        "seed": 105,
+        "selected": true,
+        "selection_disposition": "strict_depth_3_below_window"
+      },
+      {
+        "arm_order": [
+          "on",
+          "off"
+        ],
+        "controls": {
+          "base_shots": 12,
+          "counting_supply": 13,
+          "effective_target_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p08",
+            "p21",
+            "p22",
+            "p23",
+            "p24",
+            "p25"
+          ],
+          "goal_type": "remove_percent",
+          "object_count": 25,
+          "required": 12,
+          "target_depth": 5,
+          "three_star_cap": 6,
+          "window": [
+            4,
+            6
+          ]
+        },
+        "fixture": {
+          "location": "git",
+          "path": "tests/gameplay/alpine_full_solver_matrix/seed_109_level_9105_relocated/level_9105.json",
+          "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+          "sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24"
+        },
+        "fixture_provenance": {
+          "chosen_raw_identical_to_calibrated": false,
+          "chosen_raw_layout": "relocated",
+          "generation": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/109/native-exhaustive/generation.json",
+            "sha256": "dcd85cf93f336249702fed810c6f47b70118ef4aba54880815478e2c004cb2bf"
+          },
+          "original_calibrated": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/109/native-exhaustive/9105/level_9105.json",
+            "sha256": "d88665a93a32bdfc0b1ff0454f8314b124b012707469d88f191fd0be51e55e24"
+          },
+          "raw_ordinary": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/109/ordinary/level_9105.json",
+            "sha256": "ca74962541531cdba665f371015dd37d950c20b444c8c00fd87b5266267dd706"
+          },
+          "raw_relocated": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/109/exhaustive/level_9105.json",
+            "sha256": "74913b94233b4d3f9e3e13f6c50544ca6df52de46f0b8e384ac79c912525e8ab"
+          },
+          "single_raw_relocation": {
+            "id": "p07",
+            "ordinary_xyz": [
+              0.0,
+              3.008,
+              0.04
+            ],
+            "relocated_xyz": [
+              0.5,
+              1.11,
+              0.7
+            ]
+          }
+        },
+        "historical_matrix_3x1": {
+          "ordered_aim_f32_be_hex": [
+            "3e4d0b903ff706c3bee6922a",
+            "3e2e3f7b3f8469d43e874f76",
+            "bf13f37e3f8e12f2befdc400"
+          ],
+          "proof": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/solution_9105.json",
+            "sha256": "be58ea393b3067710198e9e793b06af46c099da755d90b695cf239bb50be2875"
+          },
+          "replay_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/replay.log",
+            "sha256": "127d56bf1352ac9bac2185449687fe1ed52f8f9a081f355ec638f4a5be5ab796"
+          },
+          "result": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/result.json",
+            "sha256": "e9fb96b040376e5be9073a1f20ef6ad4ae0b484b9abe1685fc23ad9de7b7c4c4"
+          },
+          "result_record": {
+            "removed": [
+              7,
+              9,
+              12
+            ],
+            "won": true
+          },
+          "search_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/109-9105-relocated/matrix/beam3-offset1/solve.log",
+            "sha256": "4ab36d64c37423c15f0ab2ff1423aa0a697f52d6358ce4a9c982cef6ce037e92"
+          },
+          "search_simulations": 89,
+          "shooting_depth": 3,
+          "source": "07f768f898fd7141450f8b748eec76aa020209db"
+        },
+        "layout": "relocated",
+        "level": 9105,
+        "seed": 109,
+        "selected": true,
+        "selection_disposition": "strict_depth_3_below_window"
+      },
+      {
+        "arm_order": [],
+        "controls": {
+          "base_shots": 12,
+          "counting_supply": 10,
+          "effective_target_ids": [
+            "p01",
+            "p02",
+            "p04",
+            "p05",
+            "p06",
+            "p24",
+            "p25",
+            "p26",
+            "p27",
+            "p28"
+          ],
+          "goal_type": "remove_tagged",
+          "object_count": 28,
+          "required": 9,
+          "target_depth": 5,
+          "three_star_cap": 6,
+          "window": [
+            4,
+            6
+          ]
+        },
+        "fixture": {
+          "location": "git",
+          "path": "tests/gameplay/alpine_full_solver_matrix/seed_110_level_9111_relocated/level_9111.json",
+          "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+          "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+        },
+        "fixture_provenance": {
+          "chosen_raw_identical_to_calibrated": true,
+          "chosen_raw_layout": "relocated",
+          "generation": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/110/native-exhaustive/generation.json",
+            "sha256": "f56db3d6b934579fe8b67f8c4a918f6a3462d4a8d84894e105e51af708194bc9"
+          },
+          "original_calibrated": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/110/native-exhaustive/9111/level_9111.json",
+            "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+          },
+          "raw_ordinary": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/110/ordinary/level_9111.json",
+            "sha256": "b11403b8db0106eeb189ea60584ce2e39560e3be1193ecf10ec0d3b52b166b06"
+          },
+          "raw_relocated": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/110/exhaustive/level_9111.json",
+            "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+          },
+          "single_raw_relocation": {
+            "id": "p06",
+            "ordinary_xyz": [
+              0.0,
+              2.3125,
+              0.04
+            ],
+            "relocated_xyz": [
+              0.2,
+              1.0345,
+              0.9
+            ]
+          }
+        },
+        "historical_matrix_3x1": {
+          "ordered_aim_f32_be_hex": [
+            "be4ce5f03f8468cfbf0f54db",
+            "3dc558a33f70f9fdbf3a44ac",
+            "bf1a64ca3f785008bf10d1d6",
+            "bee738dc3f731edf3e9ad934"
+          ],
+          "proof": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/solution_9111.json",
+            "sha256": "d4a3b9c1efd537a95bdc2ec72210708cb0abd9dc22f0db2851a9fb7d9b8aec21"
+          },
+          "replay_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/replay.log",
+            "sha256": "e113bde41afdccd2127de42f30b1d05c58c65d982d8ee81e6b38df779ec4f165"
+          },
+          "result": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/result.json",
+            "sha256": "ef2992c3a055906b6a2974967291a92f3d0badd0c43353cd820e081d194bcdf5"
+          },
+          "result_record": {
+            "removed": [
+              4,
+              6,
+              7,
+              10
+            ],
+            "won": true
+          },
+          "search_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/110-9111-relocated/matrix/beam3-offset1/solve.log",
+            "sha256": "ad15c590278129ed6c7e545dab16c2d60aed2330bb71a197450de12b3b94aac3"
+          },
+          "search_simulations": 178,
+          "shooting_depth": 4,
+          "source": "07f768f898fd7141450f8b748eec76aa020209db"
+        },
+        "layout": "relocated",
+        "level": 9111,
+        "seed": 110,
+        "selected": false,
+        "selection_disposition": "strict_depth_4_inside_window"
+      },
+      {
+        "arm_order": [],
+        "controls": {
+          "base_shots": 12,
+          "counting_supply": 11,
+          "effective_target_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p20",
+            "p21",
+            "p22",
+            "p23"
+          ],
+          "goal_type": "remove_percent",
+          "object_count": 23,
+          "required": 10,
+          "target_depth": 5,
+          "three_star_cap": 6,
+          "window": [
+            4,
+            6
+          ]
+        },
+        "fixture": {
+          "location": "git",
+          "path": "tests/gameplay/alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+          "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+          "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+        },
+        "fixture_provenance": {
+          "chosen_raw_identical_to_calibrated": false,
+          "chosen_raw_layout": "ordinary",
+          "generation": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/111/native-ordinary/generation.json",
+            "sha256": "84d3d9c7434ccd7b745ddb07f89ab8fd0fa4006600c198c946ecff890225cce5"
+          },
+          "original_calibrated": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/111/native-ordinary/9105/level_9105.json",
+            "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+          },
+          "raw_ordinary": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/111/ordinary/level_9105.json",
+            "sha256": "427dc39805f99419deab4533d24eda72b3331ee0a0603729f1f94df79f3bacc6"
+          },
+          "raw_relocated": {
+            "location": "scratch-relative-to-work",
+            "path": "relocation-budget-prospective/111/exhaustive/level_9105.json",
+            "sha256": "ea1645ab5f728c5913a0aaff5d23dfe9151f28bc63fa2c6745882d9425f5c344"
+          },
+          "single_raw_relocation": {
+            "id": "p04",
+            "ordinary_xyz": [
+              0.0,
+              1.5345,
+              -0.1
+            ],
+            "relocated_xyz": [
+              -0.9,
+              1.0345,
+              0.1
+            ]
+          }
+        },
+        "historical_matrix_3x1": {
+          "ordered_aim_f32_be_hex": [
+            "be3851f73f846a7e3f0ccccf",
+            "3e10515a3f866658beae7b46",
+            "3d92a60f3f7849b9bf51f088",
+            "bf429f193f7a82983f06938d"
+          ],
+          "proof": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/solution_9105.json",
+            "sha256": "ec344c1144610e45c7abe90f7f742fc8df5409bfe09a2e1d1085bb4d423959b8"
+          },
+          "replay_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/replay.log",
+            "sha256": "59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d"
+          },
+          "result": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/result.json",
+            "sha256": "ea5ecd3e71eecfe7a71b0f77c35fa23a119f7f7a09a68eeda525afb657688aa0"
+          },
+          "result_record": {
+            "removed": [
+              4,
+              8,
+              9,
+              10
+            ],
+            "won": true
+          },
+          "search_log": {
+            "location": "scratch-relative-to-work",
+            "path": "alpine-full-solver-next/111-9105-ordinary/matrix/beam3-offset1/solve.log",
+            "sha256": "3de12b2e5d36236dc01d54f5bdb33eaf553e5625710b9b9ee58876e1a71e3cc5"
+          },
+          "search_simulations": 132,
+          "shooting_depth": 4,
+          "source": "07f768f898fd7141450f8b748eec76aa020209db"
+        },
+        "layout": "ordinary",
+        "level": 9105,
+        "seed": 111,
+        "selected": false,
+        "selection_disposition": "strict_depth_4_inside_window"
+      }
+    ],
+    "paired_fixture_denominator": 2,
+    "rule": "Select archived matrix 3x1 rows with strict full-scene all-fired ordinary three-star depth strictly below the original target window. Inventory all four. Run selected ascending by seed.",
+    "selection_denominator": 4,
+    "selection_negatives": [
+      [
+        110,
+        9111
+      ],
+      [
+        111,
+        9105
+      ]
+    ]
+  },
+  "common": {
+    "base_energy_multiplier": 1.0,
+    "batch_size": 40,
+    "beam": 3,
+    "candidate_cap_per_parent": 150,
+    "exact_cap_per_depth": 5,
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "full": true,
+    "hud": false,
+    "jitter": 0,
+    "max_consecutive_stalls": 1,
+    "offsets": 1,
+    "opening_share_percent": 65,
+    "replay_timeout_s": 600,
+    "search_timeout_s": 900,
+    "seed": 1,
+    "target_depth": 5,
+    "window": [
+      4,
+      6
+    ]
+  },
+  "engine": {
+    "os_arch": "linux.x86_64",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "historical_matrix": {
+    "archive_manifest": {
+      "location": "git",
+      "path": "tests/gameplay/alpine_full_solver_matrix/SHA256SUMS",
+      "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+      "sha256": "de2181ad0ce8294bd703610995450287ee289e1d29fc33f33f0a8b4d683d6317"
+    },
+    "eligibility": {
+      "location": "scratch-relative-to-work",
+      "path": "alpine-full-solver-next/eligibility.json",
+      "sha256": "0c2af240cf9c42a9e57d18cd6418669e4f6d06f34f427d92b8e7d32920978992"
+    },
+    "method": {
+      "location": "scratch-relative-to-work",
+      "path": "alpine-full-solver-next/protocol.md",
+      "sha256": "48f5028f047409a03918dee6ca2cfc98b3b25197421d0524d4f7b33812977cdb"
+    },
+    "native_plan": {
+      "location": "scratch-relative-to-work",
+      "path": "alpine-full-solver-next/native-plan.json",
+      "sha256": "3275af47cd6bc77d11dce754f52e94497e92967d4a8677ce0c9d3bd5c9d8c93a"
+    },
+    "report": {
+      "location": "git",
+      "path": "docs/verification/alpine_full_solver_matrix.md",
+      "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+      "sha256": "8e1f5e5115ad084576337a5c26a617624b53a09f8eb45ad8fa85ca9290b8611c"
+    },
+    "source": "07f768f898fd7141450f8b748eec76aa020209db"
+  },
+  "order": [
+    [
+      105,
+      9103,
+      "off"
+    ],
+    [
+      105,
+      9103,
+      "on"
+    ],
+    [
+      109,
+      9105,
+      "on"
+    ],
+    [
+      109,
+      9105,
+      "off"
+    ]
+  ],
+  "phase": "prospective_frozen_science_only",
+  "replay": {
+    "allow_prefix_divergence_reported": true,
+    "driver": "tools/gameplay/gen/replay_progress.gd",
+    "env": {
+      "SOLVE_REAL": "1"
+    },
+    "gate": "One verified fresh exact ordinary three-star search proof, independently decoded with full float32 precision. Valid OFF provisional proofs outside policy still get replayed once.",
+    "retry": false
+  },
+  "schema": 1,
+  "source": {
+    "actual_launch_revision_and_exact_toggle_driver_hashes_required_before_native": true,
+    "anchor_blobs": [
+      {
+        "location": "git",
+        "path": "project.godot",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+      },
+      {
+        "location": "git",
+        "path": "data/products.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f"
+      },
+      {
+        "location": "git",
+        "path": "data/levels/index.json",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe"
+      },
+      {
+        "location": "git",
+        "path": "scripts/gameplay/level_loader.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a"
+      },
+      {
+        "location": "git",
+        "path": "scripts/gameplay/level_definition.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122"
+      },
+      {
+        "location": "git",
+        "path": "scripts/gameplay/gameplay.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057"
+      },
+      {
+        "location": "git",
+        "path": "tests/gameplay/support/solver.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582"
+      },
+      {
+        "location": "git",
+        "path": "tests/gameplay/support/level_sim.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037"
+      },
+      {
+        "location": "git",
+        "path": "tests/gameplay/slow_solvability.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4"
+      },
+      {
+        "location": "git",
+        "path": "tools/gameplay/gen/replay_progress.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf"
+      },
+      {
+        "location": "git",
+        "path": "tools/gameplay/gen/benchmark.py",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96"
+      },
+      {
+        "location": "git",
+        "path": "tools/verification/staged_full_solver.py",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+      },
+      {
+        "location": "git",
+        "path": "tools/verification/prefix_full_solver.py",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "c6734d4186f6d05a44a589a5150e162cb7fed46311fe8865bf2d9e4ff5db544d"
+      },
+      {
+        "location": "git",
+        "path": "tools/verification/prefix_route_solver.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "f66d6ed02c7b5457ec8daf45cd36c83bd3d0898343dcc3774615b8744f8e2743"
+      },
+      {
+        "location": "git",
+        "path": "tools/verification/run_prefix_route_solver.gd",
+        "revision": "e1547768a7387a922e6d0f35334e01329af0c98a",
+        "sha256": "91f40dbe504fe72da3c9ceb6a6fa06ce273bd36b2a4aaabd40bd4e6596b4ce07"
+      }
+    ],
+    "merged_base_at_freeze": "842340ae4c94cb74b45c5e1a0458aa141f2d7c37",
+    "protect": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tests/gameplay/slow_solvability.gd",
+      "tools/gameplay/gen/replay_progress.gd",
+      "tools/gameplay/gen/benchmark.py"
+    ],
+    "reviewed_101_candidate": "e1547768a7387a922e6d0f35334e01329af0c98a",
+    "reviewed_candidate_tree": "aef8302207a20d0fd342fc6dfcf5b5b6988efc8a"
+  },
+  "toggle": {
+    "off": "Bypass only qualification-derived search guards in both paths and accept the first valid exact ordinary three-star win as provisional, even if outside qualification.",
+    "on": "Apply qualification-derived search guards to predicted and exact eligibility.",
+    "qualification_search_guards": [
+      "decreasing",
+      "opening",
+      "stall",
+      "early_win"
+    ],
+    "shared_search_guards": [
+      "invalid_native",
+      "unfired",
+      "loss",
+      "non_three_star"
+    ]
+  }
+}
