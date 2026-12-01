@@ -19,7 +19,7 @@ Both stock strict 210- and 1,200-tick windows on each fixture passed at 0.16 mm 
 
 The two first-contact callbacks reported identical coordinates, approximately (0.19153, 0.96525, 0.13948) m, and the actual balls both had mass 0.45 kg. The intervening bounce sample at launch +13 showed about −9.47 m/s in X and +6.60 m/s in Z, consistent with motion toward the front-left catcher. At the same launch +13 sample, the normal ball's X and Z velocities were approximately −5.50 and −0.51 m/s. The normal trace also reported a platform encounter at the same physics frame as its `p03` report. The samples and callbacks provide ordered observations within a bounded, qualified window. They do not establish exhaustive contacts or which impulses caused removal. The comparison covers the stock variant, which changes both restitution and friction. Neither route reached the quota on these aims.
 
-One possible follow-up would give the unchanged board a unique `jam_red` goal on `p02`, using the different credited identities as an actual scoring choice even though both arms reported contact with it. That is a separate goal hypothesis. Quota changes can affect terminal timing, and another aim may clear it with a normal ball. No such fixture or test is included here.
+A follow-up counted the two jam jars on the same geometry and exact aims. The bounce arm won in three shots and the ordinary arm finished one jar short. [Jam-goal comparison](alpine_9116_return_bay_jam_goal.md)
 
 ## Evidence
 
