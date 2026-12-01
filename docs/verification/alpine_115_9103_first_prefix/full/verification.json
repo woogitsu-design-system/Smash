@@ -1,0 +1,326 @@
+{
+  "actual_shots_used": 1,
+  "checkpoints": {
+    "first_contact": {
+      "flow_state": "RESOLVING",
+      "physics_frame": 33,
+      "process_frame": 32,
+      "projectile": {
+        "age_s": 0.18333333333333332,
+        "has_hit": true,
+        "instance_id": "72779565289",
+        "linear_velocity_mps": [
+          -4.943702220916748,
+          2.4951038360595703,
+          -6.431869029998779
+        ],
+        "position_m": [
+          -0.4108748137950897,
+          1.1657023429870605,
+          0.6879398226737976
+        ],
+        "variant": "normal"
+      },
+      "shots_left": 11,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "shot": {
+      "flow_state": "SHOT_IN_FLIGHT",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "projectile": {
+        "age_s": 0.0,
+        "has_hit": false,
+        "instance_id": "72779565289",
+        "linear_velocity_mps": [
+          -1.7167892456054688,
+          2.674152135848999,
+          -14.659521102905273
+        ],
+        "position_m": [
+          -0.07096140831708908,
+          0.8454943895339966,
+          2.9940662384033203
+        ],
+        "variant": "normal"
+      },
+      "shots_left": 11,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "terminal": {
+      "flow_state": "READY",
+      "physics_frame": 163,
+      "process_frame": 162,
+      "projectile": null,
+      "shots_left": 11,
+      "shots_used": 1,
+      "time_scale": 1.0
+    }
+  },
+  "comparator_log_sha256": "7091769f44c748cb9aa7556ce7b7e06af6cb36d02b92a43d96a653fd42a9380f",
+  "counted_removals": 4,
+  "delivery_order": [
+    {
+      "kind": "flow_changed",
+      "physics_frame": 22,
+      "process_frame": 21,
+      "seq": 1,
+      "subject": "READY",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "seq": 2,
+      "subject": "AIMING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "seq": 3,
+      "subject": "SHOT_IN_FLIGHT",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "shot_fired",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "seq": 4,
+      "subject": "72779565289",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 33,
+      "process_frame": 32,
+      "seq": 5,
+      "subject": "RESOLVING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 33,
+      "process_frame": 32,
+      "seq": 6,
+      "subject": "p06",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 85,
+      "process_frame": 84,
+      "seq": 7,
+      "subject": "p23",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 88,
+      "process_frame": 87,
+      "seq": 8,
+      "subject": "p21",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 120,
+      "process_frame": 119,
+      "seq": 9,
+      "subject": "p06",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 157,
+      "process_frame": 156,
+      "seq": 10,
+      "subject": "p04",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 162,
+      "process_frame": 161,
+      "seq": 11,
+      "subject": "READY",
+      "time_scale": 1.0
+    }
+  ],
+  "driver_sha256": "382a066e0374414942257b632d410261f7f3d842c69bb2a53cd22e23bc88b9d9",
+  "first_reported_contact": {
+    "collider": {
+      "engine_class": "RigidBody3D",
+      "instance_id": "61085845621",
+      "item_id": "p06",
+      "kind": "product",
+      "node_name": "P_p06",
+      "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p06",
+      "product_id": "jam_red",
+      "status": "resolved"
+    },
+    "kind": "first_contact",
+    "physics_frame": 33,
+    "position_m": [
+      -0.2706632912158966,
+      1.1241172552108765,
+      0.6996835470199585
+    ],
+    "process_frame": 32,
+    "projectile_id": "72779565289",
+    "seq": 6,
+    "time_scale": 1.0
+  },
+  "fixture_sha256": "86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5",
+  "gone_ids": [
+    "p04",
+    "p05",
+    "p06",
+    "p12",
+    "p15",
+    "p18",
+    "p21",
+    "p23"
+  ],
+  "item_removed_callbacks": [
+    {
+      "destroyed": false,
+      "item_id": "p23",
+      "kind": "item_removed",
+      "physics_frame": 85,
+      "position_m": [
+        -1.9045748710632324,
+        0.2687292993068695,
+        -0.5390742421150208
+      ],
+      "process_frame": 84,
+      "product_id": "jam_red",
+      "seq": 7,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": true,
+      "item_id": "p21",
+      "kind": "item_removed",
+      "physics_frame": 88,
+      "position_m": [
+        -0.04195417836308479,
+        0.9543144106864929,
+        -0.25504475831985474
+      ],
+      "process_frame": 87,
+      "product_id": "jam_red",
+      "seq": 8,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": true,
+      "item_id": "p06",
+      "kind": "item_removed",
+      "physics_frame": 120,
+      "position_m": [
+        -0.07657627016305923,
+        0.15461039543151855,
+        -1.5286794900894165
+      ],
+      "process_frame": 119,
+      "product_id": "jam_red",
+      "seq": 9,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": false,
+      "item_id": "p04",
+      "kind": "item_removed",
+      "physics_frame": 157,
+      "position_m": [
+        -1.4586880207061768,
+        0.23944708704948425,
+        0.9340894818305969
+      ],
+      "process_frame": 156,
+      "product_id": "jam_orange",
+      "seq": 10,
+      "time_scale": 1.0
+    }
+  ],
+  "item_removed_signal_ids": [
+    "p23",
+    "p21",
+    "p06",
+    "p04"
+  ],
+  "mode": "full",
+  "native_exit": 0,
+  "native_log_sha256": "8ef232b0fce677acf49fa1617531e4eda4ada021b7097fe20d404a92bcfb9576",
+  "paired_observations": {
+    "counted_in_both": [
+      "p04",
+      "p06",
+      "p23"
+    ],
+    "counted_only_full": [
+      "p21"
+    ],
+    "counted_only_lite": [],
+    "counted_relation": "full_strict_superset",
+    "first_reported_contact_is_same_authored_product": true,
+    "first_reported_contact_signed_full_minus_lite_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_reported_contact_world_point_separation_m": 0.0,
+    "initial_projectile_position_equal": true,
+    "initial_projectile_velocity_equal": true,
+    "tracker_gone_in_both": [
+      "p04",
+      "p05",
+      "p06",
+      "p12",
+      "p15",
+      "p18",
+      "p23"
+    ],
+    "tracker_gone_only_full": [
+      "p21"
+    ],
+    "tracker_gone_only_lite": []
+  },
+  "physics_waits": 163,
+  "proof_sha256": "e773f0f44c76d00c9a996a176457b906fcbfc1b54293cefe545306790114d2a7",
+  "removed_ids": [
+    "p04",
+    "p06",
+    "p21",
+    "p23"
+  ],
+  "replay": {
+    "removed": [
+      4
+    ],
+    "won": false
+  },
+  "revision": "684a1dcf915fa4d42b458cc565dd855339be6238",
+  "shot": {
+    "contact_listener_installed": true,
+    "kind": "shot_fired",
+    "physics_frame": 23,
+    "process_frame": 22,
+    "projectile_id": "72779565289",
+    "seq": 4,
+    "shots_left": 11,
+    "shots_used": 1,
+    "time_scale": 1.0,
+    "variant": "normal"
+  },
+  "shot_to_reported_contact_physics_frames": 10,
+  "shot_to_reported_contact_process_frames": 10,
+  "stars": 0,
+  "status": "complete",
+  "trace_sha256": "84b57fd35f87c49315f9397e66bca765c1c7920ed532508492f6d45f39fd4b57"
+}

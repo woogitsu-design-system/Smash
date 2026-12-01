@@ -1,0 +1,14 @@
+{
+  "fixture_sha256": "86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5",
+  "level": 9103,
+  "prefix_length": 1,
+  "shots": [
+    [
+      -0.5000500679016113,
+      1.207768201828003,
+      -0.6698859930038452
+    ]
+  ],
+  "source_measured_proof_sha256": "e1380795fb5551aea02e902d488754e808637828ea930b96fa6f03e73c1c7bea",
+  "source_proof_sha256": "bbb9a650f383524a20159e3a81d631ad201578eb9396c37a5d7d810c38a7ef77"
+}
