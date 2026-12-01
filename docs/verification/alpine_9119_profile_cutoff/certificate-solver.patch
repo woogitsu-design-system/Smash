@@ -1,0 +1,24 @@
+--- stock/solver.gd
++++ authored/certificate_solver.gd
+@@ -27,6 +27,7 @@
+ var extra_options: Dictionary = {}  ## passed to every simulated Gameplay (e.g. {"goal_required": 99} for profiling)
+ var profile: Array = []            ## best exact removed count after each shot of the last solve()
+ var profile_left: Array = []       ## ... and what was still on the table in that state ("id:product")
++var certificate_depth: int = 0
+ const CRACKED_CRATE_BONUS := 3.0   ## tie-break score for a cracked (first crumble stage) wooden crate, see _score()
+ 
+ 
+@@ -217,6 +218,13 @@
+ 			next_beam.append(exact)
+ 		if next_beam.is_empty():
+ 			break
++		# Stop only between completed depths, before otherwise scheduled work.
++		var observed_depth := depth + 1
++		if (observed_depth < max_shots and observed_depth < 7
++				and profile.size() == observed_depth
++				and profile[depth] >= level.counting_item_count() - 1):
++			certificate_depth = observed_depth
++			break
+ 		beam = next_beam
+ 	return {"solved": false, "shots": best["shots"], "removed": best["removed"], "best_removed": best["removed"],
+ 		"required": best["required"], "shots_used": best["shots_used"], "stars": 0, "sims": sims_run}

@@ -1,0 +1,260 @@
+{
+  "purpose": "Does the dynamic completed-depth certificate cut actually omit subsequent stock profile work while preserving counts and ordered rosters on one archive-positive board?",
+  "revision": "b7f079b514be674bc3f6023fe0a546a1bfa561d9",
+  "tree": "0c27333c8f84b85714ad570848465bd4b615a657",
+  "historical_revision": "8a8b01238875830193f5bad7de220387d917d25c",
+  "byte_identical_runtime_paths": [
+    "project.godot",
+    "assets",
+    "data",
+    "i18n",
+    "scenes",
+    "scripts",
+    "shaders",
+    "tests/gameplay/support",
+    "tests/gameplay/test_stability.gd",
+    "tools/gameplay/removal_profile.gd"
+  ],
+  "stock_source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tools/gameplay/gen/benchmark.py": "4dd2df5ee39a50a26becb4fd862e38500760c2e244442398c6c3dd9fc8864f15"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "platform": "Linux x86_64"
+  },
+  "selection": {
+    "frozen_dependency": "124-early-profile-certificate-plan/plan.json",
+    "frozen_dependency_sha256": "a904b50c3b1c9c83d77c68ad96fc4d2376a271239848e901fd9cbe87e7bd3548",
+    "cohort_archive_commit": "6457bea20fc2a422130d6268121a308321c583c8",
+    "cohort_repo_path": "docs/verification/generator_goal_limits/profiles.json",
+    "cohort_sha256": "36e4b65ea57829f34e65d80e327ea5d1776e96f05b5f7759cf93524faea06831",
+    "eligible_count_before_exclusion": 15,
+    "rule": "Use the existing sorted eligible list ordered by certificate depth, seed, lab ID and fixture SHA. Exclude 104/9101, already measured in the two-depth feasibility case. Take the next row and no substitutions.",
+    "selected_row": {
+      "d": 2,
+      "seed": 104,
+      "level": 9119,
+      "sha256": "ddaacc9ee399b754112a81fec80dfe454e331903c49927fda038ae6583cc8bab",
+      "arm": "v0",
+      "target": 8,
+      "supply": 5,
+      "profile": [
+        2,
+        4,
+        5
+      ]
+    },
+    "scope": "Outcome-selected positive branch validation on a distinct archived fixture. This is not a prospective prevalence, robustness or portfolio savings estimate."
+  },
+  "fixture": {
+    "seed": 104,
+    "grammar": "v0",
+    "level": 9119,
+    "objects": 28,
+    "target_depth": 8,
+    "admitted_window": [
+      7,
+      9
+    ],
+    "goal": {
+      "type": "remove_tagged",
+      "required": 4,
+      "product_ids": [
+        "soda_blue",
+        "apple_can",
+        "jam_red",
+        "jam_orange"
+      ]
+    },
+    "base_ammo": 16,
+    "stars": [
+      9,
+      12
+    ],
+    "raw_counting_flag_ids": [
+      "p01",
+      "p02",
+      "p03",
+      "p04",
+      "p05",
+      "p06",
+      "p07",
+      "p08"
+    ],
+    "effective_counting_ids": [
+      "p01",
+      "p02",
+      "p03",
+      "p06",
+      "p07"
+    ],
+    "effective_counting_supply": 5,
+    "counting_note": "Count the LevelLoader result after applying remove_tagged product selectors and protected handling; raw true flags total eight.",
+    "archive_path_relative_to_evidence_root": "chapter104/lab-tail/v0",
+    "archive_sha256": {
+      "level_9119.json": "ddaacc9ee399b754112a81fec80dfe454e331903c49927fda038ae6583cc8bab",
+      "9119/settle.log": "444ee5a30373719176f28d71ce4745549bed74c1beb5ba23388e3dbb50fda214",
+      "9119/settle20.log": "40a42b6fc171bf2888a3cc681122585266e6a3c91945c4aa20010ad415179c83",
+      "9119/profile.log": "7008673cecdafc3d1b37112f0e8b47d1a6edb04ed2fccdcf9c95a141e0127606",
+      "9119/result.json": "26e339dd85fc0d4254fd33ddf77d63d67d22fc91283e600a578b8d0390e81144"
+    },
+    "archived_F4": {
+      "short": {
+        "ticks": 210,
+        "verdict": "PASS",
+        "displacement_mm": "2.24"
+      },
+      "long": {
+        "ticks": 1200,
+        "verdict": "PASS",
+        "displacement_mm": "2.24"
+      }
+    },
+    "archived_full": {
+      "counts": [
+        2,
+        4,
+        5
+      ],
+      "ordered_rosters": [
+        [
+          "p02:jam_orange",
+          "p03:apple_can",
+          "p04:juice_carton",
+          "p05:juice_carton",
+          "p06:apple_can",
+          "p08:wood_crate_small",
+          "p09:ice_pillar",
+          "p10:cola_glass",
+          "p11:cola_glass",
+          "p12:apple_can",
+          "p13:apple_can",
+          "p14:apple_can",
+          "p15:jam_orange",
+          "p16:apple_can",
+          "p17:jam_orange",
+          "p18:milk_carton",
+          "p19:cola_glass",
+          "p20:cookie_box",
+          "p21:ice_pillar",
+          "p22:juice_carton",
+          "p23:ice_cube",
+          "p24:cookie_box",
+          "p25:ice_pillar",
+          "p26:ice_pillar",
+          "p27:soda_blue",
+          "p28:apple_can"
+        ],
+        [
+          "p04:juice_carton",
+          "p05:juice_carton",
+          "p06:apple_can",
+          "p08:wood_crate_small",
+          "p09:ice_pillar",
+          "p10:cola_glass",
+          "p11:cola_glass",
+          "p12:apple_can",
+          "p13:apple_can",
+          "p14:apple_can",
+          "p15:jam_orange",
+          "p16:apple_can",
+          "p17:jam_orange",
+          "p18:milk_carton",
+          "p19:cola_glass",
+          "p20:cookie_box",
+          "p21:ice_pillar",
+          "p22:juice_carton",
+          "p23:ice_cube",
+          "p24:cookie_box",
+          "p25:ice_pillar",
+          "p26:ice_pillar",
+          "p27:soda_blue",
+          "p28:apple_can"
+        ],
+        [
+          "p04:juice_carton",
+          "p05:juice_carton",
+          "p08:wood_crate_small",
+          "p09:ice_pillar",
+          "p10:cola_glass",
+          "p11:cola_glass",
+          "p12:apple_can",
+          "p13:apple_can",
+          "p14:apple_can",
+          "p15:jam_orange",
+          "p16:apple_can",
+          "p17:jam_orange",
+          "p18:milk_carton",
+          "p19:cola_glass",
+          "p20:cookie_box",
+          "p21:ice_pillar",
+          "p22:juice_carton",
+          "p23:ice_cube",
+          "p24:cookie_box",
+          "p25:ice_pillar",
+          "p26:ice_pillar",
+          "p27:soda_blue",
+          "p28:apple_can"
+        ]
+      ],
+      "charged_simulations": 390,
+      "calibrated_q": 4,
+      "opening": 2,
+      "first_crossing": 2,
+      "failed_filter": 6
+    }
+  },
+  "controls": {
+    "mode": "Stock lite GamePlay, Linux/Jolt and fixed 60 fps, base cannon energy 1.0, no boosters or bonuses",
+    "stock_full_argv": [
+      "--headless",
+      "--path",
+      "<private-box>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/removal_profile.gd",
+      "--",
+      "9119",
+      "9119",
+      "9"
+    ],
+    "solver": {
+      "base_shots_override": 9,
+      "depth_cap": 9,
+      "beam_width": 2,
+      "offsets_per_body": 3,
+      "batch_size": 40,
+      "max_candidates": 150,
+      "jitter": 0,
+      "jitter_seed": 1,
+      "goal_override": 999,
+      "effective_goal": 5
+    },
+    "max_native_measurements": 2,
+    "retries": 0,
+    "timeout_seconds_per_profile": 600,
+    "order": [
+      "stock_full",
+      "certificate_observer"
+    ],
+    "preflight": "Bind stock runtime paths to historical bytes and engine/fixture digests. Require private clean import, no campaign/index shadow or other native process, same immutable input before and after each separate process. Clear inherited SOLVE_*, LAB_* and PROFILE_LEFT; fresh XDG for each. Existing exact archived F4 passes are eligibility evidence, not rerun here.",
+    "observer": "Later isolated scratch adapter may reverse-check its single hook against exact stock Solver. Preserve same effective ammo, goal, cap, targets, rank, snapshot, exact-replay schedule and charges. After existing stock win or empty-next-frontier takes precedence, test each completed valid depth d only if a next depth would otherwise run and d<7, then stop if R(d)>=4. Pin derivative adapter and removal diff separately before launch. The production source is untouched."
+  },
+  "readout": {
+    "full_before_observer": "Match all three full counts, ordered rosters and charged simulations against the sealed archive and recompute the full stock F5/F6 result independently. Only then run the observer. The full response must demonstrate actual continuation past the candidate cutoff depth two; archives alone do not satisfy this.",
+    "observer_comparison": "Require an actual depth-two cutoff on the fresh pair, ordered [2,4] and both ordered native rosters equal to the fresh full prefix, correct N/goal/ammo/cap, and no operational discrepancy. The joint rejection records mathematical non-pass only, not a truncated F5/F6 attribution or final q.",
+    "cost": "Only after native full/prefix parity and confirmed skipped work, compare observer charged simulations against the freshly run full count. Report raw counts and delta, fewer only if actually smaller. An archived count is a parity guard, not the cost denominator for the new comparison. No wall time or savings projection.",
+    "stop": "One selected fixture, no fallback. A mismatched valid full profile stops before observer; a mismatched valid observer is a completed non-comparable result. Operational, invalid or unavailable evidence stops incomplete. No retry, additional profile, calibration, solver acceptance replay, or changes to core solver/physics/generator."
+  }
+}

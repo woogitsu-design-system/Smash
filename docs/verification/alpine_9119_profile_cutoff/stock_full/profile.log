@@ -1,0 +1,12 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PROFILE L9119 objects=28 counting=5 required=4 stars=9/12  removed-after-shot=[2, 4, 5]  (390 sims, 58s)  (0.20,1.11,-0.56) (-0.47,1.03,0.04) (0.60,1.03,-0.56)
+     after shot 1 left on the table: p02:jam_orange p03:apple_can p04:juice_carton p05:juice_carton p06:apple_can p08:wood_crate_small p09:ice_pillar p10:cola_glass p11:cola_glass p12:apple_can p13:apple_can p14:apple_can p15:jam_orange p16:apple_can p17:jam_orange p18:milk_carton p19:cola_glass p20:cookie_box p21:ice_pillar p22:juice_carton p23:ice_cube p24:cookie_box p25:ice_pillar p26:ice_pillar p27:soda_blue p28:apple_can
+     after shot 2 left on the table: p04:juice_carton p05:juice_carton p06:apple_can p08:wood_crate_small p09:ice_pillar p10:cola_glass p11:cola_glass p12:apple_can p13:apple_can p14:apple_can p15:jam_orange p16:apple_can p17:jam_orange p18:milk_carton p19:cola_glass p20:cookie_box p21:ice_pillar p22:juice_carton p23:ice_cube p24:cookie_box p25:ice_pillar p26:ice_pillar p27:soda_blue p28:apple_can
+     after shot 3 left on the table: p04:juice_carton p05:juice_carton p08:wood_crate_small p09:ice_pillar p10:cola_glass p11:cola_glass p12:apple_can p13:apple_can p14:apple_can p15:jam_orange p16:apple_can p17:jam_orange p18:milk_carton p19:cola_glass p20:cookie_box p21:ice_pillar p22:juice_carton p23:ice_cube p24:cookie_box p25:ice_pillar p26:ice_pillar p27:soda_blue p28:apple_can
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)
