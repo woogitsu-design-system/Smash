@@ -83,10 +83,19 @@ func test_last_level_has_no_next() -> void:
 	var max_level: int = p.get_max_level()
 	eq(max_level, LevelLoader.max_level_id(), "campaign ends at the last indexed level")
 	eq(LevelLoader.level_ids(), range(1, max_level + 1), "each unlocked campaign level has an indexed layout")
+	var last_world: String = p.get_world_of_level(max_level)
+	var progression := ProgressionService.new(p.get_worlds())
+	var state := SaveRepository.default_data()
+	for id in range(1, max_level):
+		progression.apply_win(state, id, 1, 8)
+	p.debug_set_state(state)
+	eq(p.get_world_progress(last_world).completed, false, "the finale is required to complete the last chapter")
 	var r: Dictionary = p.commit_level_result("end", max_level, 3, 4)
 	eq(r.ok, true, "last level can be committed")
 	eq(r.next_level, 0, "no next level after the last one")
 	eq(p.get_highest_unlocked_level(), max_level, "unlock clamped to the last level")
+	eq(r.world_completed, last_world, "the finale completes the last chapter")
+	eq(p.get_world_progress(last_world).completed, true, "last chapter is marked complete")
 
 func test_declared_worlds_without_levels_stay_hidden() -> void:
 	var worlds := ProgressionService.load_worlds()
@@ -174,7 +183,7 @@ func test_rooftop_fair_unlocks_alpine_return_on_old_and_new_saves() -> void:
 	eq(grown.is_level_unlocked(102), false, "L102 still requires beating L101")
 
 func test_alpine_return_continues_after_its_previous_campaign_ends() -> void:
-	for previous_end: int in [105, 110]:
+	for previous_end: int in [105, 110, 115]:
 		var next_level := previous_end + 1
 		var p := new_profile()
 		var old_worlds: Array = p.get_worlds().duplicate(true)

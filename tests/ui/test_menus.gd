@@ -388,7 +388,7 @@ func _test_map() -> void:
 	progression_script.set("include_unbuilt_worlds", false)
 	profile.set("progression", real_progression)
 	page_script.set("debug_levels_exist_until", 0)
-	for previous_end: int in [105, 110]:
+	for previous_end: int in [105, 110, 115]:
 		var completed: Array = []
 		completed.resize(previous_end)
 		completed.fill(3)
