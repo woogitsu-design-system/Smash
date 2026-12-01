@@ -51,6 +51,19 @@ python3 tools/gameplay/gen/alpine_lab.py --seed 113 --grammar spread --relocate-
 
 The `relocate_target` entry records the requested `budget`. Its `budget_exhausted` flag is true when the limit leaves ranked positions untried and no move was accepted. An unsuccessful search that examines the entire candidate list has `budget_exhausted: false`. A resumed benchmark inherits the stored budget. If the command supplies a budget on resume, it must match the stored value.
 
+### Shift one grounded target along X
+
+Use `--shift-target-x ID ITEM OFFSET_MM` with `--grammar spread` to try one signed offset in world X, in increments of 0.1 mm. Choose an effective target that rests on the table and supports no other product. It must still be a grounded leaf after the shift. The candidate must differ only in the selected item's X position and must pass F1–F3, including visibility and whole-chapter novelty. A static rejection keeps the baseline fixture and records the result in `generation.json`.
+
+```sh
+python3 tools/gameplay/gen/alpine_lab.py --seed 123 --grammar spread \
+  --shift-target-x 9105 p10 +100 --out /tmp/alpine-123-9105-shift
+```
+
+This command reproduces the measured crate shift on 123/9105. The separate removal profile met the F5 opening threshold and reached its quota before the F6 window. [Measured geometry comparison](../../../docs/verification/alpine_123_127_f5_perturbations.md)
+
+Choose at most one geometry amendment from `--shift-target-x`, `--ground-target` and `--relocate-target`. The shift can be combined with `--cap-shots`. Resume inherits the saved amendment. If you resupply the shift on resume, the level ID, item ID and normalized offset must match.
+
 The optional first-shot probe fires every opening point from the bounded profile search in its own fresh simulation. It can also replay known aim points at full precision. [Audit of 11 accepted boards and three comparison fixtures](../../../docs/verification/generator_first_shot_sweep.md)
 
 ## Cap ammunition on one lab board

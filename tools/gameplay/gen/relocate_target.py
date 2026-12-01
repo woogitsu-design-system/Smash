@@ -3,6 +3,7 @@
 import math
 from collections import Counter
 from dataclasses import replace
+from decimal import Decimal
 
 import layout_tool as layout
 from geometry import distance, signature
@@ -10,8 +11,8 @@ from ground_target import level_sha256, ranked_positions
 from spread import nearest_if_novel
 
 
-def moved_layers(layers, donor, index, x, z):
-    """Replace just the coordinates, retaining item IDs, yaw, orientation and flags."""
+def moved_layers(layers, donor, index, x=None, z=None, *, x_offset_tenths_mm=None):
+    """Replace grid coordinates or shift authored X, retaining the rest of the token."""
     layers = layers.copy()
     tokens = layers[donor.layer].split()
     local = index - sum(len(layer.split()) for layer in layers[:donor.layer])
@@ -19,8 +20,14 @@ def moved_layers(layers, donor, index, x, z):
     body = token.rstrip("!~^+=")
     flags = token[len(body):]
     placement, separator, yaw = body.partition("/")
-    product = placement.partition("@")[0]
-    tokens[local] = f"{product}@{x:.2f},{z:.2f}{separator}{yaw}{flags}"
+    product, _, coordinates = placement.partition("@")
+    if x_offset_tenths_mm is None:
+        coordinates = f"{x:.2f},{z:.2f}"
+    else:
+        old_x, comma, old_z = coordinates.partition(",")
+        shifted_x = Decimal(old_x or "0") + Decimal(x_offset_tenths_mm).scaleb(-4)
+        coordinates = f"{shifted_x:f}{comma}{old_z}"
+    tokens[local] = f"{product}@{coordinates}{separator}{yaw}{flags}"
     layers[donor.layer] = " ".join(tokens)
     return layers
 

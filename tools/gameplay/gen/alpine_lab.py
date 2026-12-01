@@ -166,10 +166,23 @@ def validate_relocation_budget(budget, target, *, resume=False):
         raise ValueError("--relocation-budget requires --relocate-target")
 
 
+def validate_shift_request(selection, grammar):
+    if selection is None:
+        return None
+    from shift_target_x import shift_request
+
+    request = shift_request(selection)
+    validate_target("--shift-target-x", request["id"], grammar)
+    return request
+
+
 def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, *, relocation_budget=None,
-             cap_shots=None):
+             cap_shots=None, shift_target_x=None):
     if ground_target is not None and relocate_target is not None:
         raise ValueError("--ground-target and --relocate-target are mutually exclusive")
+    shift = validate_shift_request(shift_target_x, grammar)
+    if shift is not None and (ground_target is not None or relocate_target is not None):
+        raise ValueError("--shift-target-x cannot be combined with another geometry amendment")
     validate_relocation_budget(relocation_budget, relocate_target)
     shot_cap = cap_shot_metadata(cap_shots)
     for name, target in (("--ground-target", ground_target), ("--relocate-target", relocate_target)):
@@ -248,7 +261,7 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
             seed, recipes, entries, signatures, history, catalog, assess_layout,
             recent, chapter, global_min,
         )
-        if ground_target is not None or relocate_target is not None:
+        if ground_target is not None or relocate_target is not None or shift is not None:
             amend_args = (
                 recipes, entries, mutation_report, signatures, history, catalog,
                 assess_layout, (recent, chapter, global_min),
@@ -260,13 +273,18 @@ def generate(seed, out, grammar="v0", ground_target=None, relocate_target=None, 
                 target_report = add_ground_target(
                     LAB_IDS.index(ground_target), *amend_args, footprint_precheck=True,
                 )
-            else:
+            elif relocate_target is not None:
                 from relocate_target import relocate_target as apply_relocation
 
                 target_key = "relocate_target"
                 target_report = apply_relocation(
                     LAB_IDS.index(relocate_target), *amend_args, budget=relocation_budget,
                 )
+            else:
+                from shift_target_x import shift_target_x as apply_shift
+
+                target_key = "shift_target_x"
+                target_report = apply_shift(LAB_IDS.index(shift["id"]), *amend_args, request=shift)
         for spec, change in zip(recipes, mutation_report):
             if change["accepted"]:
                 items = layout.build_layout(spec["layers"], catalog)
@@ -302,6 +320,8 @@ def main():
     amendment.add_argument("--relocate-target", type=int, metavar="ID",
                            help="move one existing counting target to an isolated deck position "
                                 "on this spread lab ID; resume inherits the saved amendment")
+    amendment.add_argument("--shift-target-x", nargs=3, metavar=("ID", "ITEM", "OFFSET_MM"),
+                           help="try a signed X offset in 0.1 mm increments for one counted deck leaf")
     parser.add_argument("--relocation-budget", type=int, metavar="N",
                         help="try at most N ranked proposals for --relocate-target; "
                              "resume inherits the saved budget")
@@ -326,6 +346,12 @@ def main():
     args = parser.parse_args()
     try:
         validate_relocation_budget(args.relocation_budget, args.relocate_target, resume=args.resume)
+        if args.shift_target_x is not None:
+            uid, item, offset = args.shift_target_x
+            args.shift_target_x = (int(uid), item, offset)
+            validate_shift_request(args.shift_target_x, args.grammar or ("spread" if args.resume else "v0"))
+            if args.relocation_budget is not None:
+                raise ValueError("--shift-target-x cannot be combined with --relocation-budget")
         cap_shot_metadata(args.cap_shots)
         for name, target in (("--ground-target", args.ground_target), ("--relocate-target", args.relocate_target)):
             if target is not None:
@@ -361,6 +387,7 @@ def main():
 
 
 def run(args, parser, out, box):
+    shift_selection = getattr(args, "shift_target_x", None)
     if args.resume:
         if not args.benchmark or not (out / "run.json").is_file():
             parser.error("--resume requires --benchmark and an existing run.json")
@@ -373,6 +400,11 @@ def run(args, parser, out, box):
             requested = getattr(args, key)
             if requested is not None and requested != generation.get(key, {}).get("id"):
                 parser.error(f"--{key.replace('_', '-')} differs from the existing benchmark")
+        if shift_selection is not None:
+            requested = validate_shift_request(shift_selection, args.grammar or "spread")
+            saved = generation.get("shift_target_x", {})
+            if any(saved.get(key) != value for key, value in requested.items()):
+                parser.error("--shift-target-x differs from the existing benchmark")
         saved_budget = generation.get("relocate_target", {}).get("budget")
         if args.relocation_budget is not None and args.relocation_budget != saved_budget:
             parser.error("--relocation-budget differs from the existing benchmark")
@@ -384,7 +416,7 @@ def run(args, parser, out, box):
             parser.error("--out must be empty for a new run")
         entries = generate(
             args.seed, out, args.grammar or "v0", args.ground_target, args.relocate_target,
-            relocation_budget=args.relocation_budget, cap_shots=args.cap_shots,
+            relocation_budget=args.relocation_budget, cap_shots=args.cap_shots, shift_target_x=shift_selection,
         )
         print(f"Generated {len(entries)} lab levels in {out}", flush=True)
     if args.benchmark:
