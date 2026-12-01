@@ -1,0 +1,374 @@
+{
+ "schema_version": 2,
+ "id": 9103,
+ "world": "alpine",
+ "title": "Alpine lab 04",
+ "design": "M0 seed=115, slot=4, draw=19, base=pyramid, tiers=4, target=5, grammar=spread",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_tagged",
+  "required": 7,
+  "product_ids": [
+   "soda_blue",
+   "apple_can",
+   "jam_red",
+   "jam_orange"
+  ]
+ },
+ "base_shots": 12,
+ "stars": {
+  "three_star_max_shots": 6,
+  "two_star_max_shots": 9
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "ice_cube",
+   "position": [
+    -0.596,
+    1.0,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "jam_orange",
+   "position": [
+    0.596,
+    0.97,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "juice_carton",
+   "position": [
+    -0.596,
+    1.5,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "jam_orange",
+   "position": [
+    -0.596,
+    1.97,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "cola_glass",
+   "position": [
+    -0.596,
+    2.45,
+    0.04
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "jam_red",
+   "position": [
+    -0.18,
+    0.97,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "jam_red",
+   "position": [
+    0.23,
+    0.97,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "jam_orange",
+   "position": [
+    -0.5,
+    0.97,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "jam_orange",
+   "position": [
+    0.0,
+    0.97,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "jam_orange",
+   "position": [
+    0.5,
+    0.97,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "jam_orange",
+   "position": [
+    -0.5,
+    1.31,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "cola_glass",
+   "position": [
+    0.0,
+    1.45,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "jam_orange",
+   "position": [
+    0.5,
+    1.31,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "jam_red",
+   "position": [
+    -0.5,
+    1.65,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "jam_red",
+   "position": [
+    0.0,
+    1.93,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p16",
+   "product_id": "jam_orange",
+   "position": [
+    0.5,
+    1.65,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p17",
+   "product_id": "jam_red",
+   "position": [
+    -0.5,
+    1.99,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "jam_orange",
+   "position": [
+    0.0,
+    2.27,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "jam_red",
+   "position": [
+    0.5,
+    1.99,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p20",
+   "product_id": "jam_red",
+   "position": [
+    -0.5,
+    2.33,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "jam_red",
+   "position": [
+    0.0,
+    2.61,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "jam_red",
+   "position": [
+    0.5,
+    2.33,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "jam_red",
+   "position": [
+    -0.66,
+    0.97,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

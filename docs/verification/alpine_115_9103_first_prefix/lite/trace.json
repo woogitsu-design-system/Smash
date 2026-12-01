@@ -1,0 +1,257 @@
+{
+ "aim_m": [
+  -0.5000500679016113,
+  1.207768201828003,
+  -0.6698859930038452
+ ],
+ "attachment": "level_started",
+ "checkpoints": {
+  "first_contact": {
+   "flow_state": "RESOLVING",
+   "physics_frame": 33,
+   "process_frame": 32,
+   "projectile": {
+    "age_s": 0.18333333333333332,
+    "has_hit": true,
+    "instance_id": "49090135794",
+    "linear_velocity_mps": [
+     -4.943702220916748,
+     2.4951038360595703,
+     -6.431869029998779
+    ],
+    "position_m": [
+     -0.4108748137950897,
+     1.1657023429870605,
+     0.6879398226737976
+    ],
+    "variant": "normal"
+   },
+   "shots_left": 11,
+   "shots_used": 1,
+   "time_scale": 1.0
+  },
+  "shot": {
+   "flow_state": "SHOT_IN_FLIGHT",
+   "physics_frame": 23,
+   "process_frame": 22,
+   "projectile": {
+    "age_s": 0.0,
+    "has_hit": false,
+    "instance_id": "49090135794",
+    "linear_velocity_mps": [
+     -1.7167892456054688,
+     2.674152135848999,
+     -14.659521102905273
+    ],
+    "position_m": [
+     -0.07096140831708908,
+     0.8454943895339966,
+     2.9940662384033203
+    ],
+    "variant": "normal"
+   },
+   "shots_left": 11,
+   "shots_used": 1,
+   "time_scale": 1.0
+  },
+  "terminal": {
+   "flow_state": "READY",
+   "physics_frame": 395,
+   "process_frame": 394,
+   "projectile": null,
+   "shots_left": 11,
+   "shots_used": 1,
+   "time_scale": 1.0
+  }
+ },
+ "errors": [],
+ "events": [
+  {
+   "current": "READY",
+   "kind": "flow_changed",
+   "physics_frame": 22,
+   "previous": "LOADING",
+   "process_frame": 21,
+   "seq": 1,
+   "time_scale": 1.0
+  },
+  {
+   "current": "AIMING",
+   "kind": "flow_changed",
+   "physics_frame": 23,
+   "previous": "READY",
+   "process_frame": 22,
+   "seq": 2,
+   "time_scale": 1.0
+  },
+  {
+   "current": "SHOT_IN_FLIGHT",
+   "kind": "flow_changed",
+   "physics_frame": 23,
+   "previous": "AIMING",
+   "process_frame": 22,
+   "seq": 3,
+   "time_scale": 1.0
+  },
+  {
+   "contact_listener_installed": true,
+   "kind": "shot_fired",
+   "physics_frame": 23,
+   "process_frame": 22,
+   "projectile_id": "49090135794",
+   "seq": 4,
+   "shots_left": 11,
+   "shots_used": 1,
+   "time_scale": 1.0,
+   "variant": "normal"
+  },
+  {
+   "current": "RESOLVING",
+   "kind": "flow_changed",
+   "physics_frame": 33,
+   "previous": "SHOT_IN_FLIGHT",
+   "process_frame": 32,
+   "seq": 5,
+   "time_scale": 1.0
+  },
+  {
+   "collider": {
+    "engine_class": "RigidBody3D",
+    "instance_id": "47093647018",
+    "item_id": "p06",
+    "kind": "product",
+    "node_name": "P_p06",
+    "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p06",
+    "product_id": "jam_red",
+    "status": "resolved"
+   },
+   "kind": "first_contact",
+   "physics_frame": 33,
+   "position_m": [
+    -0.2706632912158966,
+    1.1241172552108765,
+    0.6996835470199585
+   ],
+   "process_frame": 32,
+   "projectile_id": "49090135794",
+   "seq": 6,
+   "time_scale": 1.0
+  },
+  {
+   "destroyed": false,
+   "item_id": "p23",
+   "kind": "item_removed",
+   "physics_frame": 85,
+   "position_m": [
+    -1.9028958082199097,
+    0.2675096094608307,
+    -0.5410558581352234
+   ],
+   "process_frame": 84,
+   "product_id": "jam_red",
+   "seq": 7,
+   "time_scale": 1.0
+  },
+  {
+   "destroyed": false,
+   "item_id": "p06",
+   "kind": "item_removed",
+   "physics_frame": 122,
+   "position_m": [
+    -0.7975355982780457,
+    0.17485427856445313,
+    -1.355724811553955
+   ],
+   "process_frame": 121,
+   "product_id": "jam_red",
+   "seq": 8,
+   "time_scale": 1.0
+  },
+  {
+   "destroyed": false,
+   "item_id": "p04",
+   "kind": "item_removed",
+   "physics_frame": 182,
+   "position_m": [
+    -1.3026822805404663,
+    0.23139260709285736,
+    0.8695006370544434
+   ],
+   "process_frame": 181,
+   "product_id": "jam_orange",
+   "seq": 9,
+   "time_scale": 1.0
+  },
+  {
+   "current": "READY",
+   "kind": "flow_changed",
+   "physics_frame": 394,
+   "previous": "RESOLVING",
+   "process_frame": 393,
+   "seq": 10,
+   "time_scale": 1.0
+  }
+ ],
+ "first_contact_callbacks": 1,
+ "fixture_path": "res://tests/gameplay/levels/level_9103.json",
+ "fixture_sha256": "86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5",
+ "level": 9103,
+ "listeners": {
+  "first_contact": true,
+  "flow_changed": true,
+  "item_removed": true,
+  "shot_fired": true
+ },
+ "mode": "lite",
+ "proof_sha256": "e773f0f44c76d00c9a996a176457b906fcbfc1b54293cefe545306790114d2a7",
+ "schema_version": 1,
+ "seed": 115,
+ "shot_fired_callbacks": 1,
+ "status": "complete",
+ "terminal": {
+  "ball_grants": false,
+  "base_shots": 12,
+  "energy_multiplier": 1.0,
+  "flow_state": "READY",
+  "gone_ids": [
+   "p04",
+   "p05",
+   "p06",
+   "p12",
+   "p15",
+   "p18",
+   "p23"
+  ],
+  "hud_enabled": false,
+  "item_removed_signal_ids": [
+   "p23",
+   "p06",
+   "p04"
+  ],
+  "lite": true,
+  "load_ok": true,
+  "physics_waits": 395,
+  "projectile_variant": "normal",
+  "queued_aims_fired": 1,
+  "removed": 3,
+  "removed_ids": [
+   "p04",
+   "p06",
+   "p23"
+  ],
+  "replay": {
+   "removed": [
+    3
+   ],
+   "won": false
+  },
+  "required": 7,
+  "shots_left": 11,
+  "shots_used": 1,
+  "signal_mask_matches": true,
+  "stars": 0,
+  "three_star_cap": 6,
+  "total_shots": 12,
+  "world": "alpine"
+ }
+}

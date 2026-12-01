@@ -1,0 +1,200 @@
+{
+  "full_pair_verification": "full/verification.json",
+  "original_preflight_sha256": "9fb07336afae8593c40c779a2f855d2b42a086f746ab37516b2a4f153689c89d",
+  "original_terminal_sha256": "9b8dbf58abacbe62415a08a78c8ef581a49c45e003e28deae1b0b18695027c33",
+  "paired_observations": {
+    "counted_in_both": [
+      "p04",
+      "p06",
+      "p23"
+    ],
+    "counted_only_full": [
+      "p21"
+    ],
+    "counted_only_lite": [],
+    "counted_relation": "full_strict_superset",
+    "first_reported_contact_is_same_authored_product": true,
+    "first_reported_contact_signed_full_minus_lite_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_reported_contact_world_point_separation_m": 0.0,
+    "initial_projectile_position_equal": true,
+    "initial_projectile_velocity_equal": true,
+    "tracker_gone_in_both": [
+      "p04",
+      "p05",
+      "p06",
+      "p12",
+      "p15",
+      "p18",
+      "p23"
+    ],
+    "tracker_gone_only_full": [
+      "p21"
+    ],
+    "tracker_gone_only_lite": []
+  },
+  "plan": "plan.json",
+  "plan_sha256": "a00a8471b02aa84a961cfdc4a8ea90b9fb8c0767cbd7a4368269d80eb0624874",
+  "stages": {
+    "full": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "e773f0f44c76d00c9a996a176457b906fcbfc1b54293cefe545306790114d2a7",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "61085845621",
+          "item_id": "p06",
+          "kind": "product",
+          "node_name": "P_p06",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p06",
+          "product_id": "jam_red",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 33,
+        "position_m": [
+          -0.2706632912158966,
+          1.1241172552108765,
+          0.6996835470199585
+        ],
+        "process_frame": 32,
+        "projectile_id": "72779565289",
+        "seq": 6,
+        "time_scale": 1.0
+      },
+      "gone_ids": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "0ba1e5be9adfd09e1ec197e98290663f11d94c64f2ea4f230ce256fe7d17bbf7",
+        "cleanup.json": "229757c7f52ad1ffe8290f19452d5767d7e80b02b62bd0faa4f5157016c0df09",
+        "fixture.json": "27491f528fc2c8339110974ed9f0d2d9eab809deade53a46525655426a9e14c5",
+        "trace.native.json": "a53b0ca73fbe3736195223fe4538bef8876c2ce76b2f871d7e4a7d6db7d7bf24"
+      },
+      "parity": true,
+      "removed_ids": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "result": {
+        "removed": [
+          4
+        ],
+        "won": false
+      },
+      "shot": {
+        "contact_listener_installed": true,
+        "kind": "shot_fired",
+        "physics_frame": 23,
+        "process_frame": 22,
+        "projectile_id": "72779565289",
+        "seq": 4,
+        "shots_left": 11,
+        "shots_used": 1,
+        "time_scale": 1.0,
+        "variant": "normal"
+      },
+      "trace": "full/trace.json",
+      "trace_log": "full/trace.log",
+      "verification": "full/verification.json"
+    },
+    "lite": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "original_proof_sha256": "e773f0f44c76d00c9a996a176457b906fcbfc1b54293cefe545306790114d2a7",
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "47093647018",
+          "item_id": "p06",
+          "kind": "product",
+          "node_name": "P_p06",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p06",
+          "product_id": "jam_red",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "physics_frame": 33,
+        "position_m": [
+          -0.2706632912158966,
+          1.1241172552108765,
+          0.6996835470199585
+        ],
+        "process_frame": 32,
+        "projectile_id": "49090135794",
+        "seq": 6,
+        "time_scale": 1.0
+      },
+      "gone_ids": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p23"
+      ],
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "d67bd09e086775520b757f55f83d00f648597f296f07e952b884850ca4602f1e",
+        "cleanup.json": "229757c7f52ad1ffe8290f19452d5767d7e80b02b62bd0faa4f5157016c0df09",
+        "fixture.json": "27491f528fc2c8339110974ed9f0d2d9eab809deade53a46525655426a9e14c5",
+        "trace.native.json": "63f27baeb03ba18b05d9afc2c2e49bd427788ec228359b9e3140c06903cc7850"
+      },
+      "parity": true,
+      "removed_ids": [
+        "p04",
+        "p06",
+        "p23"
+      ],
+      "result": {
+        "removed": [
+          3
+        ],
+        "won": false
+      },
+      "shot": {
+        "contact_listener_installed": true,
+        "kind": "shot_fired",
+        "physics_frame": 23,
+        "process_frame": 22,
+        "projectile_id": "49090135794",
+        "seq": 4,
+        "shots_left": 11,
+        "shots_used": 1,
+        "time_scale": 1.0,
+        "variant": "normal"
+      },
+      "trace": "lite/trace.json",
+      "trace_log": "lite/trace.log",
+      "verification": "lite/verification.json"
+    }
+  },
+  "status": "complete"
+}
