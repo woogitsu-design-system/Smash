@@ -336,7 +336,7 @@ func _test_map() -> void:
 		print("SKIP 3D backdrop: %s missing" % boardwalk)
 	page_script.set("debug_levels_exist_until", 0)
 
-	# --- F: later pages, including the return to Alpine after Rooftop Fair ---
+	# --- F: later campaign pages ---
 	var progression_script: GDScript = load("res://scripts/meta/progression_service.gd")
 	var real_progression: Variant = profile.get("progression")
 	progression_script.set("include_unbuilt_worlds", true)
@@ -349,8 +349,8 @@ func _test_map() -> void:
 	_reset_save({"highest_unlocked_level": 61, "levels": _levels(sixty)})
 	map = await _open_map(false)
 	pages = map.get("pages")
-	_eq(pages.size(), 6, "six campaign chapters give six map pages")
-	if pages.size() == 6:
+	_eq(pages.size(), 7, "seven campaign chapters give seven map pages")
+	if pages.size() == 7:
 		_eq(str(pages[3].get("world_id")), "candy_works", "page 4 is Candy Works")
 		_eq(str(pages[4].get("world_id")), "rooftop_fair", "page 5 is Rooftop Fair")
 		_eq((pages[3].get("nodes") as Array).size(), 20, "Candy Works page has 20 level nodes")
@@ -362,15 +362,22 @@ func _test_map() -> void:
 		_eq((map.find_child("WorldTitle", true, false) as Label).text, "Candy Works", "new world title is translated (en)")
 		map.call("go_to_page", 4, false)
 		_eq(int(map.get("page_index")), 4, "can page to the fifth world")
-		map.call("go_to_page", 9, false)
+		map.call("go_to_page", 5, false)
 		_eq(int(map.get("page_index")), 5, "can page to Alpine Return")
 		_eq(str(pages[5].get("world_id")), "alpine_return", "page 6 is Alpine Return")
 		_eq(str(pages[5].get("backdrop").get("world_id")), "alpine", "Alpine Return borrows the drawn Alpine art")
 		var return_nodes: Array = pages[5].get("nodes")
-		_eq(return_nodes.size(), campaign_end - 100, "Alpine Return has all campaign nodes from L101")
+		_eq(return_nodes.size(), 20, "Alpine Return has nodes L101–L120")
 		if not return_nodes.is_empty():
-			_eq(int(return_nodes.back().get("level_id")), campaign_end, "the final campaign node is on Alpine Return")
+			_eq(int(return_nodes.back().get("level_id")), 120, "Alpine Return ends at L120")
 		_check(bool(pages[5].get("locked")), "Alpine Return is locked before Rooftop Fair is complete")
+		map.call("go_to_page", 9, false)
+		_eq(int(map.get("page_index")), 6, "paging clamps to Second Shift")
+		_eq(str(pages[6].get("world_id")), "candy_works_return", "page 7 is Second Shift")
+		_eq(str(pages[6].get("backdrop").get("world_id")), "candy_works", "Second Shift uses Candy Works map art")
+		var second_shift_nodes: Array = pages[6].get("nodes")
+		_eq(second_shift_nodes.size(), campaign_end - 120, "Second Shift shows every published level")
+		_check(bool(pages[6].get("locked")), "Second Shift stays locked before L120 is completed")
 	map.queue_free()
 	await _frames(2)
 	var hundred: Array = []
@@ -388,6 +395,28 @@ func _test_map() -> void:
 	progression_script.set("include_unbuilt_worlds", false)
 	profile.set("progression", real_progression)
 	page_script.set("debug_levels_exist_until", 0)
+	var hundred_twenty: Array = []
+	hundred_twenty.resize(120)
+	hundred_twenty.fill(3)
+	_reset_save({"highest_unlocked_level": 120, "levels": _levels(hundred_twenty)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 6, "completed L120 save opens Second Shift")
+	_eq(int(map.get("selected_level")), 121, "Play selects L121 after L120")
+	_check(bool(map.call("is_selected_playable")), "L121 is playable from the map")
+	_eq((map.find_child("WorldTitle", true, false) as Label).text, "Second Shift", "Second Shift title is translated (en)")
+	var world_node: Node3D = map.get("_world_node")
+	_check(is_instance_valid(world_node), "Second Shift loads a real backdrop")
+	if is_instance_valid(world_node):
+		_eq(world_node.scene_file_path, "res://scenes/world/candy_works/CandyWorks.tscn", "Second Shift uses the existing Candy Works scene")
+	pages = map.get("pages")
+	if pages.size() == 7:
+		var second_shift_states := _states(pages[6])
+		_check(second_shift_states.size() >= 2, "Second Shift has its opening levels")
+		if second_shift_states.size() >= 2:
+			_eq(second_shift_states[0], CURRENT, "L121 is current")
+			_eq(second_shift_states[1], LOCKED, "L122 is still locked")
+	map.queue_free()
+	await _frames(2)
 	for previous_end: int in [105, 110, 115]:
 		var completed: Array = []
 		completed.resize(previous_end)

@@ -103,8 +103,8 @@ func test_declared_worlds_without_levels_stay_hidden() -> void:
 	var future_world := {"id": "future", "levels": [first_unbuilt, first_unbuilt + 19]}
 	worlds.append(future_world)
 	var playable := ProgressionService.playable_worlds(worlds)
-	eq(playable.size(), 6, "the empty seventh page stays hidden")
-	eq(playable.back().id, "alpine_return", "Alpine Return is the last playable page")
+	eq(playable.size(), 7, "the empty eighth page stays hidden")
+	eq(playable.back().id, "candy_works_return", "Second Shift is the last playable page")
 	ProgressionService.include_unbuilt_worlds = true
 	var preview := ProgressionService.playable_worlds(worlds)
 	ProgressionService.include_unbuilt_worlds = false
@@ -143,9 +143,12 @@ func test_world_of_level() -> void:
 	eq(p.get_world_of_level(81), "rooftop_fair", "L81")
 	eq(p.get_world_of_level(100), "rooftop_fair", "L100")
 	var last_level := LevelLoader.max_level_id()
-	for id in range(101, last_level + 1):
+	for id in range(101, 121):
 		eq(p.get_world_of_level(id), "alpine_return", "L%d has its own Alpine Return map page" % id)
 		eq(LevelLoader.world_of(id), "alpine", "L%d still uses the Alpine game world" % id)
+	for id in range(121, last_level + 1):
+		eq(p.get_world_of_level(id), "candy_works_return", "L%d belongs to Second Shift" % id)
+		eq(LevelLoader.world_of(id), "candy_works", "L%d uses the Candy Works game world" % id)
 	eq(p.get_world_of_level(last_level + 1), "", "the next unauthored level is outside the campaign")
 
 func test_save_that_finished_candy_works_unlocks_rooftop_fair() -> void:
@@ -186,7 +189,7 @@ func test_alpine_return_continues_after_its_previous_campaign_ends() -> void:
 	for previous_end: int in [105, 110, 115]:
 		var next_level := previous_end + 1
 		var p := new_profile()
-		var old_worlds: Array = p.get_worlds().duplicate(true)
+		var old_worlds: Array = p.get_worlds().slice(0, 6).duplicate(true)
 		var old_return: Dictionary = old_worlds.back()
 		old_return["levels"] = [101, previous_end]
 		var old := ProgressionService.new(old_worlds)
@@ -210,3 +213,30 @@ func test_alpine_return_continues_after_its_previous_campaign_ends() -> void:
 		eq(grown.get_world_of_level(next_level), "alpine_return", "L%d belongs to Alpine Return" % next_level)
 		eq(grown.get_world_progress("alpine_return").completed, false, "the extended page is still in progress")
 		eq(grown.is_level_unlocked(next_level + 1), false, "L%d is still locked" % (next_level + 1))
+
+func test_alpine_return_unlocks_second_shift_on_old_and_new_saves() -> void:
+	var p := new_profile()
+	var old := ProgressionService.new(p.get_worlds().slice(0, 6))
+	var state := SaveRepository.default_data(475)
+	state.upgrades.power = 1
+	for id in range(1, 120):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(121), false, "L121 is locked until L120 is completed")
+	var clear: Dictionary = p.commit_level_result("clear-120", 120, 3, 5)
+	eq(clear.next_level, 121, "Next after L120 starts Second Shift")
+	eq(clear.world_completed, "alpine_return", "beating L120 completes Alpine Return")
+	eq(clear.world_unlocked, "candy_works_return", "beating L120 unlocks Second Shift")
+	old.apply_win(state, 120, 3, 5)
+	eq(int(state.highest_unlocked_level), 120, "old save capped the unlock at L120")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 121, "completed L120 save resumes at L121")
+	eq(grown.get_world_progress("alpine_return").completed, true, "Alpine Return stays complete")
+	eq(grown.get_best_stars(120), 3, "the saved L120 best is retained")
+	eq(grown.get_coins(), 475, "the saved balance is retained")
+	eq(grown.get_power_level(), 1, "the saved upgrade is retained")
+	eq(grown.is_level_unlocked(122), false, "L122 still requires beating L121")
+	var next: Dictionary = grown.commit_level_result("clear-121", 121, 2, 5)
+	eq(next.next_level, 122, "winning the first Second Shift level unlocks L122")

@@ -2,6 +2,20 @@
 
 The campaign has 120 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
 
+## Second Shift 121–125
+
+Second Shift follows Alpine Return on a separate map page and uses the Candy Works scene. Completing 120 unlocks 121, including on a save made when 120 was the campaign finale. The published range ends at 125.
+
+| Level | Layout and goal | Lite credits | Full-scene credits |
+|---|---|---|---|
+| 121 Pastry Counter | Staggered pastries and packaging, clear 8 of 11 | 4, 8 | 4, 6, 8 |
+| 122 Counter Check | Offset lollipop screen and raised macaron, clear 3 of 4 tagged sweets | 2, 3 | 2, 3 |
+| 123 Cooling Loop | Four cooling stations around a table that turns 90° between shots, clear 7 of 8 ice pieces | 4, 7 | 3, 5, 6, 7 |
+| 124 Tray Service | Clear 8 of 9 while keeping the marked candy apple tray on the table | 4, 9 | 3, 7, 9 |
+| 125 Gold Sieve | Five gold sweets around a low iron hub and a high jelly stand, clear four with a Burst grant on shot three | 2, 3, 5 | 1, 3, 5 |
+
+All ten strict no-shot checks passed. Each exact recorded route earned three stars in a fresh replay with the base cannon. The prefixes measure the listed routes. [Test results](../verification/candy_second_shift.md) · [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/candy_second_shift_real)
+
 ## Alpine Return 101–105
 
 The sixth map chapter opens after Rooftop Fair. A save that already cleared level 100 resumes at level 101. The chapter uses the Alpine Station environment and introduces five layouts with four goal types.

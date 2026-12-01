@@ -24,8 +24,9 @@ func test_worlds_json_contract() -> void:
 	check(res.ok, "worlds.json parses")
 	var worlds: Array = res.data.worlds
 	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60],
-		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, LevelLoader.max_level_id()]}
-	eq(worlds.size(), expected.size(), "six declared campaign pages")
+		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, 120],
+		"candy_works_return": [121, LevelLoader.max_level_id()]}
+	eq(worlds.size(), expected.size(), "seven declared campaign pages")
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:
 			check(w.has(field), "world %s has field %s" % [w.get("id", "?"), field])
@@ -43,6 +44,11 @@ func test_worlds_json_contract() -> void:
 	eq(alpine_return.fallback_world, alpine.id, "Alpine Return uses the Alpine fallback art")
 	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
 		eq(alpine_return[field], alpine[field], "Alpine Return reuses Alpine %s" % field)
+	var candy_works: Dictionary = worlds[3]
+	var second_shift: Dictionary = worlds[6]
+	eq(second_shift.fallback_world, candy_works.id, "Second Shift uses Candy Works fallback art")
+	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
+		eq(second_shift[field], candy_works[field], "Second Shift reuses Candy Works %s" % field)
 
 func test_translations_complete_for_pl_and_en() -> void:
 	var translations := Localization.parse_csv("res://i18n/strings.csv")
@@ -64,6 +70,6 @@ func test_translations_complete_for_pl_and_en() -> void:
 		if str(pl.get_message(key)).strip_edges().is_empty() or str(en.get_message(key)).strip_edges().is_empty():
 			missing.append(str(key))
 	eq(missing, [] as Array[String], "no empty translations")
-	for key: String in ["WORLD_BOARDWALK", "WORLD_HARBOR", "WORLD_ALPINE", "WORLD_CANDY_WORKS", "WORLD_ROOFTOP_FAIR", "HUD_LEVEL", "BTN_PLAY", "TOAST_LEVEL_SOON"]:
+	for key: String in ["WORLD_BOARDWALK", "WORLD_HARBOR", "WORLD_ALPINE", "WORLD_CANDY_WORKS", "WORLD_ROOFTOP_FAIR", "WORLD_CANDY_WORKS_RETURN", "HUD_LEVEL", "BTN_PLAY", "TOAST_LEVEL_SOON"]:
 		check(not str(en.get_message(key)).is_empty(), "key %s exists" % key)
 	check(str(pl.get_message("SETTINGS_TITLE")) != str(en.get_message("SETTINGS_TITLE")), "pl differs from en")

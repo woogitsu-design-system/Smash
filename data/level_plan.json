@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 120,
+ "level_count": 125,
  "levels": [
   {
    "id": 1,
@@ -1996,6 +1996,92 @@
     "4": "heavy"
    },
    "turn_step_degrees": 45
+  },
+  {
+   "id": 121,
+   "world": "candy_works",
+   "title": "Pastry Counter",
+   "objects": 11,
+   "goal": {
+    "type": "remove_count",
+    "required": 8
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "Start with the front cupcake tray or gumball jar, then clear the raised pastry display.",
+   "file": "res://data/levels/level_121.json"
+  },
+  {
+   "id": 122,
+   "world": "candy_works",
+   "title": "Counter Check",
+   "objects": 6,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 3,
+    "product_ids": [
+     "gumball_jar",
+     "macaron_stack"
+    ]
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 5,
+   "design": "Clear three jars or macaron stacks. Score on the open side, or knock the lollipop box out of the aisle.",
+   "file": "res://data/levels/level_122.json"
+  },
+  {
+   "id": 123,
+   "world": "candy_works",
+   "title": "Cooling Loop",
+   "objects": 12,
+   "goal": {
+    "type": "break_ice",
+    "required": 7
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "Clear seven pieces from the factory cooling ring. A quarter-turn after each settled shot brings a different station to the cannon. Pick an exposed ice stack or the low slab instead of chasing it through the packaging in front.",
+   "file": "res://data/levels/level_123.json",
+   "turn_step_degrees": 90
+  },
+  {
+   "id": 124,
+   "world": "candy_works",
+   "title": "Tray Service",
+   "objects": 10,
+   "goal": {
+    "type": "remove_count",
+    "required": 8
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "Keep the candy apple tray on the table. Clear the sweets from both sides, and leave the chocolate behind the tray if you have enough.",
+   "file": "res://data/levels/level_124.json"
+  },
+  {
+   "id": 125,
+   "world": "candy_works",
+   "title": "Gold Sieve",
+   "objects": 9,
+   "goal": {
+    "type": "remove_tagged",
+    "tags": [
+     "golden"
+    ],
+    "required": 4
+   },
+   "base_shots": 7,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "Two loose sweets lead into a low diagonal fan. On the third shot, use the Burst at the metal hub to try sweeping the two rear sweets outward. A tall right-hand jelly plinth leaves a direct alternate.",
+   "file": "res://data/levels/level_125.json",
+   "ball_sequence": {
+    "3": "burst"
+   }
   }
  ]
 }

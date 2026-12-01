@@ -164,6 +164,34 @@
         "veil_bottom": "#EAF4FA",
         "path_style": "rails"
       }
+    },
+    {
+      "id": "candy_works_return",
+      "name_key": "WORLD_CANDY_WORKS_RETURN",
+      "name": "Second Shift",
+      "levels": [
+        121,
+        125
+      ],
+      "environment_scene": "res://scenes/world/candy_works/CandyWorks.tscn",
+      "fallback_world": "candy_works",
+      "music": "candy_works",
+      "platform_skin": "candy_works",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "alpine_return"
+      },
+      "mechanic": "Candy Works return layouts",
+      "palette": {
+        "primary": "#E8588A",
+        "accent": "#14A4AF",
+        "path": "#FFF1DC",
+        "path_dark": "#C2577A",
+        "veil_top": "#F7A8C0",
+        "veil_bottom": "#FFF1DC",
+        "path_style": "planks"
+      }
     }
   ]
 }
