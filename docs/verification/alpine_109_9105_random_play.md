@@ -30,6 +30,8 @@ All 20 openings selected the same item and offset labels. Fourteen also matched 
 
 The move changes height and horizontal position together. Any effects on visibility, physical contacts or the list of available targets are measured together here. The paired outcomes apply to this particular calibrated fixture pair and the adaptive aiming policy in lite simulation.
 
+A follow-up evaluated a seven-shot schedule on the relocated fixture, including an independent seed block. [Seven-shot schedule results](alpine_109_9105_seven_shot.md)
+
 ## Verify the evidence
 
 Both arms used Godot `4.6.stable.official.89cea1439` and the stock benchmark source at `a6cfd3d59a3749eea702c419d7437d1a8cc49f05`. Its runtime and harness match `a8caad4d5ba0b95f87209fa457a046448e44692e`, the revision identified during selection. The arms used separate private tmpfs projects. A launcher preflight stopped before the first native import. The corrected launcher imported the pinned source into those projects. The stock benchmark completed ordinary then relocated, and the optional F9 stage ran once per qualifying arm in the same order.
