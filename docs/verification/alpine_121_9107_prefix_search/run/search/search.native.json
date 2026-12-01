@@ -1,0 +1,49 @@
+{
+  "stage": "search",
+  "status": "completed",
+  "exit": 0,
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/tmp/ssbox/lead",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/verification/run_prefix_search.gd",
+    "--",
+    "/workspace/work/98-prefix-runner/run-1/search/report.json"
+  ],
+  "environment": {},
+  "timeout_s": 900,
+  "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "cleared_environment": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_",
+    "PROFILE_LEFT"
+  ],
+  "quiet_before_native": true,
+  "quiet_after_native": true,
+  "fixture_sha256_before": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "driver_sha256_before": {
+    "prefix_search.gd": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab",
+    "run_prefix_search.gd": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+  },
+  "user_data_environment": {
+    "XDG_DATA_HOME": "/workspace/work/98-prefix-runner/run-1/search/.search-userdata-lz3xi6zd/data",
+    "XDG_CONFIG_HOME": "/workspace/work/98-prefix-runner/run-1/search/.search-userdata-lz3xi6zd/config",
+    "XDG_CACHE_HOME": "/workspace/work/98-prefix-runner/run-1/search/.search-userdata-lz3xi6zd/cache"
+  },
+  "fixture_sha256_after": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "driver_sha256_after": {
+    "prefix_search.gd": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab",
+    "run_prefix_search.gd": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+  },
+  "log_sha256": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e",
+  "user_data_removed": true,
+  "report_sha256": "9710fc6cd4a56d66e22fe8bda32543bf41bcabb9fd34aee21cd64edd4d1d2555"
+}

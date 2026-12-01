@@ -1,0 +1,67 @@
+{
+  "clear_env_names": [
+    "PROFILE_LEFT"
+  ],
+  "clear_env_prefixes": [
+    "SOLVE_",
+    "LAB_",
+    "SS_",
+    "UI_",
+    "SNACK_",
+    "GODOT_"
+  ],
+  "forbidden_shadow": "data/levels/level_9107.json",
+  "overlay_paths": [
+    "tools/verification/prefix_search.gd",
+    "tools/verification/run_prefix_search.gd"
+  ],
+  "replay": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/gen/replay_progress.gd",
+      "--",
+      "9107",
+      "<exact-proof>"
+    ],
+    "blocked_unless": "verified provisional search winner",
+    "environment": {
+      "SOLVE_REAL": "1"
+    },
+    "timeout_s": 600
+  },
+  "sandbox_level_path": "tests/gameplay/levels/level_9107.json",
+  "schema": 1,
+  "search": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/verification/run_prefix_search.gd",
+      "--",
+      "<absolute-fresh-search-report>"
+    ],
+    "completion_marker": "PREFIX_SEARCH <status>",
+    "environment": {},
+    "exit_status": {
+      "exhausted": 1,
+      "incomplete": 2,
+      "provisional_win": 0
+    },
+    "timeout_s": 900
+  },
+  "xdg_keys": [
+    "XDG_CACHE_HOME",
+    "XDG_CONFIG_HOME",
+    "XDG_DATA_HOME"
+  ]
+}

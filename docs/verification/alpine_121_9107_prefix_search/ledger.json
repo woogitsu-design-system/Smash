@@ -1,0 +1,161 @@
+{
+  "archive_status": "independently_verified",
+  "earlier_evidence_and_engine_references": [
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/SHA256SUMS",
+      "sha256": "bf92dc27843d432734c5ea086fc01bf3972cb98b10061cb6a31b59a3c2ef4342"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/level_9107.json",
+      "sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_heldout_f6_shadow/121/raw.json",
+      "sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/ledger.json",
+      "sha256": "9b1c63c6f58ab82e3572e5dd91bff4be182f11ab1c45202e895f0a6ca78d35b7"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/solution_9107.json",
+      "sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/result.json",
+      "sha256": "c4d942182ac36841239e4502aa194f72c2dafdef983783e3a2591e177ab32f37"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/replay.log",
+      "sha256": "50d8553bd946ce53b255251f5fa70fedd06c84b7264d45755cfd6f592e039e95"
+    },
+    {
+      "recorded_name": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/solve.log",
+      "sha256": "0198146610f67242d6c5338b4f1c6f539914713959170d9aaf9cc2bf5c23fee5"
+    },
+    {
+      "recorded_name": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+    }
+  ],
+  "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "freeze_sha256": "b7a9819d8ac151eedd6a9e802044efe779ea5dc6b33fbc14af226d063486667b",
+  "independent_readback": {
+    "exit": 0,
+    "primary_success": true,
+    "semantic_status": "verified_qualified_route",
+    "stdout": "audit.stdout.json",
+    "verifier": "launch/check_run.py"
+  },
+  "launcher_path_remap": {
+    "../9102-opener-full-run/run-full.py": {
+      "archive_path": "launch/run-full.py",
+      "sha256": "a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8"
+    },
+    "../98-prefix-audit/check_run.py": {
+      "archive_path": "launch/check_run.py",
+      "sha256": "7f1d4fb9f2b662a1171c7266f60047f125a2d45278e75d94ec98a42ad854cf9b"
+    },
+    "../98-prefix-plan/freeze.sha256": {
+      "archive_path": "inputs/freeze.sha256",
+      "sha256": "b7a9819d8ac151eedd6a9e802044efe779ea5dc6b33fbc14af226d063486667b"
+    },
+    "../98-prefix-search/prefix_search.gd": {
+      "archive_path": "launch/prefix_search.gd",
+      "sha256": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab"
+    },
+    "../98-prefix-search/run_prefix_search.gd": {
+      "archive_path": "launch/run_prefix_search.gd",
+      "sha256": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+    },
+    "../late-settle-preflight/run-stock.py": {
+      "archive_path": "launch/run-stock.py",
+      "sha256": "11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a"
+    },
+    "run-prefix.py": {
+      "archive_path": "launch/run-prefix.py",
+      "sha256": "cd51312c3840f7375d37556b32eca3046fb8c197ab4c8047c34cfa7a32993430"
+    }
+  },
+  "native_launcher_sha256": "9c28a7198296213974707f470cd40e7a137d9266780ee5da8edb47697058b2c4",
+  "original_native_sources_from_git": {
+    "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tools/verification/staged_full_solver.py": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+  },
+  "replay": {
+    "completed_prefixes": 5,
+    "criteria": {
+      "depth": 5,
+      "opening_pass": true,
+      "progress_pass": true,
+      "qualified": true,
+      "within_window": true
+    },
+    "native": {
+      "removed": [
+        2,
+        5,
+        7,
+        7,
+        8
+      ],
+      "won": true
+    },
+    "prefix_counts_match_provisional": true,
+    "proof_sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+    "provisional_prefix_counts": [
+      2,
+      5,
+      7,
+      7,
+      8
+    ],
+    "qualified": true,
+    "unfired_prefix_reported": false
+  },
+  "revision": "c9b6a33ae7e914bc146d5567c4a278d21b0441a1",
+  "scope": {
+    "level": 9107,
+    "seed": 121
+  },
+  "search": {
+    "candidate_simulations": 264,
+    "exact_replays": 13,
+    "prefix_counts": [
+      2,
+      5,
+      7,
+      7,
+      8
+    ],
+    "proof_sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+    "report_sha256": "9710fc6cd4a56d66e22fe8bda32543bf41bcabb9fd34aee21cd64edd4d1d2555",
+    "root_replays": 1,
+    "search_simulations": 278,
+    "status": "provisional_win"
+  },
+  "terminal": {
+    "archive_path": "run/terminal.json",
+    "cleanup": {
+      "fixture_absent": true,
+      "overlays_absent": true,
+      "private_files_verified": 1159,
+      "quiet": true,
+      "shadow_absent": true,
+      "status": "complete",
+      "user_data_removed": true
+    },
+    "exit": 0,
+    "sealed_artifacts": 12,
+    "sha256": "d036561659b013d0f5d8a15bb87bad6b71d35777820cd03239699c213ce5f17b",
+    "status": "verified_qualified_route"
+  }
+}

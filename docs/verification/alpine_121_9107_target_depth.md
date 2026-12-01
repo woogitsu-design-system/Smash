@@ -24,6 +24,8 @@ All six solve and replay processes exited zero. The 3×5 search logged a Jolt jo
 
 This result covers one width-first attempt and the routes its three stages returned. It leaves other routes, minimum winning depth, generator acceptance and device behavior outside the comparison.
 
+A follow-up applied the qualification rules while building the beam and independently replayed a five-shot route on the same fixture. [Prefix-search follow-up](alpine_121_9107_prefix_search.md)
+
 ## Reproduction
 
 The launch used source `1cc1d575b152d5b72479d5d0b25480912b0e83ca`, Linux/Jolt and Godot 4.6 stable (`89cea1439`) at fixed 60 FPS. The merged commit `b1acc3bbbad68a83967ac8c9626dc86a7131d1b5` has the same Git tree and can serve as the source in a fresh clone. The command starts from a checkout containing the archive and one of those commits. It imports a private sandbox, checks the exact fixture and engine bytes, and saves the measured launcher output in a fresh directory. Keep other Godot workloads idle during the run. [Archive verification](alpine_121_9107_target_depth/README.md) · [Archive checksums](alpine_121_9107_target_depth/SHA256SUMS)

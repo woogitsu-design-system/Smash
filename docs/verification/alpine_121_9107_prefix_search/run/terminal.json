@@ -1,0 +1,350 @@
+{
+  "status": "verified_qualified_route",
+  "exit": 0,
+  "preflight": {
+    "revision": "c9b6a33ae7e914bc146d5567c4a278d21b0441a1",
+    "launcher_manifest_sha256": "9c28a7198296213974707f470cd40e7a137d9266780ee5da8edb47697058b2c4",
+    "freeze_sha256": "b7a9819d8ac151eedd6a9e802044efe779ea5dc6b33fbc14af226d063486667b",
+    "plan_sha256": "23663b76ee3eb717fca1a3193e9c9731e65fcca9ff5e013ee567d9b4e5d97187",
+    "commands_sha256": "d46cd03b39e02cafbaf546c5e42376c4354b35fb68bd34fdb0ad2e0ea6a92a5a",
+    "command_templates": {
+      "clear_env_names": [
+        "PROFILE_LEFT"
+      ],
+      "clear_env_prefixes": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_"
+      ],
+      "forbidden_shadow": "data/levels/level_9107.json",
+      "overlay_paths": [
+        "tools/verification/prefix_search.gd",
+        "tools/verification/run_prefix_search.gd"
+      ],
+      "replay": {
+        "argv": [
+          "<pinned-godot>",
+          "--headless",
+          "--path",
+          "<private-project>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tools/gameplay/gen/replay_progress.gd",
+          "--",
+          "9107",
+          "<exact-proof>"
+        ],
+        "blocked_unless": "verified provisional search winner",
+        "environment": {
+          "SOLVE_REAL": "1"
+        },
+        "timeout_s": 600
+      },
+      "sandbox_level_path": "tests/gameplay/levels/level_9107.json",
+      "schema": 1,
+      "search": {
+        "argv": [
+          "<pinned-godot>",
+          "--headless",
+          "--path",
+          "<private-project>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tools/verification/run_prefix_search.gd",
+          "--",
+          "<absolute-fresh-search-report>"
+        ],
+        "completion_marker": "PREFIX_SEARCH <status>",
+        "environment": {},
+        "exit_status": {
+          "exhausted": 1,
+          "incomplete": 2,
+          "provisional_win": 0
+        },
+        "timeout_s": 900
+      },
+      "xdg_keys": [
+        "XDG_CACHE_HOME",
+        "XDG_CONFIG_HOME",
+        "XDG_DATA_HOME"
+      ]
+    },
+    "checker_sha256": "7f1d4fb9f2b662a1171c7266f60047f125a2d45278e75d94ec98a42ad854cf9b",
+    "scope": {
+      "seed": 121,
+      "level": 9107
+    },
+    "fixture_source": "/workspace/work/98-prefix-plan/level_9107.json",
+    "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "sandbox": "/tmp/ssbox/lead",
+    "engine": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "engine_version": "4.6.stable.official.89cea1439",
+    "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "stock_replay_sha256": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "driver_files": {
+      "prefix_search.gd": {
+        "source": "/workspace/work/98-prefix-search/prefix_search.gd",
+        "sha256": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab",
+        "resource": "tools/verification/prefix_search.gd"
+      },
+      "run_prefix_search.gd": {
+        "source": "/workspace/work/98-prefix-search/run_prefix_search.gd",
+        "sha256": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965",
+        "resource": "tools/verification/run_prefix_search.gd"
+      }
+    },
+    "frozen_evidence_files": 9,
+    "controls": {
+      "base_shots": 14,
+      "counting_supply": 9,
+      "max_consecutive_stalls": 1,
+      "objects": 37,
+      "opening_share_limit": 0.65,
+      "required": 8,
+      "target_depth": 6,
+      "target_ids": [
+        "p11",
+        "p13",
+        "p14",
+        "p15",
+        "p33",
+        "p34",
+        "p35",
+        "p36",
+        "p37"
+      ],
+      "three_star_cap": 7,
+      "window": [
+        5,
+        7
+      ]
+    },
+    "search": {
+      "batch_size": 40,
+      "beam": 3,
+      "cap_candidates": 150,
+      "energy_multiplier": 1.0,
+      "exact_per_depth_cap": 5,
+      "extra_shots": 0,
+      "hud": false,
+      "jitter": 0,
+      "mode": "full",
+      "offsets": 1,
+      "seed": 1,
+      "timeout_s": 900
+    },
+    "replay": {
+      "gate": "provisional_only",
+      "mode": "full",
+      "prefix_divergence": "report_even_if_independently_qualified",
+      "proof_transfer": "same_exact_float32_order",
+      "script": "tools/gameplay/gen/replay_progress.gd",
+      "timeout_s": 600
+    },
+    "fixed_fps": 60,
+    "historical": {
+      "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "log": {
+        "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/replay.log",
+        "sha256": "50d8553bd946ce53b255251f5fa70fedd06c84b7264d45755cfd6f592e039e95"
+      },
+      "manifest": {
+        "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/SHA256SUMS",
+        "sha256": "bf92dc27843d432734c5ea086fc01bf3972cb98b10061cb6a31b59a3c2ef4342"
+      },
+      "mode": [
+        3,
+        1
+      ],
+      "outcome": "strict_win_outside_depth_window",
+      "prefix_counts": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "proof": {
+        "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/solution_9107.json",
+        "sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2"
+      },
+      "result": {
+        "path": "/workspace/work/Snack-smash/docs/verification/alpine_121_9107_target_depth/beam3-offset1/result.json",
+        "sha256": "c4d942182ac36841239e4502aa194f72c2dafdef983783e3a2591e177ab32f37"
+      },
+      "search_simulations": 240,
+      "source_revision": "1cc1d575b152d5b72479d5d0b25480912b0e83ca"
+    }
+  },
+  "native": {
+    "search": {
+      "stage": "search",
+      "status": "completed",
+      "exit": 0,
+      "argv": [
+        "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/ssbox/lead",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tools/verification/run_prefix_search.gd",
+        "--",
+        "/workspace/work/98-prefix-runner/run-1/search/report.json"
+      ],
+      "environment": {},
+      "timeout_s": 900,
+      "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "cleared_environment": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_",
+        "PROFILE_LEFT"
+      ],
+      "quiet_before_native": true,
+      "quiet_after_native": true,
+      "fixture_sha256_before": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "driver_sha256_before": {
+        "prefix_search.gd": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab",
+        "run_prefix_search.gd": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+      },
+      "user_data_environment": {
+        "XDG_DATA_HOME": "/workspace/work/98-prefix-runner/run-1/search/.search-userdata-lz3xi6zd/data",
+        "XDG_CONFIG_HOME": "/workspace/work/98-prefix-runner/run-1/search/.search-userdata-lz3xi6zd/config",
+        "XDG_CACHE_HOME": "/workspace/work/98-prefix-runner/run-1/search/.search-userdata-lz3xi6zd/cache"
+      },
+      "fixture_sha256_after": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "driver_sha256_after": {
+        "prefix_search.gd": "b072589795b17173588565bee11310a742c6fbb1c6d58904c141282ff68622ab",
+        "run_prefix_search.gd": "5aad8237fd6e56719a00d55df9db1dec86d9eb29b873f2d9050cc14115001965"
+      },
+      "log_sha256": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e",
+      "user_data_removed": true,
+      "report_sha256": "9710fc6cd4a56d66e22fe8bda32543bf41bcabb9fd34aee21cd64edd4d1d2555"
+    },
+    "replay": {
+      "stage": "replay",
+      "status": "completed",
+      "exit": 0,
+      "argv": [
+        "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+        "--headless",
+        "--path",
+        "/tmp/ssbox/lead",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "res://tools/gameplay/gen/replay_progress.gd",
+        "--",
+        "9107",
+        "/workspace/work/98-prefix-runner/run-1/search/solution_9107.json"
+      ],
+      "environment": {
+        "SOLVE_REAL": "1"
+      },
+      "timeout_s": 600,
+      "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "cleared_environment": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_",
+        "PROFILE_LEFT"
+      ],
+      "quiet_before_native": true,
+      "quiet_after_native": true,
+      "fixture_sha256_before": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "proof_sha256_before": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+      "user_data_environment": {
+        "XDG_DATA_HOME": "/workspace/work/98-prefix-runner/run-1/replay/.replay-userdata-3s3c66ic/data",
+        "XDG_CONFIG_HOME": "/workspace/work/98-prefix-runner/run-1/replay/.replay-userdata-3s3c66ic/config",
+        "XDG_CACHE_HOME": "/workspace/work/98-prefix-runner/run-1/replay/.replay-userdata-3s3c66ic/cache"
+      },
+      "fixture_sha256_after": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "proof_sha256_after": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+      "log_sha256": "e5461a2b6a8f863363245fe887edbabd9a8d91003f0122160aea4a100d70a2b4",
+      "user_data_removed": true
+    }
+  },
+  "cleanup": {
+    "status": "complete",
+    "fixture_absent": true,
+    "shadow_absent": true,
+    "user_data_removed": true,
+    "overlays_absent": true,
+    "quiet": true,
+    "private_files_verified": 1159
+  },
+  "search": {
+    "status": "provisional_win",
+    "prefix_counts": [
+      2,
+      5,
+      7,
+      7,
+      8
+    ],
+    "candidate_simulations": 264,
+    "exact_replays": 13,
+    "root_replays": 1,
+    "search_simulations": 278,
+    "report_sha256": "9710fc6cd4a56d66e22fe8bda32543bf41bcabb9fd34aee21cd64edd4d1d2555",
+    "proof_sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df"
+  },
+  "replay": {
+    "native": {
+      "removed": [
+        2,
+        5,
+        7,
+        7,
+        8
+      ],
+      "won": true
+    },
+    "qualified": true,
+    "criteria": {
+      "depth": 5,
+      "opening_pass": true,
+      "within_window": true,
+      "progress_pass": true,
+      "qualified": true
+    },
+    "proof_sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+    "prefix_counts_match_provisional": true,
+    "provisional_prefix_counts": [
+      2,
+      5,
+      7,
+      7,
+      8
+    ],
+    "completed_prefixes": 5,
+    "unfired_prefix_reported": false
+  },
+  "artifact_sha256": {
+    "fixture.input.json": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "fixture.json": "50b0efca3942f6361589c09f9fed30684450a991bfdb24bd761ad063a61f8fff",
+    "overlays/cleanup.json": "e7a4e4d976074a84e17d9371e41c10dff1d35a1a4faeb90a0dbf2b9009ef828a",
+    "overlays/prefix_search.gd/fixture.json": "2fcfde02bc5b2c88d036862e6948e38b190ca03512a8983f0b1cdd7d2eee727b",
+    "overlays/run_prefix_search.gd/fixture.json": "f5b9d0b6c7a26739499ca89c8e1279fc2f4cdaaa31a2a901148fcb8566b7212b",
+    "preflight.json": "8371a3cecdb600143249463c46d49dbfde64e513622ee9575b9b6f260b9a0862",
+    "replay/replay.log": "e5461a2b6a8f863363245fe887edbabd9a8d91003f0122160aea4a100d70a2b4",
+    "replay/replay.native.json": "a209888cac3ff3c58127d756381f955cdf3eed6a78dde6896cfacb31f6c28a3b",
+    "search/report.json": "9710fc6cd4a56d66e22fe8bda32543bf41bcabb9fd34aee21cd64edd4d1d2555",
+    "search/search.log": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e",
+    "search/search.native.json": "60c7ef0ebcbf270e71b04dd88d096ec3b480f2f3b40532d2905eddeabb3ae66c",
+    "search/solution_9107.json": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df"
+  }
+}
