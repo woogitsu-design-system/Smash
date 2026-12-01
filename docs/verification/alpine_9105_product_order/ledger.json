@@ -1,0 +1,51 @@
+{
+  "formal_run_count": 1,
+  "plan_sha256": "d288e8ce34e7c99be50b6f67168ff26c4bb97c7f453d4a8c4cbfbe7cdc38795c",
+  "revision": "1697ad591a941a571a281c67863063f4c565f71a",
+  "runner_sha256": "013e7dea66784058f6fb002a9f2a1559427c228248c032b2768e02200995ac78",
+  "transformer_sha256": "194c1ad75966a10cd1952c9fc9fd032b84b53168f967b8ea561d3af7a9007e07",
+  "runner_manifest_sha256": "924ae4bb7ca687779ae5ba71c0bad41fb1c2d195ab1efd23e5a942ca11effcb5",
+  "terminal_sha256": "af321a06fd39feb6ada00199dee6cfd58138c3c7bf7a9e912940c98bd7679572",
+  "neutral": {
+    "repo_path": "docs/verification/alpine_late_settle/seed_41_level_9105.json",
+    "sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d"
+  },
+  "reverse_ground": {
+    "path": "reverse_ground.json",
+    "sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da"
+  },
+  "lanes": [
+    {
+      "pair": 1,
+      "order": 1,
+      "arm": "neutral",
+      "log": "1-1-neutral/stability.log",
+      "receipt": "1-1-neutral/receipt.json",
+      "raw_receipt_sha256": "dcd8169b0be15dc2148d476a9d599db89dfa2a7477631f4ac385e13a4889ce10"
+    },
+    {
+      "pair": 1,
+      "order": 2,
+      "arm": "reverse_ground",
+      "log": "1-2-reverse_ground/stability.log",
+      "receipt": "1-2-reverse_ground/receipt.json",
+      "raw_receipt_sha256": "4e90c71743c21a1ea4929c9bbff2975ead614beefc46fa68abc7b91ae9289922"
+    },
+    {
+      "pair": 2,
+      "order": 1,
+      "arm": "reverse_ground",
+      "log": "2-1-reverse_ground/stability.log",
+      "receipt": "2-1-reverse_ground/receipt.json",
+      "raw_receipt_sha256": "4e90c71743c21a1ea4929c9bbff2975ead614beefc46fa68abc7b91ae9289922"
+    },
+    {
+      "pair": 2,
+      "order": 2,
+      "arm": "neutral",
+      "log": "2-2-neutral/stability.log",
+      "receipt": "2-2-neutral/receipt.json",
+      "raw_receipt_sha256": "dcd8169b0be15dc2148d476a9d599db89dfa2a7477631f4ac385e13a4889ce10"
+    }
+  ]
+}

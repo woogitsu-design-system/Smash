@@ -1,0 +1,5 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+LAB level 9105 max displacement 10.36 mm
+FAIL level 9105 stability: 32 objects, 3.5 s, max move h=10.3 mm v=1.1 mm, max tilt 0.32 deg, removed=0 damaged=0 state=READY  worst=p19(soda_blue)
+stability: 1 level(s), 1 failure(s)

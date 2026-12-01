@@ -1,0 +1,32 @@
+{
+  "arm": "neutral",
+  "argv": [
+    "<pinned-godot>",
+    "--headless",
+    "--path",
+    "<private-box>",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tests/gameplay/test_stability.gd",
+    "--",
+    "9105"
+  ],
+  "fixture_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+  "status": "complete",
+  "exit": 1,
+  "log_sha256": "6887c16b9d96cf84e238325dad289b474e6e8e280ef73a025f686239da9b8edb",
+  "fixture_sha256_after": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+  "metrics": {
+    "displacement_mm": "10.36",
+    "h_mm": "10.3",
+    "v_mm": "1.1",
+    "tilt_degrees": "0.32",
+    "removed_or_missing": 0,
+    "damaged": 0,
+    "state": "READY",
+    "verdict": "FAIL",
+    "worst": "p19(soda_blue)"
+  },
+  "raw_receipt_sha256": "dcd8169b0be15dc2148d476a9d599db89dfa2a7477631f4ac385e13a4889ce10"
+}

@@ -1,0 +1,109 @@
+{
+  "purpose": "Does one authored product-order permutation reproducibly change the stock raw F4 endpoint on 41/9105?",
+  "revision": "1697ad591a941a571a281c67863063f4c565f71a",
+  "tree": "6d2cd30ea708468b9ec346d7e4da44e7fa3f7e90",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "platform": "Linux x86_64"
+  },
+  "fixture": {
+    "seed": 41,
+    "level": 9105,
+    "objects": 32,
+    "effective_goal_supply": 20,
+    "neutral_repo_path": "docs/verification/alpine_late_settle/seed_41_level_9105.json",
+    "neutral_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+    "reverse_ground_sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da",
+    "changed_positions_in_array": [
+      0,
+      2
+    ],
+    "neutral_prefix": [
+      "p01",
+      "p02",
+      "p03",
+      "p04"
+    ],
+    "reverse_ground_prefix": [
+      "p03",
+      "p02",
+      "p01",
+      "p04"
+    ],
+    "serialize": "Require json.dumps(neutral, indent=1) + LF to round-trip the exact source SHA. Exchange products[0] and products[2], then use the same UTF-8 serialization. All id-keyed product objects, the suffix from index 3, non-product fields and authored positions are identical.",
+    "historical_ledger_repo_path": "docs/verification/alpine_late_settle/ledger.json",
+    "historical_ledger_sha256": "9cf70c33c32aa2527167db8a2e873c2405e167d1d706381585a48cb5fe7f9eae"
+  },
+  "controls": {
+    "mode": "stock strict no-shot lite scene, Linux Godot Jolt, fixed 60 fps",
+    "stage_arguments": [
+      "--headless",
+      "--path",
+      "<private-box>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tests/gameplay/test_stability.gd",
+      "--",
+      "9105"
+    ],
+    "clear_environment_prefixes": [
+      "LAB_",
+      "SOLVE_"
+    ],
+    "extra_environment": {
+      "LAB_STRICT_SETTLE": "1",
+      "LAB_LONG_SETTLE": "0"
+    },
+    "ticks": 210,
+    "duration_label_seconds": "3.5",
+    "timeout_seconds": 120,
+    "max_processes": 4,
+    "retries": 0,
+    "fixed_pairs": [
+      [
+        "neutral",
+        "reverse_ground"
+      ],
+      [
+        "reverse_ground",
+        "neutral"
+      ]
+    ]
+  },
+  "preflight": [
+    "Verify clean exact source and all listed hashes; use a private imported box and a clean unique OS user-data directory per stage.",
+    "Require no campaign index entry/shadow and no installed lab 9105 at preflight. Install only the pinned treatment or neutral bytes as tests/gameplay/levels/level_9105.json for each stage. Hash before and after each process and remove the overlay after it.",
+    "Compare fixture objects by ID and non-product fields, exact indexes [0,2] switched, and order-independent geometry. No new layout generator, native observer, game/physics edits or extra candidate."
+  ],
+  "readout": {
+    "preserve": [
+      "planned pair and order",
+      "input SHA-256",
+      "exit status",
+      "raw stdout/stderr log SHA-256",
+      "printed 3D max displacement mm",
+      "native PASS/FAIL",
+      "horizontal and vertical max",
+      "tilt",
+      "damage",
+      "removed or missing",
+      "flow state",
+      "stock worst component item if present"
+    ],
+    "validity": "Each stock log must have one matching numeric LAB endpoint, one 32-object verdict at 3.5 seconds, footer and matching exit (0 PASS or 1 FAIL), with no operational error besides known cleanup diagnostics. Neutral must be FAIL with 10.36 mm, h=10.3, v=1.1, tilt 0.32, no damage/removal and READY each time. Abort on missing/invalid evidence and keep receipts. A measured treatment FAIL is complete.",
+    "paired_delta": "Reverse-ground minus its paired neutral at printed 0.01 mm precision. Report both raw comparisons and deltas. Both zero means no detected difference at precision. Two nonzero deltas with the same sign indicate a repeatable directional difference; otherwise report mixed or unreplicated difference. Separately report whether both reversals crossed to PASS.",
+    "limits": "One board, one permutation, one short no-shot endpoint and two repeat pairs. A change concerns authored insertion order in this stock setup, not the underlying contact mechanism or improvement across levels. No long settle, F5/F6 profile, solver, thresholds or adoption in this plan."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "plan_sha256": "d288e8ce34e7c99be50b6f67168ff26c4bb97c7f453d4a8c4cbfbe7cdc38795c",
+  "revision": "1697ad591a941a571a281c67863063f4c565f71a",
+  "pairs": [
+    {
+      "neutral": {
+        "displacement_mm": "10.36",
+        "h_mm": "10.3",
+        "v_mm": "1.1",
+        "tilt_degrees": "0.32",
+        "removed_or_missing": 0,
+        "damaged": 0,
+        "state": "READY",
+        "verdict": "FAIL",
+        "worst": "p19(soda_blue)"
+      },
+      "reverse_ground": {
+        "displacement_mm": "4.71",
+        "h_mm": "4.6",
+        "v_mm": "1.3",
+        "tilt_degrees": "0.18",
+        "removed_or_missing": 0,
+        "damaged": 0,
+        "state": "READY",
+        "verdict": "PASS",
+        "worst": null
+      }
+    },
+    {
+      "reverse_ground": {
+        "displacement_mm": "4.71",
+        "h_mm": "4.6",
+        "v_mm": "1.3",
+        "tilt_degrees": "0.18",
+        "removed_or_missing": 0,
+        "damaged": 0,
+        "state": "READY",
+        "verdict": "PASS",
+        "worst": null
+      },
+      "neutral": {
+        "displacement_mm": "10.36",
+        "h_mm": "10.3",
+        "v_mm": "1.1",
+        "tilt_degrees": "0.32",
+        "removed_or_missing": 0,
+        "damaged": 0,
+        "state": "READY",
+        "verdict": "FAIL",
+        "worst": "p19(soda_blue)"
+      }
+    }
+  ],
+  "import": {
+    "exit": 0,
+    "log_sha256": "59947a23599b4ba972637be796f936124bec16d9b40c601f98ebf266531a3cd9"
+  },
+  "paired_deltas_mm": [
+    "-5.65",
+    "-5.65"
+  ],
+  "displacement_change": "repeatable_direction",
+  "both_reverse_ground_pass": true,
+  "project_unchanged_after_import": true
+}
