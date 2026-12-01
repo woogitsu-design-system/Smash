@@ -47,15 +47,48 @@ def run_fingerprint(root, out):
     return {"engine": engine, "fingerprint": digest.hexdigest()}
 
 
-def solve_passed(output, exit_code, uid, path):
-    lines = output.splitlines()
+def native_level_results(lines, path):
     for line in lines:
         if line.startswith("ERROR:") and not re.fullmatch(
             r"ERROR: \d+ resources still in use at exit \(run with --verbose for details\)\.",
             line,
         ):
             raise RuntimeError(f"Godot error in {path}")
-    results = [line.strip() for line in lines if line.startswith(("PASS level ", "FAIL level "))]
+    return [line.strip() for line in lines if line.startswith(("PASS level ", "FAIL level "))]
+
+
+def stability_passed(output, exit_code, uid, path, *, long):
+    lines = output.splitlines()
+    results = native_level_results(lines, path)
+    displacement = [line for line in lines if line.startswith("LAB level ")]
+    summary = [line for line in lines if line.startswith("stability:")]
+    passed = exit_code == 0
+    verdict = "PASS" if passed else "FAIL"
+    duration = "20.0" if long else "3.5"
+    outcome = (
+        "removed=0 damaged=0 state=READY"
+        if passed
+        else r"removed=\d+ damaged=\d+ state=[A-Z_]+  worst=.*"
+    )
+    if (
+        exit_code in (0, 1)
+        and len(results) == 1
+        and len(displacement) == 1
+        and re.fullmatch(rf"LAB level {uid} max displacement \d+\.\d{{2}} mm", displacement[0])
+        and re.fullmatch(
+            rf"{verdict} level {uid} stability: [1-9]\d* objects, {re.escape(duration)} s, "
+            r"max move h=\d+\.\d mm v=\d+\.\d mm, max tilt \d+\.\d{2} deg, "
+            + outcome,
+            results[0],
+        )
+        and summary == [f"stability: 1 level(s), {exit_code} failure(s)"]
+    ):
+        return passed
+    raise RuntimeError(f"Invalid stability result: {path}")
+
+
+def solve_passed(output, exit_code, uid, path):
+    results = native_level_results(output.splitlines(), path)
     if len(results) == 1:
         result = results[0]
         if exit_code == 0 and re.fullmatch(
@@ -261,17 +294,16 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
                     stages.append(True)
                     record["long_settle_passed"] = False
                 for long in stages:
-                    log, _ = run(
-                        "settle20" if long else "settle",
+                    label = "settle20" if long else "settle"
+                    log, exit_code = run(
+                        label,
                         "tests/gameplay/test_stability.gd",
                         [uid],
                         LAB_STRICT_SETTLE="1",
                         LAB_LONG_SETTLE=str(int(long)),
                     )
-                    if f"FAIL level {uid}" in log:
+                    if not stability_passed(log, exit_code, uid, logs / f"{label}.log", long=long):
                         return 4
-                    if f"PASS level {uid} stability" not in log:
-                        raise RuntimeError(f"Missing stability result: {logs}")
                     if long:
                         record["long_settle_passed"] = True
                 if cached:
