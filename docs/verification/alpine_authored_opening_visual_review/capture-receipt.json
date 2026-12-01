@@ -1,0 +1,90 @@
+{
+  "runtime_commit": "4c4654980b149cb610eabd3a9b7200b6b0debf0e",
+  "runtime_tree": "8d7be0dcfc00d705b9373236026b755b0fba51e5",
+  "scoped_git_blobs_verified": 1146,
+  "scoped_git_manifest_sha256": "bc31a98e970eb326d2743005219273266ddc1df7592fda2c1058930a752c6a27",
+  "source_manifest_sha256": "e447f13a25caff644952d62642804a55488a25ba38ba8042c9ea7f6183b84bb5",
+  "source_terminal_sha256": "f2cffad70f8fd071f52bbd6049ad047a865941d7c135833b3ec8fa91dd902738",
+  "toolchain": {
+    "godot": "4.6.stable.official.89cea1439",
+    "renderer": "Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)",
+    "artifact_sha256": {
+      "Godot_v4.6-stable_linux.x86_64": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+      "xvfb-run": "97e86a102eee7212bfa3bf87d452b27dd4f16ef6e68658eeae20bca63db2ceee",
+      "Xvfb": "16667b1eaafbe0b09527c2152e45f81b4b8e977012281062fc2fb2427afa66ce",
+      "lvp_icd.json": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+      "libvulkan_lvp.so": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+    }
+  },
+  "capture": {
+    "layout_ids": [
+      9117,
+      9118,
+      9119
+    ],
+    "scene": "res://scenes/gameplay/Gameplay.tscn",
+    "script": "res://tools/shot.gd",
+    "arguments": [
+      "--rendering-driver",
+      "vulkan",
+      "--rendering-method",
+      "mobile",
+      "--audio-driver",
+      "Dummy",
+      "--fixed-fps",
+      "60",
+      "--resolution",
+      "540x960"
+    ],
+    "start_pose_process_frames": 70,
+    "frame_pixels": [
+      540,
+      960
+    ],
+    "tile_pixels": [
+      270,
+      480
+    ],
+    "framing": "9:16 stock Alpine GameCameraRig with built-in tower-height fit; no manual zoom or crop",
+    "hud": "stock, visible",
+    "import": {
+      "exit": 0,
+      "log_sha256": "62064ca54eb929bdfdd73afbeaca75830b5e184abd68c525f5e65a659f574139"
+    },
+    "fixtures_removed": true
+  },
+  "boards": [
+    {
+      "id": 9117,
+      "title": "Customs Marker",
+      "fixture_sha256": "a7c6451c270638d907ff4a619baf740b78f0275b3ac83e68a46f10ae063a8a84",
+      "frame_sha256": "d849842da9d2c746ac96ac77bfb6ac3ff0e2d57df3a05abfa31924d4d16ab368",
+      "native_log_sha256": "6aaee2e2d4de766eb54e641c077f75ddc50ada53efd404069493d2500cdfea9c",
+      "exit": 0
+    },
+    {
+      "id": 9118,
+      "title": "Trestle Break",
+      "fixture_sha256": "72f4f30f24f42de866ae94862b84f116995d6e7e44f82cd24e79785b356fe987",
+      "frame_sha256": "82ec216897b544bd409a2b8b72188c849130768fccc9c30a398fb38c765f5416",
+      "native_log_sha256": "6aaee2e2d4de766eb54e641c077f75ddc50ada53efd404069493d2500cdfea9c",
+      "exit": 0
+    },
+    {
+      "id": 9119,
+      "title": "Overweight Freight",
+      "fixture_sha256": "4b6eab20b56d1fb548d17ece9893c43debd2a98709d94a09aee24c4a0cd55558",
+      "frame_sha256": "c28d2207eba709b4c168c6cd0a9927473966ab659a3379e0be2eb8c6c3d8d605",
+      "native_log_sha256": "6aaee2e2d4de766eb54e641c077f75ddc50ada53efd404069493d2500cdfea9c",
+      "exit": 0
+    }
+  ],
+  "contact_sheet": {
+    "path": "docs/screenshots/gameplay/alpine_9117-9118-9119.png",
+    "sha256": "13d66abd682762408e0e5f70e30ba8197d37d876c0a432eb4a39fbef03b0bffe",
+    "pixels": [
+      810,
+      480
+    ]
+  }
+}

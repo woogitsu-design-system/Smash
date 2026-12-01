@@ -2,6 +2,8 @@
 
 Customs Marker 9117 is a verified lab candidate. The same three exact aims earned three stars in lite and full scenery, with counted prefixes `[3, 5, 6]` in both. A separate HUD-on shot aimed directly at the protected bottle triggered defeat with nine rounds remaining.
 
+A follow-up tested four fixed two-centimeter aim shifts. Two still earned three stars, and the two short routes finished with the bottle intact. [Aim-offset comparison](alpine_9117_aim_offsets.md) · [Forward Mobile opening capture](alpine_authored_opening_visual_review.md)
+
 ## Authored layout and checks
 
 The fixture has 13 products and requires six of seven orange jars. A grounded, uncounted cola bottle `p01` marks the foreground center. The board grants ten rounds with 5/8-shot star limits. The authored rebuild matched the fixture and passed stock placement validation. In the 9:16 stock projected-box model, `p01` and near-flank jars `p02/p03` were fully exposed. The least visible counted jar retained a 0.580 visible fraction. Approximate center rays to the mid-flank jars first met the nearer jars on the same side.
