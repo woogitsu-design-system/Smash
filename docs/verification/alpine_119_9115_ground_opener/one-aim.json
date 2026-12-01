@@ -1,0 +1,12 @@
+{
+  "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+  "level": 9115,
+  "profile_sha256": "d18fc80d10611d1a38bca0cfd1468cb8a6f412b8a2ec17fde2f61cdaa2ad1c63",
+  "shots": [
+    [
+      0.5539998412132263,
+      1.0999999046325684,
+      0.04000018537044525
+    ]
+  ]
+}

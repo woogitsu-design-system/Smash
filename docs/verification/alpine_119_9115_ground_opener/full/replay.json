@@ -1,0 +1,28 @@
+{
+  "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+  "full_scene": true,
+  "has_complete_one_prefix": true,
+  "hud": false,
+  "mode": "full",
+  "native_warnings": [
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 12 resources still in use at exit (run with --verbose for details)."
+  ],
+  "ordinary": {
+    "base_shots": 14,
+    "required": 3,
+    "three_star_cap": 7
+  },
+  "ordinary_outcome": "complete_nonwin",
+  "profile_sha256": "d18fc80d10611d1a38bca0cfd1468cb8a6f412b8a2ec17fde2f61cdaa2ad1c63",
+  "proof_sha256": "d5ff5cb8c8f14fd773b0bad44fe0426ad6cf5c2c664e195878e503e565900886",
+  "replay": {
+    "removed": [
+      2
+    ],
+    "won": false
+  },
+  "replay_log_sha256": "6e4ae07956617429de4d2a2d623029f75c0edd7df21c134e98411a8797369e6b",
+  "status": "complete",
+  "strict_all_fired_three_star_win": false
+}

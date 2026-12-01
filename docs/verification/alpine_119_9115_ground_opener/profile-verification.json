@@ -1,0 +1,111 @@
+{
+  "archived_profile_log_sha256": "8eaa7c542b1294072a909eb47d1807b2f8766e9d955ec143e8a4b236fc988212",
+  "fixture_sha256": "1cefb6a56644fe9056abe3956ac762764bc455c0b8e035d50cec9a11f300b241",
+  "native_warnings": [
+    "WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...",
+    "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).",
+    "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+  ],
+  "profile": [
+    2,
+    4
+  ],
+  "profile_left": [
+    [
+      "p01:cookie_box",
+      "p02:juice_carton",
+      "p04:juice_carton",
+      "p05:milk_carton",
+      "p06:cookie_box",
+      "p07:cookie_box",
+      "p08:cookie_box",
+      "p09:cookie_box",
+      "p10:juice_carton",
+      "p11:cookie_box",
+      "p14:jam_red",
+      "p15:milk_carton",
+      "p16:milk_carton",
+      "p18:juice_carton",
+      "p19:milk_carton",
+      "p20:cookie_box",
+      "p22:milk_carton",
+      "p23:apple_can",
+      "p24:soda_blue",
+      "p26:juice_carton",
+      "p27:jam_red"
+    ],
+    [
+      "p01:cookie_box",
+      "p02:juice_carton",
+      "p04:juice_carton",
+      "p05:milk_carton",
+      "p06:cookie_box",
+      "p07:cookie_box",
+      "p08:cookie_box",
+      "p09:cookie_box",
+      "p11:cookie_box",
+      "p15:milk_carton",
+      "p16:milk_carton",
+      "p18:juice_carton",
+      "p19:milk_carton",
+      "p20:cookie_box",
+      "p22:milk_carton",
+      "p23:apple_can",
+      "p24:soda_blue",
+      "p25:juice_carton",
+      "p26:juice_carton"
+    ]
+  ],
+  "profile_log_sha256": "4bac519529d85bb11f1034c41f5eb0167209c4df817b72b53a6da33089e208dd",
+  "profile_sha256": "d18fc80d10611d1a38bca0cfd1468cb8a6f412b8a2ec17fde2f61cdaa2ad1c63",
+  "proof_sha256": "d5ff5cb8c8f14fd773b0bad44fe0426ad6cf5c2c664e195878e503e565900886",
+  "search_sims": 211,
+  "status": "parity",
+  "witness": {
+    "aim": [
+      0.5539998412132263,
+      1.0999999046325684,
+      0.04000018537044525
+    ],
+    "all_fired": true,
+    "fired": 1,
+    "gone_ids": [
+      "p03",
+      "p12",
+      "p13",
+      "p17",
+      "p21",
+      "p25"
+    ],
+    "left": [
+      "p01:cookie_box",
+      "p02:juice_carton",
+      "p04:juice_carton",
+      "p05:milk_carton",
+      "p06:cookie_box",
+      "p07:cookie_box",
+      "p08:cookie_box",
+      "p09:cookie_box",
+      "p10:juice_carton",
+      "p11:cookie_box",
+      "p14:jam_red",
+      "p15:milk_carton",
+      "p16:milk_carton",
+      "p18:juice_carton",
+      "p19:milk_carton",
+      "p20:cookie_box",
+      "p22:milk_carton",
+      "p23:apple_can",
+      "p24:soda_blue",
+      "p26:juice_carton",
+      "p27:jam_red"
+    ],
+    "removed": 2,
+    "removed_ids": [
+      "p03",
+      "p13"
+    ],
+    "required": 4,
+    "shots_used": 1
+  }
+}

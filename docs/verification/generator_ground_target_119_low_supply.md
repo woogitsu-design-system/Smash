@@ -31,6 +31,8 @@ The extra item raises the one-spare ceiling from two to three. An opening that r
 
 The independent profile runs used 202 simulations on spread and 211 on ground. The first-reaching shots in the table are derived from those profiles. F5 ended both runs before the depth check, the calibrated numbered fixture, the solver and exact replay. This one lite pair leaves fixed-aim transfer and full-scene outcomes open.
 
+A follow-up recorded the exact lite depth-one aim for the ground fixture and replayed it once in each ordinary mode. [Exact opener and replays](alpine_119_9115_ground_opener.md)
+
 ## Reproduce the pair
 
 Run from the repository root with the pinned Linux engine on `PATH`. The two commands use the stock lite benchmark at the frozen source, in fresh output directories and private sandbox labels. The launcher can exit 0 for a completed rejection. Read the one-level terminal receipt and the logs for the reached stages. [Archived evidence checksums](generator_ground_target_119_low_supply/SHA256SUMS)

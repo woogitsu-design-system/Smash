@@ -1,0 +1,150 @@
+{
+  "comparable_ordinary_pair": true,
+  "original_preflight_sha256": "7f07d49399e4349114f0adb9f31a2a24cdf01d5e3fefdf8bd50d40f77cb491dc",
+  "original_terminal_sha256": "a36f796df902dbb8d592dcb86b2838e8e8373c4a105a9bbc7d10124d5df1c684",
+  "plan": "plan.json",
+  "plan_sha256": "32bf619e5c90a69882e649e85f28f161bfb47e82d8948f1802f69eb09461fece",
+  "prior_stock_benchmark": {
+    "calibrated_fixture_written": false,
+    "computed_goal": 3,
+    "failed_filter": 5,
+    "ledger": "../generator_ground_target_119_low_supply/ledger.json"
+  },
+  "proof": "one-aim.json",
+  "proof_sha256": "d5ff5cb8c8f14fd773b0bad44fe0426ad6cf5c2c664e195878e503e565900886",
+  "stages": {
+    "full": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "observer_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "has_complete_one_prefix": true,
+      "log": "full/replay.log",
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "6cafb35ee49295c956b8c1d81cb2fabb0577cb6346b3f3479ae4d35242c73ae6",
+        "cleanup.json": "df3f44e0ce666bc839a486f07d19f571f30b16b2200e2d1dd9e94dd1476f27d1",
+        "fixture.json": "4538cbb71f70b60507d0fd198d882bde37583faec5cd34fac6680981434db25f",
+        "native.json": "3e30b63583c258fde2490ce91c40c80024e37aa6f2a7e27ebc9668a24b6f2f66"
+      },
+      "outcome": "complete_nonwin",
+      "result": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "strict_all_fired_three_star_win": false,
+      "verification": "full/replay.json"
+    },
+    "lite": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "observer_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "has_complete_one_prefix": true,
+      "log": "lite/replay.log",
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "cc67502129cba03e53b0703c4e97c9b18c5a768b7266ba8a9573ea9f77829515",
+        "cleanup.json": "df3f44e0ce666bc839a486f07d19f571f30b16b2200e2d1dd9e94dd1476f27d1",
+        "fixture.json": "4538cbb71f70b60507d0fd198d882bde37583faec5cd34fac6680981434db25f",
+        "native.json": "158226321a2693c10cdabc757bdd8c4cfb6dba5351437ec669f9168924b889ff"
+      },
+      "outcome": "complete_nonwin",
+      "result": {
+        "removed": [
+          2
+        ],
+        "won": false
+      },
+      "strict_all_fired_three_star_win": false,
+      "verification": "lite/replay.json"
+    },
+    "profile": {
+      "checker_exit": 0,
+      "cleanup": {
+        "fixture_absent": true,
+        "observer_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "user_data_removed": true
+      },
+      "log": "profile.log",
+      "native_exit": 0,
+      "original_receipt_sha256": {
+        "check.gate.json": "94c3e6e8c0825ce22577f9d03c6f6e1b1a0f742aa0e9c275a1299074fdfaadeb",
+        "cleanup.json": "df3f44e0ce666bc839a486f07d19f571f30b16b2200e2d1dd9e94dd1476f27d1",
+        "fixture.json": "4538cbb71f70b60507d0fd198d882bde37583faec5cd34fac6680981434db25f",
+        "native.json": "a55a7a239789dc3faf06d6db59f481cec74cec6716ccb9796030c92e377f9a89"
+      },
+      "raw": "profile.json",
+      "removed_after_shot": [
+        2,
+        4
+      ],
+      "search_sims": 211,
+      "stock_ordered_roster_parity": true,
+      "verification": "profile-verification.json",
+      "witness": {
+        "aim": [
+          0.5539998412132263,
+          1.0999999046325684,
+          0.04000018537044525
+        ],
+        "all_fired": true,
+        "fired": 1,
+        "gone_ids": [
+          "p03",
+          "p12",
+          "p13",
+          "p17",
+          "p21",
+          "p25"
+        ],
+        "left": [
+          "p01:cookie_box",
+          "p02:juice_carton",
+          "p04:juice_carton",
+          "p05:milk_carton",
+          "p06:cookie_box",
+          "p07:cookie_box",
+          "p08:cookie_box",
+          "p09:cookie_box",
+          "p10:juice_carton",
+          "p11:cookie_box",
+          "p14:jam_red",
+          "p15:milk_carton",
+          "p16:milk_carton",
+          "p18:juice_carton",
+          "p19:milk_carton",
+          "p20:cookie_box",
+          "p22:milk_carton",
+          "p23:apple_can",
+          "p24:soda_blue",
+          "p26:juice_carton",
+          "p27:jam_red"
+        ],
+        "removed": 2,
+        "removed_ids": [
+          "p03",
+          "p13"
+        ],
+        "required": 4,
+        "shots_used": 1
+      }
+    }
+  },
+  "status": "complete"
+}
