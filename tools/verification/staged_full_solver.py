@@ -21,6 +21,7 @@ STRATEGIES = {
     "width-first": ((1, 1), (3, 1), (3, 5)),
 }
 EXIT_STATUS = {"verified_win": 0, "exhausted": 1, "incomplete": 2}
+OPENING_LIMIT_PERCENT = 65
 
 
 def write_json(path, value):
@@ -136,7 +137,30 @@ def read_replay(output, aim_count, required):
     return ("verified_win" if won else "unverified_route"), replay
 
 
-def solve_stage(stage, sandbox, fixture, level, limit, beam, offsets, env, timeout):
+def qualification_checks(replay, required, window):
+    counts = replay["removed"]
+    if any(before > after for before, after in zip(counts, counts[1:])):
+        raise ValueError("REPLAY removal counts decrease across prefixes")
+    if not replay["won"]:
+        return None
+    if any(count >= required for count in counts[:-1]):
+        raise ValueError("REPLAY reaches the fixture goal before the final stored aim")
+
+    depth, first = len(counts), counts[0]
+    opening_pass = first * 100 <= OPENING_LIMIT_PERCENT * required
+    within_window = window[0] <= depth <= window[1]
+    cumulative = [0, *counts]
+    progress_pass = not any(
+        before == middle == after
+        for before, middle, after in zip(cumulative, cumulative[1:], cumulative[2:])
+    )
+    return dict(depth=depth, first_shot_removals=first, opening_pass=opening_pass,
+                within_window=within_window, progress_pass=progress_pass,
+                qualified=opening_pass and within_window and progress_pass)
+
+
+def solve_stage(stage, sandbox, fixture, level, limit, beam, offsets, env, timeout,
+                *, required=None, window=None):
     stage.mkdir()
     result = {"beam": beam, "offsets": offsets, "status": "incomplete"}
     godot = ["godot", "--headless", "--path", str(sandbox), "--fixed-fps", "60", "-s"]
@@ -158,6 +182,8 @@ def solve_stage(stage, sandbox, fixture, level, limit, beam, offsets, env, timeo
         aim_count = len(proof["shots"])
         result.update(search_sims=proof["sims"], search_removed=proof["removed"],
                       aim_count=aim_count, proof_sha256=proof_sha256)
+        if window is not None and proof["required"] != required:
+            raise ValueError("search proof goal differs from fixture goal.required")
         miss = f"FAIL level {level} no solution within {limit} shots"
         tally = f"(best {proof['removed']}/{proof['required']} removed, {proof['sims']} sims, "
         if code == 1 and not proof["solved"] and any(
@@ -178,7 +204,13 @@ def solve_stage(stage, sandbox, fixture, level, limit, beam, offsets, env, timeo
             check_native_errors(output)
             if code != 0:
                 raise ValueError(f"replay exit: {code}")
-            result["status"], result["replay"] = read_replay(output, aim_count, proof["required"])
+            status, replay = read_replay(output, aim_count, proof["required"])
+            result["replay"] = replay
+            if window is not None:
+                checks = qualification_checks(replay, required, window)
+                if checks is not None:
+                    result["route_checks"] = checks
+            result["status"] = status
         else:
             raise ValueError("search proof or log does not describe a three-star solve or a completed miss")
     except (OSError, ValueError, OverflowError) as exc:
@@ -203,6 +235,17 @@ def run(args):
     limit = stars.get("three_star_max_shots") if isinstance(stars, dict) else None
     if not nonnegative_int(level) or level < 9000 or not nonnegative_int(limit) or limit == 0:
         raise ValueError("--fixture requires a lab level ID (9000+) and a positive three-star shot limit")
+    target_depth = getattr(args, "target_depth", None)
+    stage_options = {}
+    if target_depth is not None:
+        if not nonnegative_int(target_depth) or target_depth == 0:
+            raise ValueError("--target-depth must be positive")
+        goal = board.get("goal")
+        required = goal.get("required") if isinstance(goal, dict) else None
+        if not nonnegative_int(required) or required == 0:
+            raise ValueError("--target-depth requires positive integer fixture goal.required")
+        window = [target_depth - 1, target_depth + 1]
+        stage_options = dict(required=required, window=window)
     name = f"level_{level}.json"
     check_fixture(sandbox, level, fixture)
     out.mkdir(parents=True, exist_ok=True)
@@ -212,6 +255,10 @@ def run(args):
     summary = dict(level=level, strategy=args.strategy, sandbox=str(sandbox), fixture=name,
                    fixture_sha256=hashlib.sha256(fixture).hexdigest(), three_star_max_shots=limit,
                    status="incomplete", search_simulations=0, search_simulations_complete=True, stages=[])
+    if target_depth is not None:
+        summary["route_criteria"] = dict(target_depth=target_depth, window=window,
+                                         opening_share_limit=OPENING_LIMIT_PERCENT / 100,
+                                         max_consecutive_stalls=1)
     with summary_path.open("x") as stream:
         json.dump(summary, stream, indent=2)
         stream.write("\n")
@@ -225,11 +272,15 @@ def run(args):
         summary["engine"] = version.strip()
         for beam, offsets in STRATEGIES[args.strategy]:
             stage = out / f"beam{beam}-offset{offsets}"
-            result = solve_stage(stage, sandbox, fixture, level, limit, beam, offsets, env, args.stage_timeout)
+            result = solve_stage(stage, sandbox, fixture, level, limit, beam, offsets, env,
+                                 args.stage_timeout, **stage_options)
             summary["stages"].append(result)
             summary["search_simulations"] += result.get("search_sims", 0)
             summary["search_simulations_complete"] &= "search_sims" in result
-            if result["status"] in ("verified_win", "incomplete"):
+            selected = result["status"] == "verified_win" and (
+                target_depth is None or result["route_checks"]["qualified"]
+            )
+            if selected or result["status"] == "incomplete":
                 summary["status"] = result["status"]
                 break
             write_json(summary_path, summary)
@@ -249,6 +300,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True, help="fresh archive directory outside the checkout and sandbox")
     parser.add_argument("--strategy", choices=STRATEGIES, required=True)
     parser.add_argument("--stage-timeout", type=int, default=3600, help="wall seconds per native process")
+    parser.add_argument("--target-depth", type=int, help="qualify verified routes at this depth ±1 with opening and progress checks")
     args = parser.parse_args()
     if args.stage_timeout < 1:
         parser.error("--stage-timeout must be positive")
