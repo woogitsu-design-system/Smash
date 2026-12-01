@@ -1,0 +1,194 @@
+{
+  "status": "complete",
+  "passed": false,
+  "denominator": 20,
+  "native_exit": 0,
+  "log_sha256": "a73284a3e9e2144eca71a0352e9eea257ca86ac8890f992138dfcccd66c3f8cc",
+  "completed": 20,
+  "wins": 18,
+  "completed_nonwins": 2,
+  "three_star_wins": 1,
+  "shots_in_completed_plays": 186,
+  "plays": [
+    {
+      "seed": 1,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 9,
+      "shots_left": 3,
+      "removed": 10
+    },
+    {
+      "seed": 2,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 7,
+      "shots_left": 5,
+      "removed": 11
+    },
+    {
+      "seed": 3,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 8,
+      "shots_left": 4,
+      "removed": 10
+    },
+    {
+      "seed": 4,
+      "state": "DEFEAT",
+      "won": false,
+      "stars": 0,
+      "shots_used": 12,
+      "shots_left": 0,
+      "removed": 7
+    },
+    {
+      "seed": 5,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 7,
+      "shots_left": 5,
+      "removed": 10
+    },
+    {
+      "seed": 6,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 1,
+      "shots_used": 11,
+      "shots_left": 1,
+      "removed": 11
+    },
+    {
+      "seed": 7,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 8,
+      "shots_left": 4,
+      "removed": 10
+    },
+    {
+      "seed": 8,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 9,
+      "shots_left": 3,
+      "removed": 11
+    },
+    {
+      "seed": 9,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 9,
+      "shots_left": 3,
+      "removed": 10
+    },
+    {
+      "seed": 10,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 9,
+      "shots_left": 3,
+      "removed": 10
+    },
+    {
+      "seed": 11,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 1,
+      "shots_used": 11,
+      "shots_left": 1,
+      "removed": 11
+    },
+    {
+      "seed": 12,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 8,
+      "shots_left": 4,
+      "removed": 11
+    },
+    {
+      "seed": 13,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 1,
+      "shots_used": 10,
+      "shots_left": 2,
+      "removed": 10
+    },
+    {
+      "seed": 14,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 3,
+      "shots_used": 6,
+      "shots_left": 6,
+      "removed": 11
+    },
+    {
+      "seed": 15,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 1,
+      "shots_used": 12,
+      "shots_left": 0,
+      "removed": 10
+    },
+    {
+      "seed": 16,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 1,
+      "shots_used": 12,
+      "shots_left": 0,
+      "removed": 10
+    },
+    {
+      "seed": 17,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 1,
+      "shots_used": 10,
+      "shots_left": 2,
+      "removed": 10
+    },
+    {
+      "seed": 18,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 9,
+      "shots_left": 3,
+      "removed": 10
+    },
+    {
+      "seed": 19,
+      "state": "DEFEAT",
+      "won": false,
+      "stars": 0,
+      "shots_used": 12,
+      "shots_left": 0,
+      "removed": 9
+    },
+    {
+      "seed": 20,
+      "state": "VICTORY",
+      "won": true,
+      "stars": 2,
+      "shots_used": 7,
+      "shots_left": 5,
+      "removed": 10
+    }
+  ]
+}

@@ -40,6 +40,8 @@ The benchmark computed a calibrated requirement for each fixture from its bounde
 
 Ordinary spread and cap 6 each pass on **2/3** selected slots. Cap 24 and exhaustive each pass on **3/3**. Only seed 110 changes its native gate outcome: the legal move at rank 22 shifts profile depth from three to four shots, clearing gate 6. Cap 24 keeps the passing ordinary board on seed 111, while exhaustive uses a different passing board at rank 33. Five of the six distinct fixtures passed all eight gates. The 110 ordinary fixture stopped before the lite solver.
 
+A later F9 check on the calibrated 111 ordinary fixture recorded 20 wins and eight three-star wins in 20 lite random plays. [Random-play measurements](alpine_111_9105_random_play.md)
+
 ## Exact solver routes and full-scene transfer
 
 The normal solver searches a different route from the bounded profile. An individual route can reach the goal before the gate-6 profile window and still pass gates 7 and 8. The table reports the observed three-star route depth. Every full-scene attempt loaded that same calibrated fixture and replayed the archived lite aim coordinates with the full Alpine scene and its HUD disabled. The stock replay harness instantiates the scene anew for each prefix. A strict transfer reports a three-star win only when every listed aim fires and the final run wins.
