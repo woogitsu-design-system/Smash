@@ -190,5 +190,95 @@ class ProposalSummaryTest(unittest.TestCase):
                 self.assertEqual([row["failed_filter"] for row in result["levels"]], [7, 7, 7])
 
 
+    def test_resume_requires_proof_from_the_current_solve(self):
+        level = 9100
+        entry = {"id": level, "draw": 1, "target": 5}
+        recipe = {"id": level, "layers": [], "goal": {"type": "remove_count", "required": 6}}
+        aims = [[1.0, 1.0, -0.5], [0.5, 1.0, -0.5], [0.0, 1.0, -0.5], [-0.5, 1.0, -0.5]]
+        proof_bytes = (json.dumps({
+            "level": level, "solved": True, "stars": 3, "shots_used": 4,
+            "three_star_max_shots": 6, "removed": 6, "required": 6,
+            "sims": 250, "seconds": 1.0, "hash": "e" * 64, "physics": {}, "shots": aims,
+        }) + "\n").encode()
+        proof_name = f"solution_{level}.json"
+        solve_calls = 0
+        replayed_proofs = []
+
+        def fake_run(command, **kwargs):
+            nonlocal solve_calls
+            if "-s" not in command:
+                return subprocess.CompletedProcess(command, 0)
+            script = command[command.index("-s") + 1]
+            code = 0
+            if script.endswith("/test_stability.gd"):
+                line = f"PASS level {level} stability"
+            elif script.endswith("/removal_profile.gd"):
+                line = ("PROFILE L9100 objects=24 counting=7 required=6 stars=6/9  "
+                        "removed-after-shot=[2, 3, 4, 5, 6, 7]  (300 sims, 1s)")
+            elif script.endswith("/slow_solvability.gd"):
+                solve_calls += 1
+                height = 2 if solve_calls == 2 else 1
+                points = " -> ".join(f"({x:.2f}, {height:.2f}, {z:.2f})" for x, _, z in aims)
+                line = (f"PASS level {level} 3★ in 4 shot(s) (limit 6, 6/6 removed, 250 sims, 1.0s): {points}"
+                        "\nsolvability: 1 level(s), 0 failure(s)")
+                if solve_calls != 2:
+                    (Path(command[-1]) / proof_name).write_bytes(proof_bytes)
+            elif script.endswith("/replay_progress.gd"):
+                replayed_proofs.append(Path(command[-1]).read_bytes())
+                if len(replayed_proofs) == 1:
+                    line, code = "Replay failed: level failed to load", 1
+                else:
+                    line = 'REPLAY {"removed":[1,3,4,6],"won":true}'
+            else:
+                self.fail(f"Unexpected native stage: {script}")
+            kwargs["stdout"].write(line + "\n")
+            return subprocess.CompletedProcess(command, code)
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory) / "output"
+            box = Path(directory) / "box"
+            out.mkdir()
+            (box / "tests/gameplay/levels").mkdir(parents=True)
+            (out / "generation.json").write_text(json.dumps({"seed": 41, "levels": [entry]}))
+            (out / "chapter_03.py").write_text(f"LEVELS = {[recipe]!r}\n")
+            (out / f"level_{level}.json").write_text("{}")
+            slot = out / str(level)
+            calibrated = {"id": level, "goal": recipe["goal"], "stars": {"three_star_max_shots": 6}}
+
+            with (
+                patch("benchmark.run_fingerprint", return_value={}),
+                patch("benchmark.layout.load_products", return_value={}),
+                patch("benchmark.layout.build_layout", return_value=[]),
+                patch("benchmark.layout.counting_items", return_value=7),
+                patch("benchmark.layout.to_level_json", return_value=calibrated),
+                patch("benchmark.subprocess.run", side_effect=fake_run),
+            ):
+                with self.assertRaisesRegex(RuntimeError, "Benchmark incomplete"):
+                    run_benchmark(out, [entry], 5, False, box, targeted=True)
+                self.assertEqual((slot / proof_name).read_bytes(), proof_bytes)
+                self.assertEqual(replayed_proofs, [proof_bytes])
+
+                # The resumed solve reports a different line and leaves no proof for that invocation.
+                with self.assertRaisesRegex(RuntimeError, "Benchmark incomplete"):
+                    run_benchmark(out, [entry], 5, True, box, targeted=True)
+                self.assertEqual(solve_calls, 2)
+                self.assertEqual(replayed_proofs, [proof_bytes])
+                self.assertIn("(1.00, 2.00, -0.50)", (slot / "solve.log").read_text())
+                result = json.loads((slot / "result.json").read_text())
+                self.assertTrue(result["error"])
+                self.assertNotIn("three_star_replay", result)
+                summary = json.loads((out / "benchmark.json").read_text())
+                self.assertEqual((summary["validated"], summary["errors"], summary["passed"]), (0, 1, 0))
+
+                # A freshly written proof may have exactly the same bytes as the earlier one.
+                run_benchmark(out, [entry], 5, True, box, targeted=True)
+                self.assertEqual(solve_calls, 3)
+                self.assertEqual(replayed_proofs, [proof_bytes, proof_bytes])
+                self.assertEqual((slot / proof_name).read_bytes(), proof_bytes)
+                result = json.loads((slot / "result.json").read_text())
+                self.assertIsNone(result["failed_filter"])
+                self.assertIs(result["three_star_replay"], True)
+
+
 if __name__ == "__main__":
     unittest.main()
