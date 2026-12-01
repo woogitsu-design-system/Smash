@@ -1,0 +1,40 @@
+{
+ "hash": "5b965f33a8576e73",
+ "level": 9107,
+ "physics": {
+  "hash": "78fe3be32d234165",
+  "parts": {
+   "cannon": "pivot 0.0000,0.7350,3.6000 barrel 0.6200 speed 15.0000 gravity 9.8000",
+   "code": "4042b6ee228c0ff6",
+   "engine": "4.6.0.stable",
+   "platform": "b3a9e6d303c18acf",
+   "project": "988b6686de24af18",
+   "projectile": "4f339f9305b26fa5"
+  }
+ },
+ "removed": 8,
+ "required": 8,
+ "seconds": 142.327,
+ "shots": [
+  [
+   0.21293075382709503,
+   1.5239077806472778,
+   0.0401187539100647
+  ],
+  [
+   0.13950003683567047,
+   0.967171311378479,
+   -0.4315873086452484
+  ],
+  [
+   -0.3806101381778717,
+   1.619668960571289,
+   -0.7711266875267029
+  ]
+ ],
+ "shots_used": 3,
+ "sims": 833,
+ "solved": true,
+ "stars": 3,
+ "three_star_max_shots": 7
+}

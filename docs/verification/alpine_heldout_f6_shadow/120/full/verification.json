@@ -1,0 +1,35 @@
+{
+  "aim_count": 4,
+  "depth": 4,
+  "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+  "full_route_opening": {
+    "first_prefix_removed": 3,
+    "max_removed": 6.5,
+    "passes_f5_opening_rule": true
+  },
+  "in_window_and_f8": false,
+  "level": 9109,
+  "mode": "full",
+  "native_exit": 0,
+  "outcome": "verified_win",
+  "passes_f8": true,
+  "proof_sha256": "26e60dd63e10e4dfa25694d7221ad09628d505bbedce1853aa7a25bcf0e3e9cb",
+  "replay": {
+    "removed": [
+      3,
+      5,
+      8,
+      10
+    ],
+    "won": true
+  },
+  "replay_log_sha256": "5eb6d27c1c7dbebeda19554e72d846fa1f6feb0113f4cf1f16393d7b4638903f",
+  "required": 10,
+  "strict_win": true,
+  "three_star_cap": 8,
+  "window": [
+    6,
+    8
+  ],
+  "within_window": false
+}

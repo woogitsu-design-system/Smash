@@ -1,0 +1,162 @@
+{
+  "cases": {
+    "120": {
+      "calibrated": "120/calibrated.json",
+      "calibration": "120/calibration.json",
+      "cleanup": {
+        "fixture_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "status": "complete",
+        "user_data_removed": true
+      },
+      "eligible": true,
+      "full": {
+        "exit": 0,
+        "original_summary_sha256": "2ffadf164e74f4a372a33f4be744485bebd15d830ab4ca745c0cee0b31bc2004",
+        "original_wrapper_log_sha256": "0a883696226c9503c85748ab112754e35c76312ba809bee6aa17ad1f0e01ee68",
+        "primary_success": false,
+        "search_simulations": 68,
+        "status": "verified_win",
+        "summary": "120/full/summary.json",
+        "verification": "120/full/verification.json"
+      },
+      "lite": {
+        "proof_sha256": "88fcfd63f50424e026923550aab6d1d2e42212ddddd65ea937539c773cbd87b7",
+        "replay": {
+          "aim_count": 3,
+          "depth": 3,
+          "fixture_sha256": "a653763c4a638bb8e1fa112f190ed83b0314223d3f38087a46c92d1a69b3e95b",
+          "full_route_opening": null,
+          "in_window_and_f8": false,
+          "level": 9109,
+          "mode": "lite",
+          "native_exit": 0,
+          "outcome": "verified_win",
+          "passes_f8": true,
+          "proof_sha256": "88fcfd63f50424e026923550aab6d1d2e42212ddddd65ea937539c773cbd87b7",
+          "replay": {
+            "removed": [
+              4,
+              7,
+              10
+            ],
+            "won": true
+          },
+          "replay_log_sha256": "594fc36b4e9515eb711ec9df859aaaf7a67e559d06378c97e39e19532cd63b4d",
+          "required": 10,
+          "strict_win": true,
+          "three_star_cap": 8,
+          "window": [
+            6,
+            8
+          ],
+          "within_window": false
+        },
+        "search_exit": 0,
+        "search_sims": 608,
+        "status": "passed"
+      },
+      "original_fixture_receipt_sha256": "a970861b6636c11d8c2967f51e28a8c0183cda2480011d5db4b46db3cce5a761",
+      "status": "complete",
+      "stock_result": {
+        "failed_filter": 6,
+        "id": 9109,
+        "long_settle_passed": true,
+        "profile": [
+          4,
+          6,
+          8,
+          11
+        ]
+      }
+    },
+    "121": {
+      "calibrated": "121/raw.json",
+      "calibration": "121/calibration.json",
+      "cleanup": {
+        "fixture_absent": true,
+        "private_files_verified": 1159,
+        "quiet": true,
+        "shadow_absent": true,
+        "status": "complete",
+        "user_data_removed": true
+      },
+      "eligible": true,
+      "full": {
+        "exit": 0,
+        "original_summary_sha256": "ac51eeb128ad0f89fceefe3b2cacdde758e72787df7f6234d7a1c483e2728a7b",
+        "original_wrapper_log_sha256": "5b8adffe57cbe6166f8b6e301d48bc73327c051d124d18508240d9f19954dc67",
+        "primary_success": false,
+        "search_simulations": 163,
+        "status": "verified_win",
+        "summary": "121/full/summary.json",
+        "verification": "121/full/verification.json"
+      },
+      "lite": {
+        "proof_sha256": "29de3803422a4d79dd27aeacaaff431c183543c491e72bfa6c3cb415fae1d269",
+        "replay": {
+          "aim_count": 3,
+          "depth": 3,
+          "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+          "full_route_opening": null,
+          "in_window_and_f8": false,
+          "level": 9107,
+          "mode": "lite",
+          "native_exit": 0,
+          "outcome": "verified_win",
+          "passes_f8": true,
+          "proof_sha256": "29de3803422a4d79dd27aeacaaff431c183543c491e72bfa6c3cb415fae1d269",
+          "replay": {
+            "removed": [
+              4,
+              6,
+              8
+            ],
+            "won": true
+          },
+          "replay_log_sha256": "d2b76594af37cc79bcdf5ee1b6a92cb9db59810e712a5552a8b4aad9c0b7f781",
+          "required": 8,
+          "strict_win": true,
+          "three_star_cap": 7,
+          "window": [
+            5,
+            7
+          ],
+          "within_window": false
+        },
+        "search_exit": 0,
+        "search_sims": 833,
+        "status": "passed"
+      },
+      "original_fixture_receipt_sha256": "09faf43270d056512dfce55b193156711a2f62cc15736c61bce7b817fc4d7400",
+      "status": "complete",
+      "stock_result": {
+        "failed_filter": 6,
+        "id": 9107,
+        "long_settle_passed": true,
+        "profile": [
+          4,
+          6,
+          8,
+          9
+        ]
+      }
+    }
+  },
+  "original_shadow_artifact_count": 34,
+  "original_shadow_terminal_sha256": "5c3d8f24b9264adff124bbfed78732ace64c34036fc5fd0ae611d6f1355b41f5",
+  "original_stock_artifact_count": 56,
+  "original_stock_terminal_sha256": "d85eb17d9e8c9424f017b8e735560084b2f202618e1d9dfd9f29f30474833890",
+  "plan": "plan.json",
+  "plan_sha256": "e634ec92c8fd338834d6e7de0579751d1deebe97d205c30131c33b5e95b61c93",
+  "primary": {
+    "eligible_slots": 2,
+    "registered_slots": 2,
+    "verified_successes": 0
+  },
+  "shadow_verification": "shadow-verification.json",
+  "status": "complete",
+  "stock_verification": "stock-verification.json"
+}

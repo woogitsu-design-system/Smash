@@ -1,0 +1,23 @@
+{
+  "seed": 121,
+  "level": 9107,
+  "stock_failed_filter": 6,
+  "stock_profile": [
+    4,
+    6,
+    8,
+    9
+  ],
+  "stock_profile_sha256": "722168451a9afb596229339f63ac8a09065e3fa960e88378482a333f25ee65e7",
+  "stock_receipt_sha256": "3334cebc8240716f8fceb90025688345d08231b48536fdd230fb865c319a6c46",
+  "raw_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "calibrated_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "counting_supply": 9,
+  "required": 8,
+  "first_crossing": 3,
+  "target": 6,
+  "window": [
+    5,
+    7
+  ]
+}
