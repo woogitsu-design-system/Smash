@@ -62,9 +62,9 @@ python3 tools/gameplay/gen/alpine_lab.py --seed 124 --grammar spread --cap-shots
   --benchmark --level 9105 --out /tmp/alpine-124-9105-cap9
 ```
 
-Choose `N` at least as large as the board's two-star limit and below its original base ammo. Both star limits and the target-depth window for the removal profile stay the same. If ammo equals the two-star limit, every win earns at least two stars.
+Choose `N` at least as large as the board's two-star limit and below its original base ammo. The original star limits and target-depth window govern the amended board. If ammo equals the two-star limit, every win earns at least two stars.
 
-The `cap_shots` entry in `generation.json` records `id`, `original` and `shots`. Resume inherits the saved cap. If you supply `--cap-shots` on resume, both the ID and ammo must match the saved values.
+The `cap_shots` entry in `generation.json` records `id`, `original` and `shots`. A geometry amendment's fixture hash describes its result before the cap is applied. Resume inherits the saved cap. If you supply `--cap-shots` on resume, both the ID and ammo must match the saved values.
 
 ## Measure pass rate with Godot 4.6
 
