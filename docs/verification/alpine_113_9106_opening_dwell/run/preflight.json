@@ -1,0 +1,232 @@
+{
+  "revision": "1f5225dc4ff6be636fe1f33dfca4d4114e0b7fcc",
+  "tree": "19b9b4e6411658ae7169970d088504d464d3cdc5",
+  "parent": "f2dcdbbe78d27f37d02a8764a4d258c64473bc83",
+  "reviewed_head": "bd5c837751631035c01d6eb667e403a20e2e8e4d",
+  "ci": {
+    "conclusion": "success",
+    "databaseId": 46576981799,
+    "event": "push",
+    "headBranch": "main",
+    "headSha": "1f5225dc4ff6be636fe1f33dfca4d4114e0b7fcc",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T04:40:58Z",
+        "conclusion": "success",
+        "databaseId": 142401813914,
+        "name": "Import + headless tests",
+        "startedAt": "2026-12-01T04:36:49Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Cache Godot",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Download Godot",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Import project",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run tests",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Check generator layouts, accounting and native replay",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Test Android campaign package checks",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Cache Godot",
+            "number": 15,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 16,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/woogitsugames/Snack-smash/actions/runs/46576981799/job/142401813914"
+      },
+      {
+        "completedAt": "2026-12-01T04:41:52Z",
+        "conclusion": "success",
+        "databaseId": 142403500640,
+        "name": "Android debug APK",
+        "startedAt": "2026-12-01T04:41:00Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Cache Godot + templates",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Download Godot + export templates",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Android SDK components",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Debug keystore + editor settings",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build and verify Android campaign payload",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Verify APK signature",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Cache Godot + templates",
+            "number": 18,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 19,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 20,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/woogitsugames/Snack-smash/actions/runs/46576981799/job/142403500640"
+      }
+    ],
+    "name": "CI",
+    "status": "completed",
+    "url": "https://github.com/woogitsugames/Snack-smash/actions/runs/46576981799"
+  },
+  "freeze_sha256": "acd59d9cb531e33ee3df089fdfc51cf893fa987cec50ab43c76f365467d4ce22",
+  "launcher_manifest_sha256": "f41be5f238c32544468bb324998d8294db7862b6975a861683807e3c751253ec",
+  "engine": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "sandbox": "/tmp/ssbox/lead",
+  "command": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "<private-observer-script>",
+      "--",
+      "9106",
+      "6"
+    ],
+    "clear_env_names": [
+      "PROFILE_LEFT"
+    ],
+    "clear_env_prefixes": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_"
+    ],
+    "environment": {},
+    "fresh_xdg_per_arm": true,
+    "timeout_s": 600
+  },
+  "observer": {
+    "source": "/workspace/work/109-opening-dwell-draft/probe_first_shot_dwell.gd",
+    "resource": "res://tools/gameplay/probe_first_shot_dwell.gd",
+    "sha256": "653cb6f461830467960a934aa7bc755c5e7b29a933e9860ee20acf5ec2a96f7e",
+    "reverse_patch_sha256": "1b98970176870ab6e40708daf37e2d76ad619740965cbbeae29b53d397a24be5"
+  },
+  "checker_sha256": "3888b42c3a114e5d8495d38cd2374ccb726db9fa4f6418ccb73a170a7048dd7c",
+  "fixture_sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+}

@@ -1,0 +1,8 @@
+332eb5ce66567136116823241e1b31b226ebed95de3b7696adb8530e452454aa  run-dwell.py
+3888b42c3a114e5d8495d38cd2374ccb726db9fa4f6418ccb73a170a7048dd7c  ../109-opening-dwell-audit/check.py
+653cb6f461830467960a934aa7bc755c5e7b29a933e9860ee20acf5ec2a96f7e  ../109-opening-dwell-draft/probe_first_shot_dwell.gd
+1b98970176870ab6e40708daf37e2d76ad619740965cbbeae29b53d397a24be5  ../109-opening-dwell-draft/remove-observer.patch
+acd59d9cb531e33ee3df089fdfc51cf893fa987cec50ab43c76f365467d4ce22  ../109-opening-dwell-plan/freeze-candidate.sha256
+11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a  ../late-settle-preflight/run-stock.py
+a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8  ../9102-opener-full-run/run-full.py
+6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0  ../Snack-smash/tools/verification/staged_full_solver.py
