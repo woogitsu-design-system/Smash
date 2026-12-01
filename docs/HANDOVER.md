@@ -61,7 +61,7 @@ Historical PR links refer to the original repository, where `ccr-a943878f-tivv81
 
 **Quarter-turn Customs 9114.** Po tym samym otwarciu obrót o 90° odsłonił słoik. Drugie celowanie na nieruchomym stole najpierw trafiło w drewnianą osłonę, a na obracanym w odsłonięty cel. Trasa zachowująca oba otwierające strzały dała trzy gwiazdki po pięciu strzałach w pełnej scenie. [Test obrotu](verification/alpine_9114_quarter_turn_customs.md) · [Pełna trasa](verification/alpine_9114_quarter_turn_completion.md) · [Widok po pierwszym strzale](verification/alpine_9114_first_ready.md)
 
-Sundial Scatter, Picket Bypass, Frost Fork, Quarter-turn Customs, Side Pocket i Customs Marker można otworzyć w prywatnym imporcie Godota z normalnym HUD. [Uruchomienie plansz laboratoryjnych](verification/alpine_lab_play.md)
+Sundial Scatter, Picket Bypass, Frost Fork, Quarter-turn Customs, Three Heights, Side Pocket i Customs Marker można otworzyć w prywatnym imporcie Godota z normalnym HUD. Na Three Heights lewy lub prawy strzał otwierający zalicza dwie puszki. Potem te same dwa strzały w środek dają trzy gwiazdki, a przeciwna para pozostaje na stole. [Uruchomienie plansz laboratoryjnych](verification/alpine_lab_play.md) · [Obie trasy Three Heights](verification/alpine_9115_three_heights.md)
 
 **Return Bay 9116.** Po dwóch identycznych strzałach obie wersje zaliczyły cztery produkty. Przy trzecim celowaniu pociski najpierw trafiły w ten sam punkt metalowej osłony. Kula odbijająca się zaliczyła czerwony słoik, a zwykła niebieską puszkę. Zwykła kula zgłosiła również późniejszy kontakt ze słoikiem. Obie wersje zakończyły próbę na pięciu z siedmiu celów. [Kontakty i dokładne powtórki](verification/alpine_9116_return_bay.md)
 
