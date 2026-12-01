@@ -149,6 +149,20 @@ python3 tools/verification/solver_depth.py --stock-profile /tmp/alpine-104-sprea
 
 For each completed F5 or F6 rejection, `stock_profile` checks the native profile log against the raw fixture and the stored result. It reports counting supply, the profile shot used for calibration, the computed requirement, the first crossing and its position in the target window. An empty profile has a computed requirement of zero and no crossing. For F5 rejections a crossing is descriptive because F5 precedes the depth gate. Missing or conflicting evidence gets `available: false` and a reason. The existing calibrated-fixture and verified-replay fields retain their original meaning. [Calibration archive](../../../docs/verification/generator_goal_limits.md)
 
+### Group an archived opening's credits by authored support
+
+Use the exact fixture, its trusted Python chapter recipe, and the single-shot observer and proof JSON used in the 127 and 129 studies. Python executes the recipe file when loading `LEVELS`.
+
+```sh
+python3 -B tools/verification/credited_supports.py \
+  --fixture /path/to/fixture.json --recipe /path/to/chapter.py \
+  --trace /path/to/trace.json --proof /path/to/proof.json
+```
+
+The report groups credited products by their original support connections. Groups exclude the table, and each group takes the lowest item ID in its full membership as the label. The report includes the credited products' authored Z coordinates and the first reported product when the observer resolves it. Missing, ambiguous, or unresolved callbacks leave `first_contact` null while the credited groups remain available. The tool checks the fixture and proof hashes, rebuilds the recipe, and verifies the exact binary32 aim, fire event and credits. Conflicting evidence exits with status 2.
+
+On 127 the eleven credits came from one support group. On 129 the same aim and first contact gave six credits across four groups on the original fixture and four across two on the shifted fixture. Support connections describe the starting arrangement. The replay records projectile contacts and scoring. [127 opening](../../../docs/verification/alpine_123_127_f5_openings.md) · [129 comparison](../../../docs/verification/alpine_129_9106_same_aim.md)
+
 ## Search full scenery in stages
 
 Prepare a private imported sandbox for the calibrated board. Put its JSON under `tests/gameplay/levels/level_ID.json` inside that sandbox. Keep a separate copy as the reference for the launcher. The command checks that both files match.
