@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "plan_sha256": "811cfea06b9806e753225ce0cce55d9d1c313ecbfbd24f76f40cd1f3e8b4b4fd",
+  "raw_manifest_sha256": "c025bc4df2077603613428b7ac788c56a84cd58b1b3f6fd1967badfefc148fc0",
+  "revision": "039f9995e66c93a16b0fd46ac566f11c4f9abe80",
+  "tree": "5bff6eeec753913b72ecb34532b361261a66408c",
+  "fixture_sha256": "bbba01a7e4ea681c4e4ac2b0c6dbe859da20f6c1f8ed504947b7da8dad719b4e",
+  "stages": [
+    "F4_short",
+    "F4_long"
+  ],
+  "stage_receipt_sha256": {
+    "F4_short": "c19fd160c44a8025a97b05024c8faedf54892be47adcc54051347783f1f993f4",
+    "F4_long": "78c0662a6b96acd98ac408214efbf46ffe68cf07120f759dd1db0f05976184c8"
+  },
+  "import": {
+    "exit": 0,
+    "log_sha256": "59947a23599b4ba972637be796f936124bec16d9b40c601f98ebf266531a3cd9"
+  },
+  "f4_verdict": "pass",
+  "project_unchanged_after_import": true
+}

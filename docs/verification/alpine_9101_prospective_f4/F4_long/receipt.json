@@ -1,0 +1,31 @@
+{
+  "arm": "seed_122_v0",
+  "argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/dev/shm/ss-125-f4-_6ep5f4d/project",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tests/gameplay/test_stability.gd",
+    "--",
+    "9101"
+  ],
+  "fixture_sha256": "bbba01a7e4ea681c4e4ac2b0c6dbe859da20f6c1f8ed504947b7da8dad719b4e",
+  "status": "complete",
+  "exit": 0,
+  "log_sha256": "a22e00d5acd59e6ad6797a82399452690e4570dd99541809ff93d2648f6410ea",
+  "fixture_sha256_after": "bbba01a7e4ea681c4e4ac2b0c6dbe859da20f6c1f8ed504947b7da8dad719b4e",
+  "metrics": {
+    "displacement_mm": "2.50",
+    "h_mm": "2.5",
+    "v_mm": "0.6",
+    "tilt_degrees": "0.09",
+    "removed_or_missing": 0,
+    "damaged": 0,
+    "state": "READY",
+    "verdict": "PASS",
+    "worst": null
+  }
+}
