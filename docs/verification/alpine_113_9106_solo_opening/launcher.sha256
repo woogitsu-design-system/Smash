@@ -1,0 +1,7 @@
+07ea2d87023578b34117de764a4f0f05c4161eefdd58ac7a9d8d02c8792d6cd1  run-solo.py
+f63f1f8ec150da714fb8e304d2e26ecaeb211a24166a9a2807c7b7be649a2932  ../111-opening-solo-audit/check.py
+da9635bc8b77bc1570dffd5be6f9598eb440fde8b5bff6a58a20b981518fc699  ../111-opening-solo-draft/replay_opening_solo.gd
+15fd704342a100941c65b547574a4d279d34f1bae6ead8f40a943e8bc513fdd1  ../111-opening-solo-plan/freeze-candidate.sha256
+11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a  ../late-settle-preflight/run-stock.py
+a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8  ../9102-opener-full-run/run-full.py
+6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0  ../Snack-smash/tools/verification/staged_full_solver.py
