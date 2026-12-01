@@ -13,7 +13,7 @@ Each trial used a separate headless Godot process in the same private imported p
 
 All four trials ended at READY with zero damaged, missing or removed products. The archived-order runs flagged `p19(soda_blue)` as the stock worst-component witness.
 
-The result covers one board, one array permutation and two short endpoint pairs. The measurements cover the endpoint only. The settling trajectory, contact mechanism, the 1,200-tick check for the reversed order, and downstream generator gates remain open.
+The result covers one board, one array permutation and two short endpoint pairs. A separate pair using the same fixtures reported the same values at 1,200 ticks. The settling trajectory, contact mechanism and downstream generator gates remain unmeasured. [Extended settling follow-up](alpine_9105_product_order_long.md)
 
 ## Verify the archived results
 

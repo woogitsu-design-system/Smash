@@ -1,0 +1,122 @@
+{
+  "purpose": "Does the exact order-only reversal from the short F4 trial also pass the stock 1,200-tick check on 41/9105?",
+  "revision": "128dea156f8db2a4bb1b3c5a25e62d11c542a608",
+  "tree": "4065ab2be2a02fecbf239a897a9eae5c0560ac82",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057"
+  },
+  "prior_short": {
+    "revision": "1697ad591a941a571a281c67863063f4c565f71a",
+    "archive_sha256": {
+      "plan.json": "d288e8ce34e7c99be50b6f67168ff26c4bb97c7f453d4a8c4cbfbe7cdc38795c",
+      "ledger.json": "e1b303db0a70f90ab691b9417a833507f9805e4522b6febe570d02b71d188f6f",
+      "terminal.json": "af321a06fd39feb6ada00199dee6cfd58138c3c7bf7a9e912940c98bd7679572",
+      "SHA256SUMS": "cc336d82225797dc39d1eab27936a459fa73a58a8353a7983d5150ca4876f422"
+    },
+    "neutral_mm": [
+      "10.36",
+      "10.36"
+    ],
+    "neutral_verdicts": [
+      "FAIL",
+      "FAIL"
+    ],
+    "reverse_ground_mm": [
+      "4.71",
+      "4.71"
+    ],
+    "reverse_ground_verdicts": [
+      "PASS",
+      "PASS"
+    ]
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "platform": "Linux x86_64"
+  },
+  "fixture": {
+    "seed": 41,
+    "level": 9105,
+    "objects": 32,
+    "neutral_repo_path": "docs/verification/alpine_late_settle/seed_41_level_9105.json",
+    "neutral_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+    "reverse_ground_archive_file": "reverse_ground.json",
+    "reverse_ground_sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da",
+    "historical_ledger_repo_path": "docs/verification/alpine_late_settle/ledger.json",
+    "historical_ledger_sha256": "9cf70c33c32aa2527167db8a2e873c2405e167d1d706381585a48cb5fe7f9eae",
+    "difference": "Exact files from the short trial. Products p01 and p03 exchanged at array indexes 0 and 2. Every authored item field and all other array entries and fixture fields are preserved."
+  },
+  "controls": {
+    "mode": "stock strict no-shot lite scene, Linux Godot Jolt, fixed 60 fps",
+    "stage_arguments": [
+      "--headless",
+      "--path",
+      "<private-box>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tests/gameplay/test_stability.gd",
+      "--",
+      "9105"
+    ],
+    "clear_environment_prefixes": [
+      "LAB_",
+      "SOLVE_"
+    ],
+    "extra_environment": {
+      "LAB_STRICT_SETTLE": "1",
+      "LAB_LONG_SETTLE": "1"
+    },
+    "ticks": 1200,
+    "duration_label_seconds": "20.0",
+    "timeout_seconds": 120,
+    "max_processes": 2,
+    "retries": 0,
+    "fixed_order": [
+      "neutral",
+      "reverse_ground"
+    ]
+  },
+  "preflight": [
+    "Verify exact clean source Git tree, eight listed stock source hashes and engine binary and version. Require a private imported box and no concurrent Godot on this host.",
+    "Require no campaign index/shadow or lab 9105 overlay. Use the already frozen exact fixture bytes, verifying SHA-256 before and after each separate process; use separate fresh XDG state. Restore private project to pre-overlay state."
+  ],
+  "readout": {
+    "preserve": [
+      "planned pair and order",
+      "input SHA-256",
+      "exit status",
+      "raw stdout/stderr log SHA-256",
+      "printed 3D max displacement mm",
+      "native PASS/FAIL",
+      "horizontal and vertical max",
+      "tilt",
+      "damage",
+      "removed or missing",
+      "flow state",
+      "stock worst component item if present"
+    ],
+    "validity": "Each lane requires a matching numeric LAB endpoint, one 32-object verdict at 20.0 seconds, footer and real matching native exit (0 PASS or 1 FAIL), with no operational error besides known cleanup diagnostics. Missing or operational evidence makes the study incomplete; archive receipts and stop. A measured FAIL is a complete lane and does not stop the fixed pair.",
+    "neutral_expected": {
+      "verdict": "FAIL",
+      "displacement_mm": "10.36",
+      "h_mm": "10.3",
+      "v_mm": "1.1",
+      "tilt_degrees": "0.32",
+      "removed_or_missing": 0,
+      "damaged": 0,
+      "state": "READY",
+      "worst_component_item": "p19(soda_blue)"
+    },
+    "comparison": "Report both raw endpoint measurements and stock verdicts; reverse-minus-neutral difference at printed 0.01 mm precision. If the measured neutral reproduces the historical long control, report whether reversal passes the extended endpoint; otherwise archive both observations and mark the historical comparison indeterminate. No requirement for the reversal to reproduce 4.71 mm from the 210-tick run.",
+    "limits": "One fixed pair in fresh processes, no second pair, no additional aim/profile/solver, no trajectory or stability claim between samples and no adoption rule. A measured pass is evidence only for this fixture and stock endpoint."
+  }
+}
