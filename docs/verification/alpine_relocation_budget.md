@@ -42,6 +42,8 @@ Ordinary spread and cap 6 each pass on **2/3** selected slots. Cap 24 and exhaus
 
 A later F9 check on the calibrated 111 ordinary fixture recorded 20 wins and eight three-star wins in 20 lite random plays. [Random-play measurements](alpine_111_9105_random_play.md)
 
+The later matched F9 test on 109 measured both calibrated variants. Moving one product delayed five early wins into shots 7–12 and changed one late win into a loss. [Paired seed-109 random-play evidence](alpine_109_9105_random_play.md)
+
 ## Exact solver routes and full-scene transfer
 
 The normal solver searches a different route from the bounded profile. An individual route can reach the goal before the gate-6 profile window and still pass gates 7 and 8. The table reports the observed three-star route depth. Every full-scene attempt loaded that same calibrated fixture and replayed the archived lite aim coordinates with the full Alpine scene and its HUD disabled. The stock replay harness instantiates the scene anew for each prefix. A strict transfer reports a three-star win only when every listed aim fires and the final run wins.
