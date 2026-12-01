@@ -169,11 +169,11 @@ func check_grant_after_turn(lite: bool) -> void:
 	profile.free()
 
 
-func push_test_touch(viewport: Viewport, pressed: bool) -> void:
+func push_test_touch(viewport: Viewport, pressed: bool, cancel_release: bool = true) -> void:
 	var touch := InputEventScreenTouch.new()
 	touch.position = Vector2(270, 400)
 	touch.pressed = pressed
-	touch.canceled = not pressed
+	touch.canceled = not pressed and cancel_release
 	viewport.push_input(touch, true)
 
 
@@ -242,11 +242,27 @@ func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, 
 	push_test_touch(paused_run.viewport, false)
 	check(turn_rejected_touch and game.shots_used == 1 and game.shots_left == 1,
 			label + " keeps touch aiming locked until the turn finishes")
+	var held_touch_from_turn := false
+	var held_touch_requests: Array[Dictionary] = []
+	if degrees == 45:
+		game.aim.fire_requested.connect(
+				func(solution: Dictionary): held_touch_requests.append(solution), CONNECT_ONE_SHOT)
+		push_test_touch(paused_run.viewport, true)
+		held_touch_from_turn = (game.flow.state == GameFlow.State.TURNING and not game.aim.aiming
+				and game.aim._touches_down == 1 and game.aim._touch_index == -1)
 	await sim.run_all([paused_run])
 	check(game.is_ready_to_shoot() and game.turntable_steps == 1 and game.shots_left == 1
 			and is_instance_valid(survivor) and close_pose(control_pose, survivor.global_transform)
 			and ring.basis.is_equal_approx(Basis(Vector3.UP, radians)),
 			label + " finishes in the uninterrupted pose after Resume")
+	if degrees == 45:
+		var ready_before_release := game.is_ready_to_shoot()
+		push_test_touch(paused_run.viewport, false, false)
+		check(held_touch_from_turn and ready_before_release and game.is_ready_to_shoot()
+				and not game.aim.aiming and game.shots_used == 1 and game.shots_left == 1
+				and game.aim._touches_down == 0 and held_touch_requests.is_empty()
+				and not is_instance_valid(game.projectile),
+				label + " ignores a normal release for a touch begun during the turn")
 	push_test_touch(paused_run.viewport, true)
 	check(game.aim.aiming and game.flow.state == GameFlow.State.AIMING,
 			label + " accepts touch aiming when the resumed turn reaches READY")
