@@ -13,6 +13,8 @@ The two exact files contain identical authored product records by ID. They were 
 
 The original minus reordered counts at the three shared depths are −1, +1 and −1. These are bounded profiler observations from one pair of exact inputs. The comparison leaves the contributions of physics, aim enumeration and search ranking unresolved.
 
+A separate candidate changes which products count toward the goal in the reordered layout. [Goal membership experiment](alpine_9105_target_membership.md)
+
 ## Verify the archived results
 
 Run these commands from the repository root to verify the checksums and recompute the comparison from both raw profiles.

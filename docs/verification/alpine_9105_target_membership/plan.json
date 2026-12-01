@@ -1,0 +1,219 @@
+{
+  "purpose": "Does one fixed counting-membership exchange preserve the 41/9105 reversal's F4 pass and lower its measured opening far enough to pass F5?",
+  "revision": "128dea156f8db2a4bb1b3c5a25e62d11c542a608",
+  "tree": "4065ab2be2a02fecbf239a897a9eae5c0560ac82",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "tools/gameplay/gen/benchmark.py": "4dd2df5ee39a50a26becb4fd862e38500760c2e244442398c6c3dd9fc8864f15",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b",
+    "tools/gameplay/gen/chapter_03.py": "e710ba0346a893070b3c5ac7538fd499b359aef39ab57cc1c48f1ad23b40280c",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+  },
+  "fixture": {
+    "seed": 41,
+    "level": 9105,
+    "baseline_archive_path": "docs/verification/alpine_9105_product_order/reverse_ground.json",
+    "baseline_sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da",
+    "candidate_path": "candidate.json",
+    "candidate_sha256": "7dd767fffd72810a6aed286119420a0c329afd42732ddc1a2cfc1d1a24f2633a",
+    "product_prefix": [
+      "p03",
+      "p02",
+      "p01",
+      "p04"
+    ],
+    "objects": 32,
+    "effective_goal_supply": 20,
+    "raw_required": 15,
+    "raw_percent": 75,
+    "type": "remove_percent",
+    "target_depth": 5,
+    "base_ammo": 12,
+    "stars": [
+      6,
+      9
+    ],
+    "counting_changes": {
+      "p05": {
+        "from": true,
+        "to": false
+      },
+      "p12": {
+        "from": true,
+        "to": false
+      },
+      "p30": {
+        "from": false,
+        "to": true
+      },
+      "p31": {
+        "from": false,
+        "to": true
+      }
+    }
+  },
+  "static_selection": {
+    "promote": "p30 (jam_red) and p31 (juice_carton) are the two highest-visibility noncounting freight pieces still on the table in the reversed opening roster. They occupy distinct rear columns.",
+    "promoted_visibility": {
+      "p30": 0.608662606790297,
+      "p31": 0.6137317603744955
+    },
+    "demote": "Keep one product type by demoting p12 (jam_red), the same-product counted loss in both archived openings. No same-product shared-loss match for p31. Demote p05 (soda_blue), the smallest-ID shared counted loss with a different authored X from p12.",
+    "proof": "Stock canonical recipe rebuild flips only the four goal booleans. Authored poses, product IDs, sequence including reversal, support lists, 20 counted items, raw goal and all other fields are identical. G1/G2 pass, novelty signature unchanged.",
+    "min_visibility_before": 0.49563558249545114,
+    "min_visibility_after": 0.49563558249545114
+  },
+  "prior": {
+    "reversal_long_F4": {
+      "terminal_sha256": "a502815e430e93be74a14eb4f3a80de9516945c85569aa157df56977bec38360",
+      "raw_log_sha256": "bf60f347d5650d9e3b22d86da940e95467f115d1bf72d17f826e1ae564764df1",
+      "verdict": "PASS",
+      "mm": "4.71"
+    },
+    "reversal_profile": {
+      "terminal_sha256": "6504bf20b2a736ecdf9b6e019504749f64cda1bd15a136ff62b3eadc0e55991e",
+      "raw_log_sha256": "6bb8950772c64bea2fb34fe44e90c40dcac115d2bc5906613f8c0abc911f29d6",
+      "profile": [
+        14,
+        16,
+        20
+      ],
+      "calibrated_q": 19,
+      "failed_filter": 5,
+      "simulations": 225
+    },
+    "original_diagnostic_profile": {
+      "terminal_sha256": "0e8c5cf63692fc8c2236c60b968e8a5368fa40699da5c4e43f23911fa9f168a6",
+      "raw_log_sha256": "0c95603401e1f15a4f3a76c442284114a6d08bb6cf203c6803bc7961ba0ad697",
+      "profile": [
+        13,
+        17,
+        19,
+        20
+      ],
+      "calibrated_q": 19,
+      "official_failed_filter": 4
+    },
+    "arithmetic_only": {
+      "retallied_original": [
+        12,
+        17,
+        19,
+        20
+      ],
+      "retallied_reversal": [
+        12,
+        16,
+        20
+      ],
+      "fixed_roster_q": 19,
+      "fixed_roster_crossing": 3,
+      "interpretation": "Old depth-wise rosters give 12 on opening under the proposed membership in both contexts. Their stock F6 crossing would still be early if trajectories stood still. Fresh solver ranking/replays can change, so this is not a native prediction or pass proof."
+    }
+  },
+  "controls": {
+    "candidate_arms": 1,
+    "retries": 0,
+    "max_native_measurements": 3,
+    "environment": "Preserve stock defaults. Clear inherited LAB_*, SOLVE_* and PROFILE_LEFT. Private imported project, independent fresh XDG for every process, no concurrent Godot and no campaign/index shadow. Hash input before and after each stage. Keep archived baseline as a comparator only.",
+    "stages": [
+      {
+        "name": "F4_short",
+        "ticks": 210,
+        "duration_seconds": "3.5",
+        "argv": [
+          "--headless",
+          "--path",
+          "<private-box>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tests/gameplay/test_stability.gd",
+          "--",
+          "9105"
+        ],
+        "extra_environment": {
+          "LAB_STRICT_SETTLE": "1",
+          "LAB_LONG_SETTLE": "0"
+        },
+        "timeout_seconds": 120,
+        "condition": "always"
+      },
+      {
+        "name": "F4_long",
+        "ticks": 1200,
+        "duration_seconds": "20.0",
+        "argv": [
+          "--headless",
+          "--path",
+          "<private-box>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tests/gameplay/test_stability.gd",
+          "--",
+          "9105"
+        ],
+        "extra_environment": {
+          "LAB_STRICT_SETTLE": "1",
+          "LAB_LONG_SETTLE": "1"
+        },
+        "timeout_seconds": 120,
+        "condition": "short F4 PASS"
+      },
+      {
+        "name": "profile",
+        "argv": [
+          "--headless",
+          "--path",
+          "<private-box>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tools/gameplay/removal_profile.gd",
+          "--",
+          "9105",
+          "9105",
+          "6"
+        ],
+        "depth_cap": 6,
+        "effective": {
+          "mode": "lite",
+          "beam": 2,
+          "offsets": 3,
+          "batch": 40,
+          "max_candidates": 150,
+          "jitter": 0,
+          "seed": 1,
+          "profile_goal_override": 999,
+          "effective_profile_goal": 20,
+          "ammo_override": 6,
+          "energy": 1.0,
+          "bonus": 0
+        },
+        "extra_environment": {},
+        "timeout_seconds": 600,
+        "condition": "short and long F4 PASS"
+      }
+    ]
+  },
+  "readout": {
+    "F4": "Expected stock single strict numeric LAB and measured verdict plus complete footer and matching 0/1 exit in each reached stage. Apply stock printed limits 10/20/20 mm and 2 degrees to PASS, plus READY/zero missing or damaged; equality allowed. Archive measured candidate endpoints and original stock verdicts.",
+    "profile": "One stock exit-0 PROFILE row for L9105 with objects=32 counting=20 required=15 stars=6/9, positive simulations, a count array of 0\u20136 integers 0\u201320, the matching ordered leftover roster rows and no operational errors besides known shutdown diagnostics. Stock profile stores separately chosen exact maxima by depth; leave the array unchanged and do not require monotonicity. A coherent positive-simulation empty array is allowed and fails F5 by stock calibration.",
+    "F5_primary": "q=min(19,R(min(5,len(profile)))) for a nonempty profile else 0. Report R(1), change from archived reversal's 14 and common q=19 threshold 12.35. Stock F5 passes only if q>=1 and R(1)<=0.65q; report the actual candidate q even if it differs from 19.",
+    "F6_conditional": "Only after F5 passes, report first j with R(j)>=q and stock window 4..6. Any F5/F6 pass is limited to this measured profile; no solve or replay.",
+    "terminal": "Stop on first measured short or long F4 reject, F5 reject, F6 reject or F5/F6 pass, with no added observations or retries. Operational/malformed evidence is incomplete and halts. No other candidates, baseline rerun, calibration install, solver, engine, generator or physics code changes."
+  }
+}
