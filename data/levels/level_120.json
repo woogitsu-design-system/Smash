@@ -1,0 +1,507 @@
+{
+ "schema_version": 2,
+ "id": 120,
+ "world": "alpine",
+ "title": "Summit Exchange",
+ "design": "A cross-shaped transfer rack separates four staggered freight stands and two end stacks. Clear the cargo around the turning deck. A heavy ball arrives on shot four.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8,
+  "turn_step_degrees": 45
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 29
+ },
+ "base_shots": 15,
+ "stars": {
+  "three_star_max_shots": 6,
+  "two_star_max_shots": 9
+ },
+ "ball_sequence": {
+  "4": "heavy"
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "wood_crate_long",
+   "position": [
+    0.0,
+    1.01,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p02",
+   "product_id": "wood_crate_small",
+   "position": [
+    -0.65,
+    0.98,
+    0.445
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "ice_cube",
+   "position": [
+    0.59,
+    1.0,
+    0.49
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "ice_cube",
+   "position": [
+    -0.55,
+    1.0,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "wood_crate_small",
+   "position": [
+    0.58,
+    0.98,
+    -0.54
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "jam_red",
+   "position": [
+    0.0,
+    0.97,
+    0.76
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "apple_can",
+   "position": [
+    0.0,
+    1.0345,
+    -0.74
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "jam_orange",
+   "position": [
+    -0.81,
+    0.97,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "jam_red",
+   "position": [
+    0.81,
+    0.97,
+    -0.03
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "ice_beam",
+   "position": [
+    0.0,
+    1.32,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "soda_blue",
+   "position": [
+    -0.65,
+    1.3945,
+    0.445
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p12",
+   "product_id": "jam_orange",
+   "position": [
+    0.59,
+    1.37,
+    0.49
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p13",
+   "product_id": "apple_can",
+   "position": [
+    -0.55,
+    1.4345,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p14",
+   "product_id": "jam_red",
+   "position": [
+    0.58,
+    1.33,
+    -0.54
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "apple_can",
+   "position": [
+    0.0,
+    1.3745,
+    0.76
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "soda_blue",
+   "position": [
+    0.0,
+    1.5035,
+    -0.74
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "jam_red",
+   "position": [
+    -0.46,
+    1.59,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "soda_blue",
+   "position": [
+    0.0,
+    1.6545,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "jam_orange",
+   "position": [
+    0.46,
+    1.59,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "jam_orange",
+   "position": [
+    -0.65,
+    1.799,
+    0.445
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "soda_blue",
+   "position": [
+    0.59,
+    1.7745,
+    0.49
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "soda_blue",
+   "position": [
+    -0.55,
+    1.9035,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "apple_can",
+   "position": [
+    0.58,
+    1.7345,
+    -0.54
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "jam_orange",
+   "position": [
+    0.0,
+    1.779,
+    0.76
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p25",
+   "product_id": "soda_blue",
+   "position": [
+    0.0,
+    1.9725,
+    -0.74
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p26",
+   "product_id": "apple_can",
+   "position": [
+    -0.46,
+    1.9945,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p27",
+   "product_id": "jam_red",
+   "position": [
+    0.0,
+    2.059,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p28",
+   "product_id": "apple_can",
+   "position": [
+    0.46,
+    1.9945,
+    0.02
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p29",
+   "product_id": "soda_blue",
+   "position": [
+    -0.65,
+    2.2035,
+    0.445
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p30",
+   "product_id": "jam_red",
+   "position": [
+    0.59,
+    2.179,
+    0.49
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p31",
+   "product_id": "jam_red",
+   "position": [
+    -0.55,
+    2.308,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p32",
+   "product_id": "soda_blue",
+   "position": [
+    0.58,
+    2.2035,
+    -0.54
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

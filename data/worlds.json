@@ -143,7 +143,7 @@
       "name": "Alpine Return",
       "levels": [
         101,
-        115
+        120
       ],
       "environment_scene": "res://scenes/world/alpine/Alpine.tscn",
       "fallback_world": "alpine",

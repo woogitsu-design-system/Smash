@@ -1401,7 +1401,7 @@ level(100, "rooftop_fair", "Rooftop Fair Finale", count(26), 19, (11, 16), merge
         "fair_plank="]) + can_pyramid(canopy_z, 3)),
     design="Final midway booth: topple the canopy, then clear the wing stalls and the front gallery.", balls={4: "heavy", 7: "burst", 10: "heavy"})
 
-# ========================================================= ALPINE RETURN 101-115 ====
+# ========================================================= ALPINE RETURN 101-120 ====
 
 level(101, "alpine", "Alpine Supply Run", percent(90), 12, (6, 9), [
     "milk_carton@-0.510,-0.10 cookie_box@0.000,-0.10 milk_carton@0.510,-0.10",
@@ -1567,3 +1567,63 @@ level(115, "alpine", "Guard the Signal", count(19), 13, (6, 9), [
     "soda_blue@0.69,-0.08 jam_red@0.48,-0.56",
     "jam_orange@0.69,-0.08",
 ], design="Keep the marked cola bottle at the right edge. Clear the long ice shelf and take the right cargo from above the bottle.")
+
+level(116, "alpine", "Side Door Freight", percent(90), 13, (6, 9), [
+    "ice_cube@-0.64,0.36! ice_cube@0.21,0.21! jam_red@0.62,0.46 "
+    "wood_crate_small@-0.58,-0.43! ice_slab@0.25,-0.43/-6! soda_blue@0.76,0.10",
+    "ice_beam@-0.20,0.285/10 "
+    "milk_carton@-0.58,-0.43 cola_glass@0.04,-0.452 juice_carton@0.46,-0.408",
+    "milk_carton@-0.64,0.363 soda_blue@-0.20,0.285 cookie_box@0.25,0.206/10 "
+    "soda_blue@-0.58,-0.43 jam_red@0.04,-0.452 apple_can@0.46,-0.408",
+    "apple_can@-0.64,0.363 jam_orange@-0.20,0.285 soda_blue@0.25,0.206",
+    "jam_red@-0.20,0.285",
+], design="A diagonal ice canopy spans the near lane. Clear its cargo and use the exposed right-hand entrance to reach the rear pallet.")
+
+level(117, "alpine", "Echo Pass", count(14), 12, (7, 9), [
+    "wood_crate_small@-0.60,0.42/18 ice_cube@0.60,0.43 "
+    "peanut_tin@-0.46,-0.01 wood_crate_small@0.46,-0.03/-20 "
+    "ice_cube@-0.46,-0.52 wood_crate_small@0.46,-0.52/10 soda_blue@0,-0.70",
+    "jam_red@-0.60,0.42 milk_carton@0.60,0.43 "
+    "apple_can@-0.46,-0.01 juice_carton@0.46,-0.03 "
+    "milk_carton@-0.46,-0.52 apple_can@0.46,-0.52 jam_orange@0,-0.70",
+    "soda_blue@-0.46,-0.52 cookie_box@0.46,-0.52",
+], design="Clear fourteen products around the open channel. A bounce ball arrives on shot three.",
+      balls={3: "bounce"})
+
+level(118, "alpine", "Ice Causeway", ice(14), 12, (6, 9), [
+    "ice_cube@-0.03,0.46 ice_cube@0.27,-0.46",
+    "ice_pillar@-0.67,0.37 ice_pillar@-0.62,-0.44 ice_pillar@0.74,0.34 ice_pillar@0.72,-0.41",
+    "ice_beam@0.12,0/72",
+    "ice_cube@-0.025,0.445 ice_pillar@0.12,0.00 ice_cube@0.265,-0.445",
+    "ice_cube@-0.67,0.37 ice_cube@-0.62,-0.44 ice_cube@0.74,0.34 jam_red@0.72,-0.41",
+    "ice_pillar@-0.025,0.445 ice_cube@0.12,0.00 jam_blue@0.265,-0.445",
+], design="The ice causeway runs from front to back. Knock out a footing or break the span, then clear the separate ice towers on both flanks.")
+
+level(119, "alpine", "Lime Freight Ramp", tagged(9, product_ids=["soda_lime"]), 12, (6, 9), [
+    "wood_crate_long@0.02,-0.48! wood_crate@-0.50,0.38! wood_crate_small@0.43,0.25!",
+    "wood_crate_long@0.02,-0.48!",
+    "soda_lime@-0.36,-0.48 soda_lime@-0.03,-0.48 soda_lime@0.30,-0.48",
+    "soda_lime@-0.60,0.38 soda_lime@-0.29,0.38 soda_lime@0.43,0.25",
+    "soda_lime@-0.78,-0.10 soda_lime@0.76,-0.11 soda_lime@0.02,0.73 soda_lime@0.58,0.70",
+], design="Clear nine lime cans from the rear freight ramp, the lower loading blocks, and the open edges.")
+
+level(120, "alpine", "Summit Exchange", count(29), 15, (6, 9), [
+    "wood_crate_long@0.00,0.02/90! "
+    "wood_crate_small@-0.65,0.445 ice_cube@0.59,0.49 "
+    "ice_cube@-0.55,-0.50 wood_crate_small@0.58,-0.54 "
+    "jam_red@0.00,0.76 apple_can@0.00,-0.74 "
+    "jam_orange@-0.81,0.02 jam_red@0.81,-0.03",
+    "ice_beam@0.00,0.02! "
+    "soda_blue@-0.65,0.445 jam_orange@0.59,0.49 "
+    "apple_can@-0.55,-0.50 jam_red@0.58,-0.54 "
+    "apple_can@0.00,0.76 soda_blue@0.00,-0.74",
+    "jam_red@-0.46,0.02 soda_blue@0.00,0.02 jam_orange@0.46,0.02 "
+    "jam_orange@-0.65,0.445 soda_blue@0.59,0.49 "
+    "soda_blue@-0.55,-0.50 apple_can@0.58,-0.54 "
+    "jam_orange@0.00,0.76 soda_blue@0.00,-0.74",
+    "apple_can@-0.46,0.02 jam_red@0.00,0.02 apple_can@0.46,0.02 "
+    "soda_blue@-0.65,0.445 jam_red@0.59,0.49 "
+    "jam_red@-0.55,-0.50 soda_blue@0.58,-0.54",
+], design="A cross-shaped transfer rack separates four staggered freight stands and two end stacks. "
+          "Clear the cargo around the turning deck. A heavy ball arrives on shot four.",
+      balls={4: "heavy"}, turn_step_degrees=45)

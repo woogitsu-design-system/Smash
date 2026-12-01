@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 115,
+ "level_count": 120,
  "levels": [
   {
    "id": 1,
@@ -1910,6 +1910,92 @@
    "two_star_max_shots": 9,
    "design": "Keep the marked cola bottle at the right edge. Clear the long ice shelf and take the right cargo from above the bottle.",
    "file": "res://data/levels/level_115.json"
+  },
+  {
+   "id": 116,
+   "world": "alpine",
+   "title": "Side Door Freight",
+   "objects": 20,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 90,
+    "required": 15
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "A diagonal ice canopy spans the near lane. Clear its cargo and use the exposed right-hand entrance to reach the rear pallet.",
+   "file": "res://data/levels/level_116.json"
+  },
+  {
+   "id": 117,
+   "world": "alpine",
+   "title": "Echo Pass",
+   "objects": 16,
+   "goal": {
+    "type": "remove_count",
+    "required": 14
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 9,
+   "design": "Clear fourteen products around the open channel. A bounce ball arrives on shot three.",
+   "file": "res://data/levels/level_117.json",
+   "ball_sequence": {
+    "3": "bounce"
+   }
+  },
+  {
+   "id": 118,
+   "world": "alpine",
+   "title": "Ice Causeway",
+   "objects": 17,
+   "goal": {
+    "type": "break_ice",
+    "required": 14
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "The ice causeway runs from front to back. Knock out a footing or break the span, then clear the separate ice towers on both flanks.",
+   "file": "res://data/levels/level_118.json"
+  },
+  {
+   "id": 119,
+   "world": "alpine",
+   "title": "Lime Freight Ramp",
+   "objects": 14,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 9,
+    "product_ids": [
+     "soda_lime"
+    ]
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Clear nine lime cans from the rear freight ramp, the lower loading blocks, and the open edges.",
+   "file": "res://data/levels/level_119.json"
+  },
+  {
+   "id": 120,
+   "world": "alpine",
+   "title": "Summit Exchange",
+   "objects": 32,
+   "goal": {
+    "type": "remove_count",
+    "required": 29
+   },
+   "base_shots": 15,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "A cross-shaped transfer rack separates four staggered freight stands and two end stacks. Clear the cargo around the turning deck. A heavy ball arrives on shot four.",
+   "file": "res://data/levels/level_120.json",
+   "ball_sequence": {
+    "4": "heavy"
+   },
+   "turn_step_degrees": 45
   }
  ]
 }

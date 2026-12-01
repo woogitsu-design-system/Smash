@@ -12,7 +12,7 @@ Working branch of the previous session: `ccr-a943878f-tivv81` (merged into `main
 
 | Część | Co można uruchomić | Dowód lub instrukcja |
 |---|---|---|
-| Kampania | 115 poziomów na sześciu stronach mapy, w pięciu sceneriach. „Powrót w Alpy” zaczyna się na 101, a zapis po ukończeniu 110 wznawia grę na 111. | [Poziomy 111–115 i powtórki](agents/gameplay.md#alpine-return-111115), [wcześniejsze poziomy Alp](agents/gameplay.md#alpine-return-101105) |
+| Kampania | 120 poziomów na sześciu stronach mapy, w pięciu sceneriach. „Powrót w Alpy” zajmuje poziomy 101–120, a zapis po ukończeniu 115 wznawia grę na 116. | [Poziomy 116–120 i powtórki](agents/gameplay.md#alpine-return-116120), [wcześniejsze poziomy Alp](agents/gameplay.md#alpine-return-101105) |
 | Generator v0 | 20 odtwarzalnych plansz laboratoryjnych Alpine, ID 9100–9119. Generator zapisuje receptury, a benchmark mierzy osiem filtrów. | [PR #16](https://github.com/woogitsugames/Snack-smash/pull/16), [komendy](../tools/gameplay/gen/README.md), [wyniki 20 plansz](verification/generator_v0.md) |
 | Obrotnica | Poziom laboratoryjny 9200 sprawdza skoki o 45° i 90°, w tym pauzę w połowie ruchu. Celowanie wraca po zakończeniu ruchu, a migawka solwera zachowuje krok obrotu. | [PR #18](https://github.com/woogitsugames/Snack-smash/pull/18), [test i instrukcja laboratoryjna](agents/turntable_lab.md), [obrót po strzale](screenshots/cannon/turntable_lab_9200.jpg) |
 | Atlas produktów | Generator potrafi rozmieścić kolejne produkty na następnej stronie. Test przekracza granicę pojemności i sprawdza wygląd produktu. | [PR #17](https://github.com/woogitsugames/Snack-smash/pull/17), [opis atlasu](agents/products.md), [render testowy](screenshots/products/atlas_page_2_fixture.png) |

@@ -1,6 +1,6 @@
 # Gameplay agent — status
 
-The campaign has 115 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 120 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
 
 ## Alpine Return 101–105
 
@@ -45,6 +45,22 @@ A save that already cleared 110 resumes at 111 on the same Alpine Return page. T
 | 115 | Guard the Signal | Remove 19 counted products and protect the bottle beside the right-hand cargo. | 5 | 4 | 6 | 13 | 1.01 mm |
 
 Both no-shot windows passed on all five boards. On the recorded full route, the burst shot on 112 helped remove 11 targets. The same three aims with ordinary balls cleared eight. On 113, the opening shot removed three targets and the first turn brought a previously screened can into view. Shot two hit that can first and removed four targets. On 114 the recorded route starts on the right and finishes on the left. On 115 the full route keeps the bottle and removes two targets near it. An alternative shot aimed at the crate behind the bottle hit the bottle first and caused defeat. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_111-115.png)
+
+## Alpine Return 116–120
+
+A save that already cleared 115 resumes at 116 on Alpine Return. The page now has twenty levels. Level 120 completes the chapter.
+
+| Level | Title | Goal or mechanic | Lite 3★ shots | Full-scene 3★ shots | 3★ limit | Base shots | Settle displacement |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 116 | Side Door Freight | Remove 90% of the counted goods, or 15 of 16. | 4 | 5 | 6 | 13 | 0.71 mm |
+| 117 | Echo Pass | Remove 14 counted products. Shot three grants a bouncy ball. | 4 | 6 | 7 | 12 | 0.14 mm |
+| 118 | Ice Causeway | Break 14 ice pieces around a span that runs into depth. | 4 | 3 | 6 | 12 | 0.37 mm |
+| 119 | Lime Freight Ramp | Clear nine of ten lime cans from the raised rack, loading blocks, and rim. | 5 | 4 | 6 | 12 | 0.06 mm |
+| 120 | Summit Exchange | Clear 29 of 30 counted products. The table turns 45° between shots and shot four grants a heavy ball. | 5 | 5 | 6 | 15 | 0.55 mm |
+
+Both no-shot windows passed on all five boards. On 116 the full route opened with nine removals. Swapping the first two aims changed that opening to one, and both routes won in five shots. On 117 the recorded bouncy ball rebounded from the table and reached another product across the lane. The ordinary-ball trial with the same aims followed a different path and also won. On 118 a footing probe removed six pieces, while a shot into the span removed one. On 119 both routes began high at the rear before clearing different lanes, each leaving one lime can.
+
+The full route on 120 cleared 11, 19, 22, 27, and 29 products after successive shots. Four turns completed before the fifth shot. The heavy shot removed five products, including targets from the end stack and right rim. The final aim cleared another stand and a left-side jar. An earlier four-shot route cleared 27 at the lower quota. Its same four aims fell short of the final 29-product goal. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_116-120.png)
 
 ## Alpine generator lab
 
