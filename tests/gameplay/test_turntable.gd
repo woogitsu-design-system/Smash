@@ -288,9 +288,11 @@ func check_45_degree_turn(lite: bool) -> void:
 		await process_frame
 		return
 	var control_pose := survivor.global_transform
+	var snapshot: Dictionary = {}
 	if not lite:
 		var ring := g.platform.get_node_or_null("TurntableRing") as Node3D
 		check(ring != null and ring.basis.is_equal_approx(turn), "full scene shows the ring at 45 degrees")
+		snapshot = g.get_snapshot()
 	s.shots.append(SECOND_45)
 	await sim.run_all([s])
 	check(g.flow.state == GameFlow.State.VICTORY and g.stars == 3 and g.shots_used == 2
@@ -299,7 +301,39 @@ func check_45_degree_turn(lite: bool) -> void:
 	await process_frame
 
 	if not lite:
+		await check_45_degree_restore(snapshot, control_pose, turn)
 		await check_midturn_pause(45, "left", FIRST_45, SECOND_45, control_pose)
+
+
+func check_45_degree_restore(snapshot: Dictionary, control_pose: Transform3D, turn: Basis) -> void:
+	var branch := sim.create(LAB, {}, {"lite": false, "hud": true})
+	var g: Gameplay = branch.game
+	check(not g.load_failed, "fresh full scene loads for the 45-degree restore")
+	if not g.load_failed:
+		# Apply the 45-degree setting before restoring the saved turn count.
+		g.level.turn_step_degrees = 45
+		g.apply_snapshot(snapshot)
+		var ring := g.platform.get_node_or_null("TurntableRing") as Node3D
+		var survivor: ProductBody = g.bodies_by_id.get("left")
+		var ready := (g.is_ready_to_shoot() and g.turntable_steps == 1 and g.shots_used == 1
+				and g.shots_left == 1 and g.tracker.removed_count() == 1 and g.tracker.is_removed("right"))
+		check(ready, "full 45-degree snapshot restores READY, ammo and goal progress")
+		check(ring != null and ring.basis.is_equal_approx(turn),
+				"full 45-degree snapshot restores the ring")
+		check(is_instance_valid(survivor) and not survivor.is_destroyed
+				and close_pose(control_pose, survivor.global_transform),
+				"full 45-degree snapshot restores the surviving bottle pose")
+		if ready:
+			var angles: Array[float] = []
+			g.turntable_angle_changed.connect(func(angle: float): angles.append(angle))
+			branch.shots = [SECOND_45]
+			await sim.run_all([branch])
+			check(g.flow.state == GameFlow.State.VICTORY and g.stars == 3 and g.shots_used == 2
+					and g.tracker.removed_count() == 2 and g.turntable_steps == 1
+					and angles.is_empty() and is_instance_valid(ring) and ring.basis.is_equal_approx(turn),
+					"restored full 45-degree route wins on the same second shot without another turn")
+	branch.free_sim()
+	await process_frame
 
 
 ## A bonus shot permits two complete turns on the two-shot lab fixture.
