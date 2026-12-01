@@ -17,3 +17,5 @@ All five gameplay/stability processes and the private import exited zero. The th
 [Portable evidence](alpine_9119_freight_dividend/receipts.tar.gz) includes exact fixture and aim words, private launcher/observer, both stock settles, all three raw traces and profile receipts, import and cleanup receipts, and the regenerated `measured_checkpoint_miss` terminal. After extraction, verify `ARCHIVE-SHA256SUMS` and run `python3 -B run.py readback --repo /path/to/Snack-Smash --out native` without launching Godot.
 
 Archive SHA-256 `857c597491aeb728b2a6c1e7f4cd6e275a6b96f422ad0a60b2e3df76718a594a`.
+
+Two follow-ups reproduced the exact Heavy opening. The first observed sleeping cans for 240 ticks after READY. The second woke the two cans once at the same READY and observed them settle on the deck. [Passive observation](alpine_9119_freight_dividend_passive.md) · [Lab wake comparison](alpine_9119_freight_dividend_wake.md)

@@ -11,3 +11,5 @@ Only the profile ran in the new private scope. It exited zero and logged a Jolt 
 For offline verification, extract receipts.tar.gz and check RECEIPT_SHA256SUMS. Extract E-profile-freeze.tar.gz into a freeze directory beside evidence, check its SHA256SUMS inside freeze and run python -B profile_only.py readback --repo "$REPO" --out "$RECEIPTS/evidence/native" from that freeze.
 
 Archive SHA-256 `b4b154aa09bbffa416a4b052f0827a1df651f39b0e88b14946afb8aee840ae2a`. [Exact profile archive](alpine_123_9105_center_spacing_profile/receipts.tar.gz)
+
+A later fixed replay reproduced this [5,9] witness on E and measured [5,8] with p08 detached from the mast. [Detached-cap comparison](alpine_123_9105_detached_cap.md)
