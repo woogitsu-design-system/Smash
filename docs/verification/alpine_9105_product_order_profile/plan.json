@@ -1,0 +1,96 @@
+{
+  "purpose": "Measure the stock F5/F6 profile for the exact order-only reversal on 41/9105 after the independent long F4 pass.",
+  "revision": "128dea156f8db2a4bb1b3c5a25e62d11c542a608",
+  "tree": "4065ab2be2a02fecbf239a897a9eae5c0560ac82",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "tools/gameplay/gen/benchmark.py": "4dd2df5ee39a50a26becb4fd862e38500760c2e244442398c6c3dd9fc8864f15",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+  },
+  "fixture": {
+    "seed": 41,
+    "level": 9105,
+    "arm": "reverse_ground",
+    "archive_path": "docs/verification/alpine_9105_product_order/reverse_ground.json",
+    "sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da",
+    "neutral_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+    "product_prefix": [
+      "p03",
+      "p02",
+      "p01",
+      "p04"
+    ],
+    "objects": 32,
+    "effective_goal_supply": 20,
+    "raw_required": 15,
+    "target_depth": 5,
+    "type": "remove_percent",
+    "raw_percent": 75,
+    "base_ammo": 12,
+    "stars": [
+      6,
+      9
+    ],
+    "long_F4_receipt_sha256": "a502815e430e93be74a14eb4f3a80de9516945c85569aa157df56977bec38360",
+    "long_F4_raw_log_sha256": "bf60f347d5650d9e3b22d86da940e95467f115d1bf72d17f826e1ae564764df1",
+    "long_F4_displacement_mm": "4.71"
+  },
+  "controls": {
+    "native_search_processes": 1,
+    "profile_depth_cap": 6,
+    "retries": 0,
+    "timeout_seconds": 600,
+    "stage_arguments": [
+      "--headless",
+      "--path",
+      "<private-box>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/removal_profile.gd",
+      "--",
+      "9105",
+      "9105",
+      "6"
+    ],
+    "environment": "Clear inherited SOLVE_*, LAB_* and PROFILE_LEFT. Keep stock defaults including roster output.",
+    "effective": {
+      "mode": "lite",
+      "beam": 2,
+      "offsets": 3,
+      "batch": 40,
+      "max_candidates": 150,
+      "jitter": 0,
+      "seed": 1,
+      "profile_goal_override": 999,
+      "effective_profile_goal": 20,
+      "ammo_override": 6,
+      "energy": 1.0,
+      "bonus": 0
+    },
+    "preflight": "Approved exact source plus engine and artifact pins; separately imported private box; clean fresh user data and no concurrent native. Ensure no campaign shadow and exact named lab overlay; verify exact reversal before and after the single call and remove overlay."
+  },
+  "readout": {
+    "validity": "One stock exit-0 PROFILE row for L9105 with objects=32 counting=20 required=15 stars=6/9, positive simulations, a count array of 0\u20136 integers 0\u201320, the matching ordered leftover roster rows and no operational errors besides known shutdown diagnostics. Stock profile stores separately chosen exact maxima by depth; leave the array unchanged and do not require monotonicity. A coherent positive-simulation empty array is allowed and fails F5 by stock calibration.",
+    "calibration": "q = min(19, R(min(5,len(profile)))) for a nonempty profile, else 0; when q>0 percent would be 5q. The native line reports raw goal.required=15; its runtime override is clamped to 20, distinct from computed q.",
+    "gates": "First apply F5: reject if q < 1 or R(1) > 0.65q. Only after passing F5 compute the first j with R(j) >= q; pass F6 iff j in [4,6]. Record the profile, q, first-shot removal, first crossing when applicable, stage count/sims, and exit/log/fixture digests.",
+    "stop": "Stop on accepted single profile receipt with F5 rejection, F6 rejection or F5/F6 pass. Missing, disallowed or inconsistent native evidence is incomplete without retry. No new F4 lane, neutral profile, extra geometry, follow-on solver/replay, or calibrated fixture output in this checkpoint."
+  },
+  "calibration_reconstruction_check": {
+    "observed": "Current stock layout rebuild of original recipe byte-matches neutral b3dd533d. Stock to_level_json writes products in layout builder order, so stock benchmark would replace the reversed raw file with neutral array order on F6 pass. The original source recipe does not carry the array permutation.",
+    "offline_recipe_source_sha256": "0b83732937ca9ed066e0da38a042ae1486949cc7ab42c641373a64bdd8817a76",
+    "preservation": "Verified q=1..19 offline: explicit p01/p03 exchange after standard calibration gives identical output to applying goal-only changes to exact reversed raw JSON. Any future calibrated route requires an explicit order-preserving treatment; stock full benchmark would otherwise score a different insertion order after F6."
+  }
+}
