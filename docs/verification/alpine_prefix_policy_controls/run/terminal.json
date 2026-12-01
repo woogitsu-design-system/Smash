@@ -1,0 +1,965 @@
+{
+  "status": "complete",
+  "exit": 0,
+  "fixed_denominator": 2,
+  "order": [
+    "110-9111-on",
+    "110-9111-off",
+    "111-9105-off",
+    "111-9105-on"
+  ],
+  "preflight": {
+    "revision": "c3d9146c291d50b47469e59a3337dbc3e67922e2",
+    "tree": "3612ca689abe44d5e64e869c3af4db822b40b950",
+    "reviewed_101_candidate": "e1547768a7387a922e6d0f35334e01329af0c98a",
+    "canonical_101_runtime_revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248",
+    "canonical_101_runtime_tree": "aef8302207a20d0fd342fc6dfcf5b5b6988efc8a",
+    "merged_base_at_freeze": "09251c97e460b628bf496e9bd3554da9d423f709",
+    "merged_base_tree": "ecdc85c0b8821e78ad64fa31f19fc804f978f92f",
+    "allowed_non_docs_changes": [
+      "tests/gameplay/test_turntable.gd"
+    ],
+    "reuse_runner_sha256": "621d5281ce5fddd62cba410d2d313041cf6b457302a09507134f34287335b2af",
+    "protected_paths": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tests/gameplay/slow_solvability.gd",
+      "tools/gameplay/gen/replay_progress.gd",
+      "tools/gameplay/gen/benchmark.py"
+    ],
+    "source_sha256": {
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+      "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+      "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+      "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "tests/gameplay/slow_solvability.gd": "2ea93837259aeb90e6361c107efbc5234ef953b0f64afe75e972e2211bef2de4",
+      "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+      "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+      "tools/verification/staged_full_solver.py": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0",
+      "tools/verification/prefix_full_solver.py": "c6734d4186f6d05a44a589a5150e162cb7fed46311fe8865bf2d9e4ff5db544d",
+      "tools/verification/prefix_route_solver.gd": "f66d6ed02c7b5457ec8daf45cd36c83bd3d0898343dcc3774615b8744f8e2743",
+      "tools/verification/run_prefix_route_solver.gd": "91f40dbe504fe72da3c9ceb6a6fa06ce273bd36b2a4aaabd40bd4e6596b4ce07"
+    },
+    "launcher_manifest_sha256": "67891282362fe03f0b348c8326ec28072d489e201024cf85a635a1a972f0a6c2",
+    "freeze_sha256": "20aac12ded5b28dd9b6f007240068b63e9d4661f742605b74e4fc4664de000ce",
+    "plan_sha256": "0f47d7a279113e0ca09700e49863964fbae8723c742c8533cdc036088c4b6bbe",
+    "checker_sha256": "eb9a013aebb9472a876377564931f6730c96f91f7fa76a1930d0d1f6058ae1df",
+    "scope": {
+      "110-9111": {
+        "seed": 110,
+        "level": 9111,
+        "fixture": {
+          "location": "git",
+          "path": "tests/gameplay/alpine_full_solver_matrix/seed_110_level_9111_relocated/level_9111.json",
+          "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+          "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+        },
+        "controls": {
+          "base_shots": 12,
+          "counting_supply": 10,
+          "effective_target_ids": [
+            "p01",
+            "p02",
+            "p04",
+            "p05",
+            "p06",
+            "p24",
+            "p25",
+            "p26",
+            "p27",
+            "p28"
+          ],
+          "goal_type": "remove_tagged",
+          "object_count": 28,
+          "required": 9,
+          "target_depth": 5,
+          "three_star_cap": 6,
+          "window": [
+            4,
+            6
+          ]
+        }
+      },
+      "111-9105": {
+        "seed": 111,
+        "level": 9105,
+        "fixture": {
+          "location": "git",
+          "path": "tests/gameplay/alpine_full_solver_matrix/seed_111_level_9105_ordinary/level_9105.json",
+          "revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+          "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+        },
+        "controls": {
+          "base_shots": 12,
+          "counting_supply": 11,
+          "effective_target_ids": [
+            "p01",
+            "p02",
+            "p03",
+            "p04",
+            "p05",
+            "p06",
+            "p07",
+            "p20",
+            "p21",
+            "p22",
+            "p23"
+          ],
+          "goal_type": "remove_percent",
+          "object_count": 23,
+          "required": 10,
+          "target_depth": 5,
+          "three_star_cap": 6,
+          "window": [
+            4,
+            6
+          ]
+        }
+      }
+    },
+    "command_templates": {
+      "replay": {
+        "argv": [
+          "<engine>",
+          "--headless",
+          "--path",
+          "<sandbox>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tools/gameplay/gen/replay_progress.gd",
+          "--",
+          "<level>",
+          "<proof>"
+        ],
+        "environment": {
+          "SOLVE_REAL": "1"
+        },
+        "timeout_s": 600
+      },
+      "search": {
+        "argv": [
+          "<engine>",
+          "--headless",
+          "--path",
+          "<sandbox>",
+          "--fixed-fps",
+          "60",
+          "-s",
+          "res://tools/verification/run_ablation_prefix_solver.gd",
+          "--",
+          "<level>",
+          "5",
+          "<fixture-sha256>",
+          "<report>",
+          "<prefix-policy>"
+        ],
+        "environment": {},
+        "timeout_s": 900
+      }
+    },
+    "order": [
+      "110-9111-on",
+      "110-9111-off",
+      "111-9105-off",
+      "111-9105-on"
+    ],
+    "fixed_denominator": 2,
+    "frozen_evidence_files": 46,
+    "sandbox": "/tmp/ssbox/lead",
+    "engine": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "engine_version": "4.6.stable.official.89cea1439",
+    "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+    "driver_files": {
+      "ablation_prefix_solver.gd": {
+        "source": "/workspace/work/Snack-smash/docs/verification/alpine_prefix_policy_ablation/launch/ablation_prefix_solver.gd",
+        "sha256": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d",
+        "resource": "tools/verification/ablation_prefix_solver.gd"
+      },
+      "run_ablation_prefix_solver.gd": {
+        "source": "/workspace/work/Snack-smash/docs/verification/alpine_prefix_policy_ablation/launch/run_ablation_prefix_solver.gd",
+        "sha256": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+        "resource": "tools/verification/run_ablation_prefix_solver.gd"
+      }
+    },
+    "common": {
+      "base_energy_multiplier": 1.0,
+      "batch_size": 40,
+      "beam": 3,
+      "candidate_cap_per_parent": 150,
+      "exact_cap_per_depth": 5,
+      "extra_shots": 0,
+      "fixed_fps": 60,
+      "full": true,
+      "hud": false,
+      "jitter": 0,
+      "max_consecutive_stalls": 1,
+      "offsets": 1,
+      "opening_share_percent": 65,
+      "replay_timeout_s": 600,
+      "search_timeout_s": 900,
+      "seed": 1,
+      "target_depth": 5,
+      "window": [
+        4,
+        6
+      ]
+    },
+    "replay": {
+      "allow_prefix_divergence_reported": true,
+      "driver": "tools/gameplay/gen/replay_progress.gd",
+      "env": {
+        "SOLVE_REAL": "1"
+      },
+      "gate": "One verified fresh exact ordinary three-star search proof, independently decoded with full float32 precision. Valid OFF provisional proofs outside policy still get replayed once.",
+      "retry": false
+    }
+  },
+  "arms": {
+    "110-9111-on": {
+      "status": "qualified",
+      "native": {
+        "search": {
+          "arm": "110-9111-on",
+          "stage": "search",
+          "prefix_policy": "on",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/verification/run_ablation_prefix_solver.gd",
+            "--",
+            "9111",
+            "5",
+            "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+            "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/search/report.json",
+            "on"
+          ],
+          "environment": {},
+          "timeout_s": 900,
+          "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "driver_sha256_before": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/search/.search-userdata-hz61lwfb/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/search/.search-userdata-hz61lwfb/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/search/.search-userdata-hz61lwfb/cache"
+          },
+          "wall_s": 48.575,
+          "fixture_sha256_after": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "driver_sha256_after": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "log_sha256": "828286d71ef0586d7e67d9d2cb0e8addd42c406da8b57366b589d0d1684375d4",
+          "report_sha256": "77ec0b5fdf435d6956d5a357857bf1a87b69a71e60cb0546ff13c30f621fa17e",
+          "user_data_removed": true
+        },
+        "replay": {
+          "arm": "110-9111-on",
+          "stage": "replay",
+          "prefix_policy": "on",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/gameplay/gen/replay_progress.gd",
+            "--",
+            "9111",
+            "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/search/solution_9111.json"
+          ],
+          "environment": {
+            "SOLVE_REAL": "1"
+          },
+          "timeout_s": 600,
+          "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/replay/.replay-userdata-drevjtdm/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/replay/.replay-userdata-drevjtdm/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-on/replay/.replay-userdata-drevjtdm/cache"
+          },
+          "proof_sha256_before": "611788c3cb39565be5e06a97b92b1a38b22d61887e7d59178dcbd5b6e0cec050",
+          "wall_s": 3.037,
+          "fixture_sha256_after": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "proof_sha256_after": "611788c3cb39565be5e06a97b92b1a38b22d61887e7d59178dcbd5b6e0cec050",
+          "log_sha256": "a42a929a15be2b0ff6676a0fca61c77a836960957384f49abccdbd06eae13a90",
+          "user_data_removed": true
+        }
+      },
+      "cleanup": {
+        "status": "complete",
+        "fixture_absent": true,
+        "shadow_absent": true,
+        "overlays_absent": true,
+        "user_data_removed": true,
+        "quiet": true,
+        "private_files_verified": 1163
+      },
+      "search": {
+        "status": "provisional_win",
+        "prefix_counts": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "candidate_simulations": 167,
+        "exact_replays": 10,
+        "root_replays": 1,
+        "search_simulations": 178,
+        "report_sha256": "77ec0b5fdf435d6956d5a357857bf1a87b69a71e60cb0546ff13c30f621fa17e",
+        "proof_sha256": "611788c3cb39565be5e06a97b92b1a38b22d61887e7d59178dcbd5b6e0cec050"
+      },
+      "replay": {
+        "native": {
+          "removed": [
+            4,
+            6,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "outcome": "verified_win",
+        "criteria": {
+          "depth": 4,
+          "first_shot_removals": 4,
+          "all_fired": true,
+          "strict_win": true,
+          "nondecreasing": true,
+          "opening_pass": true,
+          "within_window": true,
+          "progress_pass": true,
+          "first_crossing": 4,
+          "goal_first_on_last": true,
+          "qualified": true
+        },
+        "qualified": true,
+        "proof_sha256": "611788c3cb39565be5e06a97b92b1a38b22d61887e7d59178dcbd5b6e0cec050",
+        "completed_prefixes": 4,
+        "unfired_prefix_reported": false,
+        "provisional_prefix_counts": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "prefix_counts_match_provisional": true,
+        "differing_shared_prefixes": []
+      }
+    },
+    "110-9111-off": {
+      "status": "qualified",
+      "native": {
+        "search": {
+          "arm": "110-9111-off",
+          "stage": "search",
+          "prefix_policy": "off",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/verification/run_ablation_prefix_solver.gd",
+            "--",
+            "9111",
+            "5",
+            "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+            "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/search/report.json",
+            "off"
+          ],
+          "environment": {},
+          "timeout_s": 900,
+          "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "driver_sha256_before": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/search/.search-userdata-3vbj7mt_/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/search/.search-userdata-3vbj7mt_/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/search/.search-userdata-3vbj7mt_/cache"
+          },
+          "wall_s": 49.424,
+          "fixture_sha256_after": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "driver_sha256_after": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "log_sha256": "6004d5144f41eb3d350b3bafdfb180968daf0511825d347d32d79fd4eb5bbb9b",
+          "report_sha256": "bb19c5c6ec0aa1661d2ad59058cc1cafbe4b090a5a35cfa50e7c9828f97197da",
+          "user_data_removed": true
+        },
+        "replay": {
+          "arm": "110-9111-off",
+          "stage": "replay",
+          "prefix_policy": "off",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/gameplay/gen/replay_progress.gd",
+            "--",
+            "9111",
+            "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/search/solution_9111.json"
+          ],
+          "environment": {
+            "SOLVE_REAL": "1"
+          },
+          "timeout_s": 600,
+          "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/replay/.replay-userdata-zczjh6wy/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/replay/.replay-userdata-zczjh6wy/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/110-9111-off/replay/.replay-userdata-zczjh6wy/cache"
+          },
+          "proof_sha256_before": "7590b4f8ed9e5571b581ff480f7fdf302915db66212f08968c612a006d8a2d92",
+          "wall_s": 3.305,
+          "fixture_sha256_after": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+          "proof_sha256_after": "7590b4f8ed9e5571b581ff480f7fdf302915db66212f08968c612a006d8a2d92",
+          "log_sha256": "2f80c1ec425e8659f32794c8ae1d6cadbf029725ffa8e7d2e380e2e96cb8cdf6",
+          "user_data_removed": true
+        }
+      },
+      "cleanup": {
+        "status": "complete",
+        "fixture_absent": true,
+        "shadow_absent": true,
+        "overlays_absent": true,
+        "user_data_removed": true,
+        "quiet": true,
+        "private_files_verified": 1163
+      },
+      "search": {
+        "status": "provisional_win",
+        "prefix_counts": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "candidate_simulations": 167,
+        "exact_replays": 10,
+        "root_replays": 1,
+        "search_simulations": 178,
+        "report_sha256": "bb19c5c6ec0aa1661d2ad59058cc1cafbe4b090a5a35cfa50e7c9828f97197da",
+        "proof_sha256": "7590b4f8ed9e5571b581ff480f7fdf302915db66212f08968c612a006d8a2d92"
+      },
+      "replay": {
+        "native": {
+          "removed": [
+            4,
+            6,
+            7,
+            10
+          ],
+          "won": true
+        },
+        "outcome": "verified_win",
+        "criteria": {
+          "depth": 4,
+          "first_shot_removals": 4,
+          "all_fired": true,
+          "strict_win": true,
+          "nondecreasing": true,
+          "opening_pass": true,
+          "within_window": true,
+          "progress_pass": true,
+          "first_crossing": 4,
+          "goal_first_on_last": true,
+          "qualified": true
+        },
+        "qualified": true,
+        "proof_sha256": "7590b4f8ed9e5571b581ff480f7fdf302915db66212f08968c612a006d8a2d92",
+        "completed_prefixes": 4,
+        "unfired_prefix_reported": false,
+        "provisional_prefix_counts": [
+          4,
+          6,
+          7,
+          10
+        ],
+        "prefix_counts_match_provisional": true,
+        "differing_shared_prefixes": []
+      }
+    },
+    "111-9105-off": {
+      "status": "qualified",
+      "native": {
+        "search": {
+          "arm": "111-9105-off",
+          "stage": "search",
+          "prefix_policy": "off",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/verification/run_ablation_prefix_solver.gd",
+            "--",
+            "9105",
+            "5",
+            "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+            "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/search/report.json",
+            "off"
+          ],
+          "environment": {},
+          "timeout_s": 900,
+          "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "driver_sha256_before": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/search/.search-userdata-4qczhp4s/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/search/.search-userdata-4qczhp4s/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/search/.search-userdata-4qczhp4s/cache"
+          },
+          "wall_s": 27.444,
+          "fixture_sha256_after": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "driver_sha256_after": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "log_sha256": "6004d5144f41eb3d350b3bafdfb180968daf0511825d347d32d79fd4eb5bbb9b",
+          "report_sha256": "4f9bfe6bac830812bf9b39609f40c7305dd91e85d0a02f16684ef86a6720a780",
+          "user_data_removed": true
+        },
+        "replay": {
+          "arm": "111-9105-off",
+          "stage": "replay",
+          "prefix_policy": "off",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/gameplay/gen/replay_progress.gd",
+            "--",
+            "9105",
+            "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/search/solution_9105.json"
+          ],
+          "environment": {
+            "SOLVE_REAL": "1"
+          },
+          "timeout_s": 600,
+          "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/replay/.replay-userdata-1ziqtvay/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/replay/.replay-userdata-1ziqtvay/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-off/replay/.replay-userdata-1ziqtvay/cache"
+          },
+          "proof_sha256_before": "ad47b1d2e0e37c71327e558de35c7e9751c08690b2942d90db9f5db250d4907f",
+          "wall_s": 2.878,
+          "fixture_sha256_after": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "proof_sha256_after": "ad47b1d2e0e37c71327e558de35c7e9751c08690b2942d90db9f5db250d4907f",
+          "log_sha256": "59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d",
+          "user_data_removed": true
+        }
+      },
+      "cleanup": {
+        "status": "complete",
+        "fixture_absent": true,
+        "shadow_absent": true,
+        "overlays_absent": true,
+        "user_data_removed": true,
+        "quiet": true,
+        "private_files_verified": 1163
+      },
+      "search": {
+        "status": "provisional_win",
+        "prefix_counts": [
+          4,
+          8,
+          9,
+          10
+        ],
+        "candidate_simulations": 118,
+        "exact_replays": 10,
+        "root_replays": 1,
+        "search_simulations": 129,
+        "report_sha256": "4f9bfe6bac830812bf9b39609f40c7305dd91e85d0a02f16684ef86a6720a780",
+        "proof_sha256": "ad47b1d2e0e37c71327e558de35c7e9751c08690b2942d90db9f5db250d4907f"
+      },
+      "replay": {
+        "native": {
+          "removed": [
+            4,
+            8,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "outcome": "verified_win",
+        "criteria": {
+          "depth": 4,
+          "first_shot_removals": 4,
+          "all_fired": true,
+          "strict_win": true,
+          "nondecreasing": true,
+          "opening_pass": true,
+          "within_window": true,
+          "progress_pass": true,
+          "first_crossing": 4,
+          "goal_first_on_last": true,
+          "qualified": true
+        },
+        "qualified": true,
+        "proof_sha256": "ad47b1d2e0e37c71327e558de35c7e9751c08690b2942d90db9f5db250d4907f",
+        "completed_prefixes": 4,
+        "unfired_prefix_reported": false,
+        "provisional_prefix_counts": [
+          4,
+          8,
+          9,
+          10
+        ],
+        "prefix_counts_match_provisional": true,
+        "differing_shared_prefixes": []
+      }
+    },
+    "111-9105-on": {
+      "status": "qualified",
+      "native": {
+        "search": {
+          "arm": "111-9105-on",
+          "stage": "search",
+          "prefix_policy": "on",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/verification/run_ablation_prefix_solver.gd",
+            "--",
+            "9105",
+            "5",
+            "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+            "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/search/report.json",
+            "on"
+          ],
+          "environment": {},
+          "timeout_s": 900,
+          "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "driver_sha256_before": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/search/.search-userdata-5_jsz133/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/search/.search-userdata-5_jsz133/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/search/.search-userdata-5_jsz133/cache"
+          },
+          "wall_s": 28.953,
+          "fixture_sha256_after": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "driver_sha256_after": {
+            "run_ablation_prefix_solver.gd": "4b1b689afeaad03021b99c61ed6a26edc873ac3052a3433f46cfb7d905f09284",
+            "ablation_prefix_solver.gd": "6c16257f6253c28a7e0cf653a45f4106a80f8e6a7cad609c7d5f470f1932001d"
+          },
+          "log_sha256": "649c587f885a4bc6377148871c3cd228ec51e15139ddeec9e64b919f38c1f41e",
+          "report_sha256": "db6fb37ecb508a02f91dd63c2db15f1524f3914a95a5c85216507e5a8a0da9ec",
+          "user_data_removed": true
+        },
+        "replay": {
+          "arm": "111-9105-on",
+          "stage": "replay",
+          "prefix_policy": "on",
+          "status": "completed",
+          "exit": 0,
+          "argv": [
+            "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+            "--headless",
+            "--path",
+            "/tmp/ssbox/lead",
+            "--fixed-fps",
+            "60",
+            "-s",
+            "res://tools/gameplay/gen/replay_progress.gd",
+            "--",
+            "9105",
+            "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/search/solution_9105.json"
+          ],
+          "environment": {
+            "SOLVE_REAL": "1"
+          },
+          "timeout_s": 600,
+          "fixture_sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "cleared_environment": [
+            "SOLVE_",
+            "LAB_",
+            "SS_",
+            "UI_",
+            "SNACK_",
+            "GODOT_",
+            "PROFILE_LEFT"
+          ],
+          "quiet_before_native": true,
+          "quiet_after_native": true,
+          "fixture_sha256_before": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "user_data_environment": {
+            "XDG_DATA_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/replay/.replay-userdata-sb5eylsa/data",
+            "XDG_CONFIG_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/replay/.replay-userdata-sb5eylsa/config",
+            "XDG_CACHE_HOME": "/workspace/work/104-prefix-control-runner/run-1/111-9105-on/replay/.replay-userdata-sb5eylsa/cache"
+          },
+          "proof_sha256_before": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3",
+          "wall_s": 2.724,
+          "fixture_sha256_after": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+          "proof_sha256_after": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3",
+          "log_sha256": "09ff00e50fd66baff56c8fb7c32763ee39d2911495051cb302bd03558c47a2d8",
+          "user_data_removed": true
+        }
+      },
+      "cleanup": {
+        "status": "complete",
+        "fixture_absent": true,
+        "shadow_absent": true,
+        "overlays_absent": true,
+        "user_data_removed": true,
+        "quiet": true,
+        "private_files_verified": 1163
+      },
+      "search": {
+        "status": "provisional_win",
+        "prefix_counts": [
+          4,
+          8,
+          9,
+          10
+        ],
+        "candidate_simulations": 118,
+        "exact_replays": 10,
+        "root_replays": 1,
+        "search_simulations": 129,
+        "report_sha256": "db6fb37ecb508a02f91dd63c2db15f1524f3914a95a5c85216507e5a8a0da9ec",
+        "proof_sha256": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3"
+      },
+      "replay": {
+        "native": {
+          "removed": [
+            4,
+            8,
+            9,
+            10
+          ],
+          "won": true
+        },
+        "outcome": "verified_win",
+        "criteria": {
+          "depth": 4,
+          "first_shot_removals": 4,
+          "all_fired": true,
+          "strict_win": true,
+          "nondecreasing": true,
+          "opening_pass": true,
+          "within_window": true,
+          "progress_pass": true,
+          "first_crossing": 4,
+          "goal_first_on_last": true,
+          "qualified": true
+        },
+        "qualified": true,
+        "proof_sha256": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3",
+        "completed_prefixes": 4,
+        "unfired_prefix_reported": false,
+        "provisional_prefix_counts": [
+          4,
+          8,
+          9,
+          10
+        ],
+        "prefix_counts_match_provisional": true,
+        "differing_shared_prefixes": []
+      }
+    }
+  },
+  "private_files_verified": 1163,
+  "pairs": {
+    "110-9111": "both",
+    "111-9105": "both"
+  },
+  "artifact_sha256": {
+    "110-9111-off/cleanup.json": "9fb21673d5298dda9c2ea5c27aeae48b0edae64762ce56a7ef35650c556d4742",
+    "110-9111-off/fixture.json": "0e1981536dc59ecf011eb4b0f8ef713159555426646fa9e95af0052ceae9adb9",
+    "110-9111-off/overlays/ablation_prefix_solver.gd/fixture.json": "50eb8e72d4a0506e5e851657c12a6e454cb8c0ce09c2039a731c16c3caee92a9",
+    "110-9111-off/overlays/cleanup.json": "e7a4e4d976074a84e17d9371e41c10dff1d35a1a4faeb90a0dbf2b9009ef828a",
+    "110-9111-off/overlays/run_ablation_prefix_solver.gd/fixture.json": "562e6bcc43c687d20a92223178cec17b3a7abf4c0635ae7e1e0f083659f0a6ab",
+    "110-9111-off/replay/replay.log": "2f80c1ec425e8659f32794c8ae1d6cadbf029725ffa8e7d2e380e2e96cb8cdf6",
+    "110-9111-off/replay/replay.native.json": "5e9be2eee4375851b50cd85ec4f9ddd9613e1a3cf86683dc7c8cb2ae215b6904",
+    "110-9111-off/search/report.json": "bb19c5c6ec0aa1661d2ad59058cc1cafbe4b090a5a35cfa50e7c9828f97197da",
+    "110-9111-off/search/search.log": "6004d5144f41eb3d350b3bafdfb180968daf0511825d347d32d79fd4eb5bbb9b",
+    "110-9111-off/search/search.native.json": "222d549a9de7a5cffbda1c4156cd75be0c27c00f752ebca3133981a0c0cb43cb",
+    "110-9111-off/search/solution_9111.json": "7590b4f8ed9e5571b581ff480f7fdf302915db66212f08968c612a006d8a2d92",
+    "110-9111-on/cleanup.json": "9fb21673d5298dda9c2ea5c27aeae48b0edae64762ce56a7ef35650c556d4742",
+    "110-9111-on/fixture.json": "0e1981536dc59ecf011eb4b0f8ef713159555426646fa9e95af0052ceae9adb9",
+    "110-9111-on/overlays/ablation_prefix_solver.gd/fixture.json": "50eb8e72d4a0506e5e851657c12a6e454cb8c0ce09c2039a731c16c3caee92a9",
+    "110-9111-on/overlays/cleanup.json": "e7a4e4d976074a84e17d9371e41c10dff1d35a1a4faeb90a0dbf2b9009ef828a",
+    "110-9111-on/overlays/run_ablation_prefix_solver.gd/fixture.json": "562e6bcc43c687d20a92223178cec17b3a7abf4c0635ae7e1e0f083659f0a6ab",
+    "110-9111-on/replay/replay.log": "a42a929a15be2b0ff6676a0fca61c77a836960957384f49abccdbd06eae13a90",
+    "110-9111-on/replay/replay.native.json": "e4f0cef49e88a0a3270f468069ceca0d406dddecbcb65fa25a883d3aa5cd2cc0",
+    "110-9111-on/search/report.json": "77ec0b5fdf435d6956d5a357857bf1a87b69a71e60cb0546ff13c30f621fa17e",
+    "110-9111-on/search/search.log": "828286d71ef0586d7e67d9d2cb0e8addd42c406da8b57366b589d0d1684375d4",
+    "110-9111-on/search/search.native.json": "46db989600d282203ae27e493f2e8c959b6373882066881e75b505377c0cdf14",
+    "110-9111-on/search/solution_9111.json": "611788c3cb39565be5e06a97b92b1a38b22d61887e7d59178dcbd5b6e0cec050",
+    "111-9105-off/cleanup.json": "9fb21673d5298dda9c2ea5c27aeae48b0edae64762ce56a7ef35650c556d4742",
+    "111-9105-off/fixture.json": "fb6117ca08de2ab24f68df88f304ff7cc9a782d609c7805905a1f1e2017fef3f",
+    "111-9105-off/overlays/ablation_prefix_solver.gd/fixture.json": "50eb8e72d4a0506e5e851657c12a6e454cb8c0ce09c2039a731c16c3caee92a9",
+    "111-9105-off/overlays/cleanup.json": "e7a4e4d976074a84e17d9371e41c10dff1d35a1a4faeb90a0dbf2b9009ef828a",
+    "111-9105-off/overlays/run_ablation_prefix_solver.gd/fixture.json": "562e6bcc43c687d20a92223178cec17b3a7abf4c0635ae7e1e0f083659f0a6ab",
+    "111-9105-off/replay/replay.log": "59ef93b922a8e2e11f3a1f2a5b10d4795972a2d1e1afac229db4c7c4cdd8d42d",
+    "111-9105-off/replay/replay.native.json": "0d6718837b777a2b41962318dcd5dfb870ca5e846914664b79877c5ad5d3766e",
+    "111-9105-off/search/report.json": "4f9bfe6bac830812bf9b39609f40c7305dd91e85d0a02f16684ef86a6720a780",
+    "111-9105-off/search/search.log": "6004d5144f41eb3d350b3bafdfb180968daf0511825d347d32d79fd4eb5bbb9b",
+    "111-9105-off/search/search.native.json": "ab1e44f63eb2f698ae927bc206804cf25aae452bca3750b10b2fba48e58fa174",
+    "111-9105-off/search/solution_9105.json": "ad47b1d2e0e37c71327e558de35c7e9751c08690b2942d90db9f5db250d4907f",
+    "111-9105-on/cleanup.json": "9fb21673d5298dda9c2ea5c27aeae48b0edae64762ce56a7ef35650c556d4742",
+    "111-9105-on/fixture.json": "fb6117ca08de2ab24f68df88f304ff7cc9a782d609c7805905a1f1e2017fef3f",
+    "111-9105-on/overlays/ablation_prefix_solver.gd/fixture.json": "50eb8e72d4a0506e5e851657c12a6e454cb8c0ce09c2039a731c16c3caee92a9",
+    "111-9105-on/overlays/cleanup.json": "e7a4e4d976074a84e17d9371e41c10dff1d35a1a4faeb90a0dbf2b9009ef828a",
+    "111-9105-on/overlays/run_ablation_prefix_solver.gd/fixture.json": "562e6bcc43c687d20a92223178cec17b3a7abf4c0635ae7e1e0f083659f0a6ab",
+    "111-9105-on/replay/replay.log": "09ff00e50fd66baff56c8fb7c32763ee39d2911495051cb302bd03558c47a2d8",
+    "111-9105-on/replay/replay.native.json": "de0933db8a4c01f0d9dff607f5b48ca563b605eeef61312a0e202b17932ec28a",
+    "111-9105-on/search/report.json": "db6fb37ecb508a02f91dd63c2db15f1524f3914a95a5c85216507e5a8a0da9ec",
+    "111-9105-on/search/search.log": "649c587f885a4bc6377148871c3cd228ec51e15139ddeec9e64b919f38c1f41e",
+    "111-9105-on/search/search.native.json": "e8fe940744a42a44f0dcf3243dc01990a4cc2e636797d1d2ff9e5efaad2c0719",
+    "111-9105-on/search/solution_9105.json": "0d3e375ebe74881ec70faf959e1740189c6f881fcea35b3305ca1eb4d2b5dad3",
+    "fixtures/110-9111.json": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+    "fixtures/111-9105.json": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365",
+    "preflight.json": "4c2f839472484f9566e3221d880de275dca4094004b8be87d3ec2224842e092c"
+  }
+}

@@ -40,6 +40,8 @@ All eight native processes exited zero. All four searches logged a Jolt job-limi
 
 These are two bounded comparisons of the four checks as a single switch. The two boards were selected for historical early wins. Individual predicate effects, repeated-run variability, a population success rate and generator acceptance remain outside this comparison.
 
+A complementary comparison applied the same switch to the two matrix boards with historical wins inside the target window. [In-window controls](alpine_prefix_policy_controls.md)
+
 ## Reproduction
 
 The measured checkout was `3fd80e9d41bb2cf69320cc648f12d00147f43248`. The archive binds both fixture hashes, the search and replay driver bytes and all reached native files. The portable launcher recreates the ordered four-arm comparison in a private imported project. [Evidence archive](alpine_prefix_policy_ablation/README.md) · [Portable reproduction](alpine_prefix_policy_ablation/REPRODUCE.md)

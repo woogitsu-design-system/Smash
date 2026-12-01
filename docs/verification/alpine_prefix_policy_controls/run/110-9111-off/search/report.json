@@ -1,0 +1,172 @@
+{
+ "batch_size": 40,
+ "beam": 3,
+ "candidate_simulations": 167,
+ "counting_supply": 10,
+ "depth_rows": [
+  {
+   "candidate_simulations": 28,
+   "depth": 1,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 1,
+   "predicted_eligible": 28,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 61,
+   "depth": 2,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 61,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 42,
+   "depth": 3,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 42,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3
+  },
+  {
+   "candidate_simulations": 36,
+   "depth": 4,
+   "exact_eligible": 1,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 1,
+   "parents": 3,
+   "predicted_eligible": 36,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 0
+  }
+ ],
+ "exact_replays": 10,
+ "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+ "goal_type": "remove_tagged",
+ "hud": false,
+ "level": 9111,
+ "max_consecutive_stalls": 1,
+ "mode": "full",
+ "offsets": 1,
+ "opening_share_limit": 0.65,
+ "prefix_counts": [
+  4,
+  6,
+  7,
+  10
+ ],
+ "prefix_policy": "off",
+ "required": 9,
+ "root_replays": 1,
+ "search_simulations": 178,
+ "shots": [
+  [
+   -0.20009589195251465,
+   1.034448504447937,
+   -0.5598885416984558
+  ],
+  [
+   0.0963604673743248,
+   0.9413145184516907,
+   -0.7276103496551514
+  ],
+  [
+   -0.6031004190444946,
+   0.9699711799621582,
+   -0.5657018423080444
+  ],
+  [
+   -0.4516056776046753,
+   0.9496898055076599,
+   0.3024383783340454
+  ]
+ ],
+ "status": "provisional_win",
+ "target_depth": 5,
+ "target_window": [
+  4,
+  6
+ ],
+ "three_star_max_shots": 6
+}

@@ -1,0 +1,65 @@
+{
+  "canonical_101_runtime_revision": "3fd80e9d41bb2cf69320cc648f12d00147f43248",
+  "canonical_101_runtime_tree": "aef8302207a20d0fd342fc6dfcf5b5b6988efc8a",
+  "engine": {
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "historical_anchor_revision": "09251c97e460b628bf496e9bd3554da9d423f709",
+  "historical_anchor_tree": "ecdc85c0b8821e78ad64fa31f19fc804f978f92f",
+  "inputs": {
+    "frozen_git_references": 46,
+    "map": "inputs/reference-map.json",
+    "unique_git_locations": 45
+  },
+  "launcher_inputs": {
+    "map": "launch/reference-map.json",
+    "references": 8,
+    "reused_git_files": 5
+  },
+  "measured_revision": "c3d9146c291d50b47469e59a3337dbc3e67922e2",
+  "measured_tree": "3612ca689abe44d5e64e869c3af4db822b40b950",
+  "measurement": {
+    "exact_raw_file_count_including_terminal": 48,
+    "fixtures": {
+      "110-9111": {
+        "path": "run/fixtures/110-9111.json",
+        "sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4"
+      },
+      "111-9105": {
+        "path": "run/fixtures/111-9105.json",
+        "sha256": "7c248c79e33dd695b8e4cafcbd729373efa14db74a0cb348db68cdf06c378365"
+      }
+    },
+    "order": [
+      "110-9111-on",
+      "110-9111-off",
+      "111-9105-off",
+      "111-9105-on"
+    ],
+    "pair_outcomes": {
+      "110-9111": "both",
+      "111-9105": "both"
+    },
+    "paired_denominator": 2,
+    "status": "complete"
+  },
+  "pins": {
+    "REPRODUCE.md": "87dcfbd8506f0f76c30b33c87f0cfc76cf3d8cbb5a4cb522643869615d0aba63",
+    "audit.stdout.json": "a81320092b2fe3e8ef6de653867f97b5d27377af2088b36d491ab29fa54cb2a5",
+    "inputs/freeze.sha256": "20aac12ded5b28dd9b6f007240068b63e9d4661f742605b74e4fc4664de000ce",
+    "inputs/plan.json": "0f47d7a279113e0ca09700e49863964fbae8723c742c8533cdc036088c4b6bbe",
+    "inputs/reference-map.json": "4a9e9b8da4529478e3775f8b69c0ed6c94ccd1cfd77f8068f0c0fd1bc15ff8d9",
+    "launch/check_run.py": "eb9a013aebb9472a876377564931f6730c96f91f7fa76a1930d0d1f6058ae1df",
+    "launch/launcher.sha256": "67891282362fe03f0b348c8326ec28072d489e201024cf85a635a1a972f0a6c2",
+    "launch/reference-map.json": "9cdaa4648a6e2b8452f447941136a14d3073be6935e33331820d82ed93773626",
+    "launch/run-controls.py": "8e4282ab8fb0d854b2ddbb15ba63e9392ce620bb4115c1d9a98306ed74f81e7a",
+    "reproduce.py": "af78f5cb0fe36ebfec533efb74a88de1a9233b489984270404c5bf465cf4d340",
+    "run/preflight.json": "4c2f839472484f9566e3221d880de275dca4094004b8be87d3ec2224842e092c",
+    "run/terminal.json": "1c551f2a0783a32561ce1fa02071d0ee6e650049ed1977e36dd36eafbe55fc72"
+  },
+  "reviewed_non_docs_changes": [
+    "tests/gameplay/test_turntable.gd"
+  ],
+  "schema": 1
+}
