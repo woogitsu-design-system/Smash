@@ -1,11 +1,13 @@
-"""Exercise the benchmark replay and opening-audit protocols against an imported Godot sandbox.
+"""Exercise the benchmark replay, opening audit and profile witnesses in an imported Godot sandbox.
 
 Usage: python3 tests/gameplay/check_benchmark_replay.py /tmp/ssbox/NAME
 """
 
+import hashlib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -77,6 +79,47 @@ def check_first_shot(box, points):
     assert code != 0 and not records and "Expected three numeric coordinates" in log, log
 
 
+def check_profile_witness(box, proof):
+    script = "res://tools/gameplay/removal_profile.gd"
+    env = {**os.environ, "SOLVE_BEAM": "2", "SOLVE_OFFSETS": "3"}
+    env.pop("PROFILE_WITNESS", None)
+    for opt_in in (False, True):
+        code, records, log = run_tool(
+            box, script, ["9200", "9200", "2"], "PROFILE_WITNESS ",
+            env={**env, "PROFILE_WITNESS": "1"} if opt_in else env,
+        )
+        assert code == 0 and "SCRIPT ERROR:" not in log, log
+        matches = re.findall(r"^PROFILE L9200 .*removed-after-shot=(\[[^\]]*\])", log, re.MULTILINE)
+        assert len(matches) == 1, log
+        counts = json.loads(matches[0])
+        assert counts == [1, 2], log
+        assert len(records) == int(opt_in), log
+
+    report, = records
+    fixture = box / "tests/gameplay/levels/level_9200.json"
+    assert set(report) == {
+        "level", "fixture_sha256", "profile_max_shots", "beam_width", "offsets_per_body", "depths",
+    }, log
+    assert report["fixture_sha256"] == hashlib.sha256(fixture.read_bytes()).hexdigest(), log
+    assert (report["level"], report["profile_max_shots"],
+            report["beam_width"], report["offsets_per_body"]) == (9200, 2, 2, 3), log
+    assert len(report["depths"]) == 2, log
+    for depth, (witness, removed) in enumerate(zip(report["depths"], counts), 1):
+        assert set(witness) == {"depth", "removed", "required", "shots_used", "won", "shots"}, log
+        assert (witness["depth"], witness["removed"], witness["required"],
+                witness["shots_used"]) == (depth, removed, 2, depth), log
+        assert witness["won"] is (depth == 2), log
+        assert len(witness["shots"]) == depth, log
+        for point in witness["shots"]:
+            assert isinstance(point, list) and len(point) == 3, log
+            assert all(type(value) in (int, float) and math.isfinite(value) for value in point), log
+
+    # This fixture's authored goal and ammo match the profile's two-shot overrides.
+    code, records, log = replay(box, proof, 9200, report["depths"][-1]["shots"])
+    assert code == 0 and "SCRIPT ERROR:" not in log, log
+    assert records == [{"won": True, "removed": [1, 2]}], log
+
+
 def main(box):
     # Exact two-shot solution for the Alpine turntable fixture.
     shots = [[-0.66, 1.11, 0.18], [-0.22, 1.11, -0.61]]
@@ -93,6 +136,7 @@ def main(box):
         assert code != 0 and not records and "Replay failed:" in log, log
         check_full_prefix_teardown(box, proof)
         check_first_shot(box, Path(temp) / "points.json")
+        check_profile_witness(box, proof)
     print("PASS benchmark replay and first-shot audit")
 
 

@@ -90,6 +90,15 @@ The benchmark synchronizes a dedicated, locked sandbox with the project's import
 
 A removal profile supplies the required count at the target depth with one piece of slack. The strongest first shot found by the sampled removal profile must remove at most 65% of the requirement and the earliest qualifying profile shot must fall within one shot of target. The benchmark solves the calibrated level with the base cannon and verifies the 3-star result by replaying the recorded line. Replaying every prefix measures consecutive zero-progress shots on that line.
 
+For an exact aim sequence behind each recorded profile depth, enable `PROFILE_WITNESS` in an imported private project.
+
+```sh
+PROFILE_WITNESS=1 godot --headless --path "$sandbox" --fixed-fps 60 \
+  -s res://tools/gameplay/removal_profile.gd -- 9105 9105 6
+```
+
+The `PROFILE_WITNESS` JSON line includes the raw fixture digest, profile settings and one exact replay per recorded depth. Ties keep the first maximum. Depths may come from different routes, so use one row's complete `shots` array when reproducing a witness. `shots` stores the queued XYZ aim points, `shots_used` counts the shots that actually fired, and `required` is the effective override to clear every counted product. The benchmark computes its quota separately from that profile. [Three-shot crate route](../../../docs/verification/alpine_123_9105_f6_route.md) · [Separated-ice pyramid result](../../../docs/verification/alpine_129_9106_pyramid.md)
+
 For v0, `benchmark.json` records the first failed gate per candidate and two denominators: all seeded draws and the subset reaching physics validation. The limit selects the first N structural survivors. Each candidate's subdirectory contains stage logs and, upon calibration, its rebuildable `recipe.py` and matching level JSON. A successful solve also writes exact shot coordinates and hashes. Engine errors and timeouts are recorded separately. These lab measurements cover filters 1–8; the real-scene, jitter and phone checks belong to later validation.
 
 To measure one lab ID, use `--level` in place of `--limit`. Generation still writes the full chapter. For example, these commands measure 9107 and then add 9112 to the same report:
