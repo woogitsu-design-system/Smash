@@ -1,0 +1,14 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PROFILE L9101 objects=32 counting=12 required=9 stars=5/8  removed-after-shot=[6, 8, 9, 11, 12]  (577 sims, 69s)  (-0.31,1.31,-0.56) (0.50,0.97,0.04) (0.20,0.97,-0.65) (0.65,1.07,-0.66) (-0.45,0.98,-0.19)
+     after shot 1 left on the table: p02:jam_orange p08:jam_red p09:jam_red p10:milk_carton p11:wood_crate_small p12:ice_cube p13:jam_orange p14:jam_orange p15:jam_orange p16:milk_carton p17:cola_glass p18:jam_orange p19:jam_red p20:cola_glass p21:ice_cube p22:jam_orange p23:jam_orange p24:juice_carton p25:cola_glass p28:jam_red p29:jam_red p30:jam_orange p32:jam_orange
+     after shot 2 left on the table: p02:jam_orange p04:jam_red p11:wood_crate_small p12:ice_cube p13:jam_orange p14:jam_orange p15:jam_orange p16:milk_carton p17:cola_glass p18:jam_orange p19:jam_red p20:cola_glass p21:ice_cube p22:jam_orange p23:jam_orange p24:juice_carton p25:cola_glass p26:cola_glass p27:cola_glass p28:jam_red p29:jam_red p30:jam_orange p31:cola_glass p32:jam_orange
+     after shot 3 left on the table: p04:jam_red p11:wood_crate_small p12:ice_cube p13:jam_orange p14:jam_orange p16:milk_carton p17:cola_glass p18:jam_orange p20:cola_glass p21:ice_cube p22:jam_orange p24:juice_carton p25:cola_glass p26:cola_glass p28:jam_red p29:jam_red p30:jam_orange p32:jam_orange
+     after shot 4 left on the table: p11:wood_crate_small p13:jam_orange p14:jam_orange p17:cola_glass p18:jam_orange p20:cola_glass p21:ice_cube p22:jam_orange p24:juice_carton p25:cola_glass p26:cola_glass p29:jam_red p30:jam_orange
+     after shot 5 left on the table: p13:jam_orange p14:jam_orange p17:cola_glass p18:jam_orange p21:ice_cube p22:jam_orange p25:cola_glass p26:cola_glass p29:jam_red p30:jam_orange
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

@@ -1,0 +1,134 @@
+{
+  "purpose": "Prospectively validate one online joint F5/F6 rejection certificate on a new generated Alpine fixture with a fresh stock full-profile comparison.",
+  "revision": "039f9995e66c93a16b0fd46ac566f11c4f9abe80",
+  "tree": "5bff6eeec753913b72ecb34532b361261a66408c",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tests/gameplay/test_stability.gd": "410f743f0079fff7b8c444e4b7c7c20173395c03b06f6fa659c5364ea645eaa9",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tools/gameplay/gen/benchmark.py": "4dd2df5ee39a50a26becb4fd862e38500760c2e244442398c6c3dd9fc8864f15",
+    "tools/gameplay/gen/alpine_lab.py": "45033662da1861125016a2f067ebc9f5eb7a8c59bad372ac5a2f5da4452ca18d",
+    "tools/gameplay/gen/geometry.py": "2c47dc65ba1c842d9eefb0a3a9f455492f426913feb10bc7488d20547e049fdb",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "platform": "Linux x86_64"
+  },
+  "selection": {
+    "seed": 122,
+    "grammar": "v0",
+    "level": 9101,
+    "target_depth": 4,
+    "accepted_window": [
+      3,
+      5
+    ],
+    "rule": "Take the next seed after the previously measured 120/121 shadow-study seeds and the smallest v0 lab ID with preassigned target depth at least four. That rule yields 122/v0/9101 with stock T=4. No prior profile, geometry, gate outcome or measured depth selects this slot.",
+    "inputs_pending": "Generate once later from this exact commit with --seed 122 --grammar v0 --out <new scratch directory>, without --benchmark or any amendments. Retain the selected exact raw fixture, recipe and generation receipt/hash; verify T=4, ordinary stock controls and effective target supply N>=2. Freeze their bytes before any Godot process. No regeneration or substitute if the selection fails."
+  },
+  "controls": {
+    "mode": "Stock no-shot stability and stock lite profile at fixed 60 fps with Linux Jolt. Base cannon, energy 1.0, no boosters or bonuses in the selected fixture.",
+    "fixture_invariant": "One exact installed level_9101.json. A fresh process and unique clean XDG for all observations. Private imported project, no campaign/index shadow or concurrent Godot. Raw fixture pre/post hashes and clean overlay teardown.",
+    "solver": {
+      "beam_width": 2,
+      "offsets_per_body": 3,
+      "batch_size": 40,
+      "max_candidates": 150,
+      "jitter": 0,
+      "jitter_seed": 1,
+      "goal_override": 999,
+      "effective_goal": "N",
+      "base_shots_override": 5,
+      "depth_cap": 5
+    },
+    "environment": "Clear inherited SOLVE_*, LAB_* and PROFILE_LEFT. Set LAB_STRICT_SETTLE=1 and LAB_LONG_SETTLE=0 or 1 only for the corresponding F4 observation.",
+    "stages": [
+      {
+        "name": "F4_short",
+        "duration_ticks": 210,
+        "timeout_seconds": 120,
+        "condition": "always"
+      },
+      {
+        "name": "F4_long",
+        "duration_ticks": 1200,
+        "timeout_seconds": 120,
+        "condition": "short F4 PASS"
+      },
+      {
+        "name": "stock_full",
+        "depth_cap": 5,
+        "timeout_seconds": 600,
+        "condition": "both F4 observations PASS"
+      },
+      {
+        "name": "certificate_observer",
+        "depth_cap": 5,
+        "timeout_seconds": 600,
+        "condition": "one valid complete stock full profile"
+      }
+    ],
+    "native_measurement_max": 4,
+    "profile_process_max": 2,
+    "retries": 0
+  },
+  "implementation_for_later_review": {
+    "stock_full": "Unchanged tools/gameplay/removal_profile.gd -- 9101 9101 5 and unchanged stock solver. Read actual counts, ordered leftover rosters, stock output and charged sims.",
+    "observer": "Private scratch adapter with only one isolated completed-depth cutoff over stock Solver. Preserve identical root, ranking, candidates, exact rechecks, simulation accounting and awaits. No production source changes. Keep solver cap 5 and explicitly retain ammo 5. Use checked reverse diff to establish unchanged search schedule except stopping before a would-be next depth.",
+    "cutoff": "After all existing exact trials at depth d, give stock win and stock empty continuation priority. Require a still-reachable next depth, a valid observed R(d), R(d)>=N-1, and d<T-1, then stop before launching that next depth. Note that N is the effective counted supply, not the authored draft goal. Preserve all prefix counts and order-sensitive rosters at the stop."
+  },
+  "readout": {
+    "definition": "The benchmark chooses q=min(N-1,R(min(T,len(profile)))) for a nonempty profile, else 0. If an observed R(d)>=N-1 with d<T-1, every possible positive q is already crossed too early. If eventual q=0 it fails F5. The cutoff certifies joint non-pass but assigns no final q, no individual F5/F6 label, and no default benchmark outcome for the truncated run.",
+    "triggered_condition": "Require positive charged sim counts, matched exact counts and ordered rosters through d, audited rejection of the full stock profile under F5/F6, and a later logged full depth. State no savings unless observer used strictly fewer charged simulations than full; record exact delta partial-minus-full only in matched comparable conditions. No wall-time comparison.",
+    "no_trigger_condition": "Require equality of entire counts, ordered rosters and charged simulation count, and independently recompute stock full F5/F6 when applicable. Retain no-trigger including natural terminal cases, with zero claimed savings.",
+    "stop": "Measured F4 fail stops at that stage and consumes the preselected slot. Operational/malformed result halts incomplete. A matched negative/no-trigger or valid unmatched profile is still evidence and does not add a case. Do not retry, substitute, run solver/replay acceptance gates, or change any gate thresholds. An isolated positive result only supports considering a later opt-in cohort review."
+  },
+  "offline_negative_controls": {
+    "near_miss_110_9111_relocated": {
+      "archive_path_relative_to_evidence_root": "relocation-budget-prospective/110/native-exhaustive",
+      "fixture_sha256": "0976eeea767d0844b409f4c3bc88d63618966ac63342331a5142a77ec50d8fb4",
+      "profile_log_sha256": "a976fa419215a122a4579860089f8056ca1c5615905133675a4fe15c1bbb6331",
+      "supply": 10,
+      "target_depth": 5,
+      "profile": [
+        4,
+        7,
+        8,
+        10
+      ],
+      "simulations": 362,
+      "reason": "R(3)=8 is below N-1=9, and the fixture passes F6 at depth four. Never cut because it is close or because eventual q might be lower."
+    },
+    "natural_finish_107_9103_relocated": {
+      "archive_path_relative_to_evidence_root": "relocation-heldout/107/native-relocated",
+      "fixture_sha256": "cbe47ec9ea7b6717b649cfeaf04ea728e7898ca447a4f6d3afa06d1051103e10",
+      "profile_log_sha256": "574b559673825a4511197110c8ae2b1722ce7f76bf698c777e7bd577b29bff07",
+      "supply": 8,
+      "target_depth": 5,
+      "profile": [
+        4,
+        6,
+        8
+      ],
+      "simulations": 276,
+      "reason": "Depth three reaches all counted items in the natural final stock depth. The mathematical cutoff predicate holds there, but there is no scheduled next depth or saved work. Do not report a stop or credit savings."
+    },
+    "window_boundary": "Synthetic R(T-1)=N-1 may qualify at the first allowed window depth and must never trigger the earlier-depth cutoff.",
+    "provenance": "Offline reference examples only. No added native arms or launch conditions based on their outcomes."
+  },
+  "prior_feasibility": {
+    "fixture": "104/9101 v0",
+    "terminal_sha256": "23158120face606fb491766fe1fe455dc19b37a030bb90ef9405fe6a308d8917",
+    "full_simulations": 207,
+    "matched_capped_simulations": 176,
+    "limit": "Retrospectively selected proof-of-concept only. No assumed effect size or expected cutoff for the prospective slot."
+  }
+}

@@ -14,6 +14,8 @@ The new adapter called the stock solver with a search cap of two while keeping f
 
 The 31-simulation difference compares the stock charged counts on this one fixture after verifying exact count and roster parity at the two shared depths. The comparison uses an archived full run and a single new capped run. It supports feasibility for this case. Runtime, savings across fixtures and any production stopping rule remain outside the experiment.
 
+A separate prospective comparison on 122/v0/9101 recorded the same complete profile in both runs, with no cutoff. [Prospective comparison](alpine_9101_prospective_profile.md)
+
 ## Verify the archived results
 
 Run these commands from the repository root to verify the checksums and recompute the comparison from both logs.
