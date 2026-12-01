@@ -208,7 +208,27 @@ def benchmark(out, entries, timeout, resume):
         run_benchmark(out, entries, timeout, resume, box)
 
 
-def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
+def measure_random_play(out, entries, completed, box, fingerprint, timeout):
+    from random_play import run_random_play
+
+    incomplete = []
+    for entry in entries:
+        uid = entry["id"]
+        record = completed[uid]
+        if record.get("failed_filter", "missing") is not None or "error" in record:
+            continue
+        try:
+            receipt = run_random_play(out / str(uid), box, uid, record.get("required"),
+                                      fingerprint, timeout)
+        except RuntimeError as exc:
+            incomplete.append(uid)
+            print(f"Lab {uid} F9: incomplete ({exc})", flush=True)
+        else:
+            print(f"Lab {uid} F9: {receipt['status']}", flush=True)
+    return incomplete
+
+
+def run_benchmark(out, entries, timeout, resume, box, *, targeted=False, random_play=False):
     root = Path(layout.REPO)
     parent = box.parent
     parent.mkdir(exist_ok=True)
@@ -407,5 +427,8 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False):
             )
         results = [completed[i] for i in sorted(completed)]
         write_summary(out, generation["levels"], generation, results)
+        incomplete = measure_random_play(out, entries, completed, box, fingerprint, timeout) if random_play else []
         if any("error" in r for r in results):
             raise RuntimeError(f"Benchmark incomplete; see {out / 'benchmark.json'}")
+        if incomplete:
+            raise RuntimeError(f"Random-play screen incomplete for {incomplete}; see {out}")
