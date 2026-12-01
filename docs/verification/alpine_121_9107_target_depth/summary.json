@@ -1,0 +1,113 @@
+{
+  "engine": "4.6.stable.official.89cea1439",
+  "fixture": "level_9107.json",
+  "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "level": 9107,
+  "route_criteria": {
+    "max_consecutive_stalls": 1,
+    "opening_share_limit": 0.65,
+    "target_depth": 6,
+    "window": [
+      5,
+      7
+    ]
+  },
+  "search_simulations": 1236,
+  "search_simulations_complete": true,
+  "stages": [
+    {
+      "aim_count": 6,
+      "beam": 1,
+      "offsets": 1,
+      "proof_sha256": "43754ddb43d07b63a05879ec07d6b0311e61c1815d98963f43e06a0b97a74d66",
+      "replay": {
+        "removed": [
+          2,
+          2,
+          2,
+          4,
+          5,
+          8
+        ],
+        "won": true
+      },
+      "replay_exit": 0,
+      "replay_wall_s": 3.777,
+      "route_checks": {
+        "depth": 6,
+        "first_shot_removals": 2,
+        "opening_pass": true,
+        "progress_pass": false,
+        "qualified": false,
+        "within_window": true
+      },
+      "search_exit": 0,
+      "search_removed": 8,
+      "search_sims": 163,
+      "search_wall_s": 42.479,
+      "status": "verified_win"
+    },
+    {
+      "aim_count": 4,
+      "beam": 3,
+      "offsets": 1,
+      "proof_sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2",
+      "replay": {
+        "removed": [
+          2,
+          5,
+          7,
+          8
+        ],
+        "won": true
+      },
+      "replay_exit": 0,
+      "replay_wall_s": 2.233,
+      "route_checks": {
+        "depth": 4,
+        "first_shot_removals": 2,
+        "opening_pass": true,
+        "progress_pass": true,
+        "qualified": false,
+        "within_window": false
+      },
+      "search_exit": 0,
+      "search_removed": 8,
+      "search_sims": 240,
+      "search_wall_s": 58.369,
+      "status": "verified_win"
+    },
+    {
+      "aim_count": 3,
+      "beam": 3,
+      "offsets": 5,
+      "proof_sha256": "3d6e233dad9705e6479301bb2c50fe68e500f7c38b697557578577084473bd1a",
+      "replay": {
+        "removed": [
+          4,
+          6,
+          8
+        ],
+        "won": true
+      },
+      "replay_exit": 0,
+      "replay_wall_s": 2.228,
+      "route_checks": {
+        "depth": 3,
+        "first_shot_removals": 4,
+        "opening_pass": true,
+        "progress_pass": true,
+        "qualified": false,
+        "within_window": false
+      },
+      "search_exit": 0,
+      "search_removed": 8,
+      "search_sims": 833,
+      "search_wall_s": 221.3,
+      "status": "verified_win"
+    }
+  ],
+  "status": "exhausted",
+  "strategy": "width-first",
+  "three_star_max_shots": 7
+}

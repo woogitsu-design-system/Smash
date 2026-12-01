@@ -1,0 +1,8 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PASS level 9107 3★ in 6 shot(s) (limit 7, 8/8 removed, 163 sims, 41.7s): (0.20, 1.55, -0.67) -> (0.27, 1.33, 0.39) -> (0.54, 1.37, -0.14) -> (0.59, 0.97, -0.75) -> (-0.08, 1.00, -0.47) -> (-0.23, 1.11, -0.80)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 12 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

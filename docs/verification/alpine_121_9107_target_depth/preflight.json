@@ -1,0 +1,31 @@
+{
+  "baseline_revision": "6a735e265bf3c0548ea49a3dec0259ac63741621",
+  "campaign_index_sha256": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+  "changed_non_docs_paths": [
+    "tests/gameplay/test_full_solver.py",
+    "tools/gameplay/gen/README.md",
+    "tools/verification/staged_full_solver.py"
+  ],
+  "engine": {
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "engine_runtime_paths": [
+    "assets",
+    "data",
+    "i18n",
+    "project.godot",
+    "scenes",
+    "scripts",
+    "shaders",
+    "tests/gameplay/support",
+    "tests/gameplay/slow_solvability.gd",
+    "tools/gameplay/gen/replay_progress.gd"
+  ],
+  "historical_runtime_revision": "fb4063b16d571966dc9ba88a9320e677f2e24bd8",
+  "launcher_manifest_sha256": "488bb04afc5e786396ee6cdb2bf789608527d42a17ba99678232970b4b320691",
+  "original_preflight_sha256": "990b77e034e406a50987b24aa1e9793eff310e6260abb544f09f9177d2b8efe9",
+  "plan_sha256": "5a714f380f02370dee639acdd018d011e25d70409eab4371644120babc24d319",
+  "revision": "1cc1d575b152d5b72479d5d0b25480912b0e83ca",
+  "solver_sha256": "6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0"
+}
