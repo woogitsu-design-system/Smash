@@ -8,6 +8,7 @@ const SECOND := Vector3(-0.22, 1.11, -0.61)
 const FIRST_45 := Vector3(0.61, 1.11, -0.22)
 const SECOND_45 := Vector3(-0.339416, 1.11, 0.593970)
 const MISS := Vector3(1.9, 4.4, 0.0)
+const THIRD_45_AFTER_MISS := Vector3(0.18, 1.11, 0.66)
 var failures := 0
 var sim: LevelSim
 
@@ -45,6 +46,7 @@ func _initialize() -> void:
 	await check_second_turn_after_restore()
 	for protected in [false, true]:
 		await check_falling_product(protected)
+	await check_second_45_degree_turn_after_restore()
 	print("turntable: %d failure(s)" % failures)
 	quit(1 if failures else 0)
 
@@ -507,4 +509,76 @@ func check_falling_product(protected: bool) -> void:
 	check(seen == [terminal] and g.shots_left == 1 and g.turntable_steps == 1,
 			"off-rim fall resolves directly from turn to " + GameFlow.state_name(terminal))
 	s.free_sim()
+	await process_frame
+
+
+## A deliberate miss advances the restored layout to a second lane.
+func check_second_45_degree_turn_after_restore() -> void:
+	var opts := {"lite": false, "hud": true, "bonus_shots": 1}
+	var first := sim.create(LAB, {}, opts)
+	var g: Gameplay = first.game
+	g.level.turn_step_degrees = 45
+	first.shots = [FIRST_45]
+	await sim.run_all([first])
+	var source_body: ProductBody = g.bodies_by_id.get("left")
+	var source_ready := (g.is_ready_to_shoot() and g.turntable_steps == 1 and g.shots_used == 1
+			and g.shots_left == 2 and g.tracker.removed_count() == 1 and g.tracker.is_removed("right")
+			and is_instance_valid(source_body) and not source_body.is_destroyed)
+	check(source_ready, "45-degree lane source reaches READY after one shot")
+	if not source_ready:
+		first.free_sim()
+		await process_frame
+		return
+	var before := source_body.global_transform
+	var snapshot := g.get_snapshot()
+	first.free_sim()
+	await process_frame
+
+	var branch := sim.create(LAB, {}, opts)
+	g = branch.game
+	g.level.turn_step_degrees = 45
+	g.apply_snapshot(snapshot)
+	var survivor: ProductBody = g.bodies_by_id.get("left")
+	var ring := g.platform.get_node_or_null("TurntableRing") as Node3D
+	var step := Basis(Vector3.UP, PI / 4)
+	var restored := (g.is_ready_to_shoot() and g.turntable_steps == 1 and g.shots_used == 1
+			and g.shots_left == 2 and g.tracker.removed_count() == 1 and g.tracker.is_removed("right")
+			and is_instance_valid(survivor) and not survivor.is_destroyed
+			and close_pose(before, survivor.global_transform) and ring != null
+			and ring.basis.is_equal_approx(step))
+	check(restored, "45-degree lane restore preserves the survivor, angle, ammo and progress")
+	if not restored:
+		branch.free_sim()
+		await process_frame
+		return
+
+	var anchor := g.platform.global_transform
+	var angles: Array[float] = []
+	g.turntable_angle_changed.connect(func(angle: float): angles.append(angle))
+	branch.shots = [MISS]
+	await sim.run_all([branch])
+	var expected := Transform3D(step * before.basis,
+			Arena.PLATFORM_CENTER + step * (before.origin - Arena.PLATFORM_CENTER))
+	var previous := PI / 4
+	var forward := angles.size() > 2
+	for angle in angles:
+		forward = forward and angle >= previous - 0.00001
+		previous = angle
+	var quarter := Basis(Vector3.UP, PI / 2)
+	var ready := (g.is_ready_to_shoot() and branch.fired == 1 and g.shots_used == 2 and g.shots_left == 1
+			and g.turntable_steps == 2 and g.tracker.removed_count() == 1 and g.tracker.is_removed("right")
+			and is_instance_valid(survivor) and not survivor.is_destroyed and close_pose(expected, survivor.global_transform)
+			and close_pose(anchor, g.platform.global_transform) and ring.basis.is_equal_approx(quarter)
+			and forward and is_equal_approx(previous, PI / 2))
+	check(ready, "restored 45-degree miss advances a second lane without removal")
+	if ready:
+		var count := angles.size()
+		branch.shots.append(THIRD_45_AFTER_MISS)
+		await sim.run_all([branch])
+		check(branch.fired == 2 and g.shots_used == 3 and g.shots_left == 0
+				and g.flow.state == GameFlow.State.VICTORY and g.stars == 1
+				and g.tracker.removed_count() == 2 and g.tracker.is_removed("left")
+				and g.turntable_steps == 2 and angles.size() == count and ring.basis.is_equal_approx(quarter),
+				"third shot wins from the second 45-degree lane without another turn")
+	branch.free_sim()
 	await process_frame

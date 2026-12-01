@@ -4,7 +4,7 @@ Fixture 9200 runs on the Alpine table with a 90° positive world-Y step, two sep
 
 The fast regression fires at world position (−0.66, 1.11, 0.18), then (−0.22, 1.11, −0.61). Both the lite simulation and the full Alpine scene win 3★ on shot two with base energy 1.0, zero bonus shots and no booster. The second target is the rotated position of the surviving bottle. A fresh solver branch restored after shot one can replay the same win or miss its last shot and lose.
 
-The 97 checks cover the optional schema, resolution before rotation, touch and scripted input lock, intermediate and final angles, the fixed platform anchor, and rotation of both the position and orientation of the survivor (3 mm position tolerance). Terminal shots produce no new angle updates. Two additional branches within those checks simulate a verdict while a product is airborne beyond the rim. It keeps falling during the turn and resolves directly to victory or protected-item defeat with a shot still available.
+The 101 checks cover the optional schema, resolution before rotation, touch and scripted input lock, intermediate and final angles, the fixed platform anchor, and rotation of both the position and orientation of the survivor (3 mm position tolerance). Terminal shots produce no new angle updates. Two additional branches within those checks simulate a verdict while a product is airborne beyond the rim. It keeps falling during the turn and resolves directly to victory or protected-item defeat with a shot still available.
 
 The full-scene regression pauses both the 90° and 45° turns halfway, at 45° and 22.5° respectively. It checks the ring and surviving bottle on every sampled tick after synthetic application notifications, for 60 physics ticks in the background and five after returning to the foreground. Aiming and firing stay locked with the pause panel open. The test emits the HUD Resume button’s pressed signal and sends synthetic touch events through the gameplay viewport. Touch aiming stays locked until the turn finishes. In the 45° case, a touch starts during the resumed turn and stays held until READY. Its normal release sends no fire request, creates no projectile and leaves one shot available. At READY, a press starts aiming and a canceled release returns to READY with the second shot still available and no projectile. The resumed pose approximately matches the uninterrupted route. The resumed 90° scene uses the same scripted second shot.
 
@@ -21,6 +21,8 @@ The same fixture with a 45° step wins in two shots in both scene modes. The fir
 A fresh full scene restores the 45° READY snapshot with the ring and surviving bottle in their post-turn poses, one shot available and one counted removal. The same second shot wins 3★ without another turn.
 
 A full-scene branch uses one bonus shot to exercise consecutive turns. It restores the ring at 90° after the first hit. A second-shot miss leaves one shot available, carries the surviving bottle another 90°, and advances the reported angle monotonically to 180°. The ring ends at the same 180° orientation.
+
+A second full-scene branch restores a 45° READY snapshot with two shots available, using the same bonus shot. A deliberate miss at (1.9, 4.4, 0.0) preserves one counted removal and carries the ring and surviving bottle to 90°. The third shot at (0.18, 1.11, 0.66) wins 1★ without another turn.
 
 Both independent beam searches (lite and full scene) found the reverse order in 30 simulated candidates each. Shooting (0.61, 1.11, −0.22) then (0.18, 1.11, 0.66) removed 2/2 for 3★.
 
