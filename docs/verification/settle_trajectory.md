@@ -19,6 +19,18 @@ The official gate additionally checks tilt, damage, removals and game state. The
 
 A later study repeated the stock endpoint check on five archived fixtures and added an independent 1,200-sample check for each. [Short and extended settling](alpine_late_settle.md)
 
+## Sensitivity to the endpoint limit
+
+An offline analysis applied an 11 mm limit to the archived 210-tick endpoints and kept the other F4 checks. In the 40 measured slots from seed 41, the number passing would rise from 17 to 19 out of 20 in each grammar. Counting each exact fixture once, the number would rise from 24 to 26 out of 27. The two changes are levels 9102 at 10.09 mm and 9105 at 10.36 mm. For each of these fixtures, the archived 1,200-tick check reported the same endpoint as the 210-tick check. The stock limit remains 10 mm. The original fixtures newly eligible at 11 mm lack measurements for F5–F8 under that limit. [Method and archived inputs](alpine_seed41_f4_margin/plan.md)
+
+Run the archived comparison from the repository root.
+
+```sh
+python3 -B docs/verification/alpine_seed41_f4_margin/check.py
+```
+
+A separate stock experiment measured the effect of swapping two product entries on 9105 at the 10 mm limit. [Product order and short settling on 9105](alpine_9105_product_order.md)
+
 ## Reproduce
 
 Run from the repository root with Godot 4.6 stable on the path. The output directory and the sandbox name below are private to this run.
