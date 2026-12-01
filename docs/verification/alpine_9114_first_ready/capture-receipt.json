@@ -1,0 +1,160 @@
+{
+  "runtime_commit": "3e59135fe985b07cb18780bb51e80a33143b1529",
+  "runtime_tree": "e401616fb928e408be6363415a525c50b2ac4066",
+  "godot": "4.6.stable.official.89cea1439",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "renderer": "Vulkan 1.4.305 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 19.1.7, 256 bits)",
+  "native_proof_terminal_sha256": "291a45da2ffceec0a24220f5b00e9a73c2253b1d74f0808c3a4a9b215eee7f6e",
+  "frozen_observer_sha256": "3f66c1373667dea80b13860605c54c8589ff0cc4262e92ca6a1bc8b84071a0b3",
+  "plan_manifest_sha256": "442f2464379aa6faf6fd55706715b56a6065bcd4a3a57d6fe49f8d324f135d23",
+  "observation_terminal_sha256": "cccfba53cd0fe0da668b664519525698757ecaa354ed6c9d5ef7d992cb17873a",
+  "capture": {
+    "fps": 60,
+    "full_frame_pixels": [
+      540,
+      960
+    ],
+    "tile_pixels": [
+      270,
+      480
+    ],
+    "arm_order": [
+      "fixed",
+      "turned"
+    ],
+    "viewport": "stock full-scene LevelSim SubViewport with stock camera and HUD enabled",
+    "hud_limitation": "SubViewport scaling clips the quota-chip edge and pause button in both frames.",
+    "camera_m": [
+      0.0,
+      2.75,
+      7.09999990463257
+    ],
+    "camera_basis": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.987022876739502,
+        -0.160580024123192
+      ],
+      [
+        0.0,
+        0.160580024123192,
+        0.987022876739502
+      ]
+    ],
+    "camera_fov_degrees": 46.2934150695801
+  },
+  "processes": {
+    "import": {
+      "exit": 0,
+      "log_sha256": "62064ca54eb929bdfdd73afbeaca75830b5e184abd68c525f5e65a659f574139"
+    },
+    "fixed": {
+      "exit": 0,
+      "log_sha256": "91453609ae1f3dc91d21ee3e20734bcaae71f392e9552315cfa82559dd47e9d5"
+    },
+    "turned": {
+      "exit": 0,
+      "log_sha256": "e83fa9ec3c05519106bb9dca306f24f8b574ff46b35559ed74da02bfae5a0e1e"
+    }
+  },
+  "arms": {
+    "fixed": {
+      "fixture_sha256": "0086375fd69f68e35a8bd036fa0fc86d85c909e481c5852f8882270380abd5a1",
+      "opening_aim_f32_le": "9a99193fec51783f85eb113f",
+      "previous_state": "RESOLVING",
+      "ready_physics_tick": 135,
+      "pre_draw_physics_tick": 135,
+      "post_draw_physics_tick": 135,
+      "turn_degrees": 0.0,
+      "turn_events": 0,
+      "turns": 0,
+      "shots_fired": 1,
+      "shots_left": 7,
+      "removed": [
+        "p01"
+      ],
+      "gone": [
+        "p01"
+      ],
+      "logical_p03_f32_be_hex": "bf3333333f7851ebbedc28f6",
+      "native_p03_f32_be_hex": "bf3333333f7851ebbedc28f6",
+      "logical_p03_m": [
+        -0.699999988079071,
+        0.969999969005585,
+        -0.430000007152557
+      ],
+      "sampled_interpolated_p03_m": [
+        -0.699999988079071,
+        0.969999969005585,
+        -0.430000007152557
+      ],
+      "sampled_p03_screen_px": [
+        168.166198730469,
+        559.682495117188
+      ],
+      "interpolation_fraction": 0.0,
+      "png_sha256": "a8fc78baafe006efc3aecd059d5593788de11148d4375fcacb736105ed81a48e",
+      "raw_native_ready_match": true
+    },
+    "turned": {
+      "fixture_sha256": "ac00f63fffb10baafcd48c473ff7e6c852ceaa7cd83d6868e8c24b3f80ccf779",
+      "opening_aim_f32_le": "9a99193fec51783f85eb113f",
+      "previous_state": "TURNING",
+      "ready_physics_tick": 166,
+      "pre_draw_physics_tick": 166,
+      "post_draw_physics_tick": 166,
+      "turn_degrees": 90.0,
+      "turn_events": 31,
+      "turns": 1,
+      "shots_fired": 1,
+      "shots_left": 7,
+      "removed": [
+        "p01"
+      ],
+      "gone": [
+        "p01"
+      ],
+      "logical_p03_f32_be_hex": "bedc28f53f7851eb3f333333",
+      "native_p03_f32_be_hex": "bedc28f53f7851eb3f333333",
+      "logical_p03_m": [
+        -0.429999977350235,
+        0.969999969005585,
+        0.699999988079071
+      ],
+      "sampled_interpolated_p03_m": [
+        -0.429999977350235,
+        0.969999969005585,
+        0.699999988079071
+      ],
+      "sampled_p03_screen_px": [
+        196.878219604492,
+        603.9990234375
+      ],
+      "interpolation_fraction": 0.0,
+      "png_sha256": "5b163d67896bbec8d3bf713ee61dd0db08a55a857eb071200bb074da0bd0b893",
+      "raw_native_ready_match": true
+    }
+  },
+  "original_verifier": {
+    "terminal_sha256": "6f4dbaa85471380c221c1469ad59115b22123145db63e86564787f4199a56c50",
+    "status": "incomplete",
+    "error": "Decimal comparison rejected the fixed jar pose before launch of the 90-degree arm.",
+    "resolution": "Compare the raw logical positions as binary32 words. The frozen observer prints fewer decimal digits than the headless REVEAL observer.",
+    "native_rerenders": 0
+  },
+  "fixtures_removed": true,
+  "scoped_git_blobs_reverified": 1146,
+  "sheet": {
+    "path": "docs/screenshots/gameplay/alpine_9114_first_ready.png",
+    "sha256": "1ad273810b8eb793c8fdc2e353ab8db7f968baeef018e643a2f0aabff0835c28",
+    "pixels": [
+      540,
+      480
+    ]
+  }
+}
