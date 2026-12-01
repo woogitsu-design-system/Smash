@@ -14,6 +14,8 @@ The base generator made 3,663 draws. Of these, 2,813 failed static layout checks
 | Passed all eight gates | 5/20 (25%) | 5/20 (25%) |
 | Accepted per proposal | 5/3,663 (0.137%) | 5/3,990 (0.125%) |
 
+The optional random-play screen later evaluated the five accepted layouts. [Seed-104 F9 results and raw evidence](alpine_seed104_random_play.md)
+
 ## All 20 paired outcomes
 
 | Lab ID | Target depth | Initial draws | Spread attempts | Changed layout | v0 | Spread |
