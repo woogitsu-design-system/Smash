@@ -67,6 +67,8 @@ Obie plansze laboratoryjne można otworzyć w prywatnym imporcie Godota z normal
 
 Przy celu dwóch słoików ta sama trasa dała trzy gwiazdki z kulą odbijającą się. Na tej samej planszy bezpośrednie celowanie w czerwony słoik w drugim strzale również dało trzy gwiazdki, jeszcze przed przyznaniem specjalnej kuli. [Cel słoików](verification/alpine_9116_return_bay_jam_goal.md) · [Dwustrzałowa trasa](verification/alpine_9116_return_bay_direct.md)
 
+**Side Pocket 9116.** W osobnym układzie z osłoniętym czerwonym słoikiem obie wersje przeszły próbę stabilności. Pierwszy strzał zaliczył pomarańczowy słoik wcześniej, niż zakładał plan, i przesunął metalową osłonę o 35 mm. Drugi strzał utrzymał wynik jednego słoika. Pomiar zakończył się przed próbą odbicia. [Dokładne ustawienia i odczyty](verification/alpine_9116_side_pocket.md)
+
 **Test telefonu i fizyka.** Właściciel zdecydował o pominięciu zaplanowanej próby na fizycznym Androidzie. Stan zamrożenia fizyki pozostaje otwarty. Pomiary w pełnej scenie Linuksa obejmują 20 zwycięskich tras Rooftop Fair oraz próbę wrażliwości wybranych tras na odchylenie celowania. [Wyniki dla dziewięciu poziomów](verification/rooftop_fixed_aim.md)
 
 **Środowisko.** Projekt i CI używają standardowego Godota 4.6 stable. W tej sesji zainstalowano również JDK 17, Android SDK 35, Build Tools 35.0.1, szablony eksportu 4.6 i narzędzia do renderowania pod Linuksem. Na tej samej maszynie środowisko włącza `source /workspace/work/toolchain/activate.sh`. Nowa maszyna wymaga instalacji według §4. Każdy agent uruchamia Godota na osobnej kopii projektu z własnym katalogiem `.godot`. Import wykonuje `tools/sandbox.sh NAZWA import`, a testy `tools/ci/run_tests.sh /tmp/ssbox/NAZWA`. iOS nadal wymaga macOS, Xcode i podpisu.
