@@ -1,6 +1,6 @@
 # Gameplay agent — status
 
-The campaign has 105 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 110 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
 
 ## Alpine Return 101–105
 
@@ -17,6 +17,20 @@ The sixth map chapter opens after Rooftop Fair. A save that already cleared leve
 Both no-shot checks at 210 and 1,200 ticks passed on every layout. The shot counts are from recorded wins with the base cannon, ordinary energy and no boosters. Switchback Ice was authored for this chapter. The other four levels adapt measured Alpine lab layouts to campaign progression. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_101-105.png)
 
 To replay in a private imported project, use `tests/gameplay/slow_solutions_replay.gd -- 101 105` for lite. For each full-scene route pass `SOLVE_REAL=1` to Godot's `tools/gameplay/gen/replay_progress.gd`, followed by the level ID and the path to its stored aim JSON. A successful full-scene result has `won:true` and one removal count per stored shot.
+
+## Alpine Return 106–110
+
+A save that already cleared 105 resumes at 106 on the same Alpine Return page. These five layouts include a fixed heavy-ball grant, a protected crate, an open ring of stands, angled rear shelves, and the campaign's first stepped table.
+
+| Level | Title | Goal or mechanic | Lite 3★ shots | Full-scene 3★ shots | 3★ limit | Base shots | Settle displacement |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 106 | Freight Relay | Remove 12 counted products. Shot four grants a heavy ball. | 4 | 4 | 5 | 12 | 0.09 mm |
+| 107 | Keep the Crate | Remove seven counted products and protect the crate. | 3 | 3 | 5 | 9 | 0.11 mm |
+| 108 | Snowline Circuit | Remove 14 counted products around an open ring. | 5 | 4 | 6 | 12 | 0.16 mm |
+| 109 | Switchback Depot | Remove 94% of counted freight, or 17 of 18 products. | 4 | 5 | 7 | 14 | 1.80 mm |
+| 110 | Summit Sorting Deck | Remove 13 counted products. The table turns 45° between shots. | 4 | 4 | 6 | 13 | 0.23 mm |
+
+Both no-shot windows passed on all five boards. In the exact 106 routes the fourth projectile was the granted heavy ball. A separate shot that knocked the protected crate off 107 caused defeat even with eight shots remaining. The full 110 route with the HUD recorded three completed turns to 45°, 90°, and 135°, and the ammo count dropped from 13 to 9. The turntable stopped after victory. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_106-110.png)
 
 ## Alpine generator lab
 

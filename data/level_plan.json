@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 105,
+ "level_count": 110,
  "levels": [
   {
    "id": 1,
@@ -1748,6 +1748,86 @@
    "two_star_max_shots": 10,
    "design": "Break the ice gate, then clear the counted freight on either side while the rear racks stay in play.",
    "file": "res://data/levels/level_105.json"
+  },
+  {
+   "id": 106,
+   "world": "alpine",
+   "title": "Freight Relay",
+   "objects": 22,
+   "goal": {
+    "type": "remove_count",
+    "required": 12
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "Clear the offset freight rows and the cargo on the two crate posts. A heavy ball arrives on shot four.",
+   "file": "res://data/levels/level_106.json",
+   "ball_sequence": {
+    "4": "heavy"
+   }
+  },
+  {
+   "id": 107,
+   "world": "alpine",
+   "title": "Keep the Crate",
+   "objects": 9,
+   "goal": {
+    "type": "remove_count",
+    "required": 7
+   },
+   "base_shots": 9,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "Clear seven cargo pieces from the four short stacks. Keep the front-center wooden crate on the table.",
+   "file": "res://data/levels/level_107.json"
+  },
+  {
+   "id": 108,
+   "world": "alpine",
+   "title": "Snowline Circuit",
+   "objects": 16,
+   "goal": {
+    "type": "remove_count",
+    "required": 14
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Clear fourteen products around an open ring. A turned crate carries the low orange jam stand on the right, and taller stacks mark the front and back.",
+   "file": "res://data/levels/level_108.json"
+  },
+  {
+   "id": 109,
+   "world": "alpine",
+   "title": "Switchback Depot",
+   "objects": 24,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 94,
+    "required": 17
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "Clear the staggered shelves and freight stacks. The gaps between the front stacks give you angles into the rear shelves.",
+   "file": "res://data/levels/level_109.json"
+  },
+  {
+   "id": 110,
+   "world": "alpine",
+   "title": "Summit Sorting Deck",
+   "objects": 17,
+   "goal": {
+    "type": "remove_count",
+    "required": 13
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Two sorting racks flank an open center lane: a low ice rail and a raised timber rack. Clear the cylindrical cargo as the table turns between shots.",
+   "file": "res://data/levels/level_110.json",
+   "turn_step_degrees": 45
   }
  ]
 }
