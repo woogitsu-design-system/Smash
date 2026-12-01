@@ -61,7 +61,7 @@ Historical PR links refer to the original repository, where `ccr-a943878f-tivv81
 
 **Quarter-turn Customs 9114.** Po tym samym otwarciu obrót o 90° odsłonił słoik. Drugie celowanie na nieruchomym stole najpierw trafiło w drewnianą osłonę, a na obracanym w odsłonięty cel. Trasa zachowująca oba otwierające strzały dała trzy gwiazdki po pięciu strzałach w pełnej scenie. [Test obrotu](verification/alpine_9114_quarter_turn_customs.md) · [Pełna trasa](verification/alpine_9114_quarter_turn_completion.md) · [Widok po pierwszym strzale](verification/alpine_9114_first_ready.md)
 
-Quarter-turn Customs, Side Pocket i Customs Marker można otworzyć w prywatnym imporcie Godota z normalnym HUD. [Uruchomienie 9114, 9116 i 9117](verification/alpine_lab_play.md)
+Frost Fork, Quarter-turn Customs, Side Pocket i Customs Marker można otworzyć w prywatnym imporcie Godota z normalnym HUD. [Uruchomienie 9112, 9114, 9116 i 9117](verification/alpine_lab_play.md)
 
 **Return Bay 9116.** Po dwóch identycznych strzałach obie wersje zaliczyły cztery produkty. Przy trzecim celowaniu pociski najpierw trafiły w ten sam punkt metalowej osłony. Kula odbijająca się zaliczyła czerwony słoik, a zwykła niebieską puszkę. Zwykła kula zgłosiła również późniejszy kontakt ze słoikiem. Obie wersje zakończyły próbę na pięciu z siedmiu celów. [Kontakty i dokładne powtórki](verification/alpine_9116_return_bay.md)
 
@@ -70,6 +70,8 @@ Przy celu dwóch słoików ta sama trasa dała trzy gwiazdki z kulą odbijając�
 **Side Pocket 9116.** W osobnym układzie z osłoniętym czerwonym słoikiem obie wersje przeszły próbę stabilności. Pierwszy strzał zaliczył pomarańczowy słoik wcześniej, niż zakładał plan, i przesunął metalową osłonę o 35 mm. Drugi strzał utrzymał wynik jednego słoika. Pomiar zakończył się przed próbą odbicia. [Dokładne ustawienia i odczyty](verification/alpine_9116_side_pocket.md)
 
 W osobnej powtórce oba otwarcia odtworzyły ten sam stan planszy. Po drugim celowaniu kula odbijająca się zaliczyła czerwony słoik i dała trzy gwiazdki. Zwykła kula dotknęła słoika później i zostawiła go na stole. [Porównanie drugiego strzału](verification/alpine_9116_side_pocket_shot_two.md)
+
+**Frost Fork 9112.** W obu otwarciach celuje się nisko, po przeciwnych stronach stołu. Strzał w pudełko zepchnął trzy kawałki lodu. Bezpośredni strzał w niepękniętą płytę strącił ją wraz z kostką. W osobnej próbie płyta zaczynała pęknięta i rozkruszyła się od tego samego strzału. Trasa z otwarciem w pudełko dała trzy gwiazdki w dwóch strzałach, a trasa z otwarciem w płytę w trzech. [Próba pierwszych strzałów](verification/alpine_9112_frost_fork.md) · [Obie wygrane trasy](verification/alpine_9112_frost_fork_cracked.md)
 
 **Test telefonu i fizyka.** Właściciel zdecydował o pominięciu zaplanowanej próby na fizycznym Androidzie. Stan zamrożenia fizyki pozostaje otwarty. Pomiary w pełnej scenie Linuksa obejmują 20 zwycięskich tras Rooftop Fair oraz próbę wrażliwości wybranych tras na odchylenie celowania. [Wyniki dla dziewięciu poziomów](verification/rooftop_fixed_aim.md)
 
