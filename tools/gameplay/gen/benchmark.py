@@ -208,7 +208,7 @@ def benchmark(out, entries, timeout, resume):
         run_benchmark(out, entries, timeout, resume, box)
 
 
-def measure_random_play(out, entries, completed, box, fingerprint, timeout):
+def measure_random_play(out, entries, completed, box, fingerprint, timeout, *, holdout=False):
     from random_play import run_random_play
 
     incomplete = []
@@ -217,18 +217,24 @@ def measure_random_play(out, entries, completed, box, fingerprint, timeout):
         record = completed[uid]
         if record.get("failed_filter", "missing") is not None or "error" in record:
             continue
+        logs = out / str(uid)
+        required = record.get("required")
+        stage = "F9"
         try:
-            receipt = run_random_play(out / str(uid), box, uid, record.get("required"),
-                                      fingerprint, timeout)
+            receipt = run_random_play(logs, box, uid, required, fingerprint, timeout)
+            print(f"Lab {uid} {stage}: {receipt['status']}", flush=True)
+            if holdout and receipt["status"] == "pass":
+                stage = "F9 holdout"
+                receipt = run_random_play(logs, box, uid, required, fingerprint, timeout, holdout=True)
+                print(f"Lab {uid} {stage}: {receipt['status']}", flush=True)
         except RuntimeError as exc:
             incomplete.append(uid)
-            print(f"Lab {uid} F9: incomplete ({exc})", flush=True)
-        else:
-            print(f"Lab {uid} F9: {receipt['status']}", flush=True)
+            print(f"Lab {uid} {stage}: incomplete ({exc})", flush=True)
     return incomplete
 
 
-def run_benchmark(out, entries, timeout, resume, box, *, targeted=False, random_play=False):
+def run_benchmark(out, entries, timeout, resume, box, *, targeted=False, random_play=False,
+                  random_play_holdout=False):
     root = Path(layout.REPO)
     parent = box.parent
     parent.mkdir(exist_ok=True)
@@ -427,7 +433,11 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False, random_
             )
         results = [completed[i] for i in sorted(completed)]
         write_summary(out, generation["levels"], generation, results)
-        incomplete = measure_random_play(out, entries, completed, box, fingerprint, timeout) if random_play else []
+        incomplete = []
+        if random_play or random_play_holdout:
+            incomplete = measure_random_play(
+                out, entries, completed, box, fingerprint, timeout, holdout=random_play_holdout,
+            )
         if any("error" in r for r in results):
             raise RuntimeError(f"Benchmark incomplete; see {out / 'benchmark.json'}")
         if incomplete:

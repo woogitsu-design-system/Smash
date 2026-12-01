@@ -1,11 +1,12 @@
 extends SceneTree
 ## Optional F9 diagnostic on a calibrated Alpine lab fixture.
-## Use -- ID SHA256 REQUIRED. Read the ordered F9_* JSON records from stdout/stderr.
+## Use -- ID SHA256 REQUIRED [holdout]. Read the ordered F9_* JSON records from stdout/stderr.
 
 const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
 const FIRST_LEVEL := 9100
 const LAST_LEVEL := 9119
 const PLAYTHROUGHS := 20
+const HOLDOUT_FIRST_SEED := 21
 # Stock LevelSim applies this budget per initial or post-shot settle.
 const MAX_TICKS := 6000
 const MAX_WINS := 9
@@ -15,9 +16,12 @@ const OFFSETS := ["center", "left", "right", "low", "high"]
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 3 or not args[0].is_valid_int() or not args[2].is_valid_int():
-		incomplete(0, 0, "Expected arguments: ID SHA256 REQUIRED")
+	if (args.size() < 3 or args.size() > 4 or (args.size() == 4 and args[3] != "holdout")
+			or not args[0].is_valid_int() or not args[2].is_valid_int()):
+		incomplete(0, 0, "Expected arguments: ID SHA256 REQUIRED [holdout]")
 		return
+	var first_seed := HOLDOUT_FIRST_SEED if args.size() == 4 else 1
+	var last_seed := first_seed + PLAYTHROUGHS - 1
 	var id := int(args[0])
 	var fixture_sha := args[1].to_lower()
 	var required := int(args[2])
@@ -44,14 +48,14 @@ func _initialize() -> void:
 		"level": id, "fixture_sha256": fixture_sha, "mode": "lite", "objects": level.items.size(),
 		"goal_required": required, "counting_supply": level.counting_item_count(), "ammo": level.base_shots,
 		"three_star_cap": level.three_star_max_shots, "two_star_cap": level.two_star_max_shots,
-		"first_seed": 1, "last_seed": PLAYTHROUGHS,
+		"first_seed": first_seed, "last_seed": last_seed,
 		"max_ticks_per_settle": MAX_TICKS, "offsets": OFFSETS,
 	})
 	var wins := 0
 	var three_star_wins := 0
-	for seed in range(1, PLAYTHROUGHS + 1):
+	for seed in range(first_seed, last_seed + 1):
 		if Engine.time_scale != 1.0:
-			incomplete(seed, seed - 1, "Engine time scale differs before a fresh play")
+			incomplete(seed, seed - first_seed, "Engine time scale differs before a fresh play")
 			return
 		var run := sim.create(id)
 		var result: Dictionary = await play(sim, run, seed, level)
@@ -61,7 +65,7 @@ func _initialize() -> void:
 		if is_instance_valid(old_world) and old_world.is_inside_tree():
 			await old_world.tree_exited
 		if result.has("error"):
-			incomplete(seed, seed - 1, result["error"])
+			incomplete(seed, seed - first_seed, result["error"])
 			return
 		if result["won"]:
 			wins += 1
