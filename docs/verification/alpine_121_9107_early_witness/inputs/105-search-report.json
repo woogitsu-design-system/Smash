@@ -1,0 +1,526 @@
+{
+ "batch_size": 40,
+ "beam": 3,
+ "candidate_simulations": 268,
+ "counting_supply": 9,
+ "depth_rows": [
+  {
+   "candidate_simulations": 37,
+   "depth": 1,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 1,
+   "predicted_eligible": 37,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3,
+   "witnesses": {
+    "exact_attempts": [
+     {
+      "exact_removed": 2,
+      "outcome": "retained",
+      "predicted_removed": 3,
+      "shots": [
+       [
+        0.20030760765075684,
+        1.5495179891586304,
+        -0.6704884767532349
+       ]
+      ]
+     },
+     {
+      "exact_removed": 2,
+      "outcome": "retained",
+      "predicted_removed": 2,
+      "shots": [
+       [
+        -0.19988752901554108,
+        1.109893560409546,
+        -0.6700793504714966
+       ]
+      ]
+     },
+     {
+      "exact_removed": 2,
+      "outcome": "retained",
+      "predicted_removed": 2,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ]
+      ]
+     }
+    ],
+    "first_predicted_early_win": null
+   }
+  },
+  {
+   "candidate_simulations": 84,
+   "depth": 2,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 84,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3,
+   "witnesses": {
+    "exact_attempts": [
+     {
+      "exact_removed": 5,
+      "outcome": "retained",
+      "predicted_removed": 5,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ]
+      ]
+     },
+     {
+      "exact_removed": 5,
+      "outcome": "retained",
+      "predicted_removed": 5,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5997353792190552,
+        2.469820976257324,
+        -0.6704511642456055
+       ]
+      ]
+     },
+     {
+      "exact_removed": 5,
+      "outcome": "retained",
+      "predicted_removed": 5,
+      "shots": [
+       [
+        -0.19988752901554108,
+        1.109893560409546,
+        -0.6700793504714966
+       ],
+       [
+        0.5997353792190552,
+        2.469820976257324,
+        -0.6704511642456055
+       ]
+      ]
+     }
+    ],
+    "first_predicted_early_win": null
+   }
+  },
+  {
+   "candidate_simulations": 60,
+   "depth": 3,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 60,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3,
+   "witnesses": {
+    "exact_attempts": [
+     {
+      "exact_removed": 7,
+      "outcome": "retained",
+      "predicted_removed": 7,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ],
+       [
+        0.6196321249008179,
+        0.9698349833488464,
+        -0.6759823560714722
+       ]
+      ]
+     },
+     {
+      "exact_removed": 7,
+      "outcome": "retained",
+      "predicted_removed": 7,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ],
+       [
+        0.42802903056144714,
+        0.9973165988922119,
+        -0.17073379456996918
+       ]
+      ]
+     },
+     {
+      "exact_removed": 7,
+      "outcome": "retained",
+      "predicted_removed": 7,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5997353792190552,
+        2.469820976257324,
+        -0.6704511642456055
+       ],
+       [
+        0.5997923612594604,
+        0.9698426723480225,
+        -0.6699768900871277
+       ]
+      ]
+     }
+    ],
+    "first_predicted_early_win": null
+   }
+  },
+  {
+   "candidate_simulations": 48,
+   "depth": 4,
+   "exact_eligible": 3,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 3,
+   "parents": 3,
+   "predicted_eligible": 36,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 12,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "retained": 3,
+   "witnesses": {
+    "exact_attempts": [
+     {
+      "exact_removed": 7,
+      "outcome": "retained",
+      "predicted_removed": 7,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ],
+       [
+        0.6196321249008179,
+        0.9698349833488464,
+        -0.6759823560714722
+       ],
+       [
+        0.20840033888816833,
+        1.0742419958114624,
+        -0.771795928478241
+       ]
+      ]
+     },
+     {
+      "exact_removed": 7,
+      "outcome": "retained",
+      "predicted_removed": 7,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ],
+       [
+        0.6196321249008179,
+        0.9698349833488464,
+        -0.6759823560714722
+       ],
+       [
+        -0.6111872792243958,
+        2.8181660175323486,
+        -0.666526734828949
+       ]
+      ]
+     },
+     {
+      "exact_removed": 7,
+      "outcome": "retained",
+      "predicted_removed": 7,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ],
+       [
+        0.42802903056144714,
+        0.9973165988922119,
+        -0.17073379456996918
+       ],
+       [
+        -0.6111872792243958,
+        2.8181660175323486,
+        -0.666526734828949
+       ]
+      ]
+     }
+    ],
+    "first_predicted_early_win": {
+     "prefix_counts": [
+      2,
+      5,
+      7,
+      8
+     ],
+     "shots": [
+      [
+       -0.18000000715255737,
+       0.9999999403953552,
+       0.550000011920929
+      ],
+      [
+       0.5999383926391602,
+       1.449859619140625,
+       -0.670141339302063
+      ],
+      [
+       0.6196321249008179,
+       0.9698349833488464,
+       -0.6759823560714722
+      ],
+      [
+       -0.6719427108764648,
+       0.9699989557266235,
+       0.5520193576812744
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "candidate_simulations": 39,
+   "depth": 5,
+   "exact_eligible": 1,
+   "exact_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 0,
+    "unfired": 0
+   },
+   "exact_replays": 1,
+   "parents": 3,
+   "predicted_eligible": 15,
+   "predicted_rejections": {
+    "decreasing": 0,
+    "early_win": 0,
+    "invalid_native": 0,
+    "loss": 0,
+    "non_three_star": 0,
+    "opening": 0,
+    "stall": 24,
+    "unfired": 0
+   },
+   "retained": 0,
+   "witnesses": {
+    "exact_attempts": [
+     {
+      "exact_removed": 8,
+      "outcome": "provisional_win",
+      "predicted_removed": 8,
+      "shots": [
+       [
+        -0.18000000715255737,
+        0.9999999403953552,
+        0.550000011920929
+       ],
+       [
+        0.5999383926391602,
+        1.449859619140625,
+        -0.670141339302063
+       ],
+       [
+        0.6196321249008179,
+        0.9698349833488464,
+        -0.6759823560714722
+       ],
+       [
+        0.20840033888816833,
+        1.0742419958114624,
+        -0.771795928478241
+       ],
+       [
+        -0.6405095458030701,
+        0.9999383091926575,
+        0.03989853709936142
+       ]
+      ]
+     }
+    ],
+    "first_predicted_early_win": null
+   }
+  }
+ ],
+ "exact_replays": 13,
+ "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+ "goal_type": "remove_tagged",
+ "hud": false,
+ "level": 9107,
+ "max_consecutive_stalls": 1,
+ "mode": "full",
+ "offsets": 1,
+ "opening_share_limit": 0.65,
+ "prefix_counts": [
+  2,
+  5,
+  7,
+  7,
+  8
+ ],
+ "required": 8,
+ "root_replays": 1,
+ "search_simulations": 282,
+ "shots": [
+  [
+   -0.18000000715255737,
+   0.9999999403953552,
+   0.550000011920929
+  ],
+  [
+   0.5999383926391602,
+   1.449859619140625,
+   -0.670141339302063
+  ],
+  [
+   0.6196321249008179,
+   0.9698349833488464,
+   -0.6759823560714722
+  ],
+  [
+   0.20840033888816833,
+   1.0742419958114624,
+   -0.771795928478241
+  ],
+  [
+   -0.6405095458030701,
+   0.9999383091926575,
+   0.03989853709936142
+  ]
+ ],
+ "status": "provisional_win",
+ "target_depth": 6,
+ "target_window": [
+  5,
+  7
+ ],
+ "three_star_max_shots": 7
+}

@@ -1,0 +1,182 @@
+{
+  "status": "verified_win",
+  "sandbox": "/dev/shm/ss-105-integration.YYI3sX/project",
+  "fixture": "level_9107.json",
+  "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "driver_sha256": {
+    "tools/verification/run_prefix_route_solver.gd": "802fa96e92e95ebdc3960c85eec4c4c4de6b496d14bb2b54cc826a550bad4cc3",
+    "tools/verification/prefix_route_solver.gd": "ff46da27970e15dcca18c1c089631c1038b3f1e58398430a94eb25fc4df1f342",
+    "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+  },
+  "engine_path": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+  "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+  "level": 9107,
+  "goal_type": "remove_tagged",
+  "three_star_max_shots": 7,
+  "target_depth": 6,
+  "target_window": [
+    5,
+    7
+  ],
+  "beam": 3,
+  "offsets": 1,
+  "fixed_fps": 60,
+  "opening_share_limit": 0.65,
+  "max_consecutive_stalls": 1,
+  "trace_shortlist": true,
+  "search": {
+    "argv": [
+      "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/dev/shm/ss-105-integration.YYI3sX/project",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/verification/run_prefix_route_solver.gd",
+      "--",
+      "9107",
+      "6",
+      "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+      "/dev/shm/ss-105-integration.YYI3sX/results/trace/search-report.json",
+      "--trace-shortlist"
+    ],
+    "exit": 0,
+    "environment": {},
+    "timeout_s": 900,
+    "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "fixture_sha256_before": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "driver_sha256_before": {
+      "tools/verification/run_prefix_route_solver.gd": "802fa96e92e95ebdc3960c85eec4c4c4de6b496d14bb2b54cc826a550bad4cc3",
+      "tools/verification/prefix_route_solver.gd": "ff46da27970e15dcca18c1c089631c1038b3f1e58398430a94eb25fc4df1f342",
+      "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+    },
+    "user_data_environment": {
+      "XDG_DATA_HOME": "/dev/shm/ss-105-integration.YYI3sX/results/trace/.search-userdata-1qz26bpc/data",
+      "XDG_CONFIG_HOME": "/dev/shm/ss-105-integration.YYI3sX/results/trace/.search-userdata-1qz26bpc/config",
+      "XDG_CACHE_HOME": "/dev/shm/ss-105-integration.YYI3sX/results/trace/.search-userdata-1qz26bpc/cache"
+    },
+    "wall_s": 79.925,
+    "fixture_sha256_after": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "driver_sha256_after": {
+      "tools/verification/run_prefix_route_solver.gd": "802fa96e92e95ebdc3960c85eec4c4c4de6b496d14bb2b54cc826a550bad4cc3",
+      "tools/verification/prefix_route_solver.gd": "ff46da27970e15dcca18c1c089631c1038b3f1e58398430a94eb25fc4df1f342",
+      "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+    },
+    "log_sha256": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e",
+    "report_sha256": "9cfa1dd8af31abee1ce2e5761d2299d4858536280dc76d24e70161fdb56fe143",
+    "user_data_removed": true,
+    "status": "provisional_win",
+    "prefix_counts": [
+      2,
+      5,
+      7,
+      7,
+      8
+    ],
+    "candidate_simulations": 268,
+    "exact_replays": 13,
+    "root_replays": 1,
+    "search_simulations": 282,
+    "proof_sha256": "538403aa77e9b20f8f28424f53ce8487464a041d5a4370d87c8878f931da0d7c"
+  },
+  "engine": "4.6.stable.official.89cea1439",
+  "required": 8,
+  "counting_supply": 9,
+  "replay": {
+    "argv": [
+      "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/dev/shm/ss-105-integration.YYI3sX/project",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/gen/replay_progress.gd",
+      "--",
+      "9107",
+      "/dev/shm/ss-105-integration.YYI3sX/results/trace/solution_9107.json"
+    ],
+    "exit": 0,
+    "environment": {
+      "SOLVE_REAL": "1"
+    },
+    "timeout_s": 600,
+    "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "fixture_sha256_before": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "driver_sha256_before": {
+      "tools/verification/run_prefix_route_solver.gd": "802fa96e92e95ebdc3960c85eec4c4c4de6b496d14bb2b54cc826a550bad4cc3",
+      "tools/verification/prefix_route_solver.gd": "ff46da27970e15dcca18c1c089631c1038b3f1e58398430a94eb25fc4df1f342",
+      "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+    },
+    "proof_sha256_before": "538403aa77e9b20f8f28424f53ce8487464a041d5a4370d87c8878f931da0d7c",
+    "user_data_environment": {
+      "XDG_DATA_HOME": "/dev/shm/ss-105-integration.YYI3sX/results/trace/.replay-userdata-uukyxd_b/data",
+      "XDG_CONFIG_HOME": "/dev/shm/ss-105-integration.YYI3sX/results/trace/.replay-userdata-uukyxd_b/config",
+      "XDG_CACHE_HOME": "/dev/shm/ss-105-integration.YYI3sX/results/trace/.replay-userdata-uukyxd_b/cache"
+    },
+    "wall_s": 4.142,
+    "fixture_sha256_after": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "driver_sha256_after": {
+      "tools/verification/run_prefix_route_solver.gd": "802fa96e92e95ebdc3960c85eec4c4c4de6b496d14bb2b54cc826a550bad4cc3",
+      "tools/verification/prefix_route_solver.gd": "ff46da27970e15dcca18c1c089631c1038b3f1e58398430a94eb25fc4df1f342",
+      "tools/gameplay/gen/replay_progress.gd": "782a2a42a06efca929bf21c72ea1bb459a53c8f68ff116b9e7cbbef39fadfdbf",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb"
+    },
+    "proof_sha256_after": "538403aa77e9b20f8f28424f53ce8487464a041d5a4370d87c8878f931da0d7c",
+    "log_sha256": "f433be836829fa003c38ebab1a4c98daf20d6fbed96398abe37ac7bf2db1b3ae",
+    "user_data_removed": true,
+    "status": "verified_win",
+    "record": {
+      "removed": [
+        2,
+        5,
+        7,
+        7,
+        8
+      ],
+      "won": true
+    },
+    "criteria": {
+      "depth": 5,
+      "first_shot_removals": 2,
+      "all_fired": true,
+      "strict_win": true,
+      "nondecreasing": true,
+      "opening_pass": true,
+      "within_window": true,
+      "progress_pass": true,
+      "first_crossing": 5,
+      "goal_first_on_last": true,
+      "qualified": true
+    },
+    "prefix_counts_match_provisional": true
+  },
+  "exit": 0,
+  "artifact_sha256": {
+    "level_9107.json": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+    "replay.log": "f433be836829fa003c38ebab1a4c98daf20d6fbed96398abe37ac7bf2db1b3ae",
+    "search-report.json": "9cfa1dd8af31abee1ce2e5761d2299d4858536280dc76d24e70161fdb56fe143",
+    "search.log": "153941ee0cd9d474d842c17fe88cfe0c09a4a6ed91644a7291c2c38c7149964e",
+    "solution_9107.json": "538403aa77e9b20f8f28424f53ce8487464a041d5a4370d87c8878f931da0d7c"
+  }
+}
