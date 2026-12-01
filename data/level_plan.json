@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 110,
+ "level_count": 115,
  "levels": [
   {
    "id": 1,
@@ -1828,6 +1828,88 @@
    "design": "Two sorting racks flank an open center lane: a low ice rail and a raised timber rack. Clear the cylindrical cargo as the table turns between shots.",
    "file": "res://data/levels/level_110.json",
    "turn_step_degrees": 45
+  },
+  {
+   "id": 111,
+   "world": "alpine",
+   "title": "Ice Bench Junction",
+   "objects": 11,
+   "goal": {
+    "type": "break_ice",
+    "required": 8
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "Break the long raised ice seat or knock out its supports. Clear the lower bench and the separate ice pieces on the right.",
+   "file": "res://data/levels/level_111.json"
+  },
+  {
+   "id": 112,
+   "world": "alpine",
+   "title": "Signal Flare",
+   "objects": 12,
+   "goal": {
+    "type": "remove_count",
+    "required": 11
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 7,
+   "design": "Clear the clustered freight and the isolated right-hand stack. The second shot is a burst ball.",
+   "file": "res://data/levels/level_112.json",
+   "ball_sequence": {
+    "2": "burst"
+   }
+  },
+  {
+   "id": 113,
+   "world": "alpine",
+   "title": "Switchback Screen",
+   "objects": 14,
+   "goal": {
+    "type": "remove_count",
+    "required": 10
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Two exposed stands flank a timber screen. A quarter turn brings the cargo behind it into side lanes.",
+   "file": "res://data/levels/level_113.json",
+   "turn_step_degrees": 90
+  },
+  {
+   "id": 114,
+   "world": "alpine",
+   "title": "Jam Switchyard",
+   "objects": 13,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 6,
+    "product_ids": [
+     "jam_orange"
+    ]
+   },
+   "base_shots": 10,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "Clear six orange jars around the oak divider. The front jars are exposed, but the rear jars have separate approach lanes.",
+   "file": "res://data/levels/level_114.json"
+  },
+  {
+   "id": 115,
+   "world": "alpine",
+   "title": "Guard the Signal",
+   "objects": 23,
+   "goal": {
+    "type": "remove_count",
+    "required": 19
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "Keep the marked cola bottle at the right edge. Clear the long ice shelf and take the right cargo from above the bottle.",
+   "file": "res://data/levels/level_115.json"
   }
  ]
 }

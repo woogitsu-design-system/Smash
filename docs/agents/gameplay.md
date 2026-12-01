@@ -1,6 +1,6 @@
 # Gameplay agent — status
 
-The campaign has 110 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 115 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
 
 ## Alpine Return 101–105
 
@@ -31,6 +31,20 @@ A save that already cleared 105 resumes at 106 on the same Alpine Return page. T
 | 110 | Summit Sorting Deck | Remove 13 counted products. The table turns 45° between shots. | 4 | 4 | 6 | 13 | 0.23 mm |
 
 Both no-shot windows passed on all five boards. In the exact 106 routes the fourth projectile was the granted heavy ball. A separate shot that knocked the protected crate off 107 caused defeat even with eight shots remaining. The full 110 route with the HUD recorded three completed turns to 45°, 90°, and 135°, and the ammo count dropped from 13 to 9. The turntable stopped after victory. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_106-110.png)
+
+## Alpine Return 111–115
+
+A save that already cleared 110 resumes at 111 on the same Alpine Return page. These boards use low ice benches, separated cargo groups, a turning screen, isolated jam targets, and a protected bottle beside counted cargo.
+
+| Level | Title | Goal or mechanic | Lite 3★ shots | Full-scene 3★ shots | 3★ limit | Base shots | Settle displacement |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 111 | Ice Bench Junction | Break eight ice pieces across two benches and the right lane. | 3 | 3 | 5 | 11 | 0.03 mm |
+| 112 | Signal Flare | Remove 11 counted products. Shot two grants a burst ball. | 4 | 3 | 5 | 10 | 0.31 mm |
+| 113 | Switchback Screen | Remove 10 counted products. A 90° turn opens another view of the screened cargo. | 3 | 4 | 6 | 12 | 0.07 mm |
+| 114 | Jam Switchyard | Remove six of seven orange jars along the front and sides. | 5 | 5 | 6 | 10 | 0.02 mm |
+| 115 | Guard the Signal | Remove 19 counted products and protect the bottle beside the right-hand cargo. | 5 | 4 | 6 | 13 | 1.01 mm |
+
+Both no-shot windows passed on all five boards. On the recorded full route, the burst shot on 112 helped remove 11 targets. The same three aims with ordinary balls cleared eight. On 113, the opening shot removed three targets and the first turn brought a previously screened can into view. Shot two hit that can first and removed four targets. On 114 the recorded route starts on the right and finishes on the left. On 115 the full route keeps the bottle and removes two targets near it. An alternative shot aimed at the crate behind the bottle hit the bottle first and caused defeat. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_111-115.png)
 
 ## Alpine generator lab
 

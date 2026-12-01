@@ -1401,7 +1401,7 @@ level(100, "rooftop_fair", "Rooftop Fair Finale", count(26), 19, (11, 16), merge
         "fair_plank="]) + can_pyramid(canopy_z, 3)),
     design="Final midway booth: topple the canopy, then clear the wing stalls and the front gallery.", balls={4: "heavy", 7: "burst", 10: "heavy"})
 
-# ========================================================= ALPINE RETURN 101-110 ====
+# ========================================================= ALPINE RETURN 101-115 ====
 
 level(101, "alpine", "Alpine Supply Run", percent(90), 12, (6, 9), [
     "milk_carton@-0.510,-0.10 cookie_box@0.000,-0.10 milk_carton@0.510,-0.10",
@@ -1518,3 +1518,52 @@ level(110, "alpine", "Summit Sorting Deck", count(13), 13, (6, 9), [
     "apple_can@-0.42,-0.30 jam_orange@-0.42,0.43 apple_can@0.42,-0.44",
 ], design="Two sorting racks flank an open center lane: a low ice rail and a raised timber rack. "
           "Clear the cylindrical cargo as the table turns between shots.", turn_step_degrees=45)
+
+level(111, "alpine", "Ice Bench Junction", ice(8), 11, (5, 8), [
+    "wood_crate_small@-0.48,-0.372/9 wood_crate_small@0.38,-0.508/9 "
+    "ice_slab@-0.32,0.34 ice_cube@0.38,0.49 ice_pillar@0.63,0.02",
+    "ice_beam@-0.05,-0.44/9 ice_cube@-0.54,0.34 ice_cube@-0.10,0.34",
+    "ice_cube@-0.50,-0.369/9 ice_cube@-0.05,-0.44/9 ice_cube@0.40,-0.511/9",
+], design="Break the long raised ice seat or knock out its supports. Clear the lower bench and the separate ice pieces on the right.")
+
+level(112, "alpine", "Signal Flare", count(11), 10, (5, 7), [
+    "juice_carton@-0.60,0.06 apple_can@-0.18,0.06 "
+    "milk_carton@-0.56,-0.48 soda_blue@-0.13,-0.48 wood_crate_small@0.68,0.43",
+    "jam_red@-0.60,0.06 juice_carton@-0.18,0.06 "
+    "apple_can@-0.56,-0.48 jam_orange@-0.13,-0.48 apple_can@0.68,0.43",
+    "soda_blue@-0.56,-0.48 jam_red@0.68,0.43",
+], design="Clear the clustered freight and the isolated right-hand stack. The second shot is a burst ball.",
+      balls={2: "burst"})
+
+level(113, "alpine", "Switchback Screen", count(10), 12, (6, 9), [
+    "wood_crate_long@-0.09,0.12! "
+    "apple_can@0.68,0.47 jam_red@-0.65,0.55 "
+    "soda_blue@-0.52,-0.30 jam_orange@-0.15,-0.33 apple_can@0.24,-0.37 "
+    "jam_red@-0.40,-0.70 soda_blue@-0.03,-0.74 apple_can@0.36,-0.68",
+    "wood_crate_long@-0.09,0.12! "
+    "jam_orange@0.68,0.47 soda_blue@-0.65,0.55 "
+    "soda_blue@-0.40,-0.70 jam_red@0.36,-0.68",
+], design="Two exposed stands flank a timber screen. A quarter turn brings the cargo behind it into side lanes.",
+      turn_step_degrees=90)
+
+level(114, "alpine", "Jam Switchyard", tagged(6, product_ids=["jam_orange"]), 10, (6, 8), [
+    "wood_crate_long@0.00,-0.04/75! ice_pillar@-0.53,0.22! ice_pillar@0.53,0.22!",
+    "jam_orange@-0.55,0.63 jam_orange@0.55,0.63 jam_orange@0.00,0.77",
+    "jam_orange@-0.79,-0.13 jam_orange@0.79,-0.13",
+    "wood_crate_small@-0.53,-0.61! wood_crate_small@0.53,-0.59!",
+    "jam_orange@-0.53,-0.61 jam_orange@0.53,-0.59",
+    "peanut_tin@0.00,-0.04!",
+], design="Clear six orange jars around the oak divider. The front jars are exposed, but the rear jars have separate approach lanes.")
+
+level(115, "alpine", "Guard the Signal", count(19), 13, (6, 9), [
+    "ice_cube@-0.48,0.43 ice_cube@-0.48,-0.43",
+    "ice_beam@-0.48,0/90",
+    "apple_can@-0.48,0.43 milk_carton@-0.48,0.00 soda_blue@-0.48,-0.43",
+    "jam_red@-0.48,0.43 jam_orange@-0.48,0.00 apple_can@-0.48,-0.43",
+    "soda_lime@-0.48,0.43 apple_can@-0.48,0.00 jam_blue@-0.48,-0.43",
+    "cookie_box@0.09,0.01 jam_red@0.01,0.66 jam_orange@0.01,-0.61",
+    "soda_blue@0.09,0.01 apple_can@0.01,-0.61",
+    "cola_glass@0.57,0.50^ wood_crate_small@0.69,-0.08 apple_can@0.48,-0.56",
+    "soda_blue@0.69,-0.08 jam_red@0.48,-0.56",
+    "jam_orange@0.69,-0.08",
+], design="Keep the marked cola bottle at the right edge. Clear the long ice shelf and take the right cargo from above the bottle.")

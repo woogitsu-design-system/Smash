@@ -388,16 +388,17 @@ func _test_map() -> void:
 	progression_script.set("include_unbuilt_worlds", false)
 	profile.set("progression", real_progression)
 	page_script.set("debug_levels_exist_until", 0)
-	var one_hundred_five: Array = []
-	one_hundred_five.resize(105)
-	one_hundred_five.fill(3)
-	_reset_save({"highest_unlocked_level": 105, "levels": _levels(one_hundred_five)})
-	map = await _open_map(false)
-	_eq(int(map.get("page_index")), 5, "a save with L105 complete stays on Alpine Return")
-	_eq(int(map.get("selected_level")), 106, "Play selects L106 after L105")
-	_check(bool(map.call("is_selected_playable")), "L106 is playable from the map")
-	map.queue_free()
-	await _frames(2)
+	for previous_end: int in [105, 110]:
+		var completed: Array = []
+		completed.resize(previous_end)
+		completed.fill(3)
+		_reset_save({"highest_unlocked_level": previous_end, "levels": _levels(completed)})
+		map = await _open_map(false)
+		_eq(int(map.get("page_index")), 5, "a save with L%d complete stays on Alpine Return" % previous_end)
+		_eq(int(map.get("selected_level")), previous_end + 1, "Play selects L%d after L%d" % [previous_end + 1, previous_end])
+		_check(bool(map.call("is_selected_playable")), "L%d is playable from the map" % (previous_end + 1))
+		map.queue_free()
+		await _frames(2)
 
 
 # ---- workshop --------------------------------------------------------------------------------

@@ -1,5 +1,9 @@
 # Owner decisions (newest first)
 
+## 2026-12-01 — Campaign variety
+
+The owner asked for levels that stay interesting across the campaign. Vary the decisions a player makes between shots. Compare each new board with its neighbors through the starting silhouette, the actual goals and mechanics, and the opening and follow-up shots of a recorded route. Use the existing structural comparison alongside full-scene replays and mobile-renderer captures. [Campaign plan](research/levels_1000.md#44-novelty-and-diversity)
+
 ## 2026-11-30 — Rooftop Fair device test
 
 The owner skipped the planned physical Android playtest of Candy Works and Rooftop Fair. Continue laboratory verification. Touch feel, device performance and pause/resume on that build have no physical-device measurements. The physics-freeze decision remains open.
