@@ -2,6 +2,8 @@
 
 Changing just the first aim by +20 mm X or just the second by +20 mm Z was enough to lose the archived three-shot win. Both full-scene replays fired all three aims and finished below the six-jar quota.
 
+Separate observations identified the first reported jar for the shifted opener. A different three-aim suffix then earned three stars in four total shots from that same opener. [Opening contacts](alpine_9117_opener_contact.md) · [Four-shot recovery](alpine_9117_suffix_recovery.md)
+
 ## Fixed comparison
 
 The archived unshifted control earned three stars with `[3, 5, 6]`. An earlier test shifted every aim by the same world-axis vector. Its +X arm first differed from the control after shot one, and its +Z arm first differed after shot two. This follow-up applied each of those two coordinate changes in isolation. Each edited coordinate used the exact binary32 value from its corresponding all-shots arm. The other eight coordinate words matched the sealed control. The fixture, quota, ammunition, star limits and protected `p01` stayed fixed. [Earlier offsets and control](alpine_9117_aim_offsets.md)

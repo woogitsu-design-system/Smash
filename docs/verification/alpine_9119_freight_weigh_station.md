@@ -2,6 +2,8 @@
 
 Both full-scene replays used the same three normal aims and recorded cumulative removals of two, two and three at the successive READY boundaries. The second shot first reported the forward soda can `p10`. By that boundary the pallet `p01` was cracked and the red jam `p04` was off the pallet and still uncredited. The matched third boundary failed the intact-load condition, so the planned fourth-shot comparison was unreached.
 
+A follow-up moved the two-can stand to the left. It reached `p10` on shot two and found the pallet already cracked after shot one. [Left-bay staging trial](alpine_9119_freight_left_bay.md)
+
 ## Fixture and sequence
 
 Freight Weigh Station is a scratch Alpine layout at unindexed lab slot 9119. It has 12 bodies, 11 counted targets, quota 10, 11 rounds and 6/9-shot star limits. A low wooden pallet p01 carries apple can p03 and red jam p04, both counted. Lab arm A grants a heavy ball on absolute shot four. Lab arm B omits that grant. The two decoded fixtures differ only in ball_sequence. Their source, catalogue and physics settings are shared.

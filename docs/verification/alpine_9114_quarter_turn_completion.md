@@ -2,6 +2,8 @@
 
 On the exact 90° Alpine 9114 fixture, one bounded search preserved both aims from the witnessed reveal and added three. An independent stock full-scene replay counted `[1,2,3,4,5]` and earned three stars by reaching the authored quota of five at the five-shot limit. The board has six counted orange jars, eight ordinary rounds and a seven-shot two-star limit. [Prior two-shot reveal](alpine_9114_quarter_turn_customs.md)
 
+Both tested 20 mm shifts of the second aim also earned three stars on this route. [Second-aim offset comparison](alpine_9114_shot_two_offsets.md)
+
 ## Locked opening and exact proof
 
 The search first fired the two locked aims in a fresh full scene with the HUD off. That root reached READY with `p01` and `p03` alone in both the counted and gone masks, two completed turns and six rounds left. A scratch derivative of the pinned stock solver seeded its beam with that result and searched depths three through five. It used width three, center aims, zero jitter and a 58-simulation ceiling. Snapshot simulations ranked candidate aims. The search replayed each retained continuation from a fresh start with the locked opening. It found the provisional win in **41 simulations**, including the exact root.
