@@ -1,0 +1,5 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+FIRST_SHOT {"fixture_sha256":"6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1","generated":{"best_aim":[-0.32048702239990234,2.6196181774139404,-0.44904518127441406],"best_removed":5,"count":102,"tie_count":1},"known":[],"level":9106,"profile_max_shots":6}

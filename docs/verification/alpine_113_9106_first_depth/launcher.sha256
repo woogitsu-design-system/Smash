@@ -1,0 +1,9 @@
+dbe59fe97e3323313b7a3a8849d2d078a44423b76f3e00e55b50a8cfda7b2368  run-profile.py
+1e1a4965389da9e09b7ceaa51b53fd4c94ac48c4698d5a4ffd3ab479dbd9a233  ../110-opening-profile-audit/check.py
+9860412ca8d5d153aaf84ce74a4c8a6a3e3584476f33741a503a9b80ccf03c96  ../110-opening-profile-draft/profile_observer.gd
+23b352937cfa5c7a4f78cc7777ae267c0005fdb2d07816790d4f253a298035e5  ../110-opening-profile-draft/solver_observer.gd
+1463d1738052e540b6deab4425948a11b491729dc0e91d47dd522ba2118c2f95  ../110-opening-profile-draft/remove-observer.patch
+1a5228d6b5a5d16375ddba577de40ddd384af0a7b5a06b57e0a5ef641d16d3af  ../110-opening-profile-plan/freeze-candidate.sha256
+11c0ef8f447bcfabc8fd276f7c5882b6bbd311fe04a5910bf9673841d570267a  ../late-settle-preflight/run-stock.py
+a30427192b7ed6c0db883b18c521693ec44ccc782df854271eb3b5d2dcce5af8  ../9102-opener-full-run/run-full.py
+6089195ace9a36a106d5a9c6064f6e34972d2a886a134fd837b9041c017bcec0  ../Snack-smash/tools/verification/staged_full_solver.py

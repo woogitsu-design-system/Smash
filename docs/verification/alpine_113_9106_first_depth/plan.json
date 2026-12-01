@@ -1,0 +1,222 @@
+{
+  "archived_fresh_aim": {
+    "108_whole_order_available": false,
+    "109_batch_return_removed": 5,
+    "109_completion_removed": 5,
+    "109_current_batch": 3,
+    "109_current_ordinal": 92,
+    "109_scheduler_dwell_steps": 85,
+    "binary32_be_hex": "bea416e04027a7d3bee5e940",
+    "generated_count": 102,
+    "sweep_max": 5,
+    "ties_including_winner": 1,
+    "xyz_m": [
+      -0.32048702239990234,
+      2.6196181774139404,
+      -0.44904518127441406
+    ]
+  },
+  "command": {
+    "argv": [
+      "<pinned-godot>",
+      "--headless",
+      "--path",
+      "<private-project>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "<private-observer-script>",
+      "--",
+      "9106",
+      "9106",
+      "6"
+    ],
+    "clear_env_names": [
+      "PROFILE_LEFT"
+    ],
+    "clear_env_prefixes": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_"
+    ],
+    "environment": {},
+    "fresh_xdg_per_arm": true,
+    "timeout_s": 600
+  },
+  "controls": {
+    "base_energy": 1.0,
+    "batch_size": 40,
+    "beam_width": 2,
+    "candidate_cap": 150,
+    "counted_ids": [
+      "p10",
+      "p24",
+      "p30",
+      "p31",
+      "p32",
+      "p33",
+      "p34"
+    ],
+    "counting_supply": 7,
+    "effective_profile_goal": 7,
+    "evaluated_depths": [
+      1
+    ],
+    "extra_shots": 0,
+    "fixed_fps": 60,
+    "generated_count_valid_range": [
+      1,
+      102
+    ],
+    "generator_target_depth": 5,
+    "hud": false,
+    "jitter": 0,
+    "jitter_seed": 1,
+    "max_exact_attempts": 4,
+    "max_passing_opening_count": 3,
+    "mode": "lite",
+    "object_count": 34,
+    "offsets_per_body": 3,
+    "opening_share_percent": 65,
+    "ordinary_base_shots": 12,
+    "ordinary_goal_type": "break_ice",
+    "ordinary_required": 6,
+    "profile_arg_max_shots": 6,
+    "profile_goal_override": 999,
+    "three_star_cap": 6,
+    "two_star_cap": 9
+  },
+  "decision": {
+    "candidate_count_drift": "valid count differs from102; disclose unrelated list-size mismatch",
+    "compare_fixed_aim_exact_endpoint_to": 5,
+    "compare_stock_first_count_to": 4,
+    "historical_inference": "report contemporaneous candidate position and attempt only; historical hidden rank unavailable",
+    "missing_or_malformed_or_bad_exit": "incomplete",
+    "retry": false,
+    "widen": false
+  },
+  "design": {
+    "attempts": "ordered stock exact replays only; emitted per-candidate counts never replace profile",
+    "modeled_stock_skip": "visited predicted loss without win",
+    "native_process_cap": 1,
+    "new_forced_aim_replay": false,
+    "observer_resource": "res://opening_profile_trace/profile_observer.gd",
+    "observer_stdout_marker": "FIRST_DEPTH_PROFILE ",
+    "preserve_native_rank_under_ties": true,
+    "provisional_fresh_sweep_bound": "reference exact aim and archived readouts, without rerunning that fresh sweep",
+    "rank_keys_descending": [
+      "won",
+      "removed",
+      "score"
+    ],
+    "rank_stop_reasons": [
+      "exact_win",
+      "attempt_cap",
+      "beam_full",
+      "candidate_list_exhausted"
+    ],
+    "stop_after_first_profile_depth": true,
+    "target_aim_dispositions": [
+      "absent",
+      "visited_predicted_loss_skip",
+      "generated_but_not_reached",
+      "exact_attempted"
+    ]
+  },
+  "engine": {
+    "linux_x86_64_binary": "Godot_v4.6-stable_linux.x86_64",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "version": "4.6.stable.official.89cea1439"
+  },
+  "fixture": {
+    "original_path": "109-opening-dwell-launcher/run-1/level_9106.json",
+    "path": "inputs/level_9106.json",
+    "sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+  },
+  "historical_stock": {
+    "first_count": 4,
+    "has_exact_first_depth_aim": false,
+    "has_first_depth_candidate_or_attempt_ranks": false,
+    "profile": [
+      4,
+      5,
+      6,
+      6,
+      7
+    ],
+    "search_simulations_for_all_depths": 478
+  },
+  "inputs": {
+    "108-ordinary-probe.log": {
+      "original_path": "109-opening-dwell-plan/inputs/108-ordinary-probe.log",
+      "path": "inputs/108-ordinary-probe.log",
+      "sha256": "3ba0a760a9d9526ba44404a9bac77e0f3eabfccfaab7a9e9d5032624f8237ba7"
+    },
+    "109-ordinary-dwell.log": {
+      "original_path": "109-opening-dwell-launcher/run-1/probe.log",
+      "path": "inputs/109-ordinary-dwell.log",
+      "sha256": "a4c7d11018c498bd980800fd1ac7d66510f4f8035714dddf164a0b9a10e9ac7b"
+    },
+    "109-terminal.json": {
+      "original_path": "109-opening-dwell-launcher/run-1/terminal.json",
+      "path": "inputs/109-terminal.json",
+      "sha256": "af22e038e8e7da02469ae72406541430bc5fe8409dad3e82c0dfe2d37a6c0375"
+    },
+    "historical-stock-profile.log": {
+      "original_path": "109-opening-dwell-plan/inputs/historical-stock-profile.log",
+      "path": "inputs/historical-stock-profile.log",
+      "sha256": "cf9a91b3123d53f756d01c520ebc744e26e412aafa1bd45708226b758618b22f"
+    },
+    "level_9106.json": {
+      "original_path": "109-opening-dwell-launcher/run-1/level_9106.json",
+      "path": "inputs/level_9106.json",
+      "sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+    }
+  },
+  "level": 9106,
+  "schema": 1,
+  "scope": "ordinary_stock_profile_first_depth_shortlist",
+  "seed": 113,
+  "source": {
+    "actual_launch_parent_and_tree": null,
+    "actual_launch_revision": null,
+    "historical_stock_profile_revision": "26984ab9a4a0255c7db2e80ab6e21c56e8824b47",
+    "launch_changes_allowed": "documentation only",
+    "measured_109_runtime_revision": "1f5225dc4ff6be636fe1f33dfca4d4114e0b7fcc",
+    "measured_109_runtime_tree": "19b9b4e6411658ae7169970d088504d464d3cdc5",
+    "observer_artifact_path_sha256": null,
+    "pinned_files": {
+      "data/levels/index.json": "67abbc08da0c414b91268c120ec89ed3761c23dfaeb8ee391b4ff3a8fcf3fefe",
+      "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+      "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+      "scripts/gameplay/game_flow.gd": "bbfd48a0b326a381d63cd11e7f60c2cb890aaef11053c3d92afab1cae68007fa",
+      "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+      "scripts/gameplay/goal_tracker.gd": "b9356a86fa1262c21ff15028ab2ac679e27700ba56657862588b709226a8da11",
+      "scripts/gameplay/level_definition.gd": "ef3609d9f3fe1b90823e5d7d33b5ee7d46b3701d740de51d0fb980348ad62122",
+      "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+      "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+      "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+      "tools/gameplay/gen/benchmark.py": "e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96",
+      "tools/gameplay/probe_first_shot.gd": "0568d49ef619aac9f192a3b579fdceb015e00ba693ad5b494d64d5d30a04b151",
+      "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198"
+    },
+    "protected_paths": [
+      "assets",
+      "data",
+      "i18n",
+      "project.godot",
+      "scenes",
+      "scripts",
+      "shaders",
+      "tests/gameplay/support",
+      "tools/gameplay/probe_first_shot.gd",
+      "tools/gameplay/gen/benchmark.py",
+      "tests/gameplay/test_turntable.gd",
+      "tools/gameplay/removal_profile.gd"
+    ],
+    "require_final_109_main_push_ci": true
+  }
+}

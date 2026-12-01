@@ -1,0 +1,498 @@
+{
+  "status": "complete",
+  "exit": 0,
+  "preflight": {
+    "revision": "ecda0d640072ab95a45cdf6b59129015d32a3ea7",
+    "tree": "655420909beb29347161e50e499655721719b0bd",
+    "parent": "1f5225dc4ff6be636fe1f33dfca4d4114e0b7fcc",
+    "reviewed_head": "2494e7e2936fdf3d9ab6f53632bc86d4f5cf96c7",
+    "ci": {
+      "conclusion": "success",
+      "databaseId": 46578877011,
+      "event": "push",
+      "headBranch": "main",
+      "headSha": "ecda0d640072ab95a45cdf6b59129015d32a3ea7",
+      "jobs": [
+        {
+          "completedAt": "2026-12-01T04:56:31Z",
+          "conclusion": "success",
+          "databaseId": 142408119520,
+          "name": "Import + headless tests",
+          "startedAt": "2026-12-01T04:52:33Z",
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Cache Godot",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Download Godot",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Import project",
+              "number": 5,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run tests",
+              "number": 6,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Check generator layouts, accounting and native replay",
+              "number": 7,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Test Android campaign package checks",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Cache Godot",
+              "number": 15,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 16,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/woogitsugames/Snack-smash/actions/runs/46578877011/job/142408119520"
+        },
+        {
+          "completedAt": "2026-12-01T04:57:26Z",
+          "conclusion": "success",
+          "databaseId": 142409683473,
+          "name": "Android debug APK",
+          "startedAt": "2026-12-01T04:56:33Z",
+          "status": "completed",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/setup-java@v4",
+              "number": 3,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Cache Godot + templates",
+              "number": 4,
+              "status": "completed"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Download Godot + export templates",
+              "number": 5,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Android SDK components",
+              "number": 6,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Debug keystore + editor settings",
+              "number": 7,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Build and verify Android campaign payload",
+              "number": 8,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Verify APK signature",
+              "number": 9,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 10,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Cache Godot + templates",
+              "number": 18,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/setup-java@v4",
+              "number": 19,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4",
+              "number": 20,
+              "status": "completed"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 21,
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/woogitsugames/Snack-smash/actions/runs/46578877011/job/142409683473"
+        }
+      ],
+      "name": "CI",
+      "status": "completed",
+      "url": "https://github.com/woogitsugames/Snack-smash/actions/runs/46578877011"
+    },
+    "freeze_sha256": "1a5228d6b5a5d16375ddba577de40ddd384af0a7b5a06b57e0a5ef641d16d3af",
+    "launcher_manifest_sha256": "ecec883e2212aba09f148a7e5ccbd462d3efbc70758cd4d1e82aec9eac89fb57",
+    "engine": "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "engine_sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "sandbox": "/tmp/ssbox/lead",
+    "command": {
+      "argv": [
+        "<pinned-godot>",
+        "--headless",
+        "--path",
+        "<private-project>",
+        "--fixed-fps",
+        "60",
+        "-s",
+        "<private-observer-script>",
+        "--",
+        "9106",
+        "9106",
+        "6"
+      ],
+      "clear_env_names": [
+        "PROFILE_LEFT"
+      ],
+      "clear_env_prefixes": [
+        "SOLVE_",
+        "LAB_",
+        "SS_",
+        "UI_",
+        "SNACK_",
+        "GODOT_"
+      ],
+      "environment": {},
+      "fresh_xdg_per_arm": true,
+      "timeout_s": 600
+    },
+    "observers": {
+      "profile_observer.gd": {
+        "source": "/workspace/work/110-opening-profile-draft/profile_observer.gd",
+        "resource": "res://opening_profile_trace/profile_observer.gd",
+        "sha256": "9860412ca8d5d153aaf84ce74a4c8a6a3e3584476f33741a503a9b80ccf03c96"
+      },
+      "solver_observer.gd": {
+        "source": "/workspace/work/110-opening-profile-draft/solver_observer.gd",
+        "resource": "res://opening_profile_trace/solver_observer.gd",
+        "sha256": "23b352937cfa5c7a4f78cc7777ae267c0005fdb2d07816790d4f253a298035e5"
+      }
+    },
+    "reverse_patch_sha256": "1463d1738052e540b6deab4425948a11b491729dc0e91d47dd522ba2118c2f95",
+    "checker_sha256": "1e1a4965389da9e09b7ceaa51b53fd4c94ac48c4698d5a4ffd3ab479dbd9a233",
+    "fixture_sha256": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1"
+  },
+  "native": {
+    "exit": 0,
+    "argv": [
+      "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/ssbox/lead",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://opening_profile_trace/profile_observer.gd",
+      "--",
+      "9106",
+      "9106",
+      "6"
+    ],
+    "timeout_s": 600,
+    "environment": {},
+    "cleared_environment": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_",
+      "PROFILE_LEFT"
+    ],
+    "user_data_environment": {
+      "XDG_DATA_HOME": "/workspace/work/110-opening-profile-launcher/run-1/.probe-userdata-lbhdnl72/data",
+      "XDG_CONFIG_HOME": "/workspace/work/110-opening-profile-launcher/run-1/.probe-userdata-lbhdnl72/config",
+      "XDG_CACHE_HOME": "/workspace/work/110-opening-profile-launcher/run-1/.probe-userdata-lbhdnl72/cache"
+    },
+    "quiet_before": true,
+    "fixture_sha256_before": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1",
+    "observer_sha256_before": {
+      "profile_observer.gd": "9860412ca8d5d153aaf84ce74a4c8a6a3e3584476f33741a503a9b80ccf03c96",
+      "solver_observer.gd": "23b352937cfa5c7a4f78cc7777ae267c0005fdb2d07816790d4f253a298035e5"
+    },
+    "wall_s": 22.251,
+    "raw_log_sha256": "753806c489ca9341b46ea5fa4bdffc1bbc7043d8d7c42421b9407fad32d1a703",
+    "quiet_after": true,
+    "fixture_sha256_after": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1",
+    "observer_sha256_after": {
+      "profile_observer.gd": "9860412ca8d5d153aaf84ce74a4c8a6a3e3584476f33741a503a9b80ccf03c96",
+      "solver_observer.gd": "23b352937cfa5c7a4f78cc7777ae267c0005fdb2d07816790d4f253a298035e5"
+    }
+  },
+  "cleanup": {
+    "status": "complete",
+    "fixture_absent": true,
+    "shadow_absent": true,
+    "observer_directory_absent": true,
+    "user_data_removed": true,
+    "quiet": true,
+    "private_files_verified": 1163
+  },
+  "analysis": {
+    "status": "complete",
+    "raw_log_sha256": "753806c489ca9341b46ea5fa4bdffc1bbc7043d8d7c42421b9407fad32d1a703",
+    "native_exit": 0,
+    "candidate_count": 102,
+    "candidate_count_drift": false,
+    "ranked_ordinals": [
+      67,
+      72,
+      96,
+      13,
+      84,
+      29,
+      87,
+      17,
+      92,
+      69,
+      30,
+      28,
+      86,
+      85,
+      19,
+      60,
+      97,
+      14,
+      21,
+      95,
+      99,
+      98,
+      27,
+      80,
+      18,
+      82,
+      15,
+      58,
+      83,
+      56,
+      68,
+      78,
+      61,
+      33,
+      91,
+      73,
+      31,
+      26,
+      63,
+      57,
+      55,
+      16,
+      22,
+      62,
+      70,
+      93,
+      12,
+      51,
+      36,
+      34,
+      35,
+      59,
+      8,
+      25,
+      48,
+      23,
+      20,
+      94,
+      71,
+      74,
+      47,
+      54,
+      64,
+      79,
+      11,
+      53,
+      76,
+      90,
+      89,
+      88,
+      32,
+      52,
+      4,
+      66,
+      10,
+      9,
+      7,
+      49,
+      81,
+      46,
+      6,
+      24,
+      37,
+      77,
+      38,
+      65,
+      75,
+      5,
+      100,
+      43,
+      39,
+      102,
+      44,
+      50,
+      45,
+      3,
+      42,
+      40,
+      1,
+      101,
+      41,
+      2
+    ],
+    "skipped_predicted_loss_ranks": [],
+    "attempted_ranks": [
+      1,
+      2
+    ],
+    "stop": {
+      "reason": "beam_full",
+      "before_rank": 3
+    },
+    "charges": {
+      "root": 1,
+      "candidate": 102,
+      "exact": 2,
+      "total": 105
+    },
+    "profile_first_count": 4,
+    "first_maximizing_exact_rank": 2,
+    "profile_left": {
+      "roster": [
+        "p01:jam_orange",
+        "p02:cola_glass",
+        "p03:jam_red",
+        "p04:milk_carton",
+        "p06:milk_carton",
+        "p07:jam_red",
+        "p09:jam_orange",
+        "p12:wood_crate_small",
+        "p13:jam_red",
+        "p14:cola_glass",
+        "p15:jam_orange",
+        "p16:cola_glass",
+        "p17:jam_red",
+        "p18:juice_carton",
+        "p21:cola_glass",
+        "p22:jam_orange",
+        "p25:cookie_box",
+        "p26:cola_glass",
+        "p29:cola_glass",
+        "p30:ice_cube",
+        "p33:ice_cube",
+        "p34:ice_cube"
+      ],
+      "counted_ids_still_listed": [
+        "p30",
+        "p33",
+        "p34"
+      ],
+      "counted_remainder_matches": true,
+      "matched_independent_per_attempt_roster": false
+    },
+    "historical_stock_first_count": 4,
+    "current_count_matches_historical_four": true,
+    "archived_fresh_aim": {
+      "disposition": "generated_but_not_reached",
+      "f32_be_hex": "bea416e04027a7d3bee5e940",
+      "ordinal": 92,
+      "rank": 9,
+      "exact_attempt": null,
+      "prediction": {
+        "aim": [
+          -0.32048702239990234,
+          2.6196181774139404,
+          -0.44904518127441406
+        ],
+        "all_fired": true,
+        "lost": false,
+        "ordinal": 92,
+        "removed": 4,
+        "score": 1.757484950401165,
+        "shots_used": 1,
+        "won": false
+      },
+      "exact": null,
+      "exact_matches_archived_fresh_five": null
+    },
+    "historical_stock_ranking_available": false,
+    "historical_fresh_whole_list_parity_available": false
+  },
+  "artifact_sha256": {
+    "fixture.json": "a849d266d48a1172a876dc242658dd8e6417b074c4cacd51c1ca3a45449af78d",
+    "level_9106.json": "6e781a69097e5b650d36c01b4ee55220d496d218ab32be0d80f78894e9e8f2c1",
+    "observer/profile_observer/fixture.json": "6e35a6c67e4cc5ddd46a1b19be1bf1ade422174719de07e665ceb214a566aa52",
+    "observer/profile_observer.gd": "9860412ca8d5d153aaf84ce74a4c8a6a3e3584476f33741a503a9b80ccf03c96",
+    "observer/solver_observer/fixture.json": "6e4dc0f298fdcc46a18a353474072b2408600308e3776bce0a1ba795b6406604",
+    "observer/solver_observer.gd": "23b352937cfa5c7a4f78cc7777ae267c0005fdb2d07816790d4f253a298035e5",
+    "preflight.json": "3d6b51f45e1fc9244dffc73de6fdfb78c323914d81e00cb646f0c6a66d2379ee",
+    "profile.log": "753806c489ca9341b46ea5fa4bdffc1bbc7043d8d7c42421b9407fad32d1a703"
+  }
+}
