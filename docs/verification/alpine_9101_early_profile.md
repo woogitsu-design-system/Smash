@@ -16,6 +16,8 @@ The 31-simulation difference compares the stock charged counts on this one fixtu
 
 A separate prospective comparison on 122/v0/9101 recorded the same complete profile in both runs, with no cutoff. [Prospective comparison](alpine_9101_prospective_profile.md)
 
+On 104/v0/9119 the observer stopped after depth two and preserved the stock prefix, with 145 fewer charged simulations than the fresh stock run. [Matched cutoff comparison](alpine_9119_profile_cutoff.md)
+
 ## Verify the archived results
 
 Run these commands from the repository root to verify the checksums and recompute the comparison from both logs.
