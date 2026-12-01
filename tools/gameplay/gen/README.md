@@ -87,6 +87,14 @@ The read-only command prints JSON for the measured levels in one completed bench
 
 On the measured runs for seeds 41 and 104, the selected seed-105 pair, and the three selected pairs for seeds 106–108, the tool found 14 distinct calibrated winners by fixture SHA-256. The verified routes for 41/9107, 41/9112, 104/9102 and 105/9103 fell below their profile windows. This count covers those recorded measurements. [Seed 41](../../../docs/verification/generator_spread.md) · [Seed 104](../../../docs/verification/generator_seed104.md) · [Seed 105](../../../docs/verification/alpine_relocation_105.md)
 
+Add `--stock-profile` to interpret F5 and F6 rejections in the same archive.
+
+```sh
+python3 tools/verification/solver_depth.py --stock-profile /tmp/alpine-104-spread
+```
+
+For each completed F5 or F6 rejection, `stock_profile` checks the native profile log against the raw fixture and the stored result. It reports counting supply, the profile shot used for calibration, the computed requirement, the first crossing and its position in the target window. An empty profile has a computed requirement of zero and no crossing. For F5 rejections a crossing is descriptive because F5 precedes the depth gate. Missing or conflicting evidence gets `available: false` and a reason. The existing calibrated-fixture and verified-replay fields retain their original meaning. [Calibration archive](../../../docs/verification/generator_goal_limits.md)
+
 ## Search full scenery in stages
 
 Prepare a private imported sandbox for the calibrated board. Put its JSON under `tests/gameplay/levels/level_ID.json` inside that sandbox. Keep a separate copy as the reference for the launcher. The command checks that both files match.

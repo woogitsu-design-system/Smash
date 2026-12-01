@@ -4,8 +4,15 @@ import argparse
 import hashlib
 import json
 import math
+import re
 from collections import Counter
 from pathlib import Path
+
+
+PROFILE_LINE = re.compile(
+    r"PROFILE L(?P<level>[0-9]+) objects=(?P<objects>[0-9]+) counting=(?P<supply>[0-9]+)"
+    r" required=(?P<draft>[0-9]+) stars=[0-9]+/[0-9]+ +removed-after-shot=(?P<counts>\[[^\]]*\])(?:\s|$)"
+)
 
 
 def read(path):
@@ -38,6 +45,65 @@ def cumulative(values):
 
 def first_crossing(values, required):
     return next((i for i, value in enumerate(values, 1) if value >= required), None)
+
+
+def window_position(depth, window):
+    lower, upper = window
+    if depth < lower:
+        return "below"
+    if depth > upper:
+        return "above"
+    return "within"
+
+
+def unavailable_stock_profile(reason):
+    return {"available": False, "reason": reason}
+
+
+def stock_profile(folder, fixture_file, record, row):
+    try:
+        receipt = (folder / "profile.log").read_text(encoding="utf-8")
+        fixture = read(fixture_file)
+        if "SCRIPT ERROR:" in receipt:
+            return unavailable_stock_profile("native_profile_error")
+        lines = [line for line in receipt.splitlines() if line.startswith("PROFILE ")]
+        if len(lines) != 1 or (match := PROFILE_LINE.match(lines[0])) is None:
+            return unavailable_stock_profile("invalid_profile_marker")
+        counts = json.loads(match["counts"])
+        supply = int(match["supply"])
+        objects = int(match["objects"])
+        recorded = record.get("profile")
+        draft = fixture["goal"]["required"]
+        if (int(match["level"]) != row["id"] or type(fixture["id"]) is not int
+                or fixture["id"] != row["id"] or type(draft) is not int or draft != int(match["draft"])
+                or not isinstance(fixture["products"], list) or len(fixture["products"]) != objects
+                or supply > objects):
+            return unavailable_stock_profile("conflicting_profile_fixture")
+        if (not isinstance(recorded, list) or counts != recorded or len(counts) > row["target"] + 1
+                or any(type(v) is not int or not 0 <= v <= supply for v in counts)
+                or any(type(v) is not int for v in recorded)):
+            return unavailable_stock_profile("conflicting_profile_counts")
+    except FileNotFoundError:
+        return unavailable_stock_profile("missing_profile_evidence")
+    except (OSError, ValueError, KeyError, TypeError):
+        return unavailable_stock_profile("invalid_profile_evidence")
+
+    sampled_shot = min(row["target"], len(counts))
+    required = min(supply - 1, counts[sampled_shot - 1]) if sampled_shot else 0
+    crossing = first_crossing(counts, required) if required > 0 else None
+    position = window_position(crossing, row["window"]) if crossing is not None else None
+    if required < 1 or counts[0] > 0.65 * required:
+        gate = 5
+    elif position != "within":
+        gate = 6
+    else:
+        gate = None
+    saved = record.get("required", required)
+    if gate != record["failed_filter"] or type(saved) is not int or saved != required:
+        return unavailable_stock_profile("conflicting_profile_gate")
+    return dict(available=True, counting_supply=supply, sampled_shot=sampled_shot or None,
+                computed_requirement=required, first_crossing=crossing, window_position=position,
+                filter=gate)
 
 
 def profile_depth(record, row):
@@ -104,17 +170,11 @@ def verified_route(folder, record, row):
     if stalled != (gate == 8):
         return "conflicting_stall_verdict"
     row["replay_depth"] = len(counts)
-    lower, upper = row["window"]
-    if len(counts) < lower:
-        row["classification"] = "below"
-    elif len(counts) > upper:
-        row["classification"] = "above"
-    else:
-        row["classification"] = "within"
+    row["classification"] = window_position(len(counts), row["window"])
     return None
 
 
-def report(path):
+def report(path, *, include_stock_profile=False):
     summary, generation = read(path / "benchmark.json"), read(path / "generation.json")
     targets, measured = indexed(generation["levels"]), indexed(summary["levels"])
     grammar = generation.get("grammar", "v0")
@@ -136,10 +196,11 @@ def report(path):
         for treatment in ("ground_target", "relocate_target"):
             if generation.get(treatment, {}).get("id") == uid:
                 arm = treatment
+        raw_fixture = path / f"level_{uid}.json"
         row = dict(id=uid, arm=arm, target=target, window=[target - 1, target + 1],
                    required=record.get("required"), profile_counts=record.get("profile"),
                    replay_counts=record.get("removed_on_replay"), profile_depth=None, replay_depth=None,
-                   classification=None, raw_sha256=digest(path / f"level_{uid}.json"),
+                   classification=None, raw_sha256=digest(raw_fixture),
                    calibrated_sha256=digest(folder / f"level_{uid}.json"))
         if "failed_filter" in record:
             row["failed_filter"] = record["failed_filter"]
@@ -147,6 +208,8 @@ def report(path):
             row["error"] = record["error"]
         row["profile_unavailable"] = profile_depth(record, row)
         row["unavailable"] = verified_route(folder, record, row)
+        if include_stock_profile and "error" not in record and record["failed_filter"] in (5, 6):
+            row["stock_profile"] = stock_profile(folder, raw_fixture, record, row)
         rows.append(row)
     classes = Counter(r["classification"] for r in rows if r["classification"])
     reasons = Counter(r["unavailable"] for r in rows if r["unavailable"])
@@ -161,8 +224,11 @@ def report(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("benchmark_dir", type=Path)
+    parser.add_argument("--stock-profile", action="store_true",
+                        help="include archived profile diagnostics for stock F5 and F6 rejections")
     args = parser.parse_args()
     try:
-        print(json.dumps(report(args.benchmark_dir), indent=2, allow_nan=False))
+        result = report(args.benchmark_dir, include_stock_profile=args.stock_profile)
+        print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
         parser.exit(2, f"Inconsistent or unreadable benchmark archive: {exc}\n")
