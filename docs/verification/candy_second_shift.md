@@ -23,3 +23,19 @@ Pastry Counter's recorded full route opens at the central rear stack and finishe
 The integrated project passed all 16 standard headless suites, including 125 stability checks and verification of every recorded hash against physics `78fe3be32d234165`. All 125 saved routes replayed at three stars with zero stale hashes and no failures. The five new full-scene routes reproduced the same credit prefixes on the generated campaign data.
 
 The old-save smoke loaded a private save completed through 120, opened the real map and clicked its Play button. Router opened Candy Works level 121 at READY with zero shots. All 475 coins and the save and settings bytes were preserved. The initial external test driver hit an early autoload compilation error. Its corrected runtime-bound driver passed with the same integrated game files. [Suite, campaign replay and navigation receipts](candy_second_shift/integration.tar.gz)
+
+## Opening portraits
+
+All five stock scenes reached READY at tick 70 with the full HUD and zero shots. The raw frames use 540 × 960 pixels under Vulkan Forward Mobile with llvmpipe on Linux. The capture used the exact characterized candidate layouts. Each run started with fresh private state and used the stock camera and lighting. [Portraits and native receipts](candy_second_shift/portraits.tar.gz)
+
+| Level | What the opening shows | Visible 3D draws |
+|---|---|---:|
+| 121 | Separate foreground sweets and a raised central target above the packaging | 29 |
+| 122 | A tall screen partially hides the left macaron, leaving the right jar clearly visible | 24 |
+| 123 | Bright ice stations shelter a low slab, and rim arrows mark the turning table | 31 |
+| 124 | The shield and hint mark the candy-apple tray. Only a shallow strip of chocolate shows behind it. | 28 |
+| 125 | A raised gold sweet sits on the jelly stand, apart from the iron hub and low gold pieces. The HUD shows the current ordinary shot. | 27 |
+
+The software render shows dark streaks across the foreground marshmallow on 123, plus smaller dark marks on several flat-color candy surfaces on 124 and 125. The historical marshmallow render shows a smooth pink surface with a cream band. Physical-device appearance is unmeasured. [Historical product render](../screenshots/products/candy_products_in_world.png)
+
+![Five Second Shift openings from Pastry Counter through Gold Sieve](../screenshots/gameplay/candy_second_shift_openings.png)
