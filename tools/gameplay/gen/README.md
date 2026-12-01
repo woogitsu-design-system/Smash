@@ -132,6 +132,10 @@ This opt-in tool runs one full-scene search at beam width 3 with center aims for
 
 The evidence directory stores the fixture, native logs, `search-report.json` and `summary.json`. A provisional route also produces an exact `solution_ID.json` for replay. Read the status in `summary.json` before using that proof. Exit 0 means `verified_win`. Exit 1 means `exhausted` or `nonqualifying`. Exit 2 means invalid input or an incomplete run. The result describes the route found within this search's bounds. [Measured stock and prefix comparison](../../../docs/verification/alpine_120_9109_matched_prefix_transfer.md)
 
+Add `--trace-shortlist` to capture witnesses in the native `search-report.json`. Each depth records the first candidate rejected as an early win in search order, or null if none was recorded. The witness contains the exact aims and prefix counts. Its last count is a prediction from a simulation restored from the parent snapshot. A single witness cannot rule out a matching aim sequence later in the search.
+
+The report also records each exact replay already attempted at that depth, in order, up to five. Each entry gives the exact aims, predicted and exact removal counts when available, and whether the route was kept, rejected, or returned as a provisional win. The trace adds no simulations. The existing independent full-scene replay still verifies the exact aims of a provisional win.
+
 ## Resume a benchmark
 
 To continue a partial run, use the same output directory and seed with `--benchmark --resume`. The runner checks the engine version and content fingerprint before reusing completed candidates. It retries engine errors and interrupted candidates. The default per-stage timeout is 1,200 wall-clock seconds. For a heavily shared host, for example:

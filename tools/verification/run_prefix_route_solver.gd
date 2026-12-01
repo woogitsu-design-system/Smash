@@ -2,7 +2,7 @@ extends SceneTree
 ## Run the prefix-constrained full-scene solver for one ordinary lab fixture.
 ## Usage: --headless --path <private project> --fixed-fps 60
 ##        -s res://tools/verification/run_prefix_route_solver.gd --
-##        <lab level ID> <target depth> <fixture SHA-256> <fresh absolute report path>
+##        <lab level ID> <target depth> <fixture SHA-256> <fresh absolute report path> [--trace-shortlist]
 
 const PrefixSearch := preload("res://tools/verification/prefix_route_solver.gd")
 const MAX_TARGET_DEPTH := 9223372036854775806  # T + 1 must be representable.
@@ -16,7 +16,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 4 or not args[3].begins_with("/"):
+	var trace_shortlist := args.size() == 5 and args[4] == "--trace-shortlist"
+	if (args.size() != 4 and not trace_shortlist) or not args[3].begins_with("/"):
 		printerr("Expected lab level ID, target depth, fixture SHA-256 and fresh absolute report path after --")
 		quit(2)
 		return
@@ -72,6 +73,8 @@ func _run() -> void:
 		return
 
 	var solver := PrefixSearch.new(self)
+	if trace_shortlist:
+		solver.trace_shortlist = true
 	var result: Dictionary = await solver.solve_prefix(level, catalog, target_depth)
 	var error := _apply_result(report, result)
 	if not _fixture_matches(level_id, fixture, shadow, expected_sha):
