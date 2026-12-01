@@ -1,0 +1,9 @@
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PREFIX_PROFILE {"ammo_override":5,"batch_size":40,"beam_width":2,"counting_supply":7,"counts":[3,6],"depth_cap":2,"effective_goal":7,"fixture_sha256":"11fd1e2b268caa1c84d0c618d84690aead71764796a81a3b0ac535a79a7061c6","goal_override":999,"jitter":0.0,"jitter_seed":1,"left_rosters":[["p01:ice_slab","p02:ice_slab","p05:cola_glass","p07:ice_cube","p09:soda_blue","p10:apple_can","p11:soda_blue","p15:soda_blue","p19:juice_carton","p23:apple_can","p25:cola_glass","p27:juice_carton"],["p07:ice_cube","p09:soda_blue","p10:apple_can","p11:soda_blue","p15:soda_blue","p19:juice_carton","p23:apple_can","p27:juice_carton"]],"level":9101,"max_candidates":150,"objects":27,"offsets_per_body":3,"raw_required":6,"raw_stars":[5,8],"simulations":176}
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)
