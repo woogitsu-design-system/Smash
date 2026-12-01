@@ -28,6 +28,8 @@ var _skips := 0
 
 func _initialize() -> void:
 	_run()
+	await process_frame
+	_check_ice_slab_appearance()
 	print("\nproducts catalogue: %d passed, %d failed, %d skipped" % [_passes, _fails, _skips])
 	quit(1 if _fails > 0 else 0)
 
@@ -61,6 +63,44 @@ func _run() -> void:
 	print("PASS catalogue header (%d products)" % products.size())
 	for p: Dictionary in products:
 		_check_product(p)
+
+
+func _check_ice_slab_appearance() -> void:
+	var before := _fails
+	var catalog := ProductCatalog.load_default()
+	var loaded := LevelLoader.from_dict({
+		"id": 9112,
+		"goal": {"type": "break_ice", "required": 1},
+		"base_shots": 2,
+		"stars": {"three_star_max_shots": 1, "two_star_max_shots": 2},
+		"products": [
+			{"id": "p04", "product_id": "ice_slab", "position": [-0.45, 0.9, 0.0]},
+			{"id": "p05", "product_id": "ice_slab", "position": [0.45, 0.9, 0.0], "cracked": true},
+		],
+	}, catalog)
+	if not _ok(loaded["ok"], "ice_slab: appearance level loads (%s)" % [loaded["errors"]]):
+		return
+
+	var holder := Node3D.new()
+	root.add_child(holder)
+	var level: LevelDefinition = loaded["level"]
+	var slabs := TowerBuilder.build(level, catalog, holder)
+	if not _ok(slabs.size() == 2, "ice_slab: both authored slabs spawn"):
+		holder.free()
+		return
+	for i in slabs.size():
+		var slab := slabs[i]
+		var cracked := i == 1
+		var label := "ice_slab %s at spawn" % slab.item_id
+		_ok(slab.is_damaged == cracked, label + ": matches authored damage state")
+		var intact := slab.visual.get_node_or_null("Intact") as Node3D
+		var damaged := slab.visual.get_node_or_null("Damaged") as Node3D
+		if _ok(intact != null and damaged != null, label + ": has both visual branches"):
+			_ok(intact.is_visible_in_tree() == (not cracked), label + ": Intact visibility")
+			_ok(damaged.is_visible_in_tree() == cracked, label + ": Damaged visibility")
+	holder.free()
+	if _fails == before:
+		print("PASS ice_slab authored appearance (fresh p04 and cracked p05)")
 
 
 func _check_product(p: Dictionary) -> void:
