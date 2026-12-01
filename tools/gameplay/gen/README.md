@@ -107,9 +107,11 @@ python3 tools/verification/staged_full_solver.py \
   --strategy width-first
 ```
 
-Both strategies start with beam width 1 and one center aim per product. `width-first` widens the beam to 3, while `offsets-first` adds candidate aim points to reach 5 per product. Both end at beam 3 with five aims if needed. The launcher uses the fixture’s three-star shot limit and stops at the first independently replayed three-star win.
+Both strategies start with beam width 1 and one center aim per product. `width-first` widens the beam to 3, while `offsets-first` adds candidate aim points to reach 5 per product. Both end at beam 3 with five aims if needed. The launcher uses the fixture’s three-star shot limit. By default, it stops at the first independently replayed three-star win.
 
-Use a new output directory for each run. It stores stage logs, exact solver proofs and a summary with the total number of search simulations across attempted stages. A completed search without a verified win exits with status 1. An invalid input or incomplete native stage exits with status 2. [Measured full-scene solver comparison](../../../docs/verification/alpine_full_solver_matrix.md)
+Add `--target-depth N` to continue the selected strategy until an independently replayed three-star win qualifies. Use a positive integer for `N`. A route qualifies when its exact replay uses `N−1` to `N+1` shots inclusive, counts at most 65% of the fixture's required removals on the opening shot and has no two consecutive shots without an increase in the counted total. Progress starts at zero before shot one, so two leading zero-removal shots fail the rule. The launcher retains verified wins that miss these checks and tries the next scheduled stage. Exhausting the strategy without a qualifying route exits with status 1. A malformed proof or incomplete stage stops the run with status 2. Qualification applies to the recorded route on the supplied fixture. The generator's acceptance gates and the board's minimum winning depth lie outside this check.
+
+Use a new output directory for each run. It stores stage logs, exact solver proofs and a summary with the total number of search simulations across attempted stages. A completed search without a selected route exits with status 1. An invalid input or incomplete native stage exits with status 2. [Measured full-scene solver comparison](../../../docs/verification/alpine_full_solver_matrix.md)
 
 ## Resume a benchmark
 
