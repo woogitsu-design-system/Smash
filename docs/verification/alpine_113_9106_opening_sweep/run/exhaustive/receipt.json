@@ -1,0 +1,72 @@
+{
+  "status": "complete",
+  "native": {
+    "exit": 0,
+    "argv": [
+      "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/tmp/ssbox/lead",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/probe_first_shot.gd",
+      "--",
+      "9106",
+      "6"
+    ],
+    "timeout_s": 600,
+    "environment": {},
+    "cleared_environment": [
+      "SOLVE_",
+      "LAB_",
+      "SS_",
+      "UI_",
+      "SNACK_",
+      "GODOT_",
+      "PROFILE_LEFT"
+    ],
+    "user_data_environment": {
+      "XDG_DATA_HOME": "/workspace/work/108-f5-opening-launcher/run-1/exhaustive/.probe-userdata-rna0ez4g/data",
+      "XDG_CONFIG_HOME": "/workspace/work/108-f5-opening-launcher/run-1/exhaustive/.probe-userdata-rna0ez4g/config",
+      "XDG_CACHE_HOME": "/workspace/work/108-f5-opening-launcher/run-1/exhaustive/.probe-userdata-rna0ez4g/cache"
+    },
+    "quiet_before": true,
+    "fixture_sha256_before": "cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2",
+    "wall_s": 20.372,
+    "raw_log_sha256": "99d3b97be6db66a6b34b29172022ad9be596ee0d4967814aa2b922256eee6c7d",
+    "quiet_after": true,
+    "fixture_sha256_after": "cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2"
+  },
+  "cleanup": {
+    "status": "complete",
+    "fixture_absent": true,
+    "shadow_absent": true,
+    "user_data_removed": true,
+    "quiet": true,
+    "private_files_verified": 1163
+  },
+  "classification": {
+    "native": {
+      "fixture_sha256": "cfc1a74ce316574e6a8f98e5f1b255154d3144b26b3ed92ea1456b39929766f2",
+      "generated": {
+        "best_aim": [
+          -0.3769954442977905,
+          1.4149994850158691,
+          0.039997853338718414
+        ],
+        "best_removed": 3,
+        "count": 102,
+        "tie_count": 12
+      },
+      "known": [],
+      "level": 9106,
+      "profile_max_shots": 6
+    },
+    "aim_f32_be_hex": "bec1058c3fb51eb43d23d4ca",
+    "f5_threshold_pass": true,
+    "historical_opening_count": 3,
+    "delta_from_historical": 0,
+    "raw_log_sha256": "99d3b97be6db66a6b34b29172022ad9be596ee0d4967814aa2b922256eee6c7d"
+  }
+}
