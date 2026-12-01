@@ -1627,3 +1627,49 @@ level(120, "alpine", "Summit Exchange", count(29), 15, (6, 9), [
 ], design="A cross-shaped transfer rack separates four staggered freight stands and two end stacks. "
           "Clear the cargo around the turning deck. A heavy ball arrives on shot four.",
       balls={4: "heavy"}, turn_step_degrees=45)
+
+
+# ============================================================ SECOND SHIFT 121–125 ====
+
+level(121, "candy_works", "Pastry Counter", {"type": "remove_count", "required": 8}, 11, (6, 8), [
+    "cupcake_tray@-0.55,0.42 gumball_jar@0.59,0.40 choco_stack@0,-0.13 gummy_tub@0.64,-0.35 "
+    "lollipop_box@-0.62,-0.37 toffee_tin@0,-0.65",
+    "cupcake_tray@0,-0.13 macaron_stack@0.64,-0.35 macaron_stack@-0.62,-0.37 golden_candy@0,-0.65",
+    "lollipop_box@0,-0.13",
+], design="Start with the front cupcake tray or gumball jar, then clear the raised pastry display.")
+
+level(122, "candy_works", "Counter Check", {"type": "remove_tagged", "required": 3, "product_ids": ["gumball_jar", "macaron_stack"]}, 6, (4, 5), [
+    "lollipop_box@-0.39,0.48! gumball_jar@0.62,0.53 macaron_stack@-0.47,-0.66 gumball_jar@-0.08,-0.78 "
+    "choco_stack@0.56,-0.36!",
+    "macaron_stack@0.56,-0.36",
+], design="Clear three jars or macaron stacks. Score on the open side, or knock the lollipop box out "
+          "of the aisle.")
+
+level(123, "candy_works", "Cooling Loop", {"type": "break_ice", "required": 7}, 11, (5, 8), [
+    "ice_cube@-0.53,0.45 ice_pillar@0.54,0.44 ice_pillar@-0.64,-0.45 ice_slab@0.43,-0.32 "
+    "iron_weight@-0.20,-0.52! iron_weight@0.04,0.22! marshmallow_block@0.02,0.68!",
+    "ice_cube@-0.53,0.45 ice_cube@0.54,0.44 ice_cube@-0.64,-0.45 ice_cube@0.50,-0.32 "
+    "lollipop_box@0.04,0.22!",
+], design="Clear seven pieces from the factory cooling ring. A quarter-turn after each settled shot "
+          "brings a different station to the cannon. Pick an exposed ice stack or the low slab "
+          "instead of chasing it through the packaging in front.",
+      turn_step_degrees=90)
+
+level(124, "candy_works", "Tray Service", {"type": "remove_count", "required": 8}, 11, (6, 8), [
+    "candy_apple_tray@0.04,0.61!^ toffee_tin@-0.64,0.24 marshmallow_block@-0.52,-0.31 gummy_tub@0.65,0.31 "
+    "toffee_tin@0.53,-0.36 choco_stack@0.08,0.15",
+    "lollipop_box@-0.64,0.24/90 macaron_stack@-0.52,-0.31 gumball_jar@0.53,-0.36",
+    "gumball_jar@-0.52,-0.31",
+], design="Keep the candy apple tray on the table. Clear the sweets from both sides, and leave the "
+          "chocolate behind the tray if you have enough.")
+
+level(125, "candy_works", "Gold Sieve", {"type": "remove_tagged", "tags": ["golden"], "required": 4}, 7, (4, 6), [
+    "iron_weight@-0.34,-0.15! golden_candy@-0.23,0.68 golden_candy@0.58,0.47/90 "
+    "golden_candy@-0.70,-0.43/90 golden_candy@0.11,-0.73/90 jelly_block@0.68,-0.36!",
+    "jelly_block@0.68,-0.36!",
+    "jelly_block@0.68,-0.36!",
+    "golden_candy@0.68,-0.36/90",
+], design="Two loose sweets lead into a low diagonal fan. On the third shot, use the Burst at the "
+          "metal hub to try sweeping the two rear sweets outward. A tall right-hand jelly plinth "
+          "leaves a direct alternate.",
+      balls={3: "burst"})
