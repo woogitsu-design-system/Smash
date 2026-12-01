@@ -1,0 +1,109 @@
+{
+  "purpose": "Does stock bounded profiling on original product order yield the same first-shot count, profile or F5 verdict as the already measured order-only reversal on 41/9105?",
+  "role": "Diagnostic counterfactual after original-order short and long F4 rejection. Never a benchmark-eligible case and never updates either arm's F4 or official gate dispositions.",
+  "revision": "128dea156f8db2a4bb1b3c5a25e62d11c542a608",
+  "tree": "4065ab2be2a02fecbf239a897a9eae5c0560ac82",
+  "source_sha256": {
+    "project.godot": "12f9d352e05d5370f2e325e14ba91b6c7563a1b57fb36684a3fc64f91be4a5cb",
+    "scenes/gameplay/Gameplay.tscn": "f74f38aa6c6ff27b7a30a7f8eb37c8105a805df1214d714b998068e3d4be89c8",
+    "data/products.json": "3a21a745d3476e0180058c3adbb1db903b6a9e41547979f9d90eab8839a1e94f",
+    "tools/gameplay/removal_profile.gd": "a00d943979e3e8aeaa719441af13eac83f0be09895f78c125895a5793eef4198",
+    "tests/gameplay/support/solver.gd": "dfcf9e898b1b4a4ff4378ef97fadf5988a7425b0e4d79d77810cfbc6e689e582",
+    "tests/gameplay/support/level_sim.gd": "497aefc5dcb96f252dac55172a26fd8843e5e12c39beafb5be48caac15148037",
+    "scripts/gameplay/level_loader.gd": "a6d196a07fbc2442a21337714e9717e99cc258d4b12f5d134e0d60350bc8b02a",
+    "scripts/gameplay/gameplay.gd": "6d1b86f23a5e2c4b8a2354c1a6ce617c5464072bcccaa43f0e8f5a86d7cc8057",
+    "scripts/gameplay/tower_builder.gd": "7dca7482c475a937828d743783bf84e9809deeeb52434ed418a447d348e3d050",
+    "tools/gameplay/gen/benchmark.py": "4dd2df5ee39a50a26becb4fd862e38500760c2e244442398c6c3dd9fc8864f15",
+    "tools/gameplay/layout_tool.py": "0e7f0c279fb0f42a286fb06d89f9067ce6ee6c60897dc89c9d7b5137ddde3a4b"
+  },
+  "engine": {
+    "version": "4.6.stable.official.89cea1439",
+    "sha256": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898"
+  },
+  "fixture": {
+    "seed": 41,
+    "level": 9105,
+    "arm": "neutral",
+    "archive_path": "docs/verification/alpine_late_settle/seed_41_level_9105.json",
+    "sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+    "product_prefix": [
+      "p01",
+      "p02",
+      "p03",
+      "p04"
+    ],
+    "objects": 32,
+    "effective_goal_supply": 20,
+    "raw_required": 15,
+    "target_depth": 5,
+    "type": "remove_percent",
+    "raw_percent": 75,
+    "base_ammo": 12,
+    "stars": [
+      6,
+      9
+    ]
+  },
+  "prior": {
+    "reversal_profile_plan_sha256": "fff4b97a95df2ffb5e8156b848370428620d43915bba9fcdcf8ee976a9fe5f0b",
+    "reversal_profile_terminal_sha256": "6504bf20b2a736ecdf9b6e019504749f64cda1bd15a136ff62b3eadc0e55991e",
+    "reversal_fixture_sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da",
+    "reversal_profile_log_sha256": "6bb8950772c64bea2fb34fe44e90c40dcac115d2bc5906613f8c0abc911f29d6",
+    "reversal_profile": [
+      14,
+      16,
+      20
+    ],
+    "reversal_simulations": 225,
+    "reversal_required": 19,
+    "reversal_first_shot": 14,
+    "reversal_diagnostic_gate": 5,
+    "original_F4_long_terminal_sha256": "a502815e430e93be74a14eb4f3a80de9516945c85569aa157df56977bec38360",
+    "original_F4_long_log_sha256": "0d6d4c208ea2e0e556cc8fccd8aef723d6a0d8c4dafac7ae27cbff19c9c5cb7d",
+    "original_F4_short_and_long_mm": "10.36"
+  },
+  "controls": {
+    "native_search_processes": 1,
+    "profile_depth_cap": 6,
+    "retries": 0,
+    "timeout_seconds": 600,
+    "stage_arguments": [
+      "--headless",
+      "--path",
+      "<private-box>",
+      "--fixed-fps",
+      "60",
+      "-s",
+      "res://tools/gameplay/removal_profile.gd",
+      "--",
+      "9105",
+      "9105",
+      "6"
+    ],
+    "environment": "Clear inherited SOLVE_*, LAB_* and PROFILE_LEFT. Keep stock defaults including roster output.",
+    "effective": {
+      "mode": "lite",
+      "beam": 2,
+      "offsets": 3,
+      "batch": 40,
+      "max_candidates": 150,
+      "jitter": 0,
+      "seed": 1,
+      "profile_goal_override": 999,
+      "effective_profile_goal": 20,
+      "ammo_override": 6,
+      "energy": 1.0,
+      "bonus": 0
+    },
+    "preflight": "Approved exact replay of #120 runtime pins in a newly imported private box, clean XDG, no concurrent Godot. No campaign or lab shadow. Install only the pinned neutral fixture and preserve exact bytes before/after. Recheck #120 terminal and the existing F4 rejection offline; no new native control."
+  },
+  "readout": {
+    "validity": "One stock exit-0 PROFILE row for L9105 with objects=32 counting=20 required=15 stars=6/9, positive simulations, a count array of 0\u20136 integers 0\u201320, the matching ordered leftover roster rows and no operational errors besides known shutdown diagnostics. Stock profile stores separately chosen exact maxima by depth; leave the array unchanged and do not require monotonicity. A coherent positive-simulation empty array is allowed and fails F5 by stock calibration.",
+    "calibration": "q = min(19, R(min(5,len(profile)))) for a nonempty profile, else 0; when q>0 percent would be 5q. The native line reports raw goal.required=15; its runtime override is clamped to 20, distinct from computed q.",
+    "diagnostic_gates": "First apply F5: reject if q < 1 or R(1) > 0.65q. Only after passing F5 compute the first j with R(j) >= q; pass F6 iff j in [4,6]. Record the profile, q, first-shot removal, first crossing when applicable, stage count/sims, and exit/log/fixture digests.",
+    "primary": "Report original-order first profile count minus 14, or unavailable for a coherent empty profile. Report both counts against the same descriptive q=19 opening limit (12.35, so at most 12 integer removals), and separately against each arm's own stock-calibrated q. This separates sampled opening count from calibration effects.",
+    "secondary": "Report sequence order, lengths and differences at jointly observed depths with no padding, and both simulation counts. If original-order F5 passes, report its stock F6 label/first crossing as hypothetical only. The reversal never reached F6.",
+    "interpretation": "A difference is sensitivity of this bounded stock pipeline to authored array order with nominal geometry fixed. The same array controls node insertion and candidate enumeration, so the trial cannot separate settled physics from rank, replay, or candidate-order effects. Same results show no detected difference for the selected metric on this run, not equivalence or maximum achievable removal. A single subsequently measured matched input is descriptive, not a population test or repeatability result.",
+    "stop": "Stop after one complete raw profile, or on operational/malformed evidence as incomplete. No retry, new F4, reversal repeat, calibrated fixture, solver/replay acceptance stages or policy change."
+  }
+}

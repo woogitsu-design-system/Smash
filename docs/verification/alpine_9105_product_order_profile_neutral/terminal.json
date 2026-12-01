@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "scope": "diagnostic_after_F4_rejection",
+  "plan_sha256": "13d85eeb8c90107dec56bda7f57e5ba0576d32861b8e3c9aec0ad8a754c63037",
+  "revision": "128dea156f8db2a4bb1b3c5a25e62d11c542a608",
+  "tree": "4065ab2be2a02fecbf239a897a9eae5c0560ac82",
+  "official_original_failed_filter": 4,
+  "import": {
+    "exit": 0,
+    "log_sha256": "59947a23599b4ba972637be796f936124bec16d9b40c601f98ebf266531a3cd9"
+  },
+  "profile_argv": [
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+    "--headless",
+    "--path",
+    "/dev/shm/ss-f4-neutral-profile-lsofyt_o/project",
+    "--fixed-fps",
+    "60",
+    "-s",
+    "res://tools/gameplay/removal_profile.gd",
+    "--",
+    "9105",
+    "9105",
+    "6"
+  ],
+  "fixture_sha256_before": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+  "profile_exit": 0,
+  "profile_log_sha256": "0c95603401e1f15a4f3a76c442284114a6d08bb6cf203c6803bc7961ba0ad697",
+  "fixture_sha256_after": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+  "project_unchanged_after_import": true,
+  "comparison": {
+    "scope": "diagnostic_after_F4_rejection",
+    "official_failed_filter": {
+      "original": 4,
+      "reverse_ground": 5
+    },
+    "diagnostic_profile": {
+      "original": {
+        "counts": [
+          13,
+          17,
+          19,
+          20
+        ],
+        "simulations": 275,
+        "rosters": [
+          [
+            "p01:ice_cube",
+            "p02:ice_cube",
+            "p03:ice_cube",
+            "p04:ice_beam",
+            "p06:soda_blue",
+            "p07:soda_blue",
+            "p20:ice_cube",
+            "p21:ice_pillar",
+            "p22:soda_blue",
+            "p23:apple_can",
+            "p24:ice_pillar",
+            "p25:apple_can",
+            "p27:milk_carton",
+            "p29:soda_blue",
+            "p31:juice_carton"
+          ],
+          [
+            "p03:ice_cube",
+            "p04:ice_beam",
+            "p20:ice_cube",
+            "p21:ice_pillar",
+            "p23:apple_can",
+            "p25:apple_can",
+            "p27:milk_carton",
+            "p29:soda_blue"
+          ],
+          [
+            "p03:ice_cube",
+            "p21:ice_pillar",
+            "p25:apple_can",
+            "p27:milk_carton",
+            "p29:soda_blue"
+          ],
+          []
+        ],
+        "required": 19,
+        "opening_removals": 13,
+        "first_crossing": null,
+        "window": [
+          4,
+          6
+        ],
+        "diagnostic_failed_filter": 5,
+        "fixture_sha256": "b3dd533d0dc4ee5cfa5dff1009c8d5fe763d86c825e3c1a92c89de1a8318e46d",
+        "log_sha256": "0c95603401e1f15a4f3a76c442284114a6d08bb6cf203c6803bc7961ba0ad697",
+        "native_exit": 0
+      },
+      "reverse_ground": {
+        "counts": [
+          14,
+          16,
+          20
+        ],
+        "simulations": 225,
+        "rosters": [
+          [
+            "p03:ice_cube",
+            "p02:ice_cube",
+            "p01:ice_cube",
+            "p04:ice_beam",
+            "p06:soda_blue",
+            "p20:ice_cube",
+            "p21:ice_pillar",
+            "p22:soda_blue",
+            "p23:apple_can",
+            "p25:apple_can",
+            "p26:milk_carton",
+            "p27:milk_carton",
+            "p28:soda_blue",
+            "p29:soda_blue",
+            "p30:jam_red",
+            "p31:juice_carton"
+          ],
+          [
+            "p03:ice_cube",
+            "p02:ice_cube",
+            "p16:ice_cube",
+            "p19:soda_blue",
+            "p22:soda_blue",
+            "p29:soda_blue"
+          ],
+          []
+        ],
+        "required": 19,
+        "opening_removals": 14,
+        "first_crossing": null,
+        "window": [
+          4,
+          6
+        ],
+        "diagnostic_failed_filter": 5,
+        "fixture_sha256": "5eef30df5fa7923f33bb0bf74019e5d414287fd2d5fb21bf7d6479ae2da9c5da",
+        "log_sha256": "6bb8950772c64bea2fb34fe44e90c40dcac115d2bc5906613f8c0abc911f29d6",
+        "native_exit": 0
+      }
+    },
+    "original_minus_reversal_opening": -1,
+    "common_q": 19,
+    "common_opening_max_integer": 12,
+    "common_opening_check": {
+      "original": false,
+      "reverse_ground": false
+    },
+    "original_minus_reversal_counts_at_shared_depths": [
+      -1,
+      1,
+      -1
+    ]
+  }
+}
