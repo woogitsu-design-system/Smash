@@ -36,6 +36,8 @@ In this archive the smallest candidate goal `q` must be at least `N`, strictly e
 
 Only the 12 one-item cases have an arithmetic solution when all added items remain through the target shot. The calculation covers the two thresholds for the recorded profiles and the constructed removal counts. Layout feasibility, behavior in native physics and solver acceptance depend on the added pieces’ actual positions and trajectories.
 
+A separate comparison used this archive and later studies to assess a static support-dependency score on fixtures that reached F6. [Matched support comparison](alpine_dependency_audit.md)
+
 ## Recheck the extracted records
 
 The audit pins the benchmark source at revision `528681d0d79f9ac3f12062bc6504d870b55554db`, file SHA-256 `e715f9765bc00785a69561745c8008bd27e2b9ce9a077d52d6381f900b9eea96`. The extracted archive records the original scan digest, the fixture and profile-log digests, and the fields needed to recalculate the result. The raw benchmark logs remain in their original study archives. [Benchmark source](https://github.com/woogitsugames/Snack-smash/blob/528681d0d79f9ac3f12062bc6504d870b55554db/tools/gameplay/gen/benchmark.py) · [Extracted records](generator_goal_limits/profiles.json)
