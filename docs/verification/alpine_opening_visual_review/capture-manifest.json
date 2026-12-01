@@ -1,0 +1,224 @@
+{
+  "runtime": "8d3bfc003ef07a0cbe3924cb8247521c7d3b4a35",
+  "runtime_tree": "e401c51c9765cb8fd5f578aafe5f9f1c4e32e545",
+  "evidence_source": "f307fb24240bc9064450231754d8109010788e0f",
+  "boards": {
+    "9105": {
+      "label": "123, shifted-crate control",
+      "fixture_sha256": "bb02c55763ad93b46bd319b4998bebf439e0b707ba03308e65ace974f11c2741",
+      "archive_sha256": "9449ac654b27af87da4c48e2cc858ae2ffb3a0068831048ca335ef37760f6089",
+      "archive": "docs/verification/alpine_123_127_f5_perturbations/receipts.tar.gz",
+      "member": "123-9105/B.json",
+      "goal": {
+        "type": "remove_percent",
+        "required": 8,
+        "percent": 75
+      },
+      "objects": 22
+    },
+    "9106": {
+      "label": "129, spread pyramid",
+      "fixture_sha256": "c99f0d146e8be37e7cc71e88fc5266f930bd8e6a55a2e7d52662965cb5d8d8a5",
+      "archive_sha256": "2a9813f18b7ccaefa0cb3b0eef005c01112e4b7bf0a2c23fed9c16e0461737d9",
+      "archive": "docs/verification/alpine_129_9106_pyramid/receipts.tar.gz",
+      "member": "./native/output/level_9106.json",
+      "goal": {
+        "type": "break_ice",
+        "required": 10
+      },
+      "objects": 23
+    },
+    "9113": {
+      "label": "104, 45-degree stepped",
+      "fixture_sha256": "13c1bc4d440f133d521ee7422258bdc8a0aca285aa129be6c23dd0348537bac7",
+      "archive_sha256": "80672568fbe1c3892869a572ad2c15ff70cdac91e7c1b7cb8f91c152c59bb0e0",
+      "archive": "docs/verification/alpine_104_9113_step_turn/receipts.tar.gz",
+      "member": "B.json",
+      "goal": {
+        "type": "remove_percent",
+        "required": 16,
+        "percent": 94
+      },
+      "objects": 32
+    }
+  },
+  "order": [
+    9105,
+    9106,
+    9113
+  ],
+  "runtime_manifest_sha256": "daefc58e07d03ea3ddd2032679363dfe5b8b4ce13aac3904779a3397ca22d09b",
+  "frame_pixels": [
+    540,
+    960
+  ],
+  "tile_pixels": [
+    270,
+    480
+  ],
+  "settle_render_process_frames": 70,
+  "stock_scene": "res://scenes/gameplay/Gameplay.tscn",
+  "stock_screenshot_script": "res://tools/shot.gd",
+  "rendering": "Vulkan Forward Mobile via pinned lavapipe, full Alpine scene and normal HUD",
+  "framing": "9:16 stock Alpine GameCameraRig with built-in tower-height fit; no manual zoom or crop",
+  "toolchain_sha256": {
+    "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64": "9995532a9ddb6fc81bb510546fcb5b780175e766096f9be3e58cf403258f4898",
+    "/workspace/work/toolchain/bin/xvfb-run": "97e86a102eee7212bfa3bf87d452b27dd4f16ef6e68658eeae20bca63db2ceee",
+    "/workspace/work/toolchain/bin/Xvfb": "16667b1eaafbe0b09527c2152e45f81b4b8e977012281062fc2fb2427afa66ce",
+    "/workspace/work/toolchain/deb/usr/share/vulkan/icd.d/lvp_icd.json": "9a6a0d616f3f2efc2d227f89653047e5330ff634b0519ffbf1b2c60dc1c0e0e7",
+    "/workspace/work/toolchain/deb/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so": "0004262f4dc95585492d55925face67a79a7c869ad8760b42ae01bd0bdb807a2"
+  },
+  "imports": {
+    "argv": [
+      "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+      "--headless",
+      "--path",
+      "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/project",
+      "--import"
+    ],
+    "env": {
+      "PATH": "/workspace/work/toolchain/bin:/usr/bin:/bin",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/workspace/work/toolchain/deb/usr/lib/x86_64-linux-gnu",
+      "VK_DRIVER_FILES": "/workspace/work/toolchain/deb/usr/share/vulkan/icd.d/lvp_icd.json",
+      "XDG_DATA_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/import/data",
+      "XDG_CONFIG_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/import/config",
+      "XDG_CACHE_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/import/cache",
+      "XDG_RUNTIME_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/import/run",
+      "TMPDIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/import/run",
+      "MESA_SHADER_CACHE_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/import/mesa"
+    },
+    "timeout_seconds": 240
+  },
+  "captures": {
+    "9105": {
+      "argv": [
+        "/workspace/work/toolchain/bin/xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1280x2000x24",
+        "-e",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/xvfb-9105.log",
+        "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+        "--path",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/project",
+        "--rendering-driver",
+        "vulkan",
+        "--rendering-method",
+        "mobile",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--resolution",
+        "540x960",
+        "-s",
+        "res://tools/shot.gd",
+        "--",
+        "res://scenes/gameplay/Gameplay.tscn",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/frames/level_9105.png",
+        "70"
+      ],
+      "env": {
+        "PATH": "/workspace/work/toolchain/bin:/usr/bin:/bin",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/workspace/work/toolchain/deb/usr/lib/x86_64-linux-gnu",
+        "VK_DRIVER_FILES": "/workspace/work/toolchain/deb/usr/share/vulkan/icd.d/lvp_icd.json",
+        "XDG_DATA_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9105/data",
+        "XDG_CONFIG_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9105/config",
+        "XDG_CACHE_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9105/cache",
+        "XDG_RUNTIME_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9105/run",
+        "TMPDIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9105/run",
+        "MESA_SHADER_CACHE_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9105/mesa",
+        "SS_LEVEL": "9105"
+      },
+      "timeout_seconds": 240
+    },
+    "9106": {
+      "argv": [
+        "/workspace/work/toolchain/bin/xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1280x2000x24",
+        "-e",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/xvfb-9106.log",
+        "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+        "--path",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/project",
+        "--rendering-driver",
+        "vulkan",
+        "--rendering-method",
+        "mobile",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--resolution",
+        "540x960",
+        "-s",
+        "res://tools/shot.gd",
+        "--",
+        "res://scenes/gameplay/Gameplay.tscn",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/frames/level_9106.png",
+        "70"
+      ],
+      "env": {
+        "PATH": "/workspace/work/toolchain/bin:/usr/bin:/bin",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/workspace/work/toolchain/deb/usr/lib/x86_64-linux-gnu",
+        "VK_DRIVER_FILES": "/workspace/work/toolchain/deb/usr/share/vulkan/icd.d/lvp_icd.json",
+        "XDG_DATA_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9106/data",
+        "XDG_CONFIG_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9106/config",
+        "XDG_CACHE_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9106/cache",
+        "XDG_RUNTIME_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9106/run",
+        "TMPDIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9106/run",
+        "MESA_SHADER_CACHE_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9106/mesa",
+        "SS_LEVEL": "9106"
+      },
+      "timeout_seconds": 240
+    },
+    "9113": {
+      "argv": [
+        "/workspace/work/toolchain/bin/xvfb-run",
+        "-a",
+        "-s",
+        "-screen 0 1280x2000x24",
+        "-e",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/xvfb-9113.log",
+        "/workspace/work/toolchain/bin/Godot_v4.6-stable_linux.x86_64",
+        "--path",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/project",
+        "--rendering-driver",
+        "vulkan",
+        "--rendering-method",
+        "mobile",
+        "--audio-driver",
+        "Dummy",
+        "--fixed-fps",
+        "60",
+        "--resolution",
+        "540x960",
+        "-s",
+        "res://tools/shot.gd",
+        "--",
+        "res://scenes/gameplay/Gameplay.tscn",
+        "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/frames/level_9113.png",
+        "70"
+      ],
+      "env": {
+        "PATH": "/workspace/work/toolchain/bin:/usr/bin:/bin",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/workspace/work/toolchain/deb/usr/lib/x86_64-linux-gnu",
+        "VK_DRIVER_FILES": "/workspace/work/toolchain/deb/usr/share/vulkan/icd.d/lvp_icd.json",
+        "XDG_DATA_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9113/data",
+        "XDG_CONFIG_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9113/config",
+        "XDG_CACHE_HOME": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9113/cache",
+        "XDG_RUNTIME_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9113/run",
+        "TMPDIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9113/run",
+        "MESA_SHADER_CACHE_DIR": "/dev/shm/ss-alpine-triple-visual.kCgcBnV3/process-state/9113/mesa",
+        "SS_LEVEL": "9113"
+      },
+      "timeout_seconds": 240
+    }
+  }
+}
