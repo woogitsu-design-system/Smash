@@ -139,8 +139,54 @@ real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.
 | 123 | Cooling Loop | 12 | clear 7 ice | 11 | 5 / 8 | 2 | 7/7 | 185 | `c7baa7c129a04d48` | (0.43, 0.96, -0.32) → (0.21, 1.09, -0.04) |
 | 124 | Tray Service | 10 | remove 8 | 11 | 6 / 8 | 2 | 9/8 | 150 | `0840a500d7d39fef` | (0.40, 0.93, -0.36) → (-0.55, 1.20, -0.33) |
 | 125 | Gold Sieve | 9 | remove 4 tagged (golden); balls 3: burst | 7 | 4 / 6 | 3 | 5/4 | 203 | `892806b1a039b86a` | (0.68, 0.96, -0.36) → (0.42, 1.00, -0.31) → (-0.66, 0.92, -0.41) |
+| 126 | Packing Rail | 9 | remove 8 (85 %) | 11 | 6 / 8 | 2 | 8/8 | 105 | `1ca12afe730e455d` | (0.65, 0.97, 0.40) → (-0.02, 1.37, -0.05) |
+| 127 | Gummy Courtyard | 8 | remove 2 tagged (gummy_tub) | 6 | 3 / 4 | 1 | 2/2 | 42 | `b132cd4b5fbb7466` | (-0.45, 1.05, 0.43) |
+| 128 | Jar Rack | 8 | remove 3 tagged (gumball_jar, jam_red) | 8 | 4 / 6 | 2 | 4/3 | 120 | `5eecb18c1dd67a99` | (-0.25, 1.25, -0.36) → (0.50, 1.05, -0.63) |
+| 129 | Counter Carom | 5 | remove 4; balls 2: bounce | 6 | 3 / 5 | 2 | 4/4 | 70 | `eaa284274095bfd5` | (0.42, 0.98, -0.37) → (0.25, 0.98, -0.37) |
+| 130 | Dispatch Hall | 17 | remove 15 | 13 | 8 / 10 | 3 | 15/15 | 323 | `f437258dea31df15` | (0.02, 1.69, -0.76) → (-0.59, 0.99, 0.45) → (0.20, 0.92, -0.63) |
 
 ## Raw solver output (last run: 5 level(s))
+```
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 126 3★ in 2 shot(s) (limit 6, 8/8 removed, 105 sims, 8.9s): (0.65, 0.97, 0.40) -> (-0.02, 1.37, -0.05)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PASS level 127 3★ in 1 shot(s) (limit 3, 2/2 removed, 42 sims, 4.0s): (-0.45, 1.05, 0.43)
+solvability: 1 level(s), 0 failure(s)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 128 3★ in 2 shot(s) (limit 4, 4/3 removed, 120 sims, 5.0s): (-0.25, 1.25, -0.36) -> (0.50, 1.05, -0.63)
+solvability: 1 level(s), 0 failure(s)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 129 3★ in 2 shot(s) (limit 3, 4/4 removed, 70 sims, 2.7s): (0.42, 0.98, -0.37) -> (0.25, 0.98, -0.37)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 130 3★ in 3 shot(s) (limit 8, 15/15 removed, 323 sims, 27.8s): (0.02, 1.69, -0.76) -> (-0.59, 0.99, 0.45) -> (0.20, 0.92, -0.63)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+```
+
+## Second Shift opening batch solver output (121–125)
 ```
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 

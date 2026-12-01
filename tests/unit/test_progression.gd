@@ -240,3 +240,28 @@ func test_alpine_return_unlocks_second_shift_on_old_and_new_saves() -> void:
 	eq(grown.is_level_unlocked(122), false, "L122 still requires beating L121")
 	var next: Dictionary = grown.commit_level_result("clear-121", 121, 2, 5)
 	eq(next.next_level, 122, "winning the first Second Shift level unlocks L122")
+
+func test_second_shift_continues_after_level_125() -> void:
+	var p := new_profile()
+	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_second_shift: Dictionary = older_worlds.back()
+	older_second_shift["levels"] = [121, 125]
+	var old := ProgressionService.new(older_worlds)
+	var state := SaveRepository.default_data()
+	for id in range(1, 125):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(126), false, "L126 requires a win on L125")
+	var fresh_clear: Dictionary = p.commit_level_result("clear-125", 125, 3, 4)
+	eq(fresh_clear.next_level, 126, "Next after L125 starts L126")
+	eq(fresh_clear.world_completed, "", "L125 remains inside Second Shift")
+	old.apply_win(state, 125, 3, 4)
+	eq(int(state.highest_unlocked_level), 125, "the old campaign capped the saved unlock at L125")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 126, "a completed L125 save resumes at L126")
+	eq(grown.get_world_of_level(126), "candy_works_return", "L126 stays on the same chapter page")
+	eq(grown.get_world_progress("candy_works_return").completed, false, "the expanded chapter is still in progress")
+	eq(grown.get_best_stars(125), 3, "the L125 result is preserved")
+	eq(grown.is_level_unlocked(127), false, "L127 still requires a win on L126")
