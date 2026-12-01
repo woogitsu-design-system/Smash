@@ -16,6 +16,8 @@ The three batches contained 40, 40 and 22 candidates. Each candidate fired exact
 
 The batch-return result matches the earlier sweep's generated count, maximum, single maximum tie count and first maximizing aim in all three binary32 words. In the new sweep that aim was ordinal 92 in batch three, with five removals at both reads and 85 scheduler steps between them (tick/frame `309/1123` → `394/1208`). The earlier archive retains only its aggregate, so its ordered candidate list and first maximizing ordinal are unavailable. The older stock opener of four came from the removal profile’s bounded exact shortlist. Its difference from these two sweeps remains unexplained. [Frozen comparison](alpine_113_9106_opening_dwell/plan.json) · [Earlier opening sweep](alpine_113_9106_opening_sweep.md)
 
+A later first-depth profile observation generated the same 102 aims in the same order. It ranked the five-removal aim ninth and filled its beam after replaying ranks one and two. The replay maximum was four. [First-depth profile observation](alpine_113_9106_first_depth.md)
+
 ## Reproduction
 
 The measured revision was `1f5225dc4ff6be636fe1f33dfca4d4114e0b7fcc`. The pinned runtime was Linux/Jolt and Godot 4.6 stable (`89cea1439`) at fixed 60 FPS. The archive documents offline verification and a fresh private-sandbox reproduction of the single sweep. [Reproduction and checks](alpine_113_9106_opening_dwell/README.md)

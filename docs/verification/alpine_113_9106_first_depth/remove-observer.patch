@@ -1,0 +1,90 @@
+--- a/solver_observer.gd
++++ b/solver_observer.gd
+@@ -1,5 +1,4 @@
+ extends RefCounted
+-## Scratch mirror with a first-depth observation tape.
+ ## Automated shot search used to prove that a level can be won (and won with 3 stars)
+ ## by the BASE cannon: energy multiplier 1.0, no bonus shots, no boosters.
+ ##
+@@ -28,14 +27,6 @@
+ var extra_options: Dictionary = {}  ## passed to every simulated Gameplay (e.g. {"goal_required": 99} for profiling)
+ var profile: Array = []            ## best exact removed count after each shot of the last solve()
+ var profile_left: Array = []       ## ... and what was still on the table in that state ("id:product")
+-var observed_root: Dictionary = {}
+-var candidate_order: Array = []
+-var ranked_order: Array = []
+-var skipped_losses: Array = []
+-var exact_attempts: Array = []
+-var stop_reason := "candidate_list_exhausted"
+-var stop_before: Dictionary = {}
+-var _observe_exact := false
+ const CRACKED_CRATE_BONUS := 3.0   ## tie-break score for a cracked (first crumble stage) wooden crate, see _score()
+ 
+ 
+@@ -76,10 +67,6 @@
+ 	if not won and not lost:
+ 		st["snapshot"] = g.get_snapshot()
+ 		st["score"] = _score(g)
+-	if shots.is_empty() or _observe_exact:
+-		st["flow"] = GameFlow.state_name(g.flow.state)
+-		st["ticks"] = s.ticks
+-		st["queued_fired"] = s.fired
+ 	return st
+ 
+ 
+@@ -165,7 +152,6 @@
+ 	var root_state: Dictionary = await replay(level_id, [])
+ 	if not root_state["ok"]:
+ 		return {"solved": false, "error": root_state["error"]}
+-	observed_root = root_state
+ 	var beam: Array = [root_state]
+ 	var best: Dictionary = root_state
+ 	profile = []
+@@ -193,8 +179,6 @@
+ 					s.free_sim()
+ 				i += batch_size
+ 				await tree.process_frame
+-		if depth == 0:
+-			candidate_order = children.duplicate()
+ 		if children.is_empty():
+ 			break
+ 		children.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+@@ -203,8 +187,6 @@
+ 			if a["removed"] != b["removed"]:
+ 				return a["removed"] > b["removed"]
+ 			return a["score"] > b["score"])
+-		if depth == 0:
+-			ranked_order = children
+ 		if verbose:
+ 			print("  depth %d: %d candidates, best predicted removed=%d won=%s" % [depth + 1, children.size(), children[0]["removed"], children[0]["won"]])
+ 		# exact re-simulation of the most promising children
+@@ -212,20 +194,11 @@
+ 		var tried := 0
+ 		for ch: Dictionary in children:
+ 			if tried >= beam_width + 2 or next_beam.size() >= beam_width:
+-				if depth == 0:
+-					stop_reason = "attempt_cap" if tried >= beam_width + 2 else "beam_full"
+-					stop_before = ch
+ 				break
+ 			if ch["lost"] and not ch["won"]:
+-				if depth == 0:
+-					skipped_losses.append(ch)
+ 				continue
+ 			tried += 1
+-			_observe_exact = depth == 0
+ 			var exact: Dictionary = await replay(level_id, ch["shots"])
+-			_observe_exact = false
+-			if depth == 0:
+-				exact_attempts.append({"predicted": ch, "exact": exact})
+ 			if profile.size() <= depth:
+ 				profile.append(exact["removed"])
+ 				profile_left.append(exact["left"])
+@@ -233,8 +206,6 @@
+ 				profile[depth] = exact["removed"]
+ 				profile_left[depth] = exact["left"]
+ 			if exact["won"]:
+-				if depth == 0:
+-					stop_reason = "exact_win"
+ 				exact["solved"] = true
+ 				exact["sims"] = sims_run
+ 				exact["best_removed"] = exact["removed"]

@@ -1,0 +1,16 @@
+{
+  "candidate_order_109_vs_110": {
+    "108_and_historical_stock_full_order_available": false,
+    "109_count": 102,
+    "109_ordered_aim_sha256": "7f993f434356ec96cafd45c3d32f79d83ac3d708cfa6f20c983307311412afba",
+    "110_count": 102,
+    "110_ordered_aim_sha256": "7f993f434356ec96cafd45c3d32f79d83ac3d708cfa6f20c983307311412afba",
+    "encoding": "concatenated ordered big-endian binary32 XYZ triples",
+    "same_exact_order": true
+  },
+  "first_depth_profile_left_vs_historical_stock": {
+    "110_count": 22,
+    "historical_count": 22,
+    "same_ordered_tokens": true
+  }
+}
