@@ -2,6 +2,8 @@
 
 Both Side Pocket lab fixtures passed strict stability. The two exact normal-shot openings matched across the arms, but both missed the preregistered staging gate. The first shot credited the orange jam too early and moved the iron screen outside tolerance. The second added no credit. Neither arm attempted the third shot.
 
+A separate follow-up moved the Bounce grant to shot two and aimed at the measured iron pose after the first shot. It verified an earlier red-jar contact and a scoring difference on that exact route. [Second-shot comparison](alpine_9116_side_pocket_shot_two.md)
+
 ## Frozen comparison
 
 Side Pocket is a separate scratch 9116 layout with an angled iron screen (`p01`), red jam catcher (`p02`), blue reference (`p03`), low sandbag guard (`p04`), orange jam (`p05`), and blue opening soda (`p06`). Its goal requires both jam targets. The Bounce-grant fixture adds `ball_sequence {"3":"bounce"}` to the ordinary fixture. All remaining decoded fields match. The run used full scenes with the HUD disabled, stock gameplay and physics, Godot 4.6, and the runtime files from `76913258d49058143c9f46d661bab81727d5d896` (tree `728b275a71182d05bed4a635f2948d4e77b08a2c`). [Receipts](alpine_9116_side_pocket/receipts.tar.gz)
