@@ -1,0 +1,7 @@
+{
+  "source": "/workspace/work/98-prefix-runner/run-1/fixture.input.json",
+  "path": "/tmp/ssbox/lead/tests/gameplay/levels/level_9107.json",
+  "installed_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "previous_sha256": null,
+  "restored": true
+}

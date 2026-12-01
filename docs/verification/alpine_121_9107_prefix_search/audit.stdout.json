@@ -1,0 +1,233 @@
+{
+  "artifact_count": 12,
+  "fresh_replay": {
+    "checks": {
+      "depth": 5,
+      "first_shot_removals": 2,
+      "opening_pass": true,
+      "progress_pass": true,
+      "qualified": true,
+      "within_window": true
+    },
+    "log_sha256": "e5461a2b6a8f863363245fe887edbabd9a8d91003f0122160aea4a100d70a2b4",
+    "outcome": "qualified_win",
+    "proof_sha256": "9ad69d53abbd03a40664930b619b62c2f993a9d19ef1bcdbc9d6b00e83db42df",
+    "record": {
+      "removed": [
+        2,
+        5,
+        7,
+        7,
+        8
+      ],
+      "won": true
+    }
+  },
+  "historical_comparator": {
+    "checks": {
+      "depth": 4,
+      "first_shot_removals": 2,
+      "opening_pass": true,
+      "progress_pass": true,
+      "qualified": false,
+      "within_window": false
+    },
+    "independent_prefixes": 4,
+    "outcome": "nonqualifying_win",
+    "record": {
+      "removed": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "won": true
+    },
+    "search_simulations": 240
+  },
+  "independent_prefixes_completed": 5,
+  "level": 9107,
+  "primary_success": true,
+  "provisional_vs_fresh": {
+    "counts_match": true,
+    "shared_prefix_differences": [],
+    "unobserved_provisional_suffix": []
+  },
+  "search": {
+    "aim_f32_be_hex": [
+      "be3851ec3f7fffff3f0ccccd",
+      "3f1995903fb99500bf2b8e62",
+      "3f1ea0363f78471bbf2d0d2e",
+      "3e5566e63f8980c3bf45946b",
+      "bf1e4acb3fca0a7fbf2ae875"
+    ],
+    "checks": {
+      "depth": 5,
+      "first_shot_removals": 2,
+      "opening_pass": true,
+      "progress_pass": true,
+      "qualified": true,
+      "within_window": true
+    },
+    "counts": [
+      2,
+      5,
+      7,
+      7,
+      8
+    ],
+    "depth_rows": [
+      {
+        "candidate_simulations": 37,
+        "depth": 1,
+        "exact_eligible": 3,
+        "exact_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "exact_replays": 3,
+        "parents": 1,
+        "predicted_eligible": 37,
+        "predicted_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "retained": 3
+      },
+      {
+        "candidate_simulations": 84,
+        "depth": 2,
+        "exact_eligible": 3,
+        "exact_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "exact_replays": 3,
+        "parents": 3,
+        "predicted_eligible": 84,
+        "predicted_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "retained": 3
+      },
+      {
+        "candidate_simulations": 60,
+        "depth": 3,
+        "exact_eligible": 3,
+        "exact_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "exact_replays": 3,
+        "parents": 3,
+        "predicted_eligible": 60,
+        "predicted_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "retained": 3
+      },
+      {
+        "candidate_simulations": 48,
+        "depth": 4,
+        "exact_eligible": 3,
+        "exact_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "exact_replays": 3,
+        "parents": 3,
+        "predicted_eligible": 33,
+        "predicted_rejections": {
+          "decreasing": 0,
+          "early_win": 15,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "retained": 3
+      },
+      {
+        "candidate_simulations": 35,
+        "depth": 5,
+        "exact_eligible": 1,
+        "exact_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 0,
+          "unfired": 0
+        },
+        "exact_replays": 1,
+        "parents": 3,
+        "predicted_eligible": 17,
+        "predicted_rejections": {
+          "decreasing": 0,
+          "early_win": 0,
+          "invalid_native": 0,
+          "loss": 0,
+          "non_three_star": 0,
+          "opening": 0,
+          "stall": 18,
+          "unfired": 0
+        },
+        "retained": 0
+      }
+    ],
+    "search_report_sha256": "9710fc6cd4a56d66e22fe8bda32543bf41bcabb9fd34aee21cd64edd4d1d2555",
+    "search_simulations": 278,
+    "status": "provisional_win"
+  },
+  "seed": 121,
+  "status": "verified_qualified_route",
+  "terminal_sha256": "d036561659b013d0f5d8a15bb87bad6b71d35777820cd03239699c213ce5f17b"
+}
