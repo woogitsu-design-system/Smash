@@ -46,6 +46,8 @@ A save that already cleared 110 resumes at 111 on the same Alpine Return page. T
 
 Both no-shot windows passed on all five boards. On the recorded full route, the burst shot on 112 helped remove 11 targets. The same three aims with ordinary balls cleared eight. On 113, the opening shot removed three targets and the first turn brought a previously screened can into view. Shot two hit that can first and removed four targets. On 114 the recorded route starts on the right and finishes on the left. On 115 the full route keeps the bottle and removes two targets near it. An alternative shot aimed at the crate behind the bottle hit the bottle first and caused defeat. [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/alpine_return_real) · [Mobile renderer captures](../screenshots/gameplay/levels_111-115.png)
 
+A lab comparison moved 112's burst grant to shot three and replayed the same three aims in the full scene. The updated schedule cleared eight targets. [Burst timing and contact observations](../verification/alpine_112_burst_order.md)
+
 ## Alpine Return 116–120
 
 A save that already cleared 115 resumes at 116 on Alpine Return. The page now has twenty levels. Level 120 completes the chapter.

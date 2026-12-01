@@ -2,6 +2,8 @@
 
 One exact sequence cleared all ten targets in three shots in lite. The instrumented stock profile separately reproduced `[4,8,10]` in 228 simulations. The stock calculation gives a quota of nine and places the first crossing on shot three, before F6's 4–6 shot window. The opening count of four is within F5's limit of 5.85.
 
+A follow-up moved two targets off the right mast and retested both the fixed aim sequence and the fresh stock search. [Paired support relocation](alpine_123_9105_paired_support.md)
+
 The fixture shifts the counted foreground crate `p10` right by 0.10 m. Its archived strict 210- and 1,200-tick stability readings were both 1.76 mm. The unshifted fixture's `[6,8,9,10]` profile failed F5 at six removals. [Prior stability, opening sweeps and profiles](alpine_123_127_f5_perturbations.md)
 
 ## Exact replay

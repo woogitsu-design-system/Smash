@@ -2,6 +2,8 @@
 
 Seed 129/9106 passed the stock stability and opening checks. Its bounded lite profile reached the computed quota on shot three, before the stock F6 window of shots four through six. One board was measured and the benchmark recorded one F6 rejection.
 
+A follow-up extracted the exact opening behind the six-removal maximum. Its six targets spanned four authored support components and two depths. [Same-aim replay and shifted comparison](alpine_129_9106_same_aim.md)
+
 ## Fixed selection
 
 The plan froze spread seeds 128, 129 and 130 in that order, all at slot 9106 with the `break_ice` goal. Selection stopped at the first `steps` or `pyramid` base whose effective counted ice occupied at least two authored support components. The component check used the support edges rebuilt by `layout_tool` and ignored the shared deck.

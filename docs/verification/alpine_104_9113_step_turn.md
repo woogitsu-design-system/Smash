@@ -2,6 +2,8 @@
 
 The archived five-shot full-scene route earned three stars on the fixed board. With a 45° turn between shots, the same aims fired but reached only 10 of the required 16 removals. A separate bounded search on the stepped board found a four-shot route, which earned three stars in an independent exact replay.
 
+A follow-up tested two fixed swaps of the middle aims on the stepped four-shot route. [Shot-order comparison](alpine_104_9113_shot_order.md)
+
 ## Fixed comparison
 
 A is the earlier calibrated 104/9113 lab fixture. B adds only `platform.turn_step_degrees: 45`. Both retain 32 bodies, 17 counted products, quota 16, 12 base rounds and six- and nine-shot limits for three and two stars. Both start with the same archived five aims. Their exact first point has binary32 XYZ words `3a5c3901402ffa3dbee56c50` in network byte order. [Earlier full-scene evidence and exact aims](generator_seed104_full.md)
