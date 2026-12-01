@@ -90,6 +90,10 @@ The stock `benchmark.json` still reports the F4–F8 results. Check the current 
 
 Use `--benchmark --random-play --resume` with a matching benchmark fingerprint to validate and reuse complete receipts. Resume retries an incomplete sample in a new attempt from seed 1 using the same 20 seeds. Use a fresh output directory after a source upgrade changes the fingerprint.
 
+Use `--benchmark --random-play-holdout` to request both samples. This flag includes the seeds 1–20 screen. After that sample completes and passes, the benchmark runs a fresh sample on seeds 21–40. Each 20-play sample has its own verdict and must meet the same limits of nine wins and one three-star win. The second sample writes `<case>/random-play-holdout.json` and a `random-play-holdout-attempt-*` archive for each attempt.
+
+A completed threshold failure is recorded as a verdict. The random-play stage exits with an error only when a requested sample is incomplete. With `--resume` and a matching benchmark fingerprint, the runner validates and reuses complete receipts and retries an incomplete sample from the start of its seed range. Interpret a held-out receipt alongside the current F4–F8 and primary F9 results. [Archived seven-shot study with both seed ranges](../../../docs/verification/alpine_109_9105_seven_shot.md)
+
 The screen measures difficulty for this policy, which adapts its aim choices to the live bodies. Player behavior, full-scene difficulty and physical-device play require separate measurements. [Paired random-play evidence](../../../docs/verification/alpine_111_9105_random_play.md)
 
 ## Compare a verified lite route with its target window

@@ -281,6 +281,8 @@ def main():
     parser.add_argument("--benchmark", action="store_true")
     parser.add_argument("--random-play", action="store_true",
                         help="measure random-play difficulty after a benchmark pass")
+    parser.add_argument("--random-play-holdout", action="store_true",
+                        help="measure random-play difficulty and confirm passes on a second seed block")
     parser.add_argument("--sandbox", help="use a named benchmark import cache")
     parser.add_argument(
         "--resume", action="store_true", help="continue a matching benchmark output"
@@ -310,6 +312,8 @@ def main():
         parser.error("--level requires --benchmark")
     if args.random_play and not args.benchmark:
         parser.error("--random-play requires --benchmark")
+    if args.random_play_holdout and not args.benchmark:
+        parser.error("--random-play-holdout requires --benchmark")
     if args.benchmark:
         from benchmark import benchmark_output, sandbox_path
 
@@ -361,7 +365,9 @@ def run(args, parser, out, box):
             if not selected:
                 parser.error("--level is absent from this generation")
         run_benchmark(out, selected, args.stage_timeout, args.resume, box,
-                      targeted=args.level is not None, random_play=args.random_play)
+                      targeted=args.level is not None,
+                      random_play=args.random_play or args.random_play_holdout,
+                      random_play_holdout=args.random_play_holdout)
 
 
 if __name__ == "__main__":

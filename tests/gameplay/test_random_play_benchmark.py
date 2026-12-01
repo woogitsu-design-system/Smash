@@ -95,16 +95,17 @@ class RandomPlayBenchmarkTest(unittest.TestCase):
         paths = ["benchmark.json", "run.json"] + [f"{e['id']}/result.json" for e in self.entries]
         return {name: (out / name).read_bytes() for name in paths}
 
-    def random_runner(self, effects=None):
-        def run(logs, box, uid, required, fingerprint, timeout):
+    def random_runner(self, effects=None, *, holdout_effects=None):
+        def run(logs, box, uid, required, fingerprint, timeout, *, holdout=False):
             self.assertEqual(type(uid), int)
             self.assertEqual(type(required), int)
             name = f"level_{uid}.json"
             calibrated = json.loads((logs / name).read_bytes())
             self.assertEqual(calibrated["goal"]["required"], 6)
             self.assertEqual(json.loads((logs.parent / name).read_bytes())["goal"]["required"], 5)
-            if effects is not None:
-                outcome = effects[uid]
+            outcomes = holdout_effects if holdout else effects
+            if outcomes is not None:
+                outcome = outcomes[uid]
                 if isinstance(outcome, RuntimeError):
                     raise outcome
                 return outcome
@@ -153,28 +154,64 @@ class RandomPlayBenchmarkTest(unittest.TestCase):
         self.assertEqual(self.stages, [])
         self.assertEqual(self.stock_files(out), before)
 
-    def test_cli_requires_benchmark_and_forwards_opt_in(self):
-        out = self.root / "cli-output"
-        argv = ["alpine_lab", "--out", str(out), "--random-play"]
-        with patch.object(sys, "argv", argv), redirect_stderr(StringIO()) as stderr:
-            with self.assertRaises(SystemExit) as exited:
-                lab.main()
-        self.assertEqual(exited.exception.code, 2)
-        self.assertIn("--random-play requires --benchmark", stderr.getvalue())
-        self.assertFalse(out.exists())
+    def test_holdout_only_runs_after_a_primary_pass(self):
+        out = self.make_output("holdout")
+        module = self.random_runner(
+            {9100: {"status": "pass"}, 9102: {"status": "fail"}, 9103: RuntimeError("primary timeout")},
+            holdout_effects={9100: {"status": "fail"}},
+        )
+        with patch.dict(sys.modules, {"random_play": module}):
+            with self.assertRaisesRegex(RuntimeError, r"(?i)incomplete"):
+                benchmark.run_benchmark(out, self.entries, 5, False, self.box,
+                                        targeted=True, random_play_holdout=True)
+        args = (self.box, 9100, 6, self.fingerprint, 5)
+        self.assertEqual(module.run_random_play.call_args_list, [
+            call(out / "9100", *args),
+            call(out / "9100", *args, holdout=True),
+            call(out / "9102", self.box, 9102, 6, self.fingerprint, 5),
+            call(out / "9103", self.box, 9103, 6, self.fingerprint, 5),
+        ])
 
-        out.mkdir()
-        argv += ["--benchmark", "--level", "9100", "--stage-timeout", "5"]
-        with (
-            patch.object(sys, "argv", argv),
-            patch.object(lab, "generate", return_value=self.entries),
-            patch.object(benchmark, "sandbox_path", return_value=self.box),
-            patch.object(benchmark, "benchmark_output", side_effect=lambda *args: nullcontext()),
-            patch.object(benchmark, "run_benchmark") as run,
-        ):
-            lab.main()
-        run.assert_called_once_with(out, self.entries[:1], 5, False, self.box,
-                                    targeted=True, random_play=True)
+    def test_holdout_incomplete_propagates_after_primary_pass(self):
+        out = self.make_output("holdout-incomplete")
+        module = self.random_runner(holdout_effects={9100: RuntimeError("holdout timeout")})
+        with patch.dict(sys.modules, {"random_play": module}):
+            with self.assertRaisesRegex(RuntimeError, r"(?i)incomplete"):
+                benchmark.run_benchmark(out, self.entries[:1], 5, False, self.box,
+                                        targeted=True, random_play_holdout=True)
+        args = (out / "9100", self.box, 9100, 6, self.fingerprint, 5)
+        self.assertEqual(module.run_random_play.call_args_list, [call(*args), call(*args, holdout=True)])
+        summary = json.loads((out / "benchmark.json").read_bytes())
+        self.assertEqual((summary["passed"], summary["errors"]), (1, 0))
+
+    def test_cli_requires_benchmark_and_forwards_opt_in(self):
+        for flag, holdout in (("--random-play", False), ("--random-play-holdout", True)):
+            with self.subTest(flag=flag):
+                out = self.root / ("cli-output-" + flag[2:])
+                argv = ["alpine_lab", "--out", str(out), flag]
+                with patch.object(sys, "argv", argv), redirect_stderr(StringIO()) as stderr:
+                    with self.assertRaises(SystemExit) as exited:
+                        lab.main()
+                self.assertEqual(exited.exception.code, 2)
+                self.assertIn(f"{flag} requires --benchmark", stderr.getvalue())
+                self.assertFalse(out.exists())
+
+                out.mkdir()
+                argv += ["--benchmark", "--level", "9100", "--stage-timeout", "5"]
+                with (
+                    patch.object(sys, "argv", argv),
+                    patch.object(lab, "generate", return_value=self.entries),
+                    patch.object(benchmark, "sandbox_path", return_value=self.box),
+                    patch.object(benchmark, "benchmark_output", side_effect=lambda *args: nullcontext()),
+                    patch.object(benchmark, "run_benchmark") as run,
+                ):
+                    lab.main()
+                run.assert_called_once()
+                self.assertEqual(run.call_args.args, (out, self.entries[:1], 5, False, self.box))
+                self.assertTrue(run.call_args.kwargs["targeted"])
+                if not holdout:
+                    self.assertTrue(run.call_args.kwargs["random_play"])
+                self.assertIs(run.call_args.kwargs.get("random_play_holdout", False), holdout)
 
 
 class RandomPlayRunnerTest(unittest.TestCase):

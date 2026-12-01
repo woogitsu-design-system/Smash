@@ -19,6 +19,11 @@ MAX_TICKS = 6000
 OFFSETS = ["center", "left", "right", "low", "high"]
 
 
+def _seeds(holdout):
+    first = PLAY_COUNT + 1 if holdout else 1
+    return range(first, first + PLAY_COUNT)
+
+
 def _sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -77,7 +82,7 @@ def _validate(raw, controls, roster):
     ammo = controls["ammo"]
     required = controls["goal_required"]
     supply = controls["counting_supply"]
-    for seed in range(1, PLAY_COUNT + 1):
+    for seed in range(controls["first_seed"], controls["last_seed"] + 1):
         ready = event("F9_PLAY_START", seed=seed, initial_state="READY", shots_used=0, shots_left=ammo, removed=0)
         _require(type(ready.get("ready_ticks")) is int and 1 <= ready["ready_ticks"] <= MAX_TICKS,
                  "Invalid initial settle ticks")
@@ -133,7 +138,7 @@ def _validate(raw, controls, roster):
     return dict(totals, status="pass" if passed else "fail")
 
 
-def _controls(fixture, catalog, uid, required, fixture_sha):
+def _controls(fixture, catalog, uid, required, fixture_sha, *, holdout=False):
     goal = fixture["goal"]
     _require(type(required) is int and required > 0 and fixture["id"] == uid
              and goal["required"] == required, "Wrong calibrated F9 fixture")
@@ -158,22 +163,24 @@ def _controls(fixture, catalog, uid, required, fixture_sha):
     three, two = (fixture["stars"][f"{star}_star_max_shots"] for star in ("three", "two"))
     _require(all(type(value) is int for value in (ammo, three, two)) and 1 <= three <= two <= ammo
              and required <= count, "Invalid calibrated F9 controls")
+    seeds = _seeds(holdout)
     return {
         "level": uid, "fixture_sha256": fixture_sha, "mode": "lite", "objects": len(items),
         "goal_required": required, "counting_supply": count, "ammo": ammo,
-        "three_star_cap": three, "two_star_cap": two, "first_seed": 1, "last_seed": PLAY_COUNT,
+        "three_star_cap": three, "two_star_cap": two,
+        "first_seed": seeds[0], "last_seed": seeds[-1],
         "max_ticks_per_settle": MAX_TICKS, "offsets": OFFSETS,
     }, roster
 
 
-def _cached(path, key, controls, roster):
+def _cached(path, key, controls, roster, attempt_prefix="random-play-attempt-"):
     try:
         record = json.loads(path.read_bytes())
         name = record["attempt"]
         if (record["id"] != controls["level"] or record["key"] != key
                 or type(record["native_exit"]) is not int or record["native_exit"] != 0
                 or record["status"] not in ("pass", "fail")
-                or not re.fullmatch(r"random-play-attempt-[a-zA-Z0-9_]+", name)):
+                or not re.fullmatch(re.escape(attempt_prefix) + r"[a-zA-Z0-9_]+", name)):
             return None
         log = path.parent / name / "native.log"
         if log.is_symlink() or log.parent.is_symlink():
@@ -189,10 +196,12 @@ def _cached(path, key, controls, roster):
     return None
 
 
-def run_random_play(logs, box, uid, required, fingerprint, timeout):
+def run_random_play(logs, box, uid, required, fingerprint, timeout, *, holdout=False):
     """Return a measured F9 receipt, or publish incomplete and raise RuntimeError."""
     logs, box = Path(logs).resolve(), Path(box).resolve()
-    outcome = logs / "random-play.json"
+    label = "random-play-holdout" if holdout else "random-play"
+    outcome = logs / f"{label}.json"
+    attempt_prefix = f"{label}-attempt-"
     receipt = {"id": uid, "status": "incomplete"}
     try:
         _require(type(uid) is int and 9100 <= uid <= 9119, "F9 requires an Alpine v0 level ID")
@@ -229,27 +238,30 @@ def run_random_play(logs, box, uid, required, fingerprint, timeout):
             "engine_sha256": _file_sha(engine),
             "benchmark_fingerprint": fingerprint,
             "driver_sha256": driver_hash,
-            "seeds": list(range(1, PLAY_COUNT + 1)),
+            "seeds": list(_seeds(holdout)),
         }
         receipt["key"] = key
         calibrated = json.loads(fixture)
-        controls, roster = _controls(calibrated, json.loads(catalog), uid, required, key["fixture_sha256"])
+        controls, roster = _controls(calibrated, json.loads(catalog), uid, required,
+                                     key["fixture_sha256"], holdout=holdout)
         generated = json.loads((logs.parent / name).read_bytes())
         generated["goal"]["required"] = required
         if generated["goal"]["type"] == "remove_percent":
             generated["goal"]["percent"] = 100 * required // controls["counting_supply"]
         _require(generated == calibrated, "Calibrated F9 fixture differs from generated layout")
-        completed = _cached(outcome, key, controls, roster)
+        completed = _cached(outcome, key, controls, roster, attempt_prefix=attempt_prefix)
         if completed is not None:
             return completed
 
-        attempt = Path(tempfile.mkdtemp(prefix="random-play-attempt-", dir=logs))
+        attempt = Path(tempfile.mkdtemp(prefix=attempt_prefix, dir=logs))
         native_log = attempt / "native.log"
         receipt["attempt"] = attempt.name
         command = [
             str(engine), "--headless", "--path", str(box), "--fixed-fps", "60",
             "-s", "res://" + DRIVER.as_posix(), "--", str(uid), key["fixture_sha256"], str(required),
         ]
+        if holdout:
+            command.append("holdout")
         prior = dest.read_bytes() if dest.exists() else None
         env = {k: v for k, v in os.environ.items() if not k.startswith(("SOLVE_", "LAB_"))}
         try:
