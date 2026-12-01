@@ -2,6 +2,8 @@
 
 Overweight Freight 9119 won in four shots in the full scene. Replaying all four exact aims with the heavy grant removed produced the same removal counts and three-star win. The ordinary fourth shot supplied the last counted removal needed for that route.
 
+A follow-up placed two targets on a low loaded pallet and checked its state before the planned fourth shot. [Freight Weigh Station](alpine_9119_freight_weigh_station.md) · [Forward Mobile opening capture](alpine_authored_opening_visual_review.md)
+
 The authored board contains 14 bodies and requires ten of 11 counted products. It gives 11 rounds, a six-shot three-star limit and a heavy ball on absolute shot four. Both strict no-shot checks passed at 210 and 1,200 ticks. They measured 0.63 mm maximum displacement and 0.03° maximum tilt, with zero damage, zero removals and READY.
 
 | Run | Search simulations | Independent exact replay | Fourth shot |

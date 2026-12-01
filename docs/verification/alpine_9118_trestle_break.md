@@ -2,6 +2,8 @@
 
 The hand-authored lab board 9118 passed both strict stability checks. Separate lite and full-scene searches each found a two-shot route, and both routes earned three stars in independent exact replays. Both opened toward the same foreground ice cube and counted six removals.
 
+A new layout tested independent ice groups. The camera comparison shows the opening below the original span. [Ice Switchbacks](alpine_9115_ice_switchbacks.md) · [Forward Mobile opening capture](alpine_authored_opening_visual_review.md)
+
 ## Layout and measured routes
 
 The board has 11 bodies, ten counted ice targets and an authored quota of nine. Two ice pillars support a transverse beam with two ice cubes and a noncounting cookie box above it. Five other counted ice pieces rest separately on the deck. The board grants 11 ordinary rounds and has star limits of five and eight shots. The strict 210- and 1,200-tick checks each ended READY at **0.13 mm** maximum displacement, with zero damage and zero removals. [Related lowered ice bench and span designs](../agents/gameplay.md#alpine-return-111115)
