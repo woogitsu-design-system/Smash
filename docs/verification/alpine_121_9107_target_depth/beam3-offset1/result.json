@@ -1,0 +1,30 @@
+{
+  "beam": 3,
+  "offsets": 1,
+  "status": "verified_win",
+  "search_exit": 0,
+  "search_wall_s": 58.369,
+  "search_sims": 240,
+  "search_removed": 8,
+  "aim_count": 4,
+  "proof_sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2",
+  "replay_exit": 0,
+  "replay_wall_s": 2.233,
+  "replay": {
+    "removed": [
+      2,
+      5,
+      7,
+      8
+    ],
+    "won": true
+  },
+  "route_checks": {
+    "depth": 4,
+    "first_shot_removals": 2,
+    "opening_pass": true,
+    "within_window": false,
+    "progress_pass": true,
+    "qualified": false
+  }
+}

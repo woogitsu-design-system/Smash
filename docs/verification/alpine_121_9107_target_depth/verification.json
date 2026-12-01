@@ -1,0 +1,140 @@
+{
+  "fixture_sha256": "e478262f9331926a8f26b66ebb1fa97e120bcb19b3063280ca87b79cf7468e62",
+  "historical_1x1": {
+    "aim_count": 6,
+    "longest_consecutive_stalls": 2,
+    "mode": [
+      1,
+      1
+    ],
+    "proof_sha256": "6fd6404eae144504a8adb7cf8cbc1b24566193bc5980ac4cdbc9bea3dc419394",
+    "replay": {
+      "removed": [
+        2,
+        2,
+        2,
+        4,
+        5,
+        8
+      ],
+      "won": true
+    },
+    "replay_log_sha256": "b6a31512270d67df21ec589a33180c57014c0650d5ad454200df00286e707324",
+    "route_checks": {
+      "depth": 6,
+      "first_shot_removals": 2,
+      "opening_pass": true,
+      "progress_pass": false,
+      "qualified": false,
+      "within_window": true
+    },
+    "search_simulations": 163,
+    "solve_log_sha256": "85ce1b8912cfc7ad3ff3e13985b943c58d549c38335ded39319e9fc1c78e7815",
+    "status": "verified_win"
+  },
+  "historical_comparison": {
+    "ordered_exact_aims_match": true,
+    "prefix_counts_match": true,
+    "search_simulations_match": true
+  },
+  "independent_replayed_prefixes": 13,
+  "qualifying_stage": null,
+  "search_simulations": 1236,
+  "source_revision": "1cc1d575b152d5b72479d5d0b25480912b0e83ca",
+  "stages": [
+    {
+      "aim_count": 6,
+      "longest_consecutive_stalls": 2,
+      "mode": [
+        1,
+        1
+      ],
+      "proof_sha256": "43754ddb43d07b63a05879ec07d6b0311e61c1815d98963f43e06a0b97a74d66",
+      "replay": {
+        "removed": [
+          2,
+          2,
+          2,
+          4,
+          5,
+          8
+        ],
+        "won": true
+      },
+      "replay_log_sha256": "e912def7a12555a689421f29931f14277827057a04ced1719dea7b7fd2eb07db",
+      "route_checks": {
+        "depth": 6,
+        "first_shot_removals": 2,
+        "opening_pass": true,
+        "progress_pass": false,
+        "qualified": false,
+        "within_window": true
+      },
+      "search_simulations": 163,
+      "solve_log_sha256": "90e74be80b78dd5137cff599077b35d984215bdcda8177655de8a478ae3cb74e",
+      "status": "verified_win"
+    },
+    {
+      "aim_count": 4,
+      "longest_consecutive_stalls": 0,
+      "mode": [
+        3,
+        1
+      ],
+      "proof_sha256": "af6599f44b46d572f4f1d488f98f3080048e9570a6b9a06de514beca3d45e1d2",
+      "replay": {
+        "removed": [
+          2,
+          5,
+          7,
+          8
+        ],
+        "won": true
+      },
+      "replay_log_sha256": "50d8553bd946ce53b255251f5fa70fedd06c84b7264d45755cfd6f592e039e95",
+      "route_checks": {
+        "depth": 4,
+        "first_shot_removals": 2,
+        "opening_pass": true,
+        "progress_pass": true,
+        "qualified": false,
+        "within_window": false
+      },
+      "search_simulations": 240,
+      "solve_log_sha256": "0198146610f67242d6c5338b4f1c6f539914713959170d9aaf9cc2bf5c23fee5",
+      "status": "verified_win"
+    },
+    {
+      "aim_count": 3,
+      "longest_consecutive_stalls": 0,
+      "mode": [
+        3,
+        5
+      ],
+      "proof_sha256": "3d6e233dad9705e6479301bb2c50fe68e500f7c38b697557578577084473bd1a",
+      "replay": {
+        "removed": [
+          4,
+          6,
+          8
+        ],
+        "won": true
+      },
+      "replay_log_sha256": "c67cdd65bd1b9baa2c5735d53a6284349e35fc48fe89804d40898a606a687b1c",
+      "route_checks": {
+        "depth": 3,
+        "first_shot_removals": 4,
+        "opening_pass": true,
+        "progress_pass": true,
+        "qualified": false,
+        "within_window": false
+      },
+      "search_simulations": 833,
+      "solve_log_sha256": "07c09db01bff56fce6acd4dba03c552931b2a7ebb3873d02a84669d4f1326b08",
+      "status": "verified_win"
+    }
+  ],
+  "status": "exhausted",
+  "terminal_sha256": "1ddaec26b6a72a5b3ca1b92823494908abc598a00737c01e59bb0e42b04cc1e5",
+  "unfired_prefix_attempts": 0
+}

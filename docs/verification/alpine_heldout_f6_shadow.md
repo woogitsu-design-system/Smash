@@ -26,6 +26,8 @@ Both lite routes passed the independent replay and F8 progress checks. Both firs
 
 These two slots show separate reasons a verified full win can fail the pilot’s combined criterion. The policy stopped on those first verified routes. Other full-scene routes and minimum winning depth were outside the declared search. The 65% comparison describes each exact opening. It does not bound other full-scene openings or change the stock gate. [Stock readback](alpine_heldout_f6_shadow/stock-verification.json) · [Continuation readback](alpine_heldout_f6_shadow/shadow-verification.json)
 
+A separate trial on 121/9107 tested a width-first policy that continues past a verified win when its exact replay misses the depth, opening or progress checks. [Route qualification follow-up](alpine_121_9107_target_depth.md)
+
 ## Reproduction
 
 The generator and runtime pin is `684a1dcf915fa4d42b458cc565dd855339be6238`. The stock and continuation invocations used `146648fdc0bb7046f2fda2dc651f4ddf1dfe2efc` and `fb4063b16d571966dc9ba88a9320e677f2e24bd8`, respectively. Both match that pin outside `docs/`. Both used headless Linux/Jolt and Godot `4.6.stable.official.89cea1439` at fixed 60 FPS. The commands regenerate both full chapters with the canonical targeted benchmark and keep its results separate from the calibrated continuation. [Archive checksums](alpine_heldout_f6_shadow/SHA256SUMS)
