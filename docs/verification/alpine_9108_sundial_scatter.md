@@ -27,3 +27,5 @@ All four stock strict settle stages, 210 and 1,200 ticks on each fixture, passed
 ## Evidence and cleanup
 
 All eight Godot 4.6 stages exited zero. Raw logs retain the engine's shutdown diagnostics. The runner removed the temporary fixture, verified 1,148 scoped stock blobs, and released the private project and transient state. After extracting, run `sha256sum -c SHA256SUMS` and `python3 -B frozen/opening-runner/run.py readback --out evidence/native`. The terminal SHA-256 is `2bb82d6aa48b48ba22a49ee063cdb4e4caefde3f1ec49104c59bd7f684b2b584`. Archive SHA-256 is `f1c7c5a1353b1dca38b321609f440c3c797c55e205efd80f788549d7a13c3658`. [Verified archive](alpine_9108_sundial_scatter/receipts.tar.gz)
+
+Separate full routes reproduced each measured Burst opening and earned three stars with two and three shots. [Both complete routes](alpine_9108_sundial_scatter_completion.md)
