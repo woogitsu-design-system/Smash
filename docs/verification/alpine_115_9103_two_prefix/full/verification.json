@@ -1,0 +1,1034 @@
+{
+  "actual_shots_used": 2,
+  "after_first_ready_vs_isolated": {
+    "counted_ids": {
+      "in_both": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [],
+      "only_previous": [],
+      "relation": "equal"
+    },
+    "gone_ids": {
+      "in_both": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [],
+      "only_previous": [],
+      "relation": "equal"
+    }
+  },
+  "after_ready_to_before_second_spawn": {
+    "counted_ids": {
+      "in_both": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [],
+      "only_previous": [],
+      "relation": "equal"
+    },
+    "gone_ids": {
+      "in_both": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [],
+      "only_previous": [],
+      "relation": "equal"
+    }
+  },
+  "before_second_spawn_to_terminal": {
+    "counted_ids": {
+      "in_both": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [
+        "p22"
+      ],
+      "only_previous": [],
+      "relation": "observed_strict_superset"
+    },
+    "gone_ids": {
+      "in_both": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [
+        "p19",
+        "p22"
+      ],
+      "only_previous": [],
+      "relation": "observed_strict_superset"
+    }
+  },
+  "before_second_spawn_vs_isolated": {
+    "counted_ids": {
+      "in_both": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [],
+      "only_previous": [],
+      "relation": "equal"
+    },
+    "gone_ids": {
+      "in_both": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "only_observed": [],
+      "only_previous": [],
+      "relation": "equal"
+    }
+  },
+  "checkpoints": {
+    "after_first_ready": {
+      "counted_ids": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "event_seq": 11,
+      "flow_state": "READY",
+      "gone_ids": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "item_removed_signal_ids": [
+        "p23",
+        "p21",
+        "p06",
+        "p04"
+      ],
+      "physics_frame": 162,
+      "process_frame": 161,
+      "projectile_present": false,
+      "removed": 4,
+      "removed_ids": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "shots_left": 11,
+      "shots_used": 1,
+      "time_scale": 1.0
+    },
+    "before_second_spawn": {
+      "counted_ids": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "event_seq": 12,
+      "flow_state": "AIMING",
+      "gone_ids": [
+        "p04",
+        "p05",
+        "p06",
+        "p12",
+        "p15",
+        "p18",
+        "p21",
+        "p23"
+      ],
+      "item_removed_signal_ids": [
+        "p23",
+        "p21",
+        "p06",
+        "p04"
+      ],
+      "physics_frame": 163,
+      "process_frame": 162,
+      "projectile_present": false,
+      "removed": 4,
+      "removed_ids": [
+        "p04",
+        "p06",
+        "p21",
+        "p23"
+      ],
+      "shots_left": 11,
+      "shots_used": 1,
+      "surviving_counted_bodies": {
+        "p02": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "available": true,
+          "basis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "item_id": "p02",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "origin_m": [
+            0.5960000157356262,
+            0.9699999690055847,
+            0.03999999538064003
+          ],
+          "product_id": "jam_orange",
+          "sleeping": true,
+          "unavailable_reason": null
+        },
+        "p07": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "available": true,
+          "basis_columns": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "item_id": "p07",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "origin_m": [
+            0.23000000417232513,
+            0.9699999690055847,
+            0.550000011920929
+          ],
+          "product_id": "jam_red",
+          "sleeping": true,
+          "unavailable_reason": null
+        },
+        "p20": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "available": true,
+          "basis_columns": [
+            [
+              0.9999987483024597,
+              -0.0003966132062487304,
+              -0.001530355541035533
+            ],
+            [
+              0.000399034412112087,
+              0.9999986886978149,
+              0.0015821211272850633
+            ],
+            [
+              0.0015297259669750929,
+              -0.0015827297465875745,
+              0.9999975562095642
+            ]
+          ],
+          "item_id": "p20",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "origin_m": [
+            -0.49624571204185486,
+            2.3291964530944824,
+            -0.6721470952033997
+          ],
+          "product_id": "jam_red",
+          "sleeping": true,
+          "unavailable_reason": null
+        },
+        "p22": {
+          "angular_velocity_radps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "available": true,
+          "basis_columns": [
+            [
+              0.9999999403953552,
+              -0.00016500844503752887,
+              0.0003222868836019188
+            ],
+            [
+              0.00016474243602715433,
+              0.9999996423721313,
+              0.0008252615225501359
+            ],
+            [
+              -0.0003224229731131345,
+              -0.0008252083207480609,
+              0.9999995827674866
+            ]
+          ],
+          "item_id": "p22",
+          "linear_velocity_mps": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "off_platform": false,
+          "origin_m": [
+            0.5001197457313538,
+            2.3296186923980713,
+            -0.6690674424171448
+          ],
+          "product_id": "jam_red",
+          "sleeping": true,
+          "unavailable_reason": null
+        }
+      },
+      "time_scale": 1.0
+    }
+  },
+  "comparator_log_sha256": "7091769f44c748cb9aa7556ce7b7e06af6cb36d02b92a43d96a653fd42a9380f",
+  "delivery_order": [
+    {
+      "kind": "flow_changed",
+      "physics_frame": 22,
+      "process_frame": 21,
+      "seq": 1,
+      "subject": "READY",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "seq": 2,
+      "subject": "AIMING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "seq": 3,
+      "subject": "SHOT_IN_FLIGHT",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "shot_fired",
+      "physics_frame": 23,
+      "process_frame": 22,
+      "seq": 4,
+      "subject": "72746010857",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 33,
+      "process_frame": 32,
+      "seq": 5,
+      "subject": "RESOLVING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 33,
+      "process_frame": 32,
+      "seq": 6,
+      "subject": "p06",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 85,
+      "process_frame": 84,
+      "seq": 7,
+      "subject": "p23",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 88,
+      "process_frame": 87,
+      "seq": 8,
+      "subject": "p21",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 120,
+      "process_frame": 119,
+      "seq": 9,
+      "subject": "p06",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 157,
+      "process_frame": 156,
+      "seq": 10,
+      "subject": "p04",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 162,
+      "process_frame": 161,
+      "seq": 11,
+      "subject": "READY",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 163,
+      "process_frame": 162,
+      "seq": 12,
+      "subject": "AIMING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 163,
+      "process_frame": 162,
+      "seq": 13,
+      "subject": "SHOT_IN_FLIGHT",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "shot_fired",
+      "physics_frame": 163,
+      "process_frame": 162,
+      "seq": 14,
+      "subject": "78718699753",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 172,
+      "process_frame": 171,
+      "seq": 15,
+      "subject": "RESOLVING",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "first_contact",
+      "physics_frame": 172,
+      "process_frame": 171,
+      "seq": 16,
+      "subject": "p07",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "item_removed",
+      "physics_frame": 313,
+      "process_frame": 312,
+      "seq": 17,
+      "subject": "p22",
+      "time_scale": 1.0
+    },
+    {
+      "kind": "flow_changed",
+      "physics_frame": 410,
+      "process_frame": 409,
+      "seq": 18,
+      "subject": "READY",
+      "time_scale": 1.0
+    }
+  ],
+  "depth_two_result": {
+    "removed": [
+      5
+    ],
+    "won": false
+  },
+  "driver_sha256": "5c98771cf62237ca1fe363b9f427c09db76ad30492ae2bb1dfb4b7d60355bcfb",
+  "first_ready_physics_frame_vs_isolated": 0,
+  "first_ready_shared_flag_changes_vs_isolated": {},
+  "fixture_sha256": "86600482f3e9013c84130ec6278c7fdc5caf36bf9d934acb9490887c9e0597e5",
+  "isolated_trace_sha256": "84b57fd35f87c49315f9397e66bca765c1c7920ed532508492f6d45f39fd4b57",
+  "item_removed_callbacks": [
+    {
+      "destroyed": false,
+      "item_id": "p23",
+      "kind": "item_removed",
+      "physics_frame": 85,
+      "position_m": [
+        -1.9045748710632324,
+        0.2687292993068695,
+        -0.5390742421150208
+      ],
+      "process_frame": 84,
+      "product_id": "jam_red",
+      "seq": 7,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": true,
+      "item_id": "p21",
+      "kind": "item_removed",
+      "physics_frame": 88,
+      "position_m": [
+        -0.04195417836308479,
+        0.9543144106864929,
+        -0.25504475831985474
+      ],
+      "process_frame": 87,
+      "product_id": "jam_red",
+      "seq": 8,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": true,
+      "item_id": "p06",
+      "kind": "item_removed",
+      "physics_frame": 120,
+      "position_m": [
+        -0.07657627016305923,
+        0.15461039543151855,
+        -1.5286794900894165
+      ],
+      "process_frame": 119,
+      "product_id": "jam_red",
+      "seq": 9,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": false,
+      "item_id": "p04",
+      "kind": "item_removed",
+      "physics_frame": 157,
+      "position_m": [
+        -1.4586880207061768,
+        0.23944708704948425,
+        0.9340894818305969
+      ],
+      "process_frame": 156,
+      "product_id": "jam_orange",
+      "seq": 10,
+      "time_scale": 1.0
+    },
+    {
+      "destroyed": true,
+      "item_id": "p22",
+      "kind": "item_removed",
+      "physics_frame": 313,
+      "position_m": [
+        1.4993594884872437,
+        0.19401851296424866,
+        -1.1601979732513428
+      ],
+      "process_frame": 312,
+      "product_id": "jam_red",
+      "seq": 17,
+      "time_scale": 1.0
+    }
+  ],
+  "mode": "full",
+  "native_exit": 0,
+  "native_log_sha256": "ea629d633e072402b3d9e082bcdf754596811f10a987970c4e01fab3a0d86c39",
+  "newly_counted_after_boundary": [
+    "p22"
+  ],
+  "newly_counted_flags_after_boundary": {
+    "p22": true
+  },
+  "newly_gone_after_boundary": [
+    "p19",
+    "p22"
+  ],
+  "paired_observations": {
+    "phase_differences_lite_to_full": {
+      "after_first_ready": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        }
+      },
+      "before_second_spawn": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p23"
+          ],
+          "only_observed": [
+            "p21"
+          ],
+          "only_previous": [],
+          "relation": "observed_strict_superset"
+        }
+      },
+      "newly_counted_after_boundary": {
+        "in_both": [
+          "p22"
+        ],
+        "only_observed": [],
+        "only_previous": [
+          "p07",
+          "p21"
+        ],
+        "relation": "previous_strict_superset"
+      },
+      "newly_gone_after_boundary": {
+        "in_both": [
+          "p19",
+          "p22"
+        ],
+        "only_observed": [],
+        "only_previous": [
+          "p07",
+          "p21"
+        ],
+        "relation": "previous_strict_superset"
+      },
+      "terminal": {
+        "counted_ids": {
+          "in_both": [
+            "p04",
+            "p06",
+            "p21",
+            "p22",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [
+            "p07"
+          ],
+          "relation": "previous_strict_superset"
+        },
+        "gone_ids": {
+          "in_both": [
+            "p04",
+            "p05",
+            "p06",
+            "p12",
+            "p15",
+            "p18",
+            "p19",
+            "p21",
+            "p22",
+            "p23"
+          ],
+          "only_observed": [],
+          "only_previous": [
+            "p07"
+          ],
+          "relation": "previous_strict_superset"
+        }
+      }
+    },
+    "shared_surviving_goal_bodies_before_second_spawn": {
+      "p02": {
+        "angular_velocity_difference_radps": 0.0,
+        "basis_columns_equal": true,
+        "full_available": true,
+        "linear_velocity_difference_mps": 0.0,
+        "lite_available": true,
+        "off_platform": {
+          "full": false,
+          "lite": false
+        },
+        "origin_separation_m": 0.0,
+        "sleeping": {
+          "full": true,
+          "lite": true
+        }
+      },
+      "p07": {
+        "angular_velocity_difference_radps": 0.0,
+        "basis_columns_equal": false,
+        "full_available": true,
+        "linear_velocity_difference_mps": 0.0,
+        "lite_available": true,
+        "off_platform": {
+          "full": false,
+          "lite": false
+        },
+        "origin_separation_m": 0.024433337982162004,
+        "sleeping": {
+          "full": true,
+          "lite": true
+        }
+      },
+      "p20": {
+        "angular_velocity_difference_radps": 0.0,
+        "basis_columns_equal": false,
+        "full_available": true,
+        "linear_velocity_difference_mps": 0.0,
+        "lite_available": true,
+        "off_platform": {
+          "full": false,
+          "lite": false
+        },
+        "origin_separation_m": 0.004083888034960803,
+        "sleeping": {
+          "full": true,
+          "lite": true
+        }
+      },
+      "p22": {
+        "angular_velocity_difference_radps": 0.0,
+        "basis_columns_equal": false,
+        "full_available": true,
+        "linear_velocity_difference_mps": 0.0,
+        "lite_available": true,
+        "off_platform": {
+          "full": false,
+          "lite": false
+        },
+        "origin_separation_m": 0.0023013236870652472,
+        "sleeping": {
+          "full": true,
+          "lite": true
+        }
+      }
+    },
+    "shots": [
+      {
+        "contact_observed": {
+          "full": true,
+          "lite": true
+        },
+        "first_reported_contact_is_same_authored_product": true,
+        "first_reported_world_point_separation_m": 0.0,
+        "launch_position_equal": true,
+        "launch_velocity_equal": true,
+        "ordinal": 1
+      },
+      {
+        "contact_observed": {
+          "full": true,
+          "lite": true
+        },
+        "first_reported_contact_is_same_authored_product": true,
+        "first_reported_world_point_separation_m": 0.02453302159423067,
+        "launch_position_equal": true,
+        "launch_velocity_equal": true,
+        "ordinal": 2
+      }
+    ]
+  },
+  "physics_waits": 411,
+  "proof_sha256": "1cec7a7b6b417290c73d58263fa865e8e7bd5920d789fdf69df69ebe432fd4fb",
+  "remaining_counted_targets": [
+    "p02",
+    "p07",
+    "p20"
+  ],
+  "revision": "fb4063b16d571966dc9ba88a9320e677f2e24bd8",
+  "shots": [
+    {
+      "contact_after_shot": {
+        "physics_frame": 10,
+        "process_frame": 10
+      },
+      "first_contact_seq": 6,
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "61052291189",
+          "item_id": "p06",
+          "kind": "product",
+          "node_name": "P_p06",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p06",
+          "product_id": "jam_red",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "ordinal": 1,
+        "physics_frame": 33,
+        "position_m": [
+          -0.2706632912158966,
+          1.1241172552108765,
+          0.6996835470199585
+        ],
+        "process_frame": 32,
+        "projectile_id": "72746010857",
+        "seq": 6,
+        "time_scale": 1.0
+      },
+      "ordinal": 1,
+      "projectile_id": "72746010857",
+      "shot": {
+        "aim_m": [
+          -0.5000500679016113,
+          1.207768201828003,
+          -0.6698859930038452
+        ],
+        "contact_listener_installed": true,
+        "kind": "shot_fired",
+        "launch": {
+          "age_s": 0.0,
+          "has_hit": false,
+          "instance_id": "72746010857",
+          "linear_velocity_mps": [
+            -1.7167892456054688,
+            2.674152135848999,
+            -14.659521102905273
+          ],
+          "position_m": [
+            -0.07096140831708908,
+            0.8454943895339966,
+            2.9940662384033203
+          ],
+          "variant": "normal"
+        },
+        "ordinal": 1,
+        "physics_frame": 23,
+        "process_frame": 22,
+        "projectile_id": "72746010857",
+        "seq": 4,
+        "shots_left": 11,
+        "shots_used": 1,
+        "time_scale": 1.0,
+        "variant": "normal"
+      },
+      "shot_seq": 4
+    },
+    {
+      "contact_after_shot": {
+        "physics_frame": 9,
+        "process_frame": 9
+      },
+      "first_contact_seq": 16,
+      "first_reported_contact": {
+        "collider": {
+          "engine_class": "RigidBody3D",
+          "instance_id": "61454944380",
+          "item_id": "p07",
+          "kind": "product",
+          "node_name": "P_p07",
+          "node_path": "/root/@SubViewport@2/Gameplay/Products/P_p07",
+          "product_id": "jam_red",
+          "status": "resolved"
+        },
+        "kind": "first_contact",
+        "ordinal": 2,
+        "physics_frame": 172,
+        "position_m": [
+          0.24678179621696472,
+          1.1326676607131958,
+          0.7226558923721313
+        ],
+        "process_frame": 171,
+        "projectile_id": "78718699753",
+        "seq": 16,
+        "time_scale": 1.0
+      },
+      "ordinal": 2,
+      "projectile_id": "78718699753",
+      "shot": {
+        "aim_m": [
+          0.3957134485244751,
+          1.309814453125,
+          -0.6699813008308411
+        ],
+        "contact_listener_installed": true,
+        "kind": "shot_fired",
+        "launch": {
+          "age_s": 0.0,
+          "has_hit": false,
+          "instance_id": "78718699753",
+          "linear_velocity_mps": [
+            1.3557623624801636,
+            3.0233139991760254,
+            -14.629472732543945
+          ],
+          "position_m": [
+            0.05603887140750885,
+            0.8599269986152649,
+            2.995307445526123
+          ],
+          "variant": "normal"
+        },
+        "ordinal": 2,
+        "physics_frame": 163,
+        "process_frame": 162,
+        "projectile_id": "78718699753",
+        "seq": 14,
+        "shots_left": 10,
+        "shots_used": 2,
+        "time_scale": 1.0,
+        "variant": "normal"
+      },
+      "shot_seq": 14
+    }
+  ],
+  "stars": 0,
+  "status": "complete",
+  "terminal": {
+    "ball_grants": false,
+    "base_shots": 12,
+    "counted_ids": [
+      "p04",
+      "p06",
+      "p21",
+      "p22",
+      "p23"
+    ],
+    "depth_two_result": {
+      "removed": [
+        5
+      ],
+      "won": false
+    },
+    "energy_multiplier": 1.0,
+    "flow_state": "READY",
+    "gone_ids": [
+      "p04",
+      "p05",
+      "p06",
+      "p12",
+      "p15",
+      "p18",
+      "p19",
+      "p21",
+      "p22",
+      "p23"
+    ],
+    "hud_enabled": false,
+    "item_removed_signal_ids": [
+      "p23",
+      "p21",
+      "p06",
+      "p04",
+      "p22"
+    ],
+    "lite": false,
+    "load_ok": true,
+    "physics_frame": 411,
+    "physics_waits": 411,
+    "process_frame": 410,
+    "projectile_present": false,
+    "queued_aims_count": 2,
+    "queued_aims_fired": 2,
+    "removed": 5,
+    "removed_ids": [
+      "p04",
+      "p06",
+      "p21",
+      "p22",
+      "p23"
+    ],
+    "required": 7,
+    "shots_left": 10,
+    "shots_used": 2,
+    "stars": 0,
+    "three_star_cap": 6,
+    "time_scale": 1.0,
+    "total_shots": 12,
+    "world": "alpine"
+  },
+  "trace_sha256": "3ecd3ee9543e026ecfd8cebd38b493b15c1830205b822d0e28849a1b06bb367f"
+}
