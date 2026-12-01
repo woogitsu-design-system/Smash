@@ -341,7 +341,8 @@ func _test_map() -> void:
 	var real_progression: Variant = profile.get("progression")
 	progression_script.set("include_unbuilt_worlds", true)
 	profile.set("progression", progression_script.new(progression_script.call("load_worlds")))
-	page_script.set("debug_levels_exist_until", 105)
+	var campaign_end := LevelLoader.max_level_id()
+	page_script.set("debug_levels_exist_until", campaign_end)
 	var sixty: Array = []
 	sixty.resize(60)
 	sixty.fill(3)
@@ -365,7 +366,10 @@ func _test_map() -> void:
 		_eq(int(map.get("page_index")), 5, "can page to Alpine Return")
 		_eq(str(pages[5].get("world_id")), "alpine_return", "page 6 is Alpine Return")
 		_eq(str(pages[5].get("backdrop").get("world_id")), "alpine", "Alpine Return borrows the drawn Alpine art")
-		_eq((pages[5].get("nodes") as Array).size(), 5, "Alpine Return has five level nodes")
+		var return_nodes: Array = pages[5].get("nodes")
+		_eq(return_nodes.size(), campaign_end - 100, "Alpine Return has all campaign nodes from L101")
+		if not return_nodes.is_empty():
+			_eq(int(return_nodes.back().get("level_id")), campaign_end, "the final campaign node is on Alpine Return")
 		_check(bool(pages[5].get("locked")), "Alpine Return is locked before Rooftop Fair is complete")
 	map.queue_free()
 	await _frames(2)
@@ -384,6 +388,16 @@ func _test_map() -> void:
 	progression_script.set("include_unbuilt_worlds", false)
 	profile.set("progression", real_progression)
 	page_script.set("debug_levels_exist_until", 0)
+	var one_hundred_five: Array = []
+	one_hundred_five.resize(105)
+	one_hundred_five.fill(3)
+	_reset_save({"highest_unlocked_level": 105, "levels": _levels(one_hundred_five)})
+	map = await _open_map(false)
+	_eq(int(map.get("page_index")), 5, "a save with L105 complete stays on Alpine Return")
+	_eq(int(map.get("selected_level")), 106, "Play selects L106 after L105")
+	_check(bool(map.call("is_selected_playable")), "L106 is playable from the map")
+	map.queue_free()
+	await _frames(2)
 
 
 # ---- workshop --------------------------------------------------------------------------------

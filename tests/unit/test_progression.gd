@@ -81,7 +81,7 @@ func test_world_progress_summary() -> void:
 func test_last_level_has_no_next() -> void:
 	var p := new_profile()
 	var max_level: int = p.get_max_level()
-	eq(max_level, 105, "campaign ends at level 105")
+	eq(max_level, LevelLoader.max_level_id(), "campaign ends at the last indexed level")
 	eq(LevelLoader.level_ids(), range(1, max_level + 1), "each unlocked campaign level has an indexed layout")
 	var r: Dictionary = p.commit_level_result("end", max_level, 3, 4)
 	eq(r.ok, true, "last level can be committed")
@@ -90,7 +90,8 @@ func test_last_level_has_no_next() -> void:
 
 func test_declared_worlds_without_levels_stay_hidden() -> void:
 	var worlds := ProgressionService.load_worlds()
-	var future_world := {"id": "future", "levels": [106, 125]}
+	var first_unbuilt := LevelLoader.max_level_id() + 1
+	var future_world := {"id": "future", "levels": [first_unbuilt, first_unbuilt + 19]}
 	worlds.append(future_world)
 	var playable := ProgressionService.playable_worlds(worlds)
 	eq(playable.size(), 6, "the empty seventh page stays hidden")
@@ -132,10 +133,11 @@ func test_world_of_level() -> void:
 	eq(p.get_world_of_level(80), "candy_works", "L80")
 	eq(p.get_world_of_level(81), "rooftop_fair", "L81")
 	eq(p.get_world_of_level(100), "rooftop_fair", "L100")
-	for id in range(101, 106):
+	var last_level := LevelLoader.max_level_id()
+	for id in range(101, last_level + 1):
 		eq(p.get_world_of_level(id), "alpine_return", "L%d has its own Alpine Return map page" % id)
 		eq(LevelLoader.world_of(id), "alpine", "L%d still uses the Alpine game world" % id)
-	eq(p.get_world_of_level(106), "", "L106 is outside the campaign")
+	eq(p.get_world_of_level(last_level + 1), "", "the next unauthored level is outside the campaign")
 
 func test_save_that_finished_candy_works_unlocks_rooftop_fair() -> void:
 	var worlds := ProgressionService.load_worlds()
@@ -170,3 +172,30 @@ func test_rooftop_fair_unlocks_alpine_return_on_old_and_new_saves() -> void:
 	eq(grown.get_current_level(), 101, "an old completed save resumes at L101")
 	eq(grown.is_world_unlocked("alpine_return"), true, "Alpine Return opens on an old completed save")
 	eq(grown.is_level_unlocked(102), false, "L102 still requires beating L101")
+
+func test_alpine_return_continues_after_105_on_old_and_new_saves() -> void:
+	var p := new_profile()
+	var old_worlds: Array = p.get_worlds().duplicate(true)
+	var old_return: Dictionary = old_worlds.back()
+	old_return["levels"] = [101, 105]
+	var old := ProgressionService.new(old_worlds)
+	var state := SaveRepository.default_data()
+	for id in range(1, 105):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(106), false, "L106 still requires beating L105")
+	var clear: Dictionary = p.commit_level_result("clear-105", 105, 2, 6)
+	eq(clear.next_level, 106, "Next after beating L105 starts L106")
+	eq(clear.world_completed, "", "beating L105 no longer completes Alpine Return")
+	eq(clear.world_unlocked, "", "L106 continues the same world")
+
+	old.apply_win(state, 105, 2, 6)
+	eq(int(state.highest_unlocked_level), 105, "the old campaign stored L105 as its last unlock")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_highest_unlocked_level(), 106, "a completed L105 save unlocks L106")
+	eq(grown.get_current_level(), 106, "a completed L105 save resumes at L106")
+	eq(grown.get_world_of_level(106), "alpine_return", "L106 belongs to the existing Alpine Return page")
+	eq(grown.get_world_progress("alpine_return").completed, false, "the extended page is still in progress")
+	eq(grown.is_level_unlocked(107), false, "L107 is still locked")

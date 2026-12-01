@@ -1401,7 +1401,7 @@ level(100, "rooftop_fair", "Rooftop Fair Finale", count(26), 19, (11, 16), merge
         "fair_plank="]) + can_pyramid(canopy_z, 3)),
     design="Final midway booth: topple the canopy, then clear the wing stalls and the front gallery.", balls={4: "heavy", 7: "burst", 10: "heavy"})
 
-# ========================================================= ALPINE RETURN 101-105 ====
+# ========================================================= ALPINE RETURN 101-110 ====
 
 level(101, "alpine", "Alpine Supply Run", percent(90), 12, (6, 9), [
     "milk_carton@-0.510,-0.10 cookie_box@0.000,-0.10 milk_carton@0.510,-0.10",
@@ -1465,3 +1465,56 @@ level(105, "alpine", "Glacier Gate", tagged(9, product_ids=["jam_orange", "jam_r
     "jam_orange@-0.600,-0.67 jam_orange@-0.200,-0.67 jam_orange@0.200,-0.67 jam_orange@0.600,-0.67",
     "jam_orange@0.66,0.55",
 ], design="Break the ice gate, then clear the counted freight on either side while the rear racks stay in play.")
+
+level(106, "alpine", "Freight Relay", count(12), 12, (5, 8), [
+    "cookie_box@-0.42,0.65 juice_carton@0.00,0.65 cookie_box@0.42,0.65",
+    "wood_crate_small@-0.64,0.26! milk_carton@-0.20,0.25 "
+    "juice_carton@0.21,0.27 jam_orange@0.64,0.24",
+    "soda_blue@-0.64,-0.17! juice_carton@-0.23,-0.16! "
+    "milk_carton@0.21,-0.15! wood_crate_small@0.65,-0.17!",
+    "milk_carton@-0.48,-0.57! soda_blue@-0.02,-0.56! juice_carton@0.43,-0.58!",
+    "jam_red@-0.64,0.26 apple_can@0.65,-0.17 "
+    "soda_blue@-0.48,-0.57 soda_blue@0.43,-0.58",
+    "soda_blue@-0.64,-0.17 soda_blue@-0.23,-0.16 "
+    "jam_red@0.21,-0.15 jam_orange@-0.02,-0.56",
+], design="Clear the offset freight rows and the cargo on the two crate posts. A heavy ball arrives on shot four.",
+      balls={4: "heavy"})
+
+level(107, "alpine", "Keep the Crate", count(7), 9, (5, 7), [
+    "soda_blue@-0.60,0.16 apple_can@0.60,0.16 "
+    "milk_carton@-0.46,-0.52 soda_blue@0.46,-0.52 wood_crate_small@0,0.72!^",
+    "apple_can@-0.60,0.16 jam_orange@0.60,0.16 "
+    "soda_blue@-0.46,-0.52 jam_orange@0.46,-0.52",
+], design="Clear seven cargo pieces from the four short stacks. Keep the front-center wooden crate on the table.")
+
+level(108, "alpine", "Snowline Circuit", count(14), 12, (6, 9), [
+    "ice_cube@-0.44,0.49 cookie_box@0.43,0.50 jam_red@0.00,0.72",
+    "milk_carton@-0.73,-0.03 wood_crate_small@0.68,-0.08/25",
+    "ice_pillar@-0.24,-0.57 wood_crate_small@0.16,-0.55",
+    "jam_orange@-0.44,0.49 milk_carton@0.43,0.50 "
+    "cola_glass@-0.73,-0.03 jam_orange@0.68,-0.08 "
+    "jam_red@-0.24,-0.57 cola_glass@0.16,-0.55",
+    "apple_can@-0.44,0.49 soda_lime@0.43,0.50 apple_can@0.16,-0.55",
+], design="Clear fourteen products around an open ring. A turned crate carries the low orange jam stand on the right, and taller stacks mark the front and back.")
+
+level(109, "alpine", "Switchback Depot", percent(94), 14, (7, 10), [
+    "wood_crate_small@-0.58,-0.48/10! wood_crate_small@0.52,-0.50/-12! ice_cube@-0.03,-0.69!",
+    "wood_crate_small@-0.53,0.13/-14! ice_cube@0.04,-0.01! wood_crate_small@0.54,0.20/16!",
+    "jam_red@-0.05,0.63 soda_lime@0.43,0.64",
+    "cookie_pack@-0.58,-0.48/10 cookie_pack@0.52,-0.50/-12 peanut_tin@-0.03,-0.69",
+    "milk_carton@-0.53,0.13/-14 soda_blue@0.04,-0.01 cracker_box@0.54,0.20/16",
+    "cola_glass@-0.74,-0.45 apple_can@-0.42,-0.51 apple_can@0.36,-0.53 cola_glass@0.68,-0.47",
+    "jam_orange@-0.03,-0.69 jam_red@-0.53,0.13 orange_bottle@0.04,-0.01 jam_blue@0.54,0.20",
+    "chips_tube@-0.74,-0.45 jam_red@0.68,-0.47",
+], design="Clear the staggered shelves and freight stacks. The gaps between the front stacks give you angles into the rear shelves.")
+
+level(110, "alpine", "Summit Sorting Deck", count(13), 13, (6, 9), [
+    "ice_beam@-0.42,0.06/90! wood_crate_long@0.42,-0.10/90! "
+    "soda_blue@0,-0.64 jam_orange@0,0.65 "
+    "soda_blue@-0.81,-0.25 apple_can@-0.81,0.25 "
+    "apple_can@0.80,-0.27 jam_red@0.80,0.25",
+    "jam_red@-0.42,-0.30 soda_blue@-0.42,0.06 apple_can@-0.42,0.43 "
+    "soda_blue@0.42,-0.44 cola_glass@0.42,-0.10 jam_orange@0.42,0.24",
+    "apple_can@-0.42,-0.30 jam_orange@-0.42,0.43 apple_can@0.42,-0.44",
+], design="Two sorting racks flank an open center lane: a low ice rail and a raised timber rack. "
+          "Clear the cylindrical cargo as the table turns between shots.", turn_step_degrees=45)

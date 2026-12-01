@@ -1,0 +1,356 @@
+{
+ "schema_version": 2,
+ "id": 106,
+ "world": "alpine",
+ "title": "Freight Relay",
+ "design": "Clear the offset freight rows and the cargo on the two crate posts. A heavy ball arrives on shot four.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 12
+ },
+ "base_shots": 12,
+ "stars": {
+  "three_star_max_shots": 5,
+  "two_star_max_shots": 8
+ },
+ "ball_sequence": {
+  "4": "heavy"
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "cookie_box",
+   "position": [
+    -0.42,
+    1.05,
+    0.65
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "juice_carton",
+   "position": [
+    0.0,
+    1.1,
+    0.65
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "cookie_box",
+   "position": [
+    0.42,
+    1.05,
+    0.65
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "wood_crate_small",
+   "position": [
+    -0.64,
+    0.98,
+    0.26
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p05",
+   "product_id": "milk_carton",
+   "position": [
+    -0.2,
+    1.075,
+    0.25
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "juice_carton",
+   "position": [
+    0.21,
+    1.1,
+    0.27
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "jam_orange",
+   "position": [
+    0.64,
+    0.97,
+    0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "soda_blue",
+   "position": [
+    -0.64,
+    1.0345,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "juice_carton",
+   "position": [
+    -0.23,
+    1.1,
+    -0.16
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "milk_carton",
+   "position": [
+    0.21,
+    1.075,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "wood_crate_small",
+   "position": [
+    0.65,
+    0.98,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "milk_carton",
+   "position": [
+    -0.48,
+    1.075,
+    -0.57
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "soda_blue",
+   "position": [
+    -0.02,
+    1.0345,
+    -0.56
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "juice_carton",
+   "position": [
+    0.43,
+    1.1,
+    -0.58
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "jam_red",
+   "position": [
+    -0.64,
+    1.33,
+    0.26
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "apple_can",
+   "position": [
+    0.65,
+    1.3945,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "soda_blue",
+   "position": [
+    -0.48,
+    1.5845,
+    -0.57
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p18",
+   "product_id": "soda_blue",
+   "position": [
+    0.43,
+    1.6345,
+    -0.58
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "soda_blue",
+   "position": [
+    -0.64,
+    1.5035,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "soda_blue",
+   "position": [
+    -0.23,
+    1.6345,
+    -0.16
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "jam_red",
+   "position": [
+    0.21,
+    1.52,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "jam_orange",
+   "position": [
+    -0.02,
+    1.439,
+    -0.56
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}
