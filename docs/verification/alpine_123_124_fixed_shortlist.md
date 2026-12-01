@@ -41,7 +41,20 @@ A separate check compared the calibrated 12-round fixture (A) with a nine-round 
 | A · 12 rounds | `[3,7,10,12]`, 3★ | `[4,5,6,7]`, below quota |
 | B · 9 rounds | `[3,7,10,12]`, 3★ | `[4,5,6,7]`, below quota |
 
-All four aims fired in each replay. Both schedules missed the goal in the full scene on this one fixed route. The fixed-route gate therefore stopped before a nine-round F9 sample. The study performed no alternate route search and leaves other full-scene routes unmeasured. The first launcher attempt omitted the strict stability environment and stopped without qualifying data. The corrected wrapper passed the frozen environment to the stock runner. The archive retains that first attempt under `v1-pre-strict/`. [Nine-round comparison archive](alpine_123_124_fixed_shortlist/nine-shot-receipts.tar.gz)
+All four aims fired in each replay. Both schedules missed the goal in the full scene on this one fixed route. The fixed-route gate therefore stopped before any search or nine-round F9 sample. The first launcher attempt omitted the strict stability environment and stopped without qualifying data. The corrected wrapper passed the frozen environment to the stock runner. The archive retains that first attempt under `v1-pre-strict/`. [Nine-round comparison archive](alpine_123_124_fixed_shortlist/nine-shot-receipts.tar.gz)
+
+## Exploratory full-scene route and random play with nine rounds
+
+A separate exploratory run searched the exact nine-round fixture (B) once in the full scene with the HUD disabled, beam width one and one aim point per body. The stock solver found a four-shot proof in 54 simulations. An independently launched stock replay fired all four exact aims, counted `[4,8,9,11]` and earned three stars. This route was found separately from the four lite aims whose fixed full-scene transfer missed above. The search did not test the 12-round fixture.
+
+The verified full route, the earlier qualified four-shot lite route and the two strict stability passes made the exact B fixture eligible for a separately planned random-play diagnostic. It invoked the stock native driver directly in lite mode, with both samples using quota 11, nine rounds and star limits 6/9. The holdout ran after the primary passed. The archive separates the full search, replay and proof under `full-search/` from the random-play logs and readback under `random-play/`. [Exploratory search and F9 archive](alpine_123_124_fixed_shortlist/nine-shot-exploratory.tar.gz)
+
+| Sample | Wins | 3★ wins | F9 threshold result |
+| --- | ---: | ---: | --- |
+| Seeds 1–20 | 9/20 | 1/20 | Pass |
+| Seeds 21–40 | 8/20 | 1/20 | Pass |
+
+All 171 observed primary shots matched the archived 12-round run truncated at nine shots, including eligible rosters, selections, exact aim words and cumulative counts. The same nine seeds won at the same depths. Reaching shot nine below quota ended in defeat under the shorter schedule. The independent holdout readback matched all 173 seeded aim selections using the logged rosters. Both samples describe this fixture and the lite aiming policy. The direct driver supplies no generator F8 acceptance for B, and these results do not establish device behavior or campaign readiness.
 
 ## Evidence and repeat
 
@@ -59,14 +72,20 @@ check_bundle() (
   archive=$(mktemp -d)
   tar -xzf "$2" -C "$archive"
   cd "$archive"
-  sha256sum -c SHA256SUMS
-  if test -d v1-pre-strict; then
-    sha256sum -c freeze.sha256
-    (cd v1-pre-strict && sha256sum -c SHA256SUMS && sha256sum -c freeze.sha256)
+  if test -d full-search; then
+    (cd full-search && sha256sum -c SHA256SUMS)
+    (cd random-play && sha256sum -c SHA256SUMS)
+  else
+    sha256sum -c SHA256SUMS
+    if test -d v1-pre-strict; then
+      sha256sum -c freeze.sha256
+      (cd v1-pre-strict && sha256sum -c SHA256SUMS && sha256sum -c freeze.sha256)
+    fi
   fi
 )
 check_bundle 596dcffead9785f95a4a821a83d7f4bfefbf4489854e0840ce47a06236824152 "$dir/receipts.tar.gz"
 check_bundle b6a96284a77a6495de500c899730e1e2627eacaa5f8df39bc91e0c8f64cfdc45 "$dir/nine-shot-receipts.tar.gz"
+check_bundle a5e7a3858b2fe61b9e9418f4576b0f99b029245033d0ca60613f407aec854537 "$dir/nine-shot-exploratory.tar.gz"
 ```
 
-To repeat the stock cases with the normal sandbox location, use the pinned checkout and Godot. Use a distinct private sandbox and fresh output per seed. Run `python3 -B tools/gameplay/gen/alpine_lab.py --seed "$seed" --grammar spread --benchmark --level 9105 --sandbox "$sandbox" --out "$out"`, then repeat with `--level 9106 --resume` in the same output. Verify the raw fixture and generation hashes against the static receipt before using native results. Verify calibrated output and exact replay separately when the solve stage is reached. The shortlist measurements cover four selected lab boards in lite, and the separate nine-round check covers one exact full-scene aim sequence per schedule. Device behavior, overall chapter yield and campaign selection are outside these results.
+To repeat the stock cases with the normal sandbox location, use the pinned checkout and Godot. Use a distinct private sandbox and fresh output per seed. Run `python3 -B tools/gameplay/gen/alpine_lab.py --seed "$seed" --grammar spread --benchmark --level 9105 --sandbox "$sandbox" --out "$out"`, then repeat with `--level 9106 --resume` in the same output. Verify the raw fixture and generation hashes against the static receipt before using native results. Verify calibrated output and exact replay separately when the solve stage is reached. The shortlist covers four selected lab boards in lite. The full-scene follow-ups cover one fixed sequence on each ammo schedule and one bounded search on B. Overall chapter yield was outside the measured selection.
