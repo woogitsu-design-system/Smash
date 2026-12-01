@@ -14,6 +14,8 @@ Every credit carried `destroyed=false`. The third launch was f186, immediately a
 
 The single stock full-scene observer used normal balls, HUD off, Godot 4.6 at fixed 60 FPS and source `ec56f6908f27e8db91ddd49a9ce0fc4738c66b66`. Import and playback exited zero. The observer log retains standard resource notices at shutdown. The runner removed the fixture and private project after verifying all 1,148 scoped source blobs again. Archive SHA-256 `83df01e66f2db9893d313debfd7f6c17f6edf573f467a2a8e0ca46940174fac8`. Extract and run `sha256sum -c RECEIPT-SHA256SUMS` and `python3 -B readback.py | cmp - readback.json` for the standalone result. [Portable archive](alpine_9111_picket_bypass_finish/receipts.tar.gz)
 
+An independent stock fixed-aim replay reproduced `[3,4,5]` and the three-star win. [Guide and replay receipts](alpine_lab_play/receipts.tar.gz)
+
 ## Stock opening portrait
 
 At READY tick 70 the root gameplay frame showed all five blue cans on the left, the marked red jar and the right-side spare. The shield covers part of the spare’s lid, with a silver edge and a blue strip visible to its right. The full 540 × 960 Forward Mobile frame showed the 0/5 goal, nine normal rounds and 26 visible 3D draw calls on Linux. [Capture and guide receipts](alpine_lab_play/receipts.tar.gz)
