@@ -1719,3 +1719,47 @@ level(130, "candy_works", "Dispatch Hall", count(15), 13, (8, 10), [
     "cupcake_tray@-0.26,-0.34",
 ], design="A high packing stack overlooks the lower round jars and the open loading edge. Clear fifteen "
           "sweets across the table.")
+
+
+# ============================================================ SECOND SHIFT 131–135 ====
+
+level(131, "candy_works", "Freezer Break", {"type": "break_ice", "required": 3}, 7, (4, 5), [
+    "ice_slab@-0.35,0.41~ ice_pillar:sz@0.63,0.40 ice_cube@-0.49,-0.43 ice_cube@0.18,-0.43 "
+    "marshmallow_block@0.65,-0.40!",
+    "ice_cube@0.18,-0.43",
+], design="Clear three ice pieces. Open with the cracked floor slab or knock at the raised cube pair.")
+
+level(132, "candy_works", "Jelly Stair", {"type": "remove_tagged", "required": 3, "product_ids": ["lollipop_box"]}, 8, (4, 6), [
+    "jelly_block@-0.53,-0.32! marshmallow_block@0.16,-0.50! lollipop_box@0.60,0.38 toffee_tin@-0.12,0.67!",
+    "jelly_block@-0.49,-0.32! lollipop_box@0.16,-0.50",
+    "cupcake_tray@-0.44,-0.32!",
+    "lollipop_box@-0.41,-0.32",
+    "lollipop_box@-0.41,-0.32",
+], design="Clear three purple lollipop boxes. Try the high boxes, the exposed jelly step, or either "
+          "lower box.")
+
+level(133, "candy_works", "Rear Window", {"type": "remove_tagged", "required": 2, "product_ids": ["macaron_stack"]}, 7, (4, 6), [
+    "iron_weight@0.05,-0.56! macaron_stack@-0.61,0.55 gummy_tub@0.48,0.60! macaron_stack@0.75,-0.10 "
+    "lollipop_box@0.40,-0.65/90!",
+    "jelly_block@0.05,-0.56! macaron_stack@0.40,-0.65",
+    "gumball_jar@0.05,-0.56^",
+], design="Keep the glass jar on the rear pedestal. Take two macarons with separated left and right "
+          "lines, or use the front tub to try sweeping the lower right lane. The raised spare sits "
+          "beside the jar.")
+
+level(134, "candy_works", "Angle Gauge", percent(80), 12, (6, 8), [
+    "iron_weight@-0.20,0.0/20! iron_weight@0.39,-0.35/-30! toffee_tin@-0.70,0.35 gummy_tub@-0.69,-0.18 "
+    "gumball_jar@-0.46,-0.60 lollipop_box@0.62,0.34/10 macaron_stack@0.82,-0.22 gummy_tub@0.19,0.56 "
+    "macaron_stack@-0.19,0.64 macaron_stack@0.04,-0.80",
+    "macaron_stack@-0.70,0.35 gumball_jar@0.62,0.34",
+], design="Two diagonal iron guides divide the floor into staggered lanes. Each settled shot turns the "
+          "table by 45 degrees. Clear most of the packing line and choose which two sweets to leave "
+          "behind the guides.",
+      turn_step_degrees=45)
+
+level(135, "candy_works", "Parcel Press", count(4), 7, (5, 6), [
+    "wood_crate_long@0,-0.44 wood_crate@0.60,0.21 wood_crate_small@-0.58,0.25 candy_apple_tray@-0.18,0.68 "
+    "gummy_tub@0.39,0.73",
+], design="Move a loose sweet first, then try the Heavy ball directly on the long parcel at the back. "
+          "Clear any four pieces, including at least two crates.",
+      balls={2: "heavy"})
