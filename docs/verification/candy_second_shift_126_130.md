@@ -23,3 +23,25 @@ Both batches used stock Godot 4.6 stable in private Linux projects and verified 
 ## Campaign integration
 
 The stock unit and menu suites verified the extended chapter and saved progression. All 130 stored lite routes replayed at three stars with zero stale hashes or failures, and all five new full-scene routes reproduced their exact prefixes. The stock Play button routed an isolated completed-125 save to level 126 at READY with zero shots, 475 coins and 127 still locked. The router driver checked the private save and settings bytes before reporting success. The host readback corrected the expected success-marker spelling against the same native log. [Integration and Router receipts](candy_second_shift_126_130/integration.tar.gz)
+
+## Jar Rack 128 shot order
+
+Both orders of the same two Normal aims won at three stars with six rounds left. High-first earned two opening credits and first reported contact with p07. Low-first earned one opening credit and first reported contact with p02. The high aim first reported p06 when used second. Both routes finished with exactly p02, p06 and p08 credited, and p03 was alive and undamaged.
+
+### Published high → low
+
+| Shot | Consumed aim word (BE) | First reported contact | New credits | Settled credited mask | Flow / rounds / stars |
+|---|---|---|---|---|---|
+| 1 | `be7ffa043fdd7058beb8519c` at frame 24 | `p07` chocolate stack at frame 38 | p06 (destroyed), p08 (destroyed) | p06, p08 | READY / 7 / 0 |
+| 2 | `be8000a83f7ae147beb84864` at frame 162 | `p02` front red jam at frame 171 | p02 (destroyed) | p02, p06, p08 | VICTORY / 6 / 3 |
+
+### Reversed low → high
+
+| Shot | Consumed aim word (BE) | First reported contact | New credits | Settled credited mask | Flow / rounds / stars |
+|---|---|---|---|---|---|
+| 1 | `be8000a83f7ae147beb84864` at frame 345 | `p02` front red jam at frame 354 | p02 (destroyed) | p02 | READY / 7 / 0 |
+| 2 | `be7ffa043fdd7058beb8519c` at frame 407 | `p06` rack gumball jar at frame 421 | p06 (destroyed), p08 (destroyed) | p02, p06, p08 | VICTORY / 6 / 3 |
+
+The stock full scenes used the archived eight-round and four-shot three-star setup. The original fixture and both historic strict passes authenticated before this comparison. Import and observation exited 0 in Godot 4.6 stable on Linux. All 1,189 scoped stock paths verified. The observer log retains the ObjectDB warning and 14 resources still in use at shutdown.
+
+Verify archive SHA-256 `deb57866c652ab9549e544cee86189ec244a6612ec308386b97b0ddae424cd0b`, then run `sha256sum -c SHA256SUMS` and `python3 -B report.py --tape tape --receipts receipts` from a fresh extraction. [Jar Rack order comparison and raw receipts](candy_second_shift_126_130/jar-rack-order-receipts.tar.gz)
