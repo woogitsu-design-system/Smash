@@ -26,6 +26,12 @@ A second full route reproduced the rail opening and all four surviving poses exa
 
 The two fresh Lite runs consumed the exact Full aims. Each reproduced the three-credit rail opening, the distinct second-shot masks and the two-shot three-star finish. The recorded launch origins and velocities matched Full bit for bit. The right branch had a late body-enter report for the already credited p04 in Lite. It credited p03 without a p03 body-enter report. [Literal transfer, timing and masks](lab_openings_9221_9225/apron-lite-transfer-receipts.tar.gz)
 
+### Left-first win with the same final credits
+
+The original left aim opened a different two-shot win in Full. It reported p05 first, credited p05 and p06 and left the four rail products and p07 at their exact starting poses. The fixed rail aim followed. Its first report was a nonproduct and p01 registered a product entry two frames later. The second shot credited p02, p04 and p01 as falls. The route reached three stars with the same five IDs as the rail-to-apron finish and left p03 and p07.
+
+The pre-shot sphere cast intersected world geometry before reaching p01. The first actual report records a nonproduct contact without identifying its collider. [Exact inputs, collision records and raw receipts](lab_openings_9221_9225/apron-left-first-receipts.tar.gz)
+
 ## Four Pairs 9222
 
 The low arm credited only p05 and p06 and preserved the complete opposite pair. The eligible singleton p09 moved 151.77 mm and rotated 69.99°, while remaining live, undamaged and uncredited. The raised p08 sightline selected the p07 blocker at startup. The p07 shot credited p08 and p07 in that order. The reserved p08 follow-up required p08 to remain live and uncredited, so the trial ended at the first READY state. [HUD, first reports, credit events and sampled poses](lab_openings_9221_9225/four-pairs-receipts.tar.gz)
@@ -69,6 +75,12 @@ The rim arm ended with {p03,p05,p08}. Both screen pieces remained live and uncre
 ### Four-shot screen-first finish
 
 The full continuation reproduced the screen reveal, the {p01,p02,p05} credit mask and all five live READY poses. The fixed third shot first reported p03 and credited it. The fourth first reported p06 and credited p06 and p07, reaching 6/6 and three stars with four rounds left. The credits by shot were 1, 3, 4 and 6. The victory ended the run before the planned p07 aim. p04 and p08 stayed live, undamaged and uncredited. [Exact full finish, measured events and raw receipts](lab_openings_9221_9225/frost-screen-finish-receipts.tar.gz)
+
+### Four-shot finish in Lite
+
+The four exact Normal aims from the Full win also gave three stars and four rounds left in Lite. The first projectile reports named p01, p02, p03 and p06. The cumulative credit counts were again 1, 3, 4 and 6, with the same IDs and credit kinds in tracker order. p04 and p08 remained live, undamaged and uncredited.
+
+The first product reports occurred on the same recorded frames. Lite credited p06 one frame later and reached its terminal boundary ten frames earlier. Some measured contact and tracker positions differed. The archived runs establish the same contacts by product ID, objective outcome and spared pieces. [Exact inputs and raw Full and Lite receipts](lab_openings_9221_9225/frost-screen-lite-four-receipts.tar.gz)
 
 ## Split reveal static follow-up · 9226 and 9227
 
