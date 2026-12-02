@@ -30,3 +30,11 @@ tar -xzf "$repo/docs/verification/lab_crate_last_9245/lite-receipts.tar.gz" -C "
   cmp receipts/terminal.json derived.json
 )
 ```
+
+## Normal control at the late Heavy aim
+
+A third fresh Lite world began with seven Normal rounds and an empty stock wallet. The S → L → R prefix matched the archived late-Heavy launch vectors, first reports p06 → p02 → p04, and credit masks. It reached READY 5/6 at frame 261. All five stock rays at the same H coordinate named the remaining p01. The sweep entered p01 at 158.073 ms, with a clear padded path to it.
+
+The fourth launch origin and velocity matched the Heavy trial at binary32 precision. The p01 starting position differed by 0.000209 mm, while credited departing p03 and p06 differed by 16.943 mm and 69.251 mm. The Normal hit p01 first at frame 271, and the next sample showed damage. Its peak movement was 340.874 mm and 17.003°. P01 remained collidable, sleeping, damaged and uncredited at READY frame 318. The result was 5/6 with three rounds left. The archived Heavy shot at that coordinate credited p01 and won 2★. Other Normal aims and later recovery remain unmeasured. [Lite raw comparison and replay instructions](lab_crate_last_9245/normal-control-receipts.tar.gz)
+
+Import and observation exited zero on `48687089a7f895e2fb26b3007a647e3bf8b50a71`. The portable SHA-256 is `d237e389e4fac14b4e4cab5cd1b2441d9042e727e44a15d3e18ac4f9b11dfff0` and the derived terminal SHA-256 is `83ab9fcc8a3153f97e4d0d390bf1845683a0463d94117baf376fe60dac61680e`.

@@ -23,3 +23,11 @@ tar -xzf "$repo/docs/verification/lab_clear_corner_9244/full-receipts.tar.gz" -C
   cmp READBACK.json derived.json
 )
 ```
+
+## Finish from the shifted jar pose
+
+The same left-high Normal shot repeated p01 first at frame 34, p01 fall-credit at frame 84 and READY 1/2 at frame 90. The protected jar reproduced its displaced pose and its 194.7 mm peak movement and 39.43° peak turn. The original READY guard used the authored start pose. The follow-up compared against the observed shifted pose and ran the live five-ray and padded sphere checks there.
+
+The second Normal word `bf1c28f63f8ccccdbdcccccd` fired at frame 90, reported p03 first at frame 103 and credited only p03 at frame 141. Stock Full returned 3★ at 2/2 on frame 156, with two rounds left. P02 remained active, intact and protected, with zero further translation or angle change in the recorded samples. The separate right-low defeat is the earlier measured branch. [Full receipts with raw reproduction instructions](lab_clear_corner_9244/shifted-full-receipts.tar.gz)
+
+The pinned runtime was `48687089a7f895e2fb26b3007a647e3bf8b50a71`. The two native stages exited zero, with the original strict windows authenticated from their raw records. The portable SHA-256 is `a10e2492a27706fdc74a393179995c973635b12da58289595cd1b6dbe58f6e48` and the derived terminal SHA-256 is `07a7299a9a8554a8b539956e78089a441b701d8313cf7d1d2dbe2398804e2e9b`.
