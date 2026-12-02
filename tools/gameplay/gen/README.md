@@ -81,6 +81,18 @@ Choose `N` at least as large as the board's two-star limit and below its origina
 
 The `cap_shots` entry in `generation.json` records `id`, `original` and `shots`. A geometry amendment's fixture hash describes its result before the cap is applied. Resume inherits the saved cap. If you supply `--cap-shots` on resume, both the ID and ammo must match the saved values.
 
+## Report nominal center access
+
+Run the optional report on an existing generation directory. Omit `--level` to report every final board listed in `generation.json`.
+
+```sh
+python3 -B tools/gameplay/gen/access_report.py /tmp/alpine-41-spread --level 9100 > /tmp/access.json
+```
+
+The report reads the serialized fixtures and prints JSON to stdout. It describes fixed Alpine layouts using the stock platform and upright box or cylinder colliders. Each eligible product gets a nominal 540×960 center ray and four cardinal rays at ±4 pixels. When all five first hit that product, the report samples a stock Normal-sized sphere at 1 ms intervals through 350 ms using a continuous low arc and a gravity-first 60 Hz chord model. It reports an earlier blocker only when both models find the same unique first blocker at least 8 ms before the target sample.
+
+The samples use a nominal camera and frozen geometry. A target time beyond the first overlap describes the unimpeded path. These estimates leave generator filters and fixture bytes unchanged. Use native replay to measure actual contacts, credits, and scores. [Model audit on seeds 141–149](../../../docs/verification/spread_141_149_access.md)
+
 ## Measure pass rate with Godot 4.6
 
 ```sh
