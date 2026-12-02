@@ -17,4 +17,4 @@ The archival H stock run independently measured `[5,8,9,10]` across 212 simulati
 
 Run `python3 -B verify.py` from the extracted archive with Python 3.10 or later. It checks the complete manifest and regenerates both JSON results byte for byte. The archive includes the exact H layout inputs, a copy of the H controlled terminal, the raw H stock profile log, and the stock Python and catalog inputs pinned at `a91689550c82dc328067a5d3e74663abe9dabf15`. The readback runs with Python and the bundled inputs. To additionally verify embedded stock blobs against a repository containing that commit, pass `--repo /path/to/repository`.
 
-[Reproducible sweep archive](alpine_123_9105_shielding_sweeps/receipts.tar.gz)
+[Reproducible sweep archive](alpine_123_9105_shielding_sweeps/receipts.tar.gz) · [Independent H stock profile](alpine_123_9105_H_stock_profile.md)
