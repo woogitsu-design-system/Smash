@@ -36,6 +36,7 @@ var _holder: Control
 var _ui: MarginContainer
 var _bottom_row: HBoxContainer
 var _title: Label
+var _stats_pill: PanelContainer
 var _stars_label: Label
 var _levels_label: Label
 var _prev_button: ChunkyButton
@@ -357,10 +358,10 @@ func _build_ui() -> void:
 	_title.name = "WorldTitle"
 	_title.clip_text = false
 	title_box.add_child(_title)
-	var stat_pill := UIKit.panel("navy", 34, 6, 26, 4)
-	stat_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_stats_pill = UIKit.panel("navy", 34, 6, 26, 4)
+	_stats_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var stat_row := UIKit.hbox(10)
-	stat_pill.add_child(stat_row)
+	_stats_pill.add_child(stat_row)
 	stat_row.add_child(UIKit.icon_rect("star", 46))
 	_stars_label = UIKit.label("0 / 60", 38)
 	stat_row.add_child(_stars_label)
@@ -375,7 +376,8 @@ func _build_ui() -> void:
 	stat_row.add_child(UIKit.icon_rect("map", 44))
 	_levels_label = UIKit.label("0 / 20", 38)
 	stat_row.add_child(_levels_label)
-	title_box.add_child(stat_pill)
+	title_box.add_child(_stats_pill)
+	_stats_pill.item_rect_changed.connect(_update_stats_pill_rect)
 	_next_button = UIKit.icon_button("arrow", "navy", 112, 56)
 	_next_button.name = "NextWorld"
 	_next_button.lip = 8
@@ -502,6 +504,13 @@ func _apply_layout() -> void:
 		p.bottom_inset = BOTTOM_BLOCK + _insets.w
 		p.layout()
 	_snap_to_page()
+	_update_stats_pill_rect.call_deferred()
+
+func _update_stats_pill_rect() -> void:
+	var bounds := _stats_pill.get_global_rect()
+	bounds.position -= get_global_position()
+	for p: MapPage in pages:
+		p.stats_pill_rect = bounds
 
 func _on_viewport_resized() -> void:
 	_apply_layout.call_deferred()
