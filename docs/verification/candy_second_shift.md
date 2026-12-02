@@ -39,3 +39,11 @@ All five stock scenes reached READY at tick 70 with the full HUD and zero shots.
 The software render shows dark streaks across the foreground marshmallow on 123, plus smaller dark marks on several flat-color candy surfaces on 124 and 125. The historical marshmallow render shows a smooth pink surface with a cream band. Physical-device appearance is unmeasured. [Historical product render](../screenshots/products/candy_products_in_world.png)
 
 ![Five Second Shift openings from Pastry Counter through Gold Sieve](../screenshots/gameplay/candy_second_shift_openings.png)
+
+## Product texture sampling
+
+The archived Cooling Loop opening at tick 70 showed dark streaks on the front marshmallow. A fresh stock capture reproduced the archived PNG byte for byte. The treatment changed only the shared product albedo sampler from anisotropic mipmap filtering to linear mipmap filtering. Both captures used Godot 4.6 stable, Vulkan Forward Mobile on llvmpipe, and the same zero-shot READY state, camera, twelve bodies and 31 visible 3D draws.
+
+The marshmallow crop contained 509 dark pixels out of 1,702 in the control and zero in the treatment. A pixel counted as dark when every RGB channel was below 45. The printed lollipop label crop changed in 2,293 of 2,496 pixels, with mean absolute RGB differences of 5.18, 3.35 and 3.72 on the 0–255 scale. Its printed shapes remain recognizable with slightly softer fine lines. Pixel behavior was measured on this Linux software renderer. [Exact frames and reproduction inputs](candy_second_shift/albedo-sampler-receipts.tar.gz)
+
+A separate private import from the 130-level campaign tested the exact treatment shader. The product catalogue checks passed, and all 130 existing solution hashes matched the current physics.

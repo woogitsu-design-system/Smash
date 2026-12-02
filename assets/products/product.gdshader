@@ -4,7 +4,7 @@ shader_type spatial;
 // Works on Mobile and Compatibility renderers.
 render_mode cull_back, depth_draw_opaque;
 
-uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D mask_tex : hint_default_black, filter_linear_mipmap, repeat_disable;
 uniform float rim_strength : hint_range(0.0, 2.0) = 0.5;
 uniform float glow_strength : hint_range(0.0, 1.0) = 0.16;
