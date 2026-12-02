@@ -159,6 +159,8 @@ python3 tools/verification/solver_depth.py --stock-profile /tmp/alpine-104-sprea
 
 For each completed F5 or F6 rejection, `stock_profile` checks the native profile log against the raw fixture and the stored result. It reports counting supply, the profile shot used for calibration, the computed requirement, the first crossing and its position in the target window. An empty profile has a computed requirement of zero and no crossing. For F5 rejections a crossing is descriptive because F5 precedes the depth gate. Missing or conflicting evidence gets `available: false` and a reason. The existing calibrated-fixture and verified-replay fields retain their original meaning. [Calibration archive](../../../docs/verification/generator_goal_limits.md)
 
+When a benchmark captured `PROFILE_WITNESS`, `first_crossing_witness` selects the exact recorded row at the computed crossing. It lists the queued XYZ aim words as big-endian float32, the actual number of shots fired, and the win flag under the profile’s all-target goal. Depths can use different openings, so the selected row supplies the complete aim sequence. An invalid optional witness is marked unavailable while the validated profile counts and gate remain available. [Example with distinct depth-one and depth-two witnesses](../../../docs/verification/alpine_123_9106_ground_cap.md)
+
 ### Group an archived opening's credits by authored support
 
 Use the exact fixture, its trusted Python chapter recipe, and the single-shot observer and proof JSON used in the 127 and 129 studies. Python executes the recipe file when loading `LEVELS`.

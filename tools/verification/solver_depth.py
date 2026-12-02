@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import re
+import struct
 from collections import Counter
 from pathlib import Path
 
@@ -60,14 +61,59 @@ def unavailable_stock_profile(reason):
     return {"available": False, "reason": reason}
 
 
+def stock_crossing_witness(lines, row, counts, supply, crossing):
+    prefix = "PROFILE_WITNESS "
+    markers = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+    if not markers or crossing is None:
+        return None
+
+    unavailable = unavailable_stock_profile("invalid_profile_witness")
+    if len(markers) != 1:
+        return unavailable
+    try:
+        witness = json.loads(markers[0])
+        expected = dict(level=row["id"], profile_max_shots=row["target"] + 1,
+                        beam_width=2, offsets_per_body=3)
+        if (witness["fixture_sha256"] != row["raw_sha256"]
+                or any(type(witness[key]) is not int or witness[key] != value
+                       for key, value in expected.items())):
+            return unavailable
+        depths = witness["depths"]
+        if not isinstance(depths, list) or len(depths) != len(counts):
+            return unavailable
+        for depth, (entry, removed) in enumerate(zip(depths, counts), 1):
+            if (type(entry["depth"]) is not int or entry["depth"] != depth
+                    or type(entry["removed"]) is not int or entry["removed"] != removed):
+                return unavailable
+
+        # A depth maximum may come from a different route at each depth.
+        selected = depths[crossing - 1]
+        shots, used, won = selected["shots"], selected["shots_used"], selected["won"]
+        if (type(selected["required"]) is not int or selected["required"] != supply
+                or type(won) is not bool or (won and selected["removed"] != supply)
+                or not isinstance(shots, list) or len(shots) != crossing
+                or type(used) is not int or not 0 <= used <= len(shots)):
+            return unavailable
+        if not all(isinstance(point, list) and len(point) == 3
+                   and all(type(x) in (int, float) and math.isfinite(x) for x in point)
+                   for point in shots):
+            return unavailable
+        words = [struct.pack(">3f", *point).hex() for point in shots]
+    except (ValueError, KeyError, TypeError, OverflowError, RecursionError, struct.error):
+        return unavailable
+    return dict(available=True, depth=crossing, removed=selected["removed"],
+                shots_used=used, won=won, aim_words_be_xyz=words)
+
+
 def stock_profile(folder, fixture_file, record, row):
     try:
         receipt = (folder / "profile.log").read_text(encoding="utf-8")
         fixture = read(fixture_file)
         if "SCRIPT ERROR:" in receipt:
             return unavailable_stock_profile("native_profile_error")
-        lines = [line for line in receipt.splitlines() if line.startswith("PROFILE ")]
-        if len(lines) != 1 or (match := PROFILE_LINE.match(lines[0])) is None:
+        lines = receipt.splitlines()
+        profiles = [line for line in lines if line.startswith("PROFILE ")]
+        if len(profiles) != 1 or (match := PROFILE_LINE.match(profiles[0])) is None:
             return unavailable_stock_profile("invalid_profile_marker")
         counts = json.loads(match["counts"])
         supply = int(match["supply"])
@@ -101,9 +147,13 @@ def stock_profile(folder, fixture_file, record, row):
     saved = record.get("required", required)
     if gate != record["failed_filter"] or type(saved) is not int or saved != required:
         return unavailable_stock_profile("conflicting_profile_gate")
-    return dict(available=True, counting_supply=supply, sampled_shot=sampled_shot or None,
-                computed_requirement=required, first_crossing=crossing, window_position=position,
-                filter=gate)
+    result = dict(available=True, counting_supply=supply, sampled_shot=sampled_shot or None,
+                  computed_requirement=required, first_crossing=crossing, window_position=position,
+                  filter=gate)
+    witness = stock_crossing_witness(lines, row, counts, supply, crossing)
+    if witness is not None:
+        result["first_crossing_witness"] = witness
+    return result
 
 
 def profile_depth(record, row):
