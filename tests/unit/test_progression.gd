@@ -289,3 +289,54 @@ func test_second_shift_continues_after_level_130() -> void:
 	eq(grown.get_world_of_level(131), "candy_works_return", "L131 stays on the same chapter page")
 	eq(grown.get_best_stars(130), 3, "the L130 result is preserved")
 	eq(grown.is_level_unlocked(132), false, "L132 still requires a win on L131")
+
+func test_second_shift_continues_after_level_135() -> void:
+	var p := new_profile()
+	var old_worlds: Array = p.get_worlds().duplicate(true)
+	var old_second_shift: Dictionary = old_worlds.back()
+	old_second_shift["levels"] = [121, 135]
+	var old := ProgressionService.new(old_worlds)
+	var state := SaveRepository.default_data(475)
+	for id in range(1, 135):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(136), false, "L136 requires a win on L135")
+	var clear: Dictionary = p.commit_level_result("clear-135", 135, 3, 5)
+	eq(clear.next_level, 136, "Next after L135 starts L136")
+	eq(clear.world_completed, "", "L135 remains inside Second Shift")
+	old.apply_win(state, 135, 3, 5)
+	eq(int(state.highest_unlocked_level), 135, "the old campaign capped the saved unlock at L135")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 136, "a completed L135 save resumes at L136")
+	eq(grown.is_level_unlocked(136), true, "the resumed level is unlocked")
+	eq(grown.is_level_unlocked(137), false, "L137 still requires a win on L136")
+	eq(grown.get_world_of_level(136), "candy_works_return", "L136 stays on the same chapter page")
+	eq(grown.get_world_progress("candy_works_return").completed, false, "the extended chapter is in progress")
+	eq(grown.get_best_stars(135), 3, "the L135 best stars are preserved")
+	eq(grown.get_best_shots(135), 5, "the L135 best shots are preserved")
+	eq(grown.get_coins(), 475, "the saved balance is preserved")
+
+func test_second_shift_finishes_at_level_140() -> void:
+	var p := new_profile()
+	var progression := ProgressionService.new(p.get_worlds())
+	var state := SaveRepository.default_data()
+	for id in range(1, 140):
+		progression.apply_win(state, id, 1, 8)
+	p.debug_set_state(state)
+	var previous_results: Dictionary = p.get_save_snapshot()["levels"]
+	eq(p.get_max_level(), 140, "L140 is the campaign endpoint")
+	eq(p.get_current_level(), 140, "the final uncleared level is current")
+	eq(p.get_world_progress("candy_works_return").completed, false, "L140 is required to complete Second Shift")
+	var clear: Dictionary = p.commit_level_result("clear-140", 140, 3, 7)
+	eq(clear.ok, true, "L140 result is saved")
+	eq(clear.next_level, 0, "there is no Next level after L140")
+	eq(clear.world_completed, "candy_works_return", "L140 completes Second Shift")
+	eq(clear.world_unlocked, "", "the finale does not unlock another chapter")
+	eq(p.get_highest_unlocked_level(), 140, "unlock stays capped at L140")
+	eq(p.get_world_progress("candy_works_return").completed, true, "Second Shift is marked complete")
+	var results: Dictionary = p.get_save_snapshot()["levels"]
+	eq(results.get("140"), {"best_stars": 3, "completed": true, "best_shots": 7}, "the L140 result is recorded")
+	results.erase("140")
+	eq(results, previous_results, "finishing Second Shift preserves every earlier result")

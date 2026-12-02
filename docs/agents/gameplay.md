@@ -1,6 +1,6 @@
 # Gameplay agent — status
 
-The campaign has 120 levels across six map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 140 levels across seven map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
 
 ## Second Shift 121–125
 
@@ -18,13 +18,17 @@ All ten strict no-shot checks passed. Each exact recorded route earned three sta
 
 ## Second Shift 126–130
 
-Level 125 leads to Packing Rail on the same map page. A previous completed-125 save resumes at 126. The current campaign ends at Dispatch Hall.
+Level 125 leads to Packing Rail on the same map page. A previous completed-125 save resumes at 126. Dispatch Hall closed that five-level batch.
 
 Raising the Counter Carom quota from three to four extended its recorded full-scene route from two shots to three. Dispatch Hall's quota rose from 11 to 15. The exact original two-shot route reached 11, and the revised proof reached 15 in four shots. Both changes preserve the original first two full-scene aim points. All five final variants passed both strict settles and independent three-star replays. [Candidate, calibration and campaign receipts](../verification/candy_second_shift_126_130.md)
 
 ## Second Shift 131–135
 
 Freezer Break follows Dispatch Hall on the existing Candy Works chapter page. The five layouts introduce a precracked slab, tall jelly stairs, a protected rear jar, a 45° turning table and a second-shot Heavy ball. Independent full-scene replays used 1, 2, 1, 3 and 3 shots, with three stars in each. [Strict stability, replay and campaign receipts](../verification/candy_second_shift_131_135.md)
+
+## Second Shift 136–140
+
+Sample Counter follows Parcel Press on the same map page. The five layouts cover optional samples, required screened goods, a protected gold sample, an opening Burst and a low-gate finale. The full-scene three-star routes used 1, 3, 3, 2 and 5 shots. A completed-135 save resumes at 136 and Closing Bell completes Second Shift. [Strict stability, replay and campaign receipts](../verification/candy_second_shift_136_140.md)
 
 ## Alpine Return 101–105
 
