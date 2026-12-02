@@ -90,7 +90,17 @@ The benchmark synchronizes a dedicated, locked sandbox with the project's import
 
 A removal profile supplies the required count at the target depth with one piece of slack. The strongest first shot found by the sampled removal profile must remove at most 65% of the requirement and the earliest qualifying profile shot must fall within one shot of target. The benchmark solves the calibrated level with the base cannon and verifies the 3-star result by replaying the recorded line. Replaying every prefix measures consecutive zero-progress shots on that line.
 
-For an exact aim sequence behind each recorded profile depth, enable `PROFILE_WITNESS` in an imported private project.
+To keep the exact aims from a fresh benchmark, set `PROFILE_WITNESS=1` for the scheduled run. Choose a private sandbox and an empty output directory.
+
+```sh
+PROFILE_WITNESS=1 python3 -B tools/gameplay/gen/alpine_lab.py --benchmark \
+  --seed "$seed" --grammar "$grammar" --level "$id" --sandbox "$sandbox" --out "$out"
+python3 -B tools/verification/solver_depth.py --stock-profile "$out"
+```
+
+The benchmark writes the witness to `$out/$id/profile.log` even when F5 or F6 rejects the fixture. The offline report computes the quota and first crossing from the recorded benchmark and fixture. Keep the fixture, benchmark summaries and original profile log together. A completed resume keeps its previous profile log, so enable capture on the initial measurement. [Reproduced ice-lintel profile](../../../docs/verification/alpine_123_9106_ice_lintel_profile.md)
+
+For a standalone profile in an imported private project, pass the same environment variable to Godot.
 
 ```sh
 PROFILE_WITNESS=1 godot --headless --path "$sandbox" --fixed-fps 60 \
