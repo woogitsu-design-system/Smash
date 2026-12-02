@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 140,
+ "level_count": 145,
  "levels": [
   {
    "id": 1,
@@ -2336,6 +2336,90 @@
    "two_star_max_shots": 9,
    "design": "Clear fourteen sweets around two staggered iron gates. Take the exposed front goods, or work one side at a time through the raised shelves and rear stock.",
    "file": "res://data/levels/level_140.json"
+  },
+  {
+   "id": 141,
+   "world": "alpine",
+   "title": "Screen and Gap",
+   "objects": 3,
+   "goal": {
+    "type": "remove_count",
+    "required": 2
+   },
+   "base_shots": 4,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "A tall front target can block the center line to a lower rear target. A spare sits clear of the paired lane.",
+   "file": "res://data/levels/level_141.json"
+  },
+  {
+   "id": 142,
+   "world": "alpine",
+   "title": "Alpine lab 08",
+   "objects": 25,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 2,
+    "product_ids": [
+     "soda_blue",
+     "apple_can",
+     "jam_red",
+     "jam_orange"
+    ]
+   },
+   "base_shots": 14,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 10,
+   "design": "M0 seed=138, slot=8, draw=263, base=pyramid, tiers=5, target=6",
+   "file": "res://data/levels/level_142.json"
+  },
+  {
+   "id": 143,
+   "world": "alpine",
+   "title": "Alpine lab 06",
+   "objects": 24,
+   "goal": {
+    "type": "remove_percent",
+    "required": 11,
+    "percent": 91
+   },
+   "base_shots": 9,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "M0 seed=124, slot=6, draw=104, base=masts, tiers=2, target=5, grammar=spread",
+   "file": "res://data/levels/level_143.json"
+  },
+  {
+   "id": 144,
+   "world": "alpine",
+   "title": "Trestle Break",
+   "objects": 11,
+   "goal": {
+    "type": "break_ice",
+    "required": 9
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 8,
+   "design": "Break the loaded ice span through a support, then clear the low ice behind it and at the rim.",
+   "file": "res://data/levels/level_144.json"
+  },
+  {
+   "id": 145,
+   "world": "alpine",
+   "title": "Alpine lab 14",
+   "objects": 32,
+   "goal": {
+    "type": "remove_percent",
+    "required": 16,
+    "percent": 94
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 9,
+   "design": "M0 seed=104, slot=14, draw=19, base=steps, tiers=5, target=5",
+   "file": "res://data/levels/level_145.json",
+   "turn_step_degrees": 45
   }
  ]
 }

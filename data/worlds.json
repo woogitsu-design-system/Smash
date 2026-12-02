@@ -192,6 +192,34 @@
         "veil_bottom": "#FFF1DC",
         "path_style": "planks"
       }
+    },
+    {
+      "id": "alpine_trials",
+      "name_key": "WORLD_ALPINE_TRIALS",
+      "name": "Alpine Trials",
+      "levels": [
+        141,
+        145
+      ],
+      "environment_scene": "res://scenes/world/alpine/Alpine.tscn",
+      "fallback_world": "alpine",
+      "music": "alpine",
+      "platform_skin": "alpine",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "candy_works_return"
+      },
+      "mechanic": "Alpine Station layouts",
+      "palette": {
+        "primary": "#3E8F5A",
+        "accent": "#C8372D",
+        "path": "#EAD2A6",
+        "path_dark": "#7B5632",
+        "veil_top": "#58B4E8",
+        "veil_bottom": "#EAF4FA",
+        "path_style": "rails"
+      }
     }
   ]
 }

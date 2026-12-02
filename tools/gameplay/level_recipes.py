@@ -1803,3 +1803,54 @@ level(140, "candy_works", "Closing Bell", count(14), 12, (7, 9), [
     "lollipop_box@0.23,-0.10/90 golden_candy@-0.57,-0.52 gumball_jar@-0.07,-0.66 macaron_stack@0.52,-0.53",
 ], design="Clear fourteen sweets around two staggered iron gates. Take the exposed front goods, "
           "or work one side at a time through the raised shelves and rear stock.")
+
+# =========================================================== ALPINE TRIALS 141-145 ====
+
+level(141, "alpine", "Screen and Gap", count(2), 4, (2, 3), [
+    "cola_glass@-0.43,0.6 jam_red@-0.6,-0.52 apple_can@0.57,-0.03",
+], design="A tall front target can block the center line to a lower rear target. A spare sits clear of the paired lane.")
+LEVELS[-1]["layout_status"] = "scratch layout statically validated by tools/gameplay/layout_tool.py"
+
+level(142, "alpine", "Alpine lab 08", tagged(2, ["soda_blue", "apple_can", "jam_red", "jam_orange"]), 14, (7, 10), [
+    "cookie_box@-0.524,0.04 cookie_box@0.524,0.04",
+    "jam_red@-0.524,0.04",
+    "cola_glass@-0.524,0.04",
+    "juice_carton@-0.524,0.04",
+    "cookie_box@-0.524,0.04 wood_crate_small@-0.18,0.55 jam_red@-0.67,0.55 apple_can@0.23,0.55 "
+    "milk_carton@-0.6,-0.56! cookie_box@-0.2,-0.56! juice_carton@0.2,-0.56! milk_carton@0.6,-0.56!",
+    "juice_carton@-0.6,-0.56! jam_orange@-0.2,-0.56! milk_carton@0.2,-0.56! juice_carton@0.6,-0.56!",
+    "apple_can@-0.6,-0.56! milk_carton@-0.2,-0.56! juice_carton@0.2,-0.56! milk_carton@0.6,-0.56!",
+    "milk_carton@-0.6,-0.56! apple_can@-0.2,-0.56! milk_carton@0.2,-0.56! milk_carton@0.6,-0.56!",
+], design="M0 seed=138, slot=8, draw=263, base=pyramid, tiers=5, target=6")
+
+level(143, "alpine", "Alpine lab 06", {"type": "remove_percent", "required": 11, "percent": 91}, 9, (6, 9), [
+    "apple_can@-0.531,-0.24 apple_can@0,-0.24 jam_orange@0.531,-0.24",
+    "jam_orange@-0.531,-0.24 ice_cube@0,-0.24 jam_red@0.531,-0.24 apple_can@-0.67,0.55 "
+    "ice_cube@0.23,0.55 wood_crate_small@-0.18,0.55 jam_orange@-0.5,-0.67! jam_orange@0,-0.67! "
+    "cookie_box@0.5,-0.67!",
+    "juice_carton@-0.5,-0.67! cookie_box@0,-0.67! juice_carton@0.5,-0.67!",
+    "cookie_box@-0.5,-0.67! juice_carton@0,-0.67! cola_glass@0.5,-0.67!",
+    "ice_pillar@-0.5,-0.67! apple_can@0,-0.67! jam_orange@0.5,-0.67!",
+    "cola_glass@-0.5,-0.67 soda_blue@0,-0.67 cookie_box@0.5,-0.67",
+], design="M0 seed=124, slot=6, draw=104, base=masts, tiers=2, target=5, grammar=spread")
+
+level(144, "alpine", "Trestle Break", ice(9), 11, (5, 8), [
+    "ice_pillar@-0.54,0.04 ice_pillar@0.54,0.04",
+    "ice_beam@0,0.04",
+    "ice_cube@-0.34,0.04 ice_cube@0.34,0.04 ice_cube@-0.76,-0.39 ice_slab@0,-0.65 ice_cube@-0.3,0.64 "
+    "ice_cube@0.3,0.64 ice_cube@0.76,-0.39",
+    "cookie_box@0,0.04!",
+], design="Break the loaded ice span through a support, then clear the low ice behind it and at the rim.")
+
+level(145, "alpine", "Alpine lab 14", {"type": "remove_percent", "required": 16, "percent": 94}, 12, (6, 9), [
+    "milk_carton@-0.574,0.04 cola_glass@-0.191,0.04 jam_orange@0.191,0.04 apple_can@0.574,0.04",
+    "jam_red@-0.574,0.04 cola_glass@-0.191,0.04 cola_glass@0.191,0.04 cookie_box@0.574,0.04",
+    "jam_red@-0.191,0.04 cola_glass@0.191,0.04 jam_orange@0.574,0.04",
+    "jam_orange@-0.191,0.04 cola_glass@0.191,0.04 ice_pillar@0.574,0.04",
+    "cola_glass@0.191,0.04 ice_pillar@0.574,0.04 apple_can@-0.67,0.55 soda_blue@-0.5,-0.45! "
+    "cola_glass@0,-0.45! ice_pillar@0.5,-0.45!",
+    "jam_orange@-0.5,-0.45! ice_cube@0,-0.45! cola_glass@0.5,-0.45!",
+    "cola_glass@-0.5,-0.45! ice_pillar@0,-0.45! jam_orange@0.5,-0.45!",
+    "cola_glass@-0.5,-0.45! cola_glass@0,-0.45! jam_orange@0.5,-0.45!",
+    "ice_pillar@-0.5,-0.45! jam_red@0,-0.45! jam_red@0.5,-0.45!",
+], design="M0 seed=104, slot=14, draw=19, base=steps, tiers=5, target=5", turn_step_degrees=45)
