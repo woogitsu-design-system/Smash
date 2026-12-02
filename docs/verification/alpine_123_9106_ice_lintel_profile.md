@@ -13,9 +13,9 @@ The depth-one witness and the first aim of the depth-two witness have identical 
 | 1 | `3f199a8b3f846a79bee6683d` |
 | 2 | `3e947e293f846a3cbee6678b` |
 
-## Pending mechanics check
+## Fixed mechanics trace
 
-In the authored layout, ice cubes p01–p04 carry lintel p05, which supports the column capped by ice cube p25. The pending fixed trace would test whether the lintel moves before that cap drops on the second shot. This profile establishes the exact nested aiming sequence and credit result. It leaves the contact sequence, body movement timing and independent replay unmeasured.
+Ice cubes p01–p04 carry lintel p05, which supports the column capped by ice cube p25. A separate fixed replay reproduced the two-shot credit sequence. The lintel crossed its tilt threshold seven sampled frames before p25 crossed the drop threshold. [Observed motion and contacts](alpine_123_9106_ice_lintel_observation.md)
 
 ## Evidence and offline readback
 
