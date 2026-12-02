@@ -7,6 +7,7 @@ extends Control
 signal level_pressed(level_id: int)
 
 const COLS := 4
+const MARKER_BOB_HEIGHT := 20.0
 
 var world: Dictionary = {}
 var world_id: String = ""
@@ -17,6 +18,11 @@ var backdrop: MapBackdrop
 var locked: bool = false
 var top_inset: float = 360.0          ## space taken by the top bar + title (set by the menu)
 var bottom_inset: float = 340.0       ## space taken by the CTA row + dots
+var stats_pill_rect: Rect2:
+	set(value):
+		if stats_pill_rect != value:
+			stats_pill_rect = value
+			_place_marker(false)
 
 var _path_layer: UIFx.DrawLayer
 var _nodes_layer: Control
@@ -211,7 +217,7 @@ func _place_marker(animate: bool) -> void:
 	if n == null or locked or not n.is_playable():
 		_marker.visible = false
 		return
-	var target := n.center() - Vector2(42, 42) - Vector2(0, n.radius() + 62.0)
+	var target := _marker_target(n)
 	_marker.visible = true
 	if animate and is_inside_tree():
 		var tw := _marker.create_tween().set_ignore_time_scale(true)
@@ -223,10 +229,24 @@ func _place_marker(animate: bool) -> void:
 		if is_inside_tree():
 			_bob_marker(target)
 
+func _marker_target(n: LevelNode) -> Vector2:
+	var center := n.center()
+	var radius := n.radius()
+	var bob := Vector2(0, MARKER_BOB_HEIGHT)
+	var target := center - _marker.size * 0.5 - Vector2(0, radius + 62.0)
+	if Rect2(target - bob, _marker.size + bob).intersects(stats_pill_rect):
+		# Beside its medallion and below the stats pill for the full bob.
+		var gap := 8.0
+		var x := center.x + radius + gap
+		if x + _marker.size.x > size.x:
+			x = center.x - radius - gap - _marker.size.x
+		target = Vector2(x, stats_pill_rect.end.y + MARKER_BOB_HEIGHT + gap)
+	return target
+
 func _bob_marker(base: Vector2) -> void:
 	_marker.position = base
 	_marker_tween = _marker.create_tween().set_ignore_time_scale(true).set_loops()
-	_marker_tween.tween_property(_marker, "position:y", base.y - 20.0, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_marker_tween.tween_property(_marker, "position:y", base.y - MARKER_BOB_HEIGHT, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_marker_tween.tween_property(_marker, "position:y", base.y, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 func _on_node_pressed(level_id: int) -> void:

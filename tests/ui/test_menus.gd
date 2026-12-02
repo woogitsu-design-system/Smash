@@ -430,6 +430,37 @@ func _test_map() -> void:
 		await _frames(2)
 
 
+	# The selection ball must clear the stats pill throughout its bob on the top row.
+	var previous_size := root.size
+	root.size = Vector2i(540, 960)
+	var through_139: Array = []
+	through_139.resize(139)
+	through_139.fill(3)
+	_reset_save({"highest_unlocked_level": 139, "levels": _levels(through_139)})
+	map = await _open_map(false)
+	_eq((map as Control).size, Vector2(1080, 1920), "top-row marker test uses the portrait canvas")
+	_eq(int(map.get("page_index")), 6, "top-row marker test opens Second Shift")
+	var second_shift: Node = (map.get("pages") as Array)[6]
+	var stats_pill: Control = map.get("_stats_pill")
+	var marker := second_shift.find_child("Marker", true, false) as Control
+	var n139: Control = second_shift.call("node_for", 139)
+	var tap_139 := n139.get_global_rect().get_center() - Vector2(0, 14)
+	_mouse(tap_139, true)
+	_mouse(tap_139, false)
+	await _frames(2)
+	_eq(int(map.get("selected_level")), 139, "top-row medallion 139 still responds to a tap")
+	for id in range(137, 141):
+		second_shift.call("set_selected_level", id, false)
+		var envelope := marker.get_global_rect()
+		envelope.position.y -= 20.0
+		envelope.size.y += 20.0
+		_check(marker.is_visible_in_tree() and not envelope.intersects(stats_pill.get_global_rect()),
+			"L%d selection ball clears the stats pill through its bob" % id)
+	map.queue_free()
+	await _frames(2)
+	root.size = previous_size
+
+
 # ---- workshop --------------------------------------------------------------------------------
 func _test_workshop() -> void:
 	_reset_save({"coins": 250})
