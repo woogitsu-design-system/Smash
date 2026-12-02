@@ -44,3 +44,30 @@ python3 -B frozen/run.py readback \
   --receipts "$PWD/receipts" > reproduced.json
 cmp READBACK.json reproduced.json
 ```
+
+## Same-word access after the apron intercept
+
+A separate Full run replayed the low-right opening and reproduced its zero-credit READY, exact tracker-gone mask and all 23 poses within 3 mm and 1°. P11 received the first projectile report at launch +9 ticks. P02 and p11 remained live and ten rounds remained. The observer then used the same fixed p02 aim in this staged world and on a fresh intact control. [Follow-up inputs, raw stages and offline readback](alpine_seed_140/9104-apron-follow-up-receipts.tar.gz)
+
+| Fixed aim | Actual optical rays | First live sphere overlap | Native first report | Score and boundary |
+| --- | --- | --- | --- | --- |
+| A · low-right opening, `3f028f5c3f8ccccdbdcccccd` | p02 ×5 | p11 at 145 ms | p11 at launch +9 ticks | READY 0/10, ten rounds |
+| B · after A, `3f1593e93f8ccc87be69a64b` | p02 ×5 | p02 at 200 ms | p02 at launch +13 ticks | p02 then p04 credited, READY 2/10, nine rounds |
+| Identical B · fresh intact | p02 ×5 | p11 at 145 ms | Clearance gate held the shot | No scoring observation |
+
+The continuous and fixed-60 overlap checks agreed on the body and sample time in each attempt. Opening A later entered p02 at frame 41. Staged B later entered p22 at frame 211 and credited p02 and p04 at frames 244 and 277. The two fired shots demonstrate access and two right-column credits after the intercept. The intact control shows that the identical aim still sees p02 while its first physical overlap is p11. The intact control never fired, so its contact and score remain unmeasured.
+
+The first native attempt, V2, imported successfully and stopped at a GDScript parse error before any shot. The separate [parser stop receipts](alpine_seed_140/9104-apron-v2-parser-stop.tar.gz) have SHA-256 `484ae58a7a34c3c427a7df494685840e7c9090acfcf17fe64186cd72e357037a`. The narrow V3 correction passed its separate stock `--check-only` stage before the observer ran. Import, parse and observer all exited zero. The exact runtime was `48687089a7f895e2fb26b3007a647e3bf8b50a71`, with all 1,189 scoped stock paths identical to the earlier strict and one-shot run. The two strict results are inherited. Raw diagnostics retain the import's ignored ambient-light OBJ warnings and the observer's post-marker ObjectDB and 14-resource exit diagnostics. The private overlay and runtime were removed.
+
+V3 archive SHA-256 `c2a767b9761d854e88fbe0862d865d3d89e5d125b6b47b27c5a065414db1cc2f`. V3 native terminal SHA-256 `68a761c998f45e4a9f33843e86e63d13860ca61a711984b2152aad96f881c161`. Reproduce the offline readback from a fresh extraction of V3.
+
+```sh
+sha256sum -c SHA256SUMS
+mkdir frozen
+tar -xzf tape.tar.gz -C frozen
+(cd frozen && sha256sum -c SHA256SUMS)
+python3 -B frozen/run.py readback \
+  --manifest-sha256 627d6345c8ef055e50627c8c17289bde888638db70e62a5b5aa70a33c9fb1617 \
+  --receipts "$PWD/receipts" > reproduced.json
+cmp READBACK.json reproduced.json
+```
