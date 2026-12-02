@@ -19,3 +19,37 @@ The fresh ordinary stock profile reproduced its four archived removal counts [4,
 The fresh relocated stock profile reproduced [4, 7, 8, 10] and all four historical survivor sets over 362 simulations. Its opening was 4/9, which passed F5. It first crossed the computed quota of nine at depth four, inside the target-five F6 window. The depth-four row fired all four exact words and won the simulator's ten-credit goal. The separately selected depth-three row used a different aim sequence. [Current relocated stock profile and exact four-word witness](alpine_110_9111_p06_fixed_pair/relocated-stock-receipts.tar.gz)
 
 The first fixed A/B run passed the relocated strict windows and stopped before the observer instanced either world because a Boolean needed an explicit type. A separate seal corrected that declaration and produced the measured result above. [Original setup receipt](alpine_110_9111_p06_fixed_pair/observer-typing-receipts.tar.gz)
+
+## The relocated four-shot witness under the authored goal
+
+Two fresh stock worlds replayed the same four Normal aim words from the relocated stock witness. The fixture kept quota nine and twelve rounds. Every launch origin and velocity word matched between modes.
+
+| Mode | Credits at each shot boundary | First projectile report by shot | After shot four |
+| --- | --- | --- | --- |
+| Lite | 4, 7, 8, 9 | p02, p06, p20, p20 | 3★ victory, p25 uncredited |
+| Full | 5, 6, 8, 8 | p02, p06, other body, other body | READY, eight rounds, p04 and p24 uncredited |
+
+Every cumulative credit mask differed between modes. Full also recorded product entries on p09 and p06 after the third launch and no product-entry callback after the fourth. The first-contact reports on Full shots three and four did not name the collider. The relocation A/B above compares two placements with fixed inputs in Lite. This run compares modes on the same relocated placement. [Exact inputs, contact streams and raw Lite and Full receipts](alpine_110_9111_p06_fixed_pair/relocated-transfer-receipts.tar.gz)
+
+### Measured Full poses after the four-shot prefix
+
+A fresh Full run matched every published credit mask and first report. It reached the same READY 8/9 boundary with eight rounds at local tick 956. Both remaining targets had direct stock camera sight on all five sampled center and cardinal rays. This measured camera visibility leaves projectile clearance and scoring to a separate test.
+
+| Product | Measured collider center in metres | Condition | Center ray hit in metres |
+| --- | --- | --- | --- |
+| p04 | (−0.559883, 1.034302, −0.224569) | Present and damaged | (−0.548499, 1.069342, −0.074995) |
+| p24 | (−0.620063, 2.810721, −0.566948) | Present and undamaged | (−0.608020, 2.809690, −0.417425) |
+
+Both uncredited products were sleeping. The damaged p04 collider lay 776.9 mm from its authored center, including a 469.2 mm drop. The undamaged p24 collider lay 21.3 mm from its authored center. The credit mask alone omits these differences. The capture includes all 28 product states, twenty still-present products marked gone with collision layers enabled, and both stock world collision bodies. [Exact poses, five live rays and portable receipt readback](alpine_110_9111_p06_fixed_pair/full-pose-receipts.tar.gz)
+
+### Fifth-shot guard stop
+
+The next Full run reproduced all four masks and first reports. The observer stopped at the same READY boundary before firing toward p24. Its native guard reported a shape or pose mismatch, while the independent readback found zero shape and velocity drift and five direct stock p24 rays.
+
+The exact Godot 4.6 decimal decoder reproduced a one-bit difference in the loaded double values for two shape dimensions. Each value still matched the original engine shape after rounding to float32. The observer compared the dictionaries at double precision, which explains the false mismatch. The archive retains both guard decisions, the native logs and the standalone parser check. Fifth-shot contact, credit and verdict remain unmeasured in this run. [Operational receipts and decoder reproduction](alpine_110_9111_p06_fixed_pair/full-fifth-guard-receipts.tar.gz)
+
+### Measured fifth-shot finish in Full
+
+A separate run compared the stock float32 shape dimensions directly and kept the existing guard limits. It reproduced the four-shot prefix at 5, 6, 8 and 8 credits. The READY guard measured zero shape and velocity drift, a 0.247 mm center hit shift and a 1.268 px center shift. All five p24 camera rays agreed with stock. The observer then fired the fixed aim `bf1ba7334033d1f7bed5b8c0`.
+
+The p24 body entry and first contact report both arrived 17 ticks after launch. The observer sampled the ball through the report tick. P24 was the sole new credit, recorded as a fall at +82. Full reached 9/9 and three stars at +98 with seven rounds left. At victory, p04 was the only uncredited counting product. The pre-shot capture showed it already damaged. [Exact inputs, fifth-shot contact, ordered credit and raw verdict](alpine_110_9111_p06_fixed_pair/full-fifth-finish-receipts.tar.gz)
