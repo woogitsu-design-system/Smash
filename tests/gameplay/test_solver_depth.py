@@ -135,6 +135,91 @@ class SolverDepthTest(unittest.TestCase):
         self.assertIsNone(row["replay_depth"])
         self.assertEqual(measured["compared"], 0)
 
+    def test_authored_percent_can_cross_in_a_different_stock_row(self):
+        path, _ = self.record_profile_rejection(6, [7, 10, 12, 14], objects=26, supply=14, draft=11)
+        fixture_path = self.archive / f"level_{LEVEL}.json"
+        fixture = json.loads(fixture_path.read_text())
+        fixture["goal"].update(type="remove_percent", percent=75)
+        fixture["products"] = ([{"counts_for_goal": True}] * 14 + [{"counts_for_goal": False}] * 11
+                               + [{"counts_for_goal": True, "protected": True}])
+        self.write(fixture_path, fixture)
+        witness = dict(level=LEVEL, fixture_sha256=hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
+                       profile_max_shots=8, beam_width=2, offsets_per_body=3,
+                       depths=[dict(depth=n, removed=removed, required=14, shots_used=n, won=n == 4,
+                                    shots=[[n / 8, 1, -0.5]] * n)
+                               for n, removed in enumerate([7, 10, 12, 14], 1)])
+        with path.open("a", encoding="utf-8") as log:
+            log.write("PROFILE_WITNESS " + json.dumps(witness) + "\n")
+        old = self.report("--stock-profile")
+        new = self.report("--authored-threshold")
+        row, = new["levels"]
+        profile = row["stock_profile"]
+        authored = profile.pop("authored_threshold")
+        self.assertEqual(new, old)
+        self.assertEqual((authored["requirement"], authored["first_crossing"], authored["removed_at_crossing"]),
+                         (11, 3, 12))
+        self.assertEqual((profile["computed_requirement"], profile["first_crossing"], profile["filter"]), (13, 4, 6))
+        self.assertEqual(authored["first_crossing_witness"]["aim_words_be_xyz"], ["3ec000003f800000bf000000"] * 3)
+        self.assertIs(authored["first_crossing_witness"]["won"], False)
+        self.assertIs(profile["first_crossing_witness"]["won"], True)
+        self.assertIs(profile["first_crossing_witness"]["previous_depth_aim_prefix_matches"], False)
+        self.assertIsNone(row["replay_depth"])
+
+    def test_authored_threshold_conflicts_leave_legacy_stock_gate_available(self):
+        self.record_profile_rejection(6, [7, 10, 12, 14], objects=26, supply=14, draft=11)
+        fixture_path = self.archive / f"level_{LEVEL}.json"
+        fixture = json.loads(fixture_path.read_text())
+        fixture["products"] = ([{"counts_for_goal": True}] * 14 + [{"counts_for_goal": False}] * 12)
+        for percent in (70, False, "75"):
+            with self.subTest(percent=percent):
+                fixture["goal"].update(type="remove_percent", percent=percent)
+                self.write(fixture_path, fixture)
+                profile = self.report("--authored-threshold")["levels"][0]["stock_profile"]
+                self.assertIs(profile["available"], True)
+                self.assertEqual(profile["authored_threshold"],
+                                 dict(available=False, reason="conflicting_authored_requirement"))
+        fixture["goal"]["percent"] = 75
+        fixture["products"][0] = {"counts_for_goal": True, "protected": True}
+        self.write(fixture_path, fixture)
+        profile = self.report("--authored-threshold")["levels"][0]["stock_profile"]
+        self.assertEqual(profile["authored_threshold"], dict(available=False, reason="conflicting_authored_supply"))
+
+    def test_authored_id_selector_rejects_stale_native_supply(self):
+        self.record_profile_rejection(6, [3, 5, 6], target=5, objects=9, supply=6, draft=5)
+        fixture_path = self.archive / f"level_{LEVEL}.json"
+        fixture = json.loads(fixture_path.read_text())
+        fixture["products"] = ([{"product_id": "apple_can"}] * 5 + [{"product_id": "jam_red"}]
+                               + [{"product_id": "jam_red", "protected": True},
+                                  {"product_id": "jam_red", "counts_for_goal": False},
+                                  {"product_id": "ice_cube"}])
+        expected = dict(available=True, requirement=5, first_crossing=2, removed_at_crossing=5)
+        for goal, result in (
+                (dict(type="remove_tagged", required=5, product_ids=["apple_can", "jam_red"]), expected),
+                (dict(type="remove_tagged", required=5, product_ids=["apple_can"]), None),
+                (dict(type="remove_tagged", required=5, product_ids=["apple_can"], tag="sweet"), None),
+                (dict(type="remove_tagged", required=5, tags=["sweet"]), expected),
+                (dict(type="remove_tagged", required=5), None),
+                (dict(type="break_ice", required=5, product_ids=["apple_can"], tags=["ignored"]), None),
+                (dict(type="break_ice", required=5, product_ids=["apple_can", "jam_red"], tags=["ignored"]), expected),
+                (dict(type="break_ice", required=5), expected)):
+            with self.subTest(goal=goal):
+                fixture["goal"] = goal
+                self.write(fixture_path, fixture)
+                legacy = self.report("--stock-profile")
+                enhanced = self.report("--authored-threshold")
+                diagnostic = enhanced["levels"][0]["stock_profile"].pop("authored_threshold")
+                self.assertEqual(enhanced, legacy)
+                self.assertEqual(diagnostic, result or dict(available=False, reason="conflicting_authored_supply"))
+
+    def test_authored_threshold_can_be_absent_from_available_rows(self):
+        for counts, gate in (([], 5), ([1, 2, 3], 6)):
+            with self.subTest(counts=counts):
+                self.record_profile_rejection(gate, counts, target=5, objects=5, supply=5, draft=4)
+                profile = self.report("--authored-threshold")["levels"][0]["stock_profile"]
+                self.assertEqual(profile["authored_threshold"], dict(
+                    available=True, requirement=4, first_crossing=None, removed_at_crossing=None))
+                self.assertEqual(profile["filter"], gate)
+
     def test_stock_profile_preserves_f5_precedence_and_zero_goal(self):
         for counts, supply, expected in (
                 ([2, 3], 3, dict(sampled_shot=2, computed_requirement=2, first_crossing=1,

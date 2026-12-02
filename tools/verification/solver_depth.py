@@ -138,7 +138,52 @@ def stock_crossing_witness(lines, row, counts, supply, crossing):
                 previous_depth_aim_prefix_matches=previous_prefix_matches)
 
 
-def stock_profile(folder, fixture_file, record, row):
+def authored_threshold(fixture, lines, row, counts, supply):
+    goal = fixture["goal"]
+    required = goal["required"]
+    kind = goal.get("type", "remove_count")
+    if kind not in ("remove_count", "remove_percent", "remove_tagged", "break_ice") or not 1 <= required <= supply:
+        return unavailable_stock_profile("conflicting_authored_requirement")
+    products = fixture["products"]
+    if any(not isinstance(product, dict) or type(product.get("counts_for_goal", True)) is not bool
+           or type(product.get("protected", False)) is not bool for product in products):
+        return unavailable_stock_profile("invalid_authored_count_flags")
+    candidates = [product for product in products
+                  if product.get("counts_for_goal", True) and not product.get("protected", False)]
+    needs_catalog = False
+    if kind in ("remove_tagged", "break_ice"):
+        raw_ids = goal.get("product_ids", [])
+        ids = raw_ids if isinstance(raw_ids, list) else []
+        if ids:
+            if any(type(value) is not str for value in ids) or any(
+                    type(product.get("product_id")) is not str for product in candidates):
+                return unavailable_stock_profile("invalid_authored_selector")
+            candidates = [product for product in candidates if product["product_id"] in ids]
+        if kind == "remove_tagged":
+            tags = goal.get("tags", [])
+            needs_catalog = "tag" in goal or (isinstance(tags, list) and bool(tags))
+            if not ids and not needs_catalog:
+                candidates = []
+        else:
+            needs_catalog = not ids
+    # Catalog tags or the default ice material can only remove raw candidates.
+    if supply > len(candidates) or (not needs_catalog and supply != len(candidates)):
+        return unavailable_stock_profile("conflicting_authored_supply")
+    if kind == "remove_percent" and "percent" in goal:
+        percent = goal["percent"]
+        if (type(percent) not in (int, float) or (type(percent) is float and not math.isfinite(percent))
+                or math.ceil(supply * max(0.0, min(100.0, percent)) / 100.0) != required):
+            return unavailable_stock_profile("conflicting_authored_requirement")
+    crossing = first_crossing(counts, required)
+    result = dict(available=True, requirement=required, first_crossing=crossing,
+                  removed_at_crossing=counts[crossing - 1] if crossing is not None else None)
+    witness = stock_crossing_witness(lines, row, counts, supply, crossing)
+    if witness is not None:
+        result["first_crossing_witness"] = witness
+    return result
+
+
+def stock_profile(folder, fixture_file, record, row, *, include_authored=False):
     try:
         receipt = (folder / "profile.log").read_text(encoding="utf-8")
         fixture = read(fixture_file)
@@ -194,6 +239,8 @@ def stock_profile(folder, fixture_file, record, row):
     witness = stock_crossing_witness(lines, row, counts, supply, crossing)
     if witness is not None:
         result["first_crossing_witness"] = witness
+    if include_authored:
+        result["authored_threshold"] = authored_threshold(fixture, lines, row, counts, supply)
     return result
 
 
@@ -265,7 +312,7 @@ def verified_route(folder, record, row):
     return None
 
 
-def report(path, *, include_stock_profile=False):
+def report(path, *, include_stock_profile=False, include_authored_profile=False):
     summary, generation = read(path / "benchmark.json"), read(path / "generation.json")
     targets, measured = indexed(generation["levels"]), indexed(summary["levels"])
     grammar = generation.get("grammar", "v0")
@@ -306,8 +353,9 @@ def report(path, *, include_stock_profile=False):
             row["error"] = record["error"]
         row["profile_unavailable"] = profile_depth(record, row)
         row["unavailable"] = verified_route(folder, record, row)
-        if include_stock_profile and "error" not in record and record["failed_filter"] in (5, 6):
-            row["stock_profile"] = stock_profile(folder, raw_fixture, record, row)
+        if (include_stock_profile or include_authored_profile) and "error" not in record and record["failed_filter"] in (5, 6):
+            row["stock_profile"] = stock_profile(folder, raw_fixture, record, row,
+                                                 include_authored=include_authored_profile)
         rows.append(row)
     classes = Counter(r["classification"] for r in rows if r["classification"])
     reasons = Counter(r["unavailable"] for r in rows if r["unavailable"])
@@ -324,9 +372,12 @@ if __name__ == "__main__":
     parser.add_argument("benchmark_dir", type=Path)
     parser.add_argument("--stock-profile", action="store_true",
                         help="include archived profile diagnostics for stock F5 and F6 rejections")
+    parser.add_argument("--authored-threshold", action="store_true",
+                        help="include stock-profile diagnostics and the raw authored threshold crossing")
     args = parser.parse_args()
     try:
-        result = report(args.benchmark_dir, include_stock_profile=args.stock_profile)
+        result = report(args.benchmark_dir, include_stock_profile=args.stock_profile,
+                        include_authored_profile=args.authored_threshold)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
         parser.exit(2, f"Inconsistent or unreadable benchmark archive: {exc}\n")
