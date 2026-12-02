@@ -349,8 +349,8 @@ func _test_map() -> void:
 	_reset_save({"highest_unlocked_level": 61, "levels": _levels(sixty)})
 	map = await _open_map(false)
 	pages = map.get("pages")
-	_eq(pages.size(), 7, "seven campaign chapters give seven map pages")
-	if pages.size() == 7:
+	_eq(pages.size(), 8, "eight campaign chapters give eight map pages")
+	if pages.size() == 8:
 		_eq(str(pages[3].get("world_id")), "candy_works", "page 4 is Candy Works")
 		_eq(str(pages[4].get("world_id")), "rooftop_fair", "page 5 is Rooftop Fair")
 		_eq((pages[3].get("nodes") as Array).size(), 20, "Candy Works page has 20 level nodes")
@@ -371,13 +371,25 @@ func _test_map() -> void:
 		if not return_nodes.is_empty():
 			_eq(int(return_nodes.back().get("level_id")), 120, "Alpine Return ends at L120")
 		_check(bool(pages[5].get("locked")), "Alpine Return is locked before Rooftop Fair is complete")
-		map.call("go_to_page", 9, false)
-		_eq(int(map.get("page_index")), 6, "paging clamps to Second Shift")
+		map.call("go_to_page", 6, false)
+		_eq(int(map.get("page_index")), 6, "can page to Second Shift")
 		_eq(str(pages[6].get("world_id")), "candy_works_return", "page 7 is Second Shift")
 		_eq(str(pages[6].get("backdrop").get("world_id")), "candy_works", "Second Shift uses Candy Works map art")
 		var second_shift_nodes: Array = pages[6].get("nodes")
-		_eq(second_shift_nodes.size(), campaign_end - 120, "Second Shift shows every published level")
+		_eq(second_shift_nodes.size(), 20, "Second Shift still shows L121–L140")
+		if not second_shift_nodes.is_empty():
+			_eq(int(second_shift_nodes.back().get("level_id")), 140, "Second Shift still ends at L140")
 		_check(bool(pages[6].get("locked")), "Second Shift stays locked before L120 is completed")
+		map.call("go_to_page", 9, false)
+		_eq(int(map.get("page_index")), 7, "paging clamps to Alpine Trials")
+		_eq(str(pages[7].get("world_id")), "alpine_trials", "page 8 is Alpine Trials")
+		_eq(str(pages[7].get("backdrop").get("world_id")), "alpine", "Alpine Trials reuses the drawn Alpine art")
+		var trial_nodes: Array = pages[7].get("nodes")
+		_eq(trial_nodes.size(), campaign_end - 140, "Alpine Trials shows every published level")
+		if not trial_nodes.is_empty():
+			_eq(int(trial_nodes[0].get("level_id")), 141, "Alpine Trials starts at L141")
+			_eq(int(trial_nodes.back().get("level_id")), campaign_end, "the current finale is on Alpine Trials")
+		_check(bool(pages[7].get("locked")), "Alpine Trials requires Second Shift")
 	map.queue_free()
 	await _frames(2)
 	var hundred: Array = []
@@ -409,12 +421,35 @@ func _test_map() -> void:
 	if is_instance_valid(world_node):
 		_eq(world_node.scene_file_path, "res://scenes/world/candy_works/CandyWorks.tscn", "Second Shift uses the existing Candy Works scene")
 	pages = map.get("pages")
-	if pages.size() == 7:
+	if pages.size() == 8:
 		var second_shift_states := _states(pages[6])
 		_check(second_shift_states.size() >= 2, "Second Shift has its opening levels")
 		if second_shift_states.size() >= 2:
 			_eq(second_shift_states[0], CURRENT, "L121 is current")
 			_eq(second_shift_states[1], LOCKED, "L122 is still locked")
+	map.queue_free()
+	await _frames(2)
+	var through_140: Array = []
+	through_140.resize(140)
+	through_140.fill(3)
+	_reset_save({"highest_unlocked_level": 140, "levels": _levels(through_140)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 7, "completed L140 save opens Alpine Trials")
+	_eq(int(map.get("selected_level")), 141, "Play selects L141 after L140")
+	_check(bool(map.call("is_selected_playable")), "L141 is playable from the map")
+	_eq((map.find_child("WorldTitle", true, false) as Label).text, "Alpine Trials", "Alpine Trials title is translated (en)")
+	var alpine_scene := map.get("_world_node") as Node3D
+	_check(is_instance_valid(alpine_scene), "Alpine Trials loads a real backdrop")
+	if is_instance_valid(alpine_scene):
+		_eq(alpine_scene.scene_file_path, "res://scenes/world/alpine/Alpine.tscn", "Alpine Trials uses the existing Alpine scene")
+	pages = map.get("pages")
+	if pages.size() == 8:
+		var trial_states := _states(pages[7])
+		_eq(trial_states.size(), 5, "Alpine Trials has the five published nodes")
+		if trial_states.size() == 5:
+			_eq(trial_states[0], CURRENT, "L141 is current")
+			for state: int in trial_states.slice(1):
+				_eq(state, LOCKED, "Alpine Trials successors are still locked")
 	map.queue_free()
 	await _frames(2)
 	for previous_end: int in [105, 110, 115]:

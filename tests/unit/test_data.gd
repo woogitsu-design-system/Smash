@@ -25,8 +25,8 @@ func test_worlds_json_contract() -> void:
 	var worlds: Array = res.data.worlds
 	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60],
 		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, 120],
-		"candy_works_return": [121, LevelLoader.max_level_id()]}
-	eq(worlds.size(), expected.size(), "seven declared campaign pages")
+		"candy_works_return": [121, 140], "alpine_trials": [141, LevelLoader.max_level_id()]}
+	eq(worlds.size(), expected.size(), "eight declared campaign pages")
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:
 			check(w.has(field), "world %s has field %s" % [w.get("id", "?"), field])
@@ -49,6 +49,11 @@ func test_worlds_json_contract() -> void:
 	eq(second_shift.fallback_world, candy_works.id, "Second Shift uses Candy Works fallback art")
 	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
 		eq(second_shift[field], candy_works[field], "Second Shift reuses Candy Works %s" % field)
+	var alpine_trials: Dictionary = worlds[7]
+	eq(alpine_trials.fallback_world, alpine.id, "Alpine Trials uses Alpine fallback art")
+	eq(alpine_trials.unlock, {"type": "world_completed", "world": "candy_works_return"}, "Alpine Trials follows Second Shift")
+	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
+		eq(alpine_trials[field], alpine[field], "Alpine Trials reuses Alpine %s" % field)
 
 func test_translations_complete_for_pl_and_en() -> void:
 	var translations := Localization.parse_csv("res://i18n/strings.csv")

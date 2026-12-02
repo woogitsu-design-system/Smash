@@ -1,0 +1,384 @@
+{
+ "schema_version": 2,
+ "id": 143,
+ "world": "alpine",
+ "title": "Alpine lab 06",
+ "design": "M0 seed=124, slot=6, draw=104, base=masts, tiers=2, target=5, grammar=spread",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_percent",
+  "required": 11,
+  "percent": 91
+ },
+ "base_shots": 9,
+ "stars": {
+  "three_star_max_shots": 6,
+  "two_star_max_shots": 9
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "apple_can",
+   "position": [
+    -0.531,
+    1.0345,
+    -0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "apple_can",
+   "position": [
+    0.0,
+    1.0345,
+    -0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "jam_orange",
+   "position": [
+    0.531,
+    0.97,
+    -0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "jam_orange",
+   "position": [
+    -0.531,
+    1.439,
+    -0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "ice_cube",
+   "position": [
+    0.0,
+    1.469,
+    -0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "jam_red",
+   "position": [
+    0.531,
+    1.31,
+    -0.24
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "apple_can",
+   "position": [
+    -0.67,
+    1.0345,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p08",
+   "product_id": "ice_cube",
+   "position": [
+    0.23,
+    1.0,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p09",
+   "product_id": "wood_crate_small",
+   "position": [
+    -0.18,
+    0.98,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p10",
+   "product_id": "jam_orange",
+   "position": [
+    -0.5,
+    0.97,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "jam_orange",
+   "position": [
+    0.0,
+    0.97,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "cookie_box",
+   "position": [
+    0.5,
+    1.05,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "juice_carton",
+   "position": [
+    -0.5,
+    1.44,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "cookie_box",
+   "position": [
+    0.0,
+    1.39,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "juice_carton",
+   "position": [
+    0.5,
+    1.6,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p16",
+   "product_id": "cookie_box",
+   "position": [
+    -0.5,
+    1.99,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p17",
+   "product_id": "juice_carton",
+   "position": [
+    0.0,
+    1.94,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "cola_glass",
+   "position": [
+    0.5,
+    2.21,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "ice_pillar",
+   "position": [
+    -0.5,
+    2.55,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p20",
+   "product_id": "apple_can",
+   "position": [
+    0.0,
+    2.4745,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p21",
+   "product_id": "jam_orange",
+   "position": [
+    0.5,
+    2.69,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p22",
+   "product_id": "cola_glass",
+   "position": [
+    -0.5,
+    3.17,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "soda_blue",
+   "position": [
+    0.0,
+    2.9435,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "cookie_box",
+   "position": [
+    0.5,
+    3.11,
+    -0.67
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}
