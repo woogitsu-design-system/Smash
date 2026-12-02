@@ -24,7 +24,7 @@ A separate C run used the same Godot build, source and stock controls as B. The 
 
 C's first-depth count was within the F5 limit of 3.25. It crossed both the authored and computed quota of five at depth two, before the inclusive F6 window of 4–6. C's depth-two row extended the first-depth aim, fired both queued shots and removed all six effective targets. Its exact big-endian float32 XYZ words were `bea669cf3f7ffe8b3d241c4a` and `beb9caed3f7ff755be8429c8`. The first-depth survivor list has neither p01 nor p25. The native stock profile records a fresh search on the screened layout. The earlier `[2,3]` replay used B's different pair.
 
-The stock archive preserves both freezes, four raw process and log files, and the terminal. The released private scope restored all 1,179 pinned paths and removed the fixture overlay. The stock terminal SHA-256 is `823dce873c88ea829a6792d97b045663af4062ebe5cc61516638d4f9fbef9c38`. [Stock profile with offline readback](alpine_123_9106_p26_screen/stock-receipts.tar.gz)
+The stock archive preserves both freezes, four raw process and log files, and the terminal. The released private scope restored all 1,179 pinned paths and removed the fixture overlay. The stock terminal SHA-256 is `823dce873c88ea829a6792d97b045663af4062ebe5cc61516638d4f9fbef9c38`. [Stock profile with offline readback](alpine_123_9106_p26_screen/stock-receipts.tar.gz) · [Fixed replay of C’s own stock pair](alpine_123_9106_p26_screen_stock_pair.md)
 
 ## Evidence and readback
 
