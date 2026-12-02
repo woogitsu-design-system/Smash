@@ -47,6 +47,7 @@ func _initialize() -> void:
 	for protected in [false, true]:
 		await check_falling_product(protected)
 	await check_second_45_degree_turn_after_restore()
+	await check_hud_second_touch()
 	print("turntable: %d failure(s)" % failures)
 	quit(1 if failures else 0)
 
@@ -83,12 +84,8 @@ func exercise(lite: bool) -> void:
 	check(angles.is_empty() and close_pose(initial, survivor.global_transform), mode + " survivor stays still before turn")
 	var anchor := g.platform.global_transform
 	var start := survivor.global_transform
-	var touch := InputEventScreenTouch.new()
-	touch.position = Vector2(270, 400)
-	touch.pressed = true
-	g.aim._unhandled_input(touch)
-	touch.pressed = false
-	g.aim._unhandled_input(touch)
+	push_test_touch(s.viewport, true)
+	push_test_touch(s.viewport, false, false)
 	check(not g.aim.aiming and not g.flow.can_aim() and not g.fire_at(SECOND)
 			and g.shots_left == 1, mode + " rejects touch and scripted fire during turn")
 	await sim.run_all([s])
@@ -172,12 +169,97 @@ func check_grant_after_turn(lite: bool) -> void:
 
 
 func push_test_touch(viewport: Viewport, pressed: bool, cancel_release: bool = true,
-		position: Vector2 = Vector2(270, 400)) -> void:
+		position: Vector2 = Vector2(270, 400), index: int = 0) -> void:
 	var touch := InputEventScreenTouch.new()
+	touch.index = index
 	touch.position = position
 	touch.pressed = pressed
 	touch.canceled = not pressed and cancel_release
 	viewport.push_input(touch, true)
+
+
+## Real GUI dispatch used by Android: a secondary touch on Pause still cancels aim.
+func check_hud_second_touch() -> void:
+	var run := sim.create(LAB, {}, {"lite": false, "hud": true})
+	var game: Gameplay = run.game
+	var viewport := run.viewport
+	await sim.run_all([run])
+	var pause_button := game.hud.find_child("PauseButton", true, false) as Button
+	check(game.is_ready_to_shoot() and is_instance_valid(pause_button) and pause_button.is_visible_in_tree()
+			and pause_button.mouse_filter == Control.MOUSE_FILTER_STOP, "multitouch starts on the stock full HUD")
+	if not game.is_ready_to_shoot() or not is_instance_valid(pause_button):
+		run.free_sim()
+		await process_frame
+		return
+
+	var aim_point := game.aim.camera.unproject_position(FIRST)
+	var pause_point := pause_button.get_global_rect().get_center()
+	var starting_rounds := game.shots_left
+	var events: Array[String] = []
+	var hud_presses: Array[int] = []
+	game.aim.aim_cancelled.connect(func() -> void: events.append("cancel"))
+	game.aim.fire_requested.connect(func(_solution: Dictionary) -> void: events.append("request"))
+	game.shot_fired.connect(func(_rounds: int) -> void: events.append("shot"))
+	pause_button.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventScreenTouch and event.pressed:
+			hud_presses.append(event.index)
+	)
+
+	for first: int in [0, 1]:
+		var positions := [aim_point, pause_point]
+		events.clear()
+		hud_presses.clear()
+		push_test_touch(viewport, true, false, aim_point)
+		check(game.aim.aiming and game.aim._touch_index == 0 and bool(game.aim.last_solution.get("valid", false)),
+				"multitouch lift order %d acquires an aim from the playfield" % first)
+		push_test_touch(viewport, true, false, pause_point, 1)
+		check(hud_presses == [1] and game.is_ready_to_shoot() and not game.is_paused()
+				and game.aim._blocked_until_release and game.aim._touches_down == 2 and events == ["cancel"],
+				"multitouch lift order %d delivers the second touch to HUD and cancels aim" % first)
+		push_test_touch(viewport, false, false, positions[first], first)
+		check(game.aim._blocked_until_release and game.aim._touches_down == 1 and not game.aim.aiming,
+				"multitouch lift order %d stays blocked until both fingers lift" % first)
+		var last := 1 - first
+		push_test_touch(viewport, false, false, positions[last], last)
+		check(game.is_ready_to_shoot() and game.aim._touch_index == -1 and game.aim._touches_down == 0
+				and not game.aim._blocked_until_release and events == ["cancel"]
+				and game.shots_left == starting_rounds and game.shots_used == 0,
+				"multitouch lift order %d clears ownership without requesting a shot" % first)
+		if not game.is_ready_to_shoot():
+			run.free_sim()
+			await process_frame
+			return
+
+	events.clear()
+	hud_presses.clear()
+	push_test_touch(viewport, true, false, pause_point)
+	push_test_touch(viewport, true, false, aim_point, 1)
+	check(hud_presses == [0] and game.is_ready_to_shoot() and game.aim._touches_down == 2 and events.is_empty(),
+			"a HUD-owned first touch prevents a second finger starting an aim")
+	push_test_touch(viewport, false, false, pause_point)
+	push_test_touch(viewport, false, false, aim_point, 1)
+	check(game.is_ready_to_shoot() and game.aim._touches_down == 0 and game.shots_left == starting_rounds
+			and events.is_empty(), "releasing HUD and playfield fingers leaves a clean aim state")
+
+	for pressed: bool in [true, false]:
+		var mouse := InputEventMouseButton.new()
+		mouse.device = InputEvent.DEVICE_ID_EMULATION
+		mouse.button_index = MOUSE_BUTTON_LEFT
+		mouse.position = pause_point
+		mouse.pressed = pressed
+		viewport.push_input(mouse, true)
+	check(game.is_paused() and game.shots_left == starting_rounds, "the emulated primary mouse still operates Pause")
+	game.handle_back()
+	await process_frame
+	check(not game.is_paused() and events.is_empty(), "Back resumes without affecting touch ownership")
+
+	push_test_touch(viewport, true, false, aim_point)
+	push_test_touch(viewport, false, false, aim_point)
+	check(events == ["shot", "request"] and game.shots_used == 1 and game.shots_left == starting_rounds - 1
+			and is_instance_valid(game.projectile) and game.projectile.variant == "normal",
+			"the next one-finger aim fires one Normal shot")
+	run.free_sim()
+	await process_frame
 
 
 func check_midturn_pause(degrees: int, survivor_id: String, first_aim: Vector3, second_aim: Vector3,
