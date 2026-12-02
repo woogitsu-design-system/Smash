@@ -1880,3 +1880,9 @@ level(150, "alpine", "Bottle Terraces", tagged(5, ["cola_glass"]), 8, (5, 6), [
     "cola_glass@-0.44,0.3 cola_glass@0.68,0.25 cola_glass@0.22,-0.51 cola_glass@0.03,0.56",
 ], design="Clear all five bottles. A free-standing bottle sits below the uneven terraces. "
           "The chipped ice and tall rear crate create separate angles.")
+
+level(151, "alpine", "Crates Above and Below", count(2), 5, (3, 4), [
+    "wood_crate_small@-0.75,-0.27 ice_cube@0,0.18!~ wood_crate_small@0.75,-0.27",
+    "wood_crate_small@0,0.18",
+], design="Clear any two of the three wooden crates. Try the rear rim crates or aim directly at the crate "
+          "above the chipped ice.")
