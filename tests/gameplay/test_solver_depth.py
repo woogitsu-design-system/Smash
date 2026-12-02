@@ -196,6 +196,33 @@ class SolverDepthTest(unittest.TestCase):
                 row, = self.report("--stock-profile")["levels"]
                 self.assertIs(row["stock_profile"]["available"], False)
 
+    def test_stock_profile_cross_checks_optional_calibration_against_native_log(self):
+        for gate, counts, expected in (
+                (6, [4, 6, 8, 11], dict(counting_total=11, target_depth=7,
+                                        computed_required=10, first_crossing=4)),
+                (5, [], dict(counting_total=11, target_depth=7,
+                             computed_required=0, first_crossing=None))):
+            self.record_profile_rejection(gate, counts)
+            baseline = self.report("--stock-profile")
+            self.record["profile_calibration"] = expected
+            self.assertEqual(self.report("--stock-profile"), baseline)
+            without_crossing = {key: value for key, value in expected.items() if key != "first_crossing"}
+            variants = (
+                None,
+                without_crossing,
+                dict(expected, computed_required=bool(expected["computed_required"])),
+                dict(expected, first_crossing=2),
+                dict(expected, counting_total=10),
+                dict(expected, target_depth=6),
+            )
+            for reported in variants:
+                with self.subTest(counts=counts, reported=reported):
+                    self.record["profile_calibration"] = reported
+                    row, = self.report("--stock-profile")["levels"]
+                    self.assertEqual(row["stock_profile"], dict(
+                        available=False, reason="conflicting_profile_calibration",
+                    ))
+
     def test_stock_profile_handles_nonmonotone_counts(self):
         self.record_profile_rejection(6, [4, 8, 7, 9], target=6, objects=12, supply=9, draft=8)
         row, = self.report("--stock-profile")["levels"]
@@ -218,7 +245,7 @@ class SolverDepthTest(unittest.TestCase):
 
     def test_stock_profile_reports_only_the_exact_crossing_witness(self):
         path, profile, witness = self.crossing_witness_fixture()
-        for used, won in ((2, True), (1, False)):
+        for used, won in ((2, True), (1, True), (1, False)):
             with self.subTest(shots_used=used, won=won):
                 witness["depths"][1].update(shots_used=used, won=won)
                 path.write_text(profile + "PROFILE_WITNESS " + json.dumps(witness) + "\n")
@@ -240,6 +267,8 @@ class SolverDepthTest(unittest.TestCase):
             "stale fixture": marker.replace(witness["fixture_sha256"], "0" * 64),
             "different count": marker.replace('"removed": 6', '"removed": 5'),
             "out-of-range aim": marker.replace("0.125", "1e100"),
+            "zero-shot win": marker.replace('"shots_used": 2', '"shots_used": 0'),
+            "non-Boolean earlier verdict": marker.replace('"won": false', '"won": 0'),
             "deeply nested JSON": "PROFILE_WITNESS " + "[" * 40_000 + "0" + "]" * 40_000 + "\n",
         }
         for cause, transcript in variants.items():
@@ -249,6 +278,20 @@ class SolverDepthTest(unittest.TestCase):
                 self.assertEqual(actual["stock_profile"].pop("first_crossing_witness"),
                                  dict(available=False, reason="invalid_profile_witness"))
                 self.assertEqual(actual, expected)
+
+    def test_stock_profile_rejects_a_witness_after_stock_already_won(self):
+        _, _, witness = self.crossing_witness_fixture()
+        path, _ = self.record_profile_rejection(6, [3, 6, 6], target=5, objects=7, supply=6, draft=5)
+        earlier_win = witness["depths"][-1]
+        witness["depths"].append(dict(earlier_win, depth=3, won=False,
+                                      shots=[*earlier_win["shots"], [0.25, 1, 0.5]]))
+        with path.open("a", encoding="utf-8") as log:
+            log.write("PROFILE_WITNESS " + json.dumps(witness) + "\n")
+        row, = self.report("--stock-profile")["levels"]
+        self.assertIs(row["stock_profile"]["available"], True)
+        self.assertEqual(row["stock_profile"]["first_crossing_witness"], dict(
+            available=False, reason="invalid_profile_witness",
+        ))
 
     def test_unfired_or_conflicting_replay_cannot_be_counted(self):
         for log in ({"removed": [3, 7], "won": False, "unfired_prefix": 3},
