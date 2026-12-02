@@ -26,6 +26,10 @@ A second full-scene branch restores a 45° READY snapshot with two shots availab
 
 Both independent beam searches (lite and full scene) found the reverse order in 30 simulated candidates each. Shooting (0.61, 1.11, −0.22) then (0.18, 1.11, 0.66) removed 2/2 for 3★.
 
+## Live protection marker
+
+A private 9200 branch marks the right bottle as protected and sets a removal quota of one. One ordinary miss starts an unpaused 90° turn. The stock HUD marker follows the surviving bottle through 29 intermediate samples and returns to READY with one shot left. Horizontal projection error was zero logical pixels at every sample. [Native HUD tracking and exact receipts](../verification/alpine_9200_rotating_protection_hud.md)
+
 ## A 28-product Alpine layout
 
 A separate study fitted the static, calibrated Alpine lab level 9100 with 45° and 90° steps. The same opening left 24 bodies on the table. Fresh lite and full-scene searches won each rotating variant in three shots, within the four-shot limit for three stars. The board grants nine shots in total. All four exact lines fell short when transferred to the other angle in the same mode. [Full results, fixture checksums and exact aim points](../verification/alpine_turntable_9100.md)
