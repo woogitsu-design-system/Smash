@@ -35,9 +35,11 @@ Historical PR links refer to the original repository, where `ccr-a943878f-tivv81
 
 **Odbicie i ochrona na 9233.** Dwa identyczne celowania miały ten sam pierwszy kontakt z metalową przegrodą. Zwykła kula dała trzy gwiazdki z zachowanym słoikiem. Odbijająca się kula strąciła chroniony słoik i przegrała przy spełnionym progu oraz sześciu pozostałych strzałach. [Pomiary i zapis obu prób](verification/lab_shallow_bank_9233.md)
 
-**Osłona 9234.** Ten sam strzał w tylny cel zgłosił najpierw przednią butelkę. Po osobnym strzale usuwającym osłonę zgłosił tylny słoik. Trasa dała trzy gwiazdki w dwóch strzałach. Lite powtórzył celowania, kontakty, zaliczenia i wynik. [Pomiary i obie próby](verification/lab_screen_and_gap_9234.md)
+**Osłona 9234.** Ten sam strzał w tylny cel zgłosił najpierw przednią butelkę. Po osobnym strzale usuwającym osłonę zgłosił tylny słoik. Trasa dała trzy gwiazdki w dwóch strzałach. Lite powtórzył celowania, kontakty, zaliczenia i wynik. Kadry Mobile na Linuksie pokazują słoik przed rozbiciem butelki i po odsłonięciu. [Pomiary, próby i kadry](verification/lab_screen_and_gap_9234.md)
 
 **Czytelność 9235.** Po przesunięciu tylnego pudełka o 80 mm w bok dwa oryginalne strzały powtórzyły wspólne otwarcie przy 3 z 6 zaliczeń. Obie boczne grupy pozostały całe. Potem lewa i prawa trasa powtórzyły po trzy gwiazdki w czterech strzałach w Full i Lite. Każda zachowała całą przeciwną grupę. Kadr renderera Mobile na Linuksie pokazuje więcej pokrywki i prawego brzegu pudełka. [Kadry, pomiary i zapisy prób](verification/lab_shared_islands_9235.md)
+
+**Bezpunktowe przygotowanie.** Na 9238 przeszkoda wypadła poza blat, a strzał kontrolny pośrednio zaliczył tylny cel. Na 9239 skrzynia pozostała na stole, a kontrola zakończyła się przy jednym zaliczeniu. Skrzynia osiadła 77 mm od pozycji sprzed strzału, poniżej ustalonego progu 150 mm. Próba zatrzymała się przed pomiarem odsłonięcia i końcowym strzałem. W osobnym modelu wszystkie pięć promieni nadal trafiało w skrzynię przy zarejestrowanym położeniu. [Odrzucenia, surowe pomiary i model](verification/lab_zero_credit_preparation.md)
 
 **Weryfikacja historyczna.** Po dodaniu obrotnicy ponownie odtworzono wszystkie 100 dotychczasowych tras. Ich nowe hashe zapisano dopiero po 100 zwycięstwach na trzy gwiazdki. Lokalnie przeszło 16 zestawów testów. PR-y #15–#18 przeszły testy GitHuba i eksport Androida.
 
