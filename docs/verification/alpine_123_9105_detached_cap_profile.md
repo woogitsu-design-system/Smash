@@ -17,3 +17,5 @@ The sole run used Godot 4.6.stable.official.89cea1439 at 60 FPS, beam two, three
 To verify offline, extract this evidence archive and run `sha256sum -c RECEIPT_SHA256SUMS` from its root. Extract `F-profile-freeze.tar.gz` into a separate directory, run `sha256sum -c SHA256SUMS` from that directory, and run `python -B profile_only.py readback --repo "$REPO" --out "$EVIDENCE/native"` with the pinned Git object available and `EVIDENCE` set to the absolute path of this archive's `evidence` directory.
 
 [Sealed profile and prior fixed-replay receipts](alpine_123_9105_detached_cap_profile/receipts.tar.gz)
+
+A subsequent three-shot fixed replay reproduced the F witness, with `[5, 8, 9]` on F and `[5, 8, 8]` on G after moving p08 inboard. [Exact F/G comparison](alpine_123_9105_inboard_cap.md)
