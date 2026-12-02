@@ -67,23 +67,29 @@ def spread_goals(seed, recipes, entries, signatures, history, catalog, assess_la
     # Both rounds check every chapter neighbor, including subsequent slots.
     def accept(slot, trial, singles, minimum_targets):
         gate, items, targets, fraction = assess_layout(trial, catalog)
-        if gate or len(targets) < minimum_targets:
-            return 0
+        if gate:
+            return 0, f"gate_{gate}"
+        if len(targets) < minimum_targets:
+            return 0, "target_supply"
         if singles and any(item.supports for item in items[-singles:]):
-            return 0
+            return 0, "not_grounded"
         sig = signature(items, catalog)
         nearest = nearest_if_novel(sig, slot, signatures, history, recent, chapter, global_min)
         if nearest is None:
-            return 0
+            return 0, "novelty"
         signatures[slot] = sig
         recipes[slot] = trial
         entries[slot].update(visibility=fraction, nearest_campaign=nearest)
-        return len(targets)
+        return len(targets), "accepted"
 
     reports = []
     single_slots = []
     for slot, (spec, entry) in enumerate(zip(recipes, entries)):
-        report = {"id": spec["id"], "attempts": 0, "accepted": False}
+        proposal_outcomes = dict.fromkeys(
+            ("gate_1", "gate_2", "target_supply", "not_grounded", "novelty", "accepted"), 0
+        )
+        report = {"id": spec["id"], "attempts": 0, "accepted": False,
+                  "spread_outcomes": {"proposals": proposal_outcomes, "spacing": None}}
         reports.append(report)
         target = entry["target"]
         items = layout.build_layout(spec["layers"], catalog)
@@ -94,7 +100,8 @@ def spread_goals(seed, recipes, entries, signatures, history, catalog, assess_la
         for trial, singles in proposals(spec, rng):
             report["attempts"] += 1
             trial["design"] += ", grammar=spread"
-            count = accept(slot, trial, singles, max(original + 2, target + 1))
+            count, outcome = accept(slot, trial, singles, max(original + 2, target + 1))
+            proposal_outcomes[outcome] += 1
             if count:
                 report.update(accepted=True, original_targets=original, targets=count)
                 if singles == 1:
@@ -115,8 +122,9 @@ def spread_goals(seed, recipes, entries, signatures, history, catalog, assess_la
         trial = dict(spec, layers=layers, goal=spec["goal"].copy())
         report = reports[slot]
         report["attempts"] += 1
-        accepted = bool(accept(slot, trial, 1, report["targets"]))
-        report["spacing_proposal"] = dict(from_x=item.x, to_x=x, z=item.z, accepted=accepted)
+        count, outcome = accept(slot, trial, 1, report["targets"])
+        report["spread_outcomes"]["spacing"] = outcome
+        report["spacing_proposal"] = dict(from_x=item.x, to_x=x, z=item.z, accepted=bool(count))
 
     for slot, entry in enumerate(entries):
         entry["chapter_distances"] = [distance(signatures[slot], s) for s in signatures[:slot]]
