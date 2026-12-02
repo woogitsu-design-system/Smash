@@ -42,6 +42,8 @@ All three pairs reached the calibrated goal one shot later after the amendment. 
 
 Run these commands from the repository root, using empty output directories. The separate sandbox names allow the two runs to proceed independently. Each output contains `generation.json`, `run.json`, `benchmark.json`, stage logs and the calibrated recipes and aim points for passing candidates.
 
+Newly measured removal profiles include a `profile_calibration` record in both the per-level result and the summary. It gives the counting supply, target depth, computed quota and first crossing, including for F5 and F6 rejections. A computed quota below one has a null first crossing. The top-level `required` still records the quota applied to a fixture after those filters pass.
+
 ```sh
 python3 tools/gameplay/gen/alpine_lab.py --seed 41 --grammar v0 --benchmark --sandbox control --out /tmp/alpine-control
 python3 tools/gameplay/gen/alpine_lab.py --seed 41 --grammar spread --benchmark --sandbox spread --out /tmp/alpine-spread
