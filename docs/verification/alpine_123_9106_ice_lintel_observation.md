@@ -16,3 +16,5 @@ The run used the exact fixture SHA-256 `2bd2a4b41913828718e5f14491f3931745eed0ea
 For offline verification, extract this evidence archive and run `sha256sum -c RECEIPT_SHA256SUMS` from its root. Extract `9106-observer-freeze.tar.gz` into a separate directory and run `sha256sum -c SHA256SUMS` there. From that directory run `python -B run.py readback --repo "$REPO" --receipts "$EVIDENCE"` with the pinned Git object available and `EVIDENCE` set to the absolute path of this archive’s `evidence` directory.
 
 [Sealed two-shot timing trace](alpine_123_9106_ice_lintel_observation/receipts.tar.gz) · [Stock profile and exact witnesses](alpine_123_9106_ice_lintel_profile.md)
+
+A later variant moved the scored cap to the deck and used these same two recorded aims. [Fixed contrast and separate stock search](alpine_123_9106_ground_cap.md)
