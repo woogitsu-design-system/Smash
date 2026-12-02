@@ -16,3 +16,5 @@ Both worlds fired two normal shots under the stock lite all-ten, six-round diagn
 All four stages exited zero on Godot 4.6.stable.official.89cea1439, Jolt and fixed 60 FPS. The one private import held at most one direct overlay at a time. Native logs preserved the engine resource diagnostics, and the launcher removed the overlays, project and transient stage state. It verified the 1,148 source blobs again after removing the fixtures. The terminal SHA-256 is bf549659bc9745e9f3b2e15b1a1e9b1bebeb44ad7c3467b69cb65cac3b522f0a.
 
 After unpacking receipts.tar.gz, verify RECEIPT_SHA256SUMS. Extract F-freeze.tar.gz into a freeze directory beside evidence. Verify SHA256SUMS within freeze and run python -B verify_receipts.py "$REPO" from the outer extraction.
+
+A subsequent stock search on exact F reached quota nine on shot three and still failed F6. Its second aim differed from the fixed replay above. [Separate stock search and exact witnesses](alpine_123_9105_detached_cap_profile.md)
