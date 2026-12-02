@@ -1,4 +1,5 @@
 """Public CLI regression tests for the offline solver-depth report."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -162,6 +163,54 @@ class SolverDepthTest(unittest.TestCase):
         row, = self.report("--stock-profile")["levels"]
         self.assertEqual(row["stock_profile"], dict(available=True, counting_supply=9, sampled_shot=4,
                          computed_requirement=8, first_crossing=2, window_position="below", filter=6))
+
+    def crossing_witness_fixture(self):
+        path, _ = self.record_profile_rejection(6, [3, 6], target=5, objects=7, supply=6, draft=5)
+        raw_fixture = self.archive / f"level_{LEVEL}.json"
+        witness = dict(
+            level=LEVEL, fixture_sha256=hashlib.sha256(raw_fixture.read_bytes()).hexdigest(),
+            profile_max_shots=6, beam_width=2, offsets_per_body=3,
+            depths=[
+                dict(depth=1, removed=3, required=6, shots_used=1, won=False, shots=[[0.25, 1, -0.5]]),
+                dict(depth=2, removed=6, required=6, shots_used=2, won=True,
+                     shots=[[-0.25, 1, 0.5], [0.125, 1, -0.25]]),
+            ],
+        )
+        return path, path.read_text(), witness
+
+    def test_stock_profile_reports_only_the_exact_crossing_witness(self):
+        path, profile, witness = self.crossing_witness_fixture()
+        for used, won in ((2, True), (1, False)):
+            with self.subTest(shots_used=used, won=won):
+                witness["depths"][1].update(shots_used=used, won=won)
+                path.write_text(profile + "PROFILE_WITNESS " + json.dumps(witness) + "\n")
+                row, = self.report("--stock-profile")["levels"]
+                stock = row["stock_profile"]
+                self.assertEqual((stock["computed_requirement"], stock["first_crossing"]), (5, 2))
+                self.assertEqual(stock["first_crossing_witness"], dict(
+                    available=True, depth=2, removed=6, shots_used=used, won=won,
+                    aim_words_be_xyz=["be8000003f8000003f000000", "3e0000003f800000be800000"],
+                ))
+                self.assertIsNone(row["replay_depth"])
+
+    def test_invalid_optional_witness_keeps_the_stock_profile(self):
+        path, profile, witness = self.crossing_witness_fixture()
+        expected, = self.report("--stock-profile")["levels"]
+        marker = "PROFILE_WITNESS " + json.dumps(witness) + "\n"
+        variants = {
+            "duplicate marker": marker + marker,
+            "stale fixture": marker.replace(witness["fixture_sha256"], "0" * 64),
+            "different count": marker.replace('"removed": 6', '"removed": 5'),
+            "out-of-range aim": marker.replace("0.125", "1e100"),
+            "deeply nested JSON": "PROFILE_WITNESS " + "[" * 40_000 + "0" + "]" * 40_000 + "\n",
+        }
+        for cause, transcript in variants.items():
+            with self.subTest(cause=cause):
+                path.write_text(profile + transcript)
+                actual, = self.report("--stock-profile")["levels"]
+                self.assertEqual(actual["stock_profile"].pop("first_crossing_witness"),
+                                 dict(available=False, reason="invalid_profile_witness"))
+                self.assertEqual(actual, expected)
 
     def test_unfired_or_conflicting_replay_cannot_be_counted(self):
         for log in ({"removed": [3, 7], "won": False, "unfired_prefix": 3},
