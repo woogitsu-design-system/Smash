@@ -1,6 +1,6 @@
 # The H tape stopped before the third shot
 
-H credited eight targets in two shots, matching the exact first-two G credit memberships. Both p08, the blue can, and p10, the crate, were live, asleep and undamaged at the first READY callback for shot three. The can’s actual center was 22.203 mm from its authored position, 2.203 mm beyond the sealed 20 mm limit. The observer withheld shot three and classified the outcome `stopped_H_cap_shifted`. H’s centered third shot and stock profile remain unmeasured.
+H credited eight targets in two shots, matching the exact first-two G credit memberships. Both p08, the blue can, and p10, the crate, were live, asleep and undamaged at the first READY callback for shot three. The can’s actual center was 22.203 mm from its authored position, 2.203 mm beyond the sealed 20 mm limit. The observer withheld shot three and classified the outcome `stopped_H_cap_shifted`. The controlled center aim remained unfired. A separate stock search found a third aim of its own.
 
 | H pre-third checkpoint | Value |
 | --- | --- |
@@ -21,4 +21,4 @@ The experiment used pinned source `a91689550c82dc328067a5d3e74663abe9dabf15`, Go
 
 To verify offline, extract `receipts.tar.gz`, run `sha256sum -c RECEIPT_SHA256SUMS`, extract `H-native-freeze.tar.gz` into a separate directory and check its `SHA256SUMS`. From the extracted freeze, run `python3 -B h_trial.py readback --repo "$REPO" --receipts "$EVIDENCE"` with the pinned Git object available and `EVIDENCE` set to the absolute path of this archive’s `evidence` directory.
 
-[Sealed strict and controlled replay receipts](alpine_123_9105_H_cap_shift/receipts.tar.gz) · [Earlier G stock profile](alpine_123_9105_inboard_cap_profile.md)
+[Sealed strict and controlled replay receipts](alpine_123_9105_H_cap_shift/receipts.tar.gz) · [Earlier G stock profile](alpine_123_9105_inboard_cap_profile.md) · [Independent H stock profile](alpine_123_9105_H_stock_profile.md)
