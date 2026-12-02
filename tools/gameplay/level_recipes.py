@@ -1775,7 +1775,7 @@ level(136, "candy_works", "Sample Counter", count(3), 6, (3, 5), [
           "macaron on the right. Two samples can stay.")
 
 level(137, "candy_works", "Drop Shutter", count(4), 8, (5, 6), [
-    "lollipop_box@-0.29,0.20! iron_weight@0.24,-0.09! gumball_jar@-0.46,-0.37 toffee_tin@0.64,0.46",
+    "lollipop_box@-0.29,0.20! iron_weight@0.24,-0.09! gumball_jar@-0.50,-0.37 toffee_tin@0.64,0.46",
     "macaron_stack@-0.28,0.20 cupcake_tray@0.26,-0.09",
 ], design="Clear four packages. Try moving the purple box to drop the macaron above it and open "
           "the low line to the red jar, or take the macaron first.")
