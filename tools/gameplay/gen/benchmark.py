@@ -356,12 +356,20 @@ def run_benchmark(out, entries, timeout, resume, box, *, targeted=False, random_
                     if profile
                     else 0
                 )
+                first_crossing = (
+                    next((depth for depth, count in enumerate(profile, 1) if count >= required), None)
+                    if required > 0
+                    else None
+                )
+                record["profile_calibration"] = {
+                    "counting_total": total,
+                    "target_depth": target,
+                    "computed_required": required,
+                    "first_crossing": first_crossing,
+                }
                 if required < 1 or profile[0] > 0.65 * required:
                     return 5
-                effective = next(
-                    (i for i, v in enumerate(profile, 1) if v >= required), 0
-                )
-                if abs(effective - target) > 1:
+                if first_crossing is None or abs(first_crossing - target) > 1:
                     return 6
                 goal["required"] = required
                 if goal["type"] == "remove_percent":

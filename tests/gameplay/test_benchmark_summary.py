@@ -1,4 +1,4 @@
-"""Check measured-slot proposal counts without running Godot."""
+"""Check benchmark reports and resume behavior without running Godot."""
 
 import json
 import subprocess
@@ -119,6 +119,7 @@ class ProposalSummaryTest(unittest.TestCase):
             self.assertEqual(summary["validated"], 3)
             self.assertEqual([r["failed_filter"] for r in summary["levels"]], [5, 6, 4])
             self.assertTrue(summary["levels"][1]["long_settle_passed"])
+            self.assertNotIn("profile_calibration", summary["levels"][1])
             self.assertFalse(summary["levels"][2]["long_settle_passed"])
 
 
@@ -147,8 +148,9 @@ class ProposalSummaryTest(unittest.TestCase):
                     line, code = stability_output(level, long=long, passed=stage not in measured_fails)
             elif script.endswith("/removal_profile.gd"):
                 profiled.append(level)
+                counts = [4, 5, 6, 6, 7] if level == "9101" else [2, 6, 5, 6, 7]
                 line = (f"PROFILE L{level} objects=24 counting=7 required=6 stars=6/9  "
-                        "removed-after-shot=[4, 5, 6, 6, 7]  (300 sims, 1s)")
+                        f"removed-after-shot={counts}  (300 sims, 1s)")
                 code = 0
             else:
                 self.fail(f"Unexpected native stage: {script}")
@@ -201,8 +203,20 @@ class ProposalSummaryTest(unittest.TestCase):
                 self.assertEqual(profiled, ["9101", "9103"])
                 result = json.loads((out / "benchmark.json").read_text())
                 self.assertEqual((result["validated"], result["errors"], result["passed"]), (4, 0, 0))
-                self.assertEqual([row["failed_filter"] for row in result["levels"]], [4, 5, 4, 5])
+                self.assertEqual([row["failed_filter"] for row in result["levels"]], [4, 5, 4, 6])
                 self.assertTrue(all(row["long_settle_passed"] for row in result["levels"][1::2]))
+                for row, depth in zip(result["levels"][1::2], [3, 2]):
+                    self.assertEqual(row["profile_calibration"], {
+                        "counting_total": 7,
+                        "target_depth": 5,
+                        "computed_required": 6,
+                        "first_crossing": depth,
+                    })
+                    self.assertNotIn("required", row)
+                    recorded = json.loads((out / str(row["id"]) / "result.json").read_text())
+                    self.assertEqual(recorded, row)
+                for row in result["levels"][::2]:
+                    self.assertNotIn("profile_calibration", row)
 
     def test_solve_result_requires_complete_native_marker(self):
         path = Path("solve.log")
@@ -290,6 +304,9 @@ class ProposalSummaryTest(unittest.TestCase):
                 result = json.loads((out / "benchmark.json").read_text())
                 self.assertEqual((result["validated"], result["errors"], result["passed"]), (3, 0, 0))
                 self.assertEqual([row["failed_filter"] for row in result["levels"]], [7, 7, 7])
+                for row in result["levels"]:
+                    self.assertEqual(row["profile_calibration"]["computed_required"], row["required"])
+                    self.assertEqual(row["profile_calibration"]["first_crossing"], 5)
 
 
     def test_resume_requires_proof_from_the_current_solve(self):
