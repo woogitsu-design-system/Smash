@@ -19,3 +19,5 @@ The run used exact H SHA-256 `229ccb0fb46b494aa152893859d0e9c35342690177dbffe9f1
 To verify offline, extract the evidence archive and run `sha256sum -c RECEIPT_SHA256SUMS` from its root. Extract `H-profile-freeze.tar.gz` into a separate directory and run `sha256sum -c SHA256SUMS` there. From that directory run `python -B profile_only.py readback --repo "$REPO" --receipts "$EVIDENCE"` with the pinned Git object available and `EVIDENCE` set to the absolute path of this archive’s `evidence` directory.
 
 [Sealed stock profile and prior fixed-replay receipts](alpine_123_9105_H_stock_profile/receipts.tar.gz)
+
+Two subsequent static sweeps tested whether the surviving noncounting column could screen all three sampled cap aims while preserving the original supports. Both found zero qualifying placements. [Shielding sweep results](alpine_123_9105_shielding_sweeps.md)
