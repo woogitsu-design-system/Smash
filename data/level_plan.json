@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 145,
+ "level_count": 150,
  "levels": [
   {
    "id": 1,
@@ -2420,6 +2420,85 @@
    "design": "M0 seed=104, slot=14, draw=19, base=steps, tiers=5, target=5",
    "file": "res://data/levels/level_145.json",
    "turn_step_degrees": 45
+  },
+  {
+   "id": 146,
+   "world": "alpine",
+   "title": "Clear Corner",
+   "objects": 3,
+   "goal": {
+    "type": "remove_count",
+    "required": 2
+   },
+   "base_shots": 4,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Clear the two cartons and keep the red jar. Both ends of the front box are open; the right end lines up with the jar.",
+   "file": "res://data/levels/level_146.json"
+  },
+  {
+   "id": 147,
+   "world": "alpine",
+   "title": "Side Lanes",
+   "objects": 7,
+   "goal": {
+    "type": "remove_count",
+    "required": 5
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 5,
+   "design": "Build four credits across the left stack and staggered right targets, then choose either rim target. The center ice is uncounted.",
+   "file": "res://data/levels/level_147.json"
+  },
+  {
+   "id": 148,
+   "world": "alpine",
+   "title": "Bottle Before Box",
+   "objects": 4,
+   "goal": {
+    "type": "remove_count",
+    "required": 4
+   },
+   "base_shots": 7,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 5,
+   "design": "Clear all four. The bottle lines up with the cereal box, but the box has an open face.",
+   "file": "res://data/levels/level_148.json"
+  },
+  {
+   "id": 149,
+   "world": "alpine",
+   "title": "Quarter-turn Shield",
+   "objects": 4,
+   "goal": {
+    "type": "remove_count",
+    "required": 3
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Reacquire the scoring bottle after a quarter turn and keep the marked jar intact.",
+   "file": "res://data/levels/level_149.json",
+   "turn_step_degrees": 90
+  },
+  {
+   "id": 150,
+   "world": "alpine",
+   "title": "Bottle Terraces",
+   "objects": 8,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 5,
+    "product_ids": [
+     "cola_glass"
+    ]
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 6,
+   "design": "Clear all five bottles. A free-standing bottle sits below the uneven terraces. The chipped ice and tall rear crate create separate angles.",
+   "file": "res://data/levels/level_150.json"
   }
  ]
 }

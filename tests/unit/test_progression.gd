@@ -350,3 +350,39 @@ func test_second_shift_unlocks_alpine_trials_on_old_and_new_saves() -> void:
 	eq(grown.is_level_unlocked(142), false, "L142 still requires a win on L141")
 	var next: Dictionary = grown.commit_level_result("clear-141", 141, 3, 2)
 	eq(next.next_level, 142, "L141 opens L142")
+
+
+func test_alpine_trials_continues_after_level_145() -> void:
+	var p := new_profile()
+	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_trials: Dictionary = older_worlds.back()
+	older_trials["levels"] = [141, 145]
+	var old := ProgressionService.new(older_worlds)
+	var state := SaveRepository.default_data(475)
+	state.upgrades.power = 1
+	for id in range(1, 145):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(146), false, "L146 requires a win on L145")
+	var clear: Dictionary = p.commit_level_result("clear-145", 145, 3, 5)
+	eq(clear.next_level, 146, "Next after L145 stays on Alpine Trials")
+	eq(clear.world_completed, "", "the expanded chapter remains in progress after L145")
+	eq(clear.world_unlocked, "", "clearing L145 unlocks a level on the same page")
+
+	old.apply_win(state, 145, 3, 5)
+	eq(int(state.highest_unlocked_level), 145, "the old campaign capped its stored unlock at L145")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 146, "a completed L145 save resumes at L146")
+	eq(grown.get_world_of_level(146), "alpine_trials", "L146 belongs to the existing Alpine Trials page")
+	eq(grown.get_world_progress("alpine_trials").completed, false, "the resumed chapter still has levels to clear")
+	eq(grown.get_save_snapshot()["levels"], state["levels"], "all existing best results are preserved")
+	eq(grown.get_coins(), 475, "the saved balance is retained")
+	eq(grown.get_power_level(), 1, "the saved upgrade is retained")
+	eq(grown.is_level_unlocked(147), false, "L147 still requires a win on L146")
+	var replay: Dictionary = grown.commit_level_result("replay-145", 145, 2, 8)
+	eq(replay.next_level, 146, "replaying L145 returns to L146")
+	eq(grown.get_highest_unlocked_level(), 146, "replaying L145 keeps the resumed unlock")
+	eq(grown.get_best_stars(145), 3, "the earlier L145 stars are retained")
+	eq(grown.get_best_shots(145), 5, "the earlier L145 best shot count is retained")
