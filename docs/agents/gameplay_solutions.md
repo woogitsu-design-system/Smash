@@ -144,8 +144,57 @@ real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.
 | 128 | Jar Rack | 8 | remove 3 tagged (gumball_jar, jam_red) | 8 | 4 / 6 | 2 | 4/3 | 120 | `5eecb18c1dd67a99` | (-0.25, 1.25, -0.36) → (0.50, 1.05, -0.63) |
 | 129 | Counter Carom | 5 | remove 4; balls 2: bounce | 6 | 3 / 5 | 2 | 4/4 | 70 | `eaa284274095bfd5` | (0.42, 0.98, -0.37) → (0.25, 0.98, -0.37) |
 | 130 | Dispatch Hall | 17 | remove 15 | 13 | 8 / 10 | 3 | 15/15 | 323 | `f437258dea31df15` | (0.02, 1.69, -0.76) → (-0.59, 0.99, 0.45) → (0.20, 0.92, -0.63) |
+| 131 | Freezer Break | 6 | clear 3 ice | 7 | 4 / 5 | 1 | 3/3 | 32 | `a87f2126a83f2e6f` | (0.53, 0.95, -0.40) |
+| 132 | Jelly Stair | 9 | remove 3 tagged (lollipop_box) | 8 | 4 / 6 | 2 | 4/3 | 125 | `f90fc76b8783901c` | (-0.12, 0.93, 0.67) → (0.60, 1.05, 0.38) |
+| 133 | Rear Window | 8 | remove 2 tagged (macaron_stack) | 7 | 4 / 6 | 1 | 2/2 | 42 | `0ba52dc621c8354e` | (0.40, 1.20, -0.65) |
+| 134 | Angle Gauge | 12 | remove 8 (80 %) | 12 | 6 / 8 | 2 | 8/8 | 205 | `af93eaeed7f786ca` | (-0.83, 0.93, 0.35) → (0.38, 0.97, 0.26) |
+| 135 | Parcel Press | 5 | remove 4; balls 2: heavy | 7 | 5 / 6 | 2 | 4/4 | 90 | `6827a26918433842` | (0.28, 0.97, 0.73) → (0.01, 1.14, -0.48) |
 
 ## Raw solver output (last run: 5 level(s))
+```
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 131 3★ in 1 shot(s) (limit 4, 3/3 removed, 32 sims, 1.5s): (0.53, 0.95, -0.40)
+solvability: 1 level(s), 0 failure(s)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 132 3★ in 2 shot(s) (limit 4, 4/3 removed, 125 sims, 7.8s): (-0.12, 0.93, 0.67) -> (0.60, 1.05, 0.38)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+PASS level 133 3★ in 1 shot(s) (limit 4, 2/2 removed, 42 sims, 2.4s): (0.40, 1.20, -0.65)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 134 3★ in 2 shot(s) (limit 6, 8/8 removed, 205 sims, 24.9s): (-0.83, 0.93, 0.35) -> (0.38, 0.97, 0.26)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 135 3★ in 2 shot(s) (limit 5, 4/4 removed, 90 sims, 3.9s): (0.28, 0.97, 0.73) -> (0.01, 1.14, -0.48)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+```
+
+## Second Shift solver output for 126–130
 ```
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 

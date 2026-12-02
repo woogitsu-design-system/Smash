@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 130,
+ "level_count": 135,
  "levels": [
   {
    "id": 1,
@@ -2168,6 +2168,92 @@
    "two_star_max_shots": 10,
    "design": "A high packing stack overlooks the lower round jars and the open loading edge. Clear fifteen sweets across the table.",
    "file": "res://data/levels/level_130.json"
+  },
+  {
+   "id": 131,
+   "world": "candy_works",
+   "title": "Freezer Break",
+   "objects": 6,
+   "goal": {
+    "type": "break_ice",
+    "required": 3
+   },
+   "base_shots": 7,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 5,
+   "design": "Clear three ice pieces. Open with the cracked floor slab or knock at the raised cube pair.",
+   "file": "res://data/levels/level_131.json"
+  },
+  {
+   "id": 132,
+   "world": "candy_works",
+   "title": "Jelly Stair",
+   "objects": 9,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 3,
+    "product_ids": [
+     "lollipop_box"
+    ]
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "Clear three purple lollipop boxes. Try the high boxes, the exposed jelly step, or either lower box.",
+   "file": "res://data/levels/level_132.json"
+  },
+  {
+   "id": 133,
+   "world": "candy_works",
+   "title": "Rear Window",
+   "objects": 8,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 2,
+    "product_ids": [
+     "macaron_stack"
+    ]
+   },
+   "base_shots": 7,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "Keep the glass jar on the rear pedestal. Take two macarons with separated left and right lines, or use the front tub to try sweeping the lower right lane. The raised spare sits beside the jar.",
+   "file": "res://data/levels/level_133.json"
+  },
+  {
+   "id": 134,
+   "world": "candy_works",
+   "title": "Angle Gauge",
+   "objects": 12,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 80,
+    "required": 8
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "Two diagonal iron guides divide the floor into staggered lanes. Each settled shot turns the table by 45 degrees. Clear most of the packing line and choose which two sweets to leave behind the guides.",
+   "file": "res://data/levels/level_134.json",
+   "turn_step_degrees": 45
+  },
+  {
+   "id": 135,
+   "world": "candy_works",
+   "title": "Parcel Press",
+   "objects": 5,
+   "goal": {
+    "type": "remove_count",
+    "required": 4
+   },
+   "base_shots": 7,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 6,
+   "design": "Move a loose sweet first, then try the Heavy ball directly on the long parcel at the back. Clear any four pieces, including at least two crates.",
+   "file": "res://data/levels/level_135.json",
+   "ball_sequence": {
+    "2": "heavy"
+   }
   }
  ]
 }

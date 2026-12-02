@@ -22,6 +22,10 @@ Level 125 leads to Packing Rail on the same map page. A previous completed-125 s
 
 Raising the Counter Carom quota from three to four extended its recorded full-scene route from two shots to three. Dispatch Hall's quota rose from 11 to 15. The exact original two-shot route reached 11, and the revised proof reached 15 in four shots. Both changes preserve the original first two full-scene aim points. All five final variants passed both strict settles and independent three-star replays. [Candidate, calibration and campaign receipts](../verification/candy_second_shift_126_130.md)
 
+## Second Shift 131–135
+
+Freezer Break follows Dispatch Hall on the existing Candy Works chapter page. The five layouts introduce a precracked slab, tall jelly stairs, a protected rear jar, a 45° turning table and a second-shot Heavy ball. Independent full-scene replays used 1, 2, 1, 3 and 3 shots, with three stars in each. [Strict stability, replay and campaign receipts](../verification/candy_second_shift_131_135.md)
+
 ## Alpine Return 101–105
 
 The sixth map chapter opens after Rooftop Fair. A save that already cleared level 100 resumes at level 101. The chapter uses the Alpine Station environment and introduces five layouts with four goal types.
