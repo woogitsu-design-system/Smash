@@ -18,6 +18,14 @@ Both Full startup checks authenticated all seven counted bodies. The rail-end No
 
 The original rail shot reproduced its nonproduct first report and exact {p01,p02,p04} READY mask. p05 and p06 stayed live and undamaged at their exact starting poses. The live-collider clearance check qualified the original left-apron aim. Its Normal shot first reported p05 and added {p05,p06}, reaching a two-shot three-star win with p03 and p07 still live and uncredited. The standalone rail criterion failed under its original first-contact and credit conditions. [Measured two-shot route, poses and clearance gate](lab_openings_9221_9225/apron-two-shot-route-receipts.tar.gz)
 
+### Fixed rail-to-right finish
+
+A second full route reproduced the rail opening and all four surviving poses exactly. The right Normal first reported p07 and credited p03 and p07 at the same observed frame, reaching three-star VICTORY in two shots. The final set was {p01,p02,p03,p04,p07}. The left pair p05 and p06 stayed live, undamaged and uncredited with their exact after-opening transforms. The planned third shot stayed unfired after victory. [Alternate final mask, complete poses and raw events](lab_openings_9221_9225/apron-right-route-receipts.tar.gz)
+
+### Both Apron Switch routes in Lite
+
+The two fresh Lite runs consumed the exact Full aims. Each reproduced the three-credit rail opening, the distinct second-shot masks and the two-shot three-star finish. The recorded launch origins and velocities matched Full bit for bit. The right branch had a late body-enter report for the already credited p04 in Lite. It credited p03 without a p03 body-enter report. [Literal transfer, timing and masks](lab_openings_9221_9225/apron-lite-transfer-receipts.tar.gz)
+
 ## Four Pairs 9222
 
 The low arm credited only p05 and p06 and preserved the complete opposite pair. The eligible singleton p09 moved 151.77 mm and rotated 69.99°, while remaining live, undamaged and uncredited. The raised p08 sightline selected the p07 blocker at startup. The p07 shot credited p08 and p07 in that order. The reserved p08 follow-up required p08 to remain live and uncredited, so the trial ended at the first READY state. [HUD, first reports, credit events and sampled poses](lab_openings_9221_9225/four-pairs-receipts.tar.gz)
@@ -34,6 +42,10 @@ The full-scene continuation reproduced the high opener and all twelve recorded s
 
 The low-first continuation reproduced the low opening and stayed within the shelf pose limits before the third shot. It won at three stars with four rounds left. The stock ray, first reported contact and sole new destruction credit agreed on p01, p09, p12, p02 and p10. Low-first credited p12 and spared p13. High-first credited p13 and spared p12. Both spared p08 alive and undamaged. [Exact low route and combined evidence](lab_openings_9221_9225/tagged-low-route-receipts.tar.gz)
 
+### Exact Full routes in Lite
+
+Two fresh Lite runs consumed the exact ten world aims from the Full wins. They reproduced both five-shot three-star finishes, each prefix mask and every first reported target. High-first spared p08 and p12. Low-first spared p08 and p13. Relative contact, tracker and first four READY times matched Full. Both last-shot victory events came 74 ticks after launch in Lite and 186 in Full. [Literal aim transfer, timing and masks](lab_openings_9221_9225/tagged-lite-transfer-receipts.tar.gz)
+
 ## Shoulder Line 9224
 
 Both runs received the same two opening aims. The p01 shot credited all three wide-arc targets. The p04 shot credited the three center targets, taking the score from READY 3/6 directly to three-star VICTORY. The protected p09 and optional p07 and p08 kept their sampled opening poses and had no damage or credit. The finishing-shot comparison required a shared 4/6 READY state. [Credit timeline and raw processes](lab_openings_9221_9225/shoulder-line-receipts.tar.gz)
@@ -47,6 +59,16 @@ The no-shot Forward Mobile frame at READY f70 used the stock 1080×1920 logical 
 ## Frost Screen 9225
 
 The screen Normal reported and destroyed p01 first, its only credit. The rear target p02 kept its exact starting pose through the first READY in 89 samples. At the same locked portrait pixel the live stock ray then selected p02 instead of p01. The prescribed rear shot first reported p02 and credited p02 and p05. The screen route reached READY at 3/6. On the other fresh board a single rim shot reported and credited only p03. The tracker recorded that credit as a fall. It left both screen and rear pieces live and uncredited, with p02 moving up to 18.537 mm. [Exact shot words, rays, callbacks and watched poses](lab_openings_9221_9225/frost-screen-receipts.tar.gz)
+
+### Rim-first continuation
+
+A fresh Full scene reproduced the exact rim opening and all seven live READY poses. The fixed second aim selected p08 by the stock ray and first projectile report. The tracker credited p08 and p05 as falls. The observer stopped the sequence at READY 3/6 because the predeclared step required a sole p08 credit. The screen-first pair also reached 3/6, with a different mask {p01,p02,p05}.
+
+The rim arm ended with {p03,p05,p08}. Both screen pieces remained live and uncredited. p01 kept its authored crack and p02 stayed undamaged. Shot two moved p01 up to 34.022 mm and p02 up to 56.599 mm and 7.549°. The observer recorded no new dent or break requests to either piece. [Exact rim prefix, tracker events and pose samples](lab_openings_9221_9225/frost-rim-continuation-receipts.tar.gz)
+
+### Four-shot screen-first finish
+
+The full continuation reproduced the screen reveal, the {p01,p02,p05} credit mask and all five live READY poses. The fixed third shot first reported p03 and credited it. The fourth first reported p06 and credited p06 and p07, reaching 6/6 and three stars with four rounds left. The credits by shot were 1, 3, 4 and 6. The victory ended the run before the planned p07 aim. p04 and p08 stayed live, undamaged and uncredited. [Exact full finish, measured events and raw receipts](lab_openings_9221_9225/frost-screen-finish-receipts.tar.gz)
 
 ## Split reveal static follow-up · 9226 and 9227
 
