@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 125,
+ "level_count": 130,
  "levels": [
   {
    "id": 1,
@@ -2082,6 +2082,92 @@
    "ball_sequence": {
     "3": "burst"
    }
+  },
+  {
+   "id": 126,
+   "world": "candy_works",
+   "title": "Packing Rail",
+   "objects": 9,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 85,
+    "required": 8
+   },
+   "base_shots": 11,
+   "three_star_max_shots": 6,
+   "two_star_max_shots": 8,
+   "design": "Clear the sweets from the diagonal candy cane. Aim at the exposed end or take the easy pieces on the tabletop first.",
+   "file": "res://data/levels/level_126.json"
+  },
+  {
+   "id": 127,
+   "world": "candy_works",
+   "title": "Gummy Courtyard",
+   "objects": 8,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 2,
+    "product_ids": [
+     "gummy_tub"
+    ]
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Knock any two green tubs off the table. Shoot through the open courtyard at the raised tub, or work around the outer edges.",
+   "file": "res://data/levels/level_127.json"
+  },
+  {
+   "id": 128,
+   "world": "candy_works",
+   "title": "Jar Rack",
+   "objects": 8,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 3,
+    "product_ids": [
+     "gumball_jar",
+     "jam_red"
+    ]
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "Clear any three jars. Start low for a separate credit, or hit the jar holding up the taller rack.",
+   "file": "res://data/levels/level_128.json"
+  },
+  {
+   "id": 129,
+   "world": "candy_works",
+   "title": "Counter Carom",
+   "objects": 5,
+   "goal": {
+    "type": "remove_count",
+    "required": 4
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 5,
+   "design": "Open on the front-right tub. On shot two, use the Bounce at the angled iron guide to try reaching the jar on its return path, or take the open jar or macaron directly. Clear all four sweets.",
+   "file": "res://data/levels/level_129.json",
+   "ball_sequence": {
+    "2": "bounce"
+   }
+  },
+  {
+   "id": 130,
+   "world": "candy_works",
+   "title": "Dispatch Hall",
+   "objects": 17,
+   "goal": {
+    "type": "remove_count",
+    "required": 15
+   },
+   "base_shots": 13,
+   "three_star_max_shots": 8,
+   "two_star_max_shots": 10,
+   "design": "A high packing stack overlooks the lower round jars and the open loading edge. Clear fifteen sweets across the table.",
+   "file": "res://data/levels/level_130.json"
   }
  ]
 }

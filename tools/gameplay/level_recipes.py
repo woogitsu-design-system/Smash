@@ -1673,3 +1673,49 @@ level(125, "candy_works", "Gold Sieve", {"type": "remove_tagged", "tags": ["gold
           "metal hub to try sweeping the two rear sweets outward. A tall right-hand jelly plinth "
           "leaves a direct alternate.",
       balls={3: "burst"})
+
+
+# ============================================================ SECOND SHIFT 126–130 ====
+
+level(126, "candy_works", "Packing Rail", percent(85), 11, (6, 8), [
+    "wood_crate_small@-0.305,0.305 peanut_tin@0.305,-0.305 gummy_tub@0.76,0.40 macaron_stack@-0.72,-0.46",
+    "candy_cane_beam@0,0/45",
+    "macaron_stack@-0.245,0.245 peanut_tin@0,0 macaron_stack@0.245,-0.245",
+    "peanut_tin@0.245,-0.245",
+], design="Clear the sweets from the diagonal candy cane. Aim at the exposed end or take the easy "
+          "pieces on the tabletop first.")
+
+level(127, "candy_works", "Gummy Courtyard", {"type": "remove_tagged", "required": 2, "product_ids": ["gummy_tub"]}, 6, (3, 4), [
+    "lollipop_box@-0.32,0.43! choco_stack@0.59,0.17! toffee_tin@-0.34,-0.68! cupcake_tray@0.40,-0.63! "
+    "gummy_tub@-0.77,-0.27 gummy_tub@0.62,0.56 marshmallow_block@0.01,-0.22!",
+    "gummy_tub@0.01,-0.22",
+], design="Knock any two green tubs off the table. Shoot through the open courtyard at the raised tub, "
+          "or work around the outer edges.")
+
+level(128, "candy_works", "Jar Rack", {"type": "remove_tagged", "required": 3, "product_ids": ["gumball_jar", "jam_red"]}, 8, (4, 6), [
+    "iron_weight@-0.25,-0.36! jam_red@-0.17,0.65 gumball_jar@0.65,0.13 lollipop_box@0.35,-0.63! "
+    "toffee_tin@-0.74,0.16!",
+    "gumball_jar@-0.25,-0.36",
+    "choco_stack@-0.25,-0.36!",
+    "jam_red@-0.25,-0.36",
+], design="Clear any three jars. Start low for a separate credit, or hit the jar holding up the taller "
+          "rack.")
+
+level(129, "candy_works", "Counter Carom", count(4), 6, (3, 5), [
+    "iron_weight@0.25,-0.37/-30! gumball_jar@-0.55,0.23 gummy_tub@0.45,0.66 lollipop_box@-0.24,-0.72 "
+    "macaron_stack@0.80,-0.23",
+], design="Open on the front-right tub. On shot two, use the Bounce at the angled iron guide to try "
+          "reaching the jar on its return path, or take the open jar or macaron directly. Clear all four "
+          "sweets.",
+      balls={2: "bounce"})
+
+level(130, "candy_works", "Dispatch Hall", count(15), 13, (8, 10), [
+    "cupcake_tray@-0.58,0.42 gumball_jar@-0.04,0.77 gummy_tub@0.55,0.49 toffee_tin@0.75,-0.01 "
+    "lollipop_box@0.49,-0.46 toffee_tin@-0.26,-0.34 gummy_tub@-0.73,-0.25 choco_stack@0.02,-0.76",
+    "macaron_stack@0.75,-0.01 gumball_jar@0.49,-0.46 lollipop_box@-0.26,-0.34 cupcake_tray@-0.73,-0.25/90 "
+    "marshmallow_block@0.02,-0.76",
+    "gummy_tub@-0.26,-0.34 gumball_jar@0.02,-0.76",
+    "macaron_stack@-0.26,-0.34",
+    "cupcake_tray@-0.26,-0.34",
+], design="A high packing stack overlooks the lower round jars and the open loading edge. Clear fifteen "
+          "sweets across the table.")

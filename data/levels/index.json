@@ -1,4 +1,4 @@
-{"schema_version": 1, "lab_id_min": 9000, "level_count": 125, "levels": [
+{"schema_version": 1, "lab_id_min": 9000, "level_count": 130, "levels": [
  {"id": 1, "file": "level_01.json", "world": "boardwalk"},
  {"id": 2, "file": "level_02.json", "world": "boardwalk"},
  {"id": 3, "file": "level_03.json", "world": "boardwalk"},
@@ -123,5 +123,10 @@
  {"id": 122, "file": "level_122.json", "world": "candy_works"},
  {"id": 123, "file": "level_123.json", "world": "candy_works"},
  {"id": 124, "file": "level_124.json", "world": "candy_works"},
- {"id": 125, "file": "level_125.json", "world": "candy_works"}
+ {"id": 125, "file": "level_125.json", "world": "candy_works"},
+ {"id": 126, "file": "level_126.json", "world": "candy_works"},
+ {"id": 127, "file": "level_127.json", "world": "candy_works"},
+ {"id": 128, "file": "level_128.json", "world": "candy_works"},
+ {"id": 129, "file": "level_129.json", "world": "candy_works"},
+ {"id": 130, "file": "level_130.json", "world": "candy_works"}
 ]}

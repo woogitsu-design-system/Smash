@@ -171,7 +171,7 @@
       "name": "Second Shift",
       "levels": [
         121,
-        125
+        130
       ],
       "environment_scene": "res://scenes/world/candy_works/CandyWorks.tscn",
       "fallback_world": "candy_works",

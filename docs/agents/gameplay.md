@@ -4,7 +4,7 @@ The campaign has 120 levels across six map chapters and five environments. On 20
 
 ## Second Shift 121–125
 
-Second Shift follows Alpine Return on a separate map page and uses the Candy Works scene. Completing 120 unlocks 121, including on a save made when 120 was the campaign finale. The published range ends at 125.
+Second Shift follows Alpine Return on a separate map page and uses the Candy Works scene. Completing 120 unlocks 121, including on a save made when 120 was the campaign finale. The first batch covered levels 121 through 125.
 
 | Level | Layout and goal | Lite credits | Full-scene credits |
 |---|---|---|---|
@@ -15,6 +15,12 @@ Second Shift follows Alpine Return on a separate map page and uses the Candy Wor
 | 125 Gold Sieve | Five gold sweets around a low iron hub and a high jelly stand, clear four with a Burst grant on shot three | 2, 3, 5 | 1, 3, 5 |
 
 All ten strict no-shot checks passed. Each exact recorded route earned three stars in a fresh replay with the base cannon. The prefixes measure the listed routes. [Test results](../verification/candy_second_shift.md) · [Lite solutions](../../tests/gameplay/solutions.json) · [Full-scene aims](../../tests/gameplay/candy_second_shift_real)
+
+## Second Shift 126–130
+
+Level 125 leads to Packing Rail on the same map page. A previous completed-125 save resumes at 126. The current campaign ends at Dispatch Hall.
+
+Raising the Counter Carom quota from three to four extended its recorded full-scene route from two shots to three. Dispatch Hall's quota rose from 11 to 15. The exact original two-shot route reached 11, and the revised proof reached 15 in four shots. Both changes preserve the original first two full-scene aim points. All five final variants passed both strict settles and independent three-star replays. [Candidate, calibration and campaign receipts](../verification/candy_second_shift_126_130.md)
 
 ## Alpine Return 101–105
 
