@@ -28,6 +28,14 @@ Two fresh worlds used the untouched nine-credit fixture and the three exact word
 
 The first reported contact point matched exactly on shots one and two. The first shot credited p24, p25 and p26 in Lite and p04, p25 and p26 in Full. After the third shot, p03 and p23 were the outstanding eligible products in Full. The screen ray selected p02 before both repeated launches in each mode. The logged first projectile reports show a different product on the third shot in Full. The observer ended after three launches and preserved the live READY poses for future comparisons. [Exact inputs, tracker callbacks and raw Lite and Full receipts](alpine_seed_133/9119-literal-transfer-receipts.tar.gz)
 
+### Four-shot finish in the Full scene
+
+The Full run repeated the exact three-shot prefix, including the 3, 5 and 8 credit boundaries, first reported products and all 23 carried poses. It then fired the fixed Normal word `3e5cc2853f732f5e3ecec2da` toward p23. It reached 9/9 and three stars with twelve rounds left.
+
+At READY all five camera rays selected p23. The pre-shot physics-space diagnostic first sampled p23 alone at 155 ms, with zero padded world overlaps through that sample. The live projectile first reported a static collider at tabletop height on frame 724. It reported entry into p23 on frame 725. p23 fell and provided the only new credit on frame 768. The planned first-contact condition failed while the measured route won. p03 stayed uncredited and was damaged and displaced by 1.299 m by VICTORY. [Exact inputs, modeled guard, live reports and raw finish receipts](alpine_seed_133/9119-full-fourth-receipts.tar.gz)
+
+The offline clearance audit uses the exact launch and the stock tabletop dimensions. With the stock launch solver's iteration rule, continuous sampling leaves 4.24 mm of padded clearance. A separate 60 Hz gravity-first chord model gives 6.33 mm of overlap for the padded sphere and 8.67 mm of clearance for the nominal ball. The live report records the collider class and contact point. These calculations reproduce the model and quantify its sensitivity to discrete steps. [Reproducible calculation and exact extracted observations](alpine_seed_133/9119-fourth-guard-audit.tar.gz)
+
 ## The rear jar on 9115 scored after both one-shot approaches
 
 This tagged layout kept its authored 8/9 quota. Both strict windows passed with all 25 products, 1.21 mm maximum displacement and 0.05° maximum tilt. All 25 captured launch poses matched between the two fresh Full worlds. The two exact Normal aims shared X and Z and differed in height. Each stock center and cardinal ray selected its named product.
