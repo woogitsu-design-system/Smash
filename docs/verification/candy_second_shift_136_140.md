@@ -23,3 +23,5 @@ An isolated save capped at 135 showed all 20 Second Shift nodes. The stock Play 
 A second isolated save completed through 139 was used to click both upper map medallions. The first headless attempt stopped at its viewport guard because the engine gave the driver a square canvas. A corrected driver set the virtual window to 540 × 960 before loading the stock UI and reached the intended 1080 × 1920 logical canvas. Actual pointer input selected 139, then 140, and Play opened Closing Bell at READY with zero shots. Both successful UI checks preserved the save and settings bytes. The archive retains the initial guard result and the corrected run. [Integrated replay, progression and map receipts](candy_second_shift_136_140/integration.tar.gz)
 
 Five uncropped Mobile-renderer opening frames record the no-shot HUD and visible placement in each layout. [Opening views and raw receipts](candy_second_shift_136_140_openings.md)
+
+A later adjustment widened the exposed edge of Drop Shutter’s rear jar and recorded a new three-shot lite route. [Drop Shutter comparison and replay proof](candy_137_jar_readability.md)

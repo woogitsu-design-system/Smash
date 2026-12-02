@@ -34,3 +34,5 @@ python3 -B contact_sheet.py evidence candy-works-136-140-openings.png
 ```
 
 [Raw PNGs and sealed capture receipts](candy_second_shift_136_140_openings/receipts.tar.gz) · [Full chapter replays](candy_second_shift_136_140.md)
+
+The original five-frame sheet shows the opening layout at the chapter’s launch. The later level 137 pair records the widened jar edge in the same camera. [Drop Shutter comparison](candy_137_jar_readability.md)
