@@ -255,8 +255,36 @@ class SolverDepthTest(unittest.TestCase):
                 self.assertEqual(stock["first_crossing_witness"], dict(
                     available=True, depth=2, removed=6, shots_used=used, won=won,
                     aim_words_be_xyz=["be8000003f8000003f000000", "3e0000003f800000be800000"],
+                    previous_depth_aim_prefix_matches=False,
                 ))
                 self.assertIsNone(row["replay_depth"])
+
+    def test_crossing_prefix_is_true_only_for_identical_previous_queued_aims(self):
+        path, profile, witness = self.crossing_witness_fixture()
+        witness["depths"][0]["shots"] = witness["depths"][1]["shots"][:1]
+        path.write_text(profile + "PROFILE_WITNESS " + json.dumps(witness) + "\n")
+        row, = self.report("--stock-profile")["levels"]
+        crossing = row["stock_profile"]["first_crossing_witness"]
+        self.assertIs(crossing["previous_depth_aim_prefix_matches"], True)
+        self.assertIsNone(row["replay_depth"])
+
+        witness["depths"][0]["shots"] = [[1e100, 1, 0.5]]
+        path.write_text(profile + "PROFILE_WITNESS " + json.dumps(witness) + "\n")
+        row, = self.report("--stock-profile")["levels"]
+        self.assertEqual(row["stock_profile"]["first_crossing_witness"],
+                         dict(crossing, previous_depth_aim_prefix_matches=None))
+
+    def test_first_depth_crossing_has_no_previous_prefix(self):
+        path, _ = self.record_profile_rejection(5, [6], target=5, objects=7, supply=6, draft=5)
+        raw_fixture = self.archive / f"level_{LEVEL}.json"
+        witness = dict(
+            level=LEVEL, fixture_sha256=hashlib.sha256(raw_fixture.read_bytes()).hexdigest(),
+            profile_max_shots=6, beam_width=2, offsets_per_body=3,
+            depths=[dict(depth=1, removed=6, required=6, shots_used=1, won=True, shots=[[0.25, 1, -0.5]])],
+        )
+        path.write_text(path.read_text() + "PROFILE_WITNESS " + json.dumps(witness) + "\n")
+        row, = self.report("--stock-profile")["levels"]
+        self.assertIsNone(row["stock_profile"]["first_crossing_witness"]["previous_depth_aim_prefix_matches"])
 
     def test_invalid_optional_witness_keeps_the_stock_profile(self):
         path, profile, witness = self.crossing_witness_fixture()
@@ -264,6 +292,10 @@ class SolverDepthTest(unittest.TestCase):
         marker = "PROFILE_WITNESS " + json.dumps(witness) + "\n"
         variants = {
             "duplicate marker": marker + marker,
+            "duplicate previous shots": marker.replace(
+                '"shots": [[0.25, 1, -0.5]]',
+                '"shots": [[0.25, 1, -0.5]], "shots": [[-0.25, 1, 0.5]]', 1,
+            ),
             "stale fixture": marker.replace(witness["fixture_sha256"], "0" * 64),
             "different count": marker.replace('"removed": 6', '"removed": 5'),
             "out-of-range aim": marker.replace("0.125", "1e100"),

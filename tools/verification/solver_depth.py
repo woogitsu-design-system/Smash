@@ -64,6 +64,28 @@ def unavailable_stock_profile(reason):
     return {"available": False, "reason": reason}
 
 
+def stock_aim_words(entry, supply, depth):
+    shots, used = entry["shots"], entry["shots_used"]
+    if (type(entry["required"]) is not int or entry["required"] != supply
+            or not isinstance(shots, list) or len(shots) != depth
+            or type(used) is not int or not 0 <= used <= len(shots)):
+        return None
+    if not all(isinstance(point, list) and len(point) == 3
+               and all(type(x) in (int, float) and math.isfinite(x) for x in point)
+               for point in shots):
+        return None
+    return [struct.pack(">3f", *point).hex() for point in shots]
+
+
+def unique_json_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
 def stock_crossing_witness(lines, row, counts, supply, crossing):
     prefix = "PROFILE_WITNESS "
     markers = [line[len(prefix):] for line in lines if line.startswith(prefix)]
@@ -74,7 +96,7 @@ def stock_crossing_witness(lines, row, counts, supply, crossing):
     if len(markers) != 1:
         return unavailable
     try:
-        witness = json.loads(markers[0])
+        witness = json.loads(markers[0], object_pairs_hook=unique_json_object)
         expected = dict(level=row["id"], profile_max_shots=row["target"] + 1,
                         beam_width=2, offsets_per_body=3)
         if (witness["fixture_sha256"] != row["raw_sha256"]
@@ -97,20 +119,23 @@ def stock_crossing_witness(lines, row, counts, supply, crossing):
 
         # A depth maximum may come from a different route at each depth.
         selected = depths[crossing - 1]
-        shots, used, won = selected["shots"], selected["shots_used"], selected["won"]
-        if (type(selected["required"]) is not int or selected["required"] != supply
-                or not isinstance(shots, list) or len(shots) != crossing
-                or type(used) is not int or not 0 <= used <= len(shots)):
+        words = stock_aim_words(selected, supply, crossing)
+        if words is None:
             return unavailable
-        if not all(isinstance(point, list) and len(point) == 3
-                   and all(type(x) in (int, float) and math.isfinite(x) for x in point)
-                   for point in shots):
-            return unavailable
-        words = [struct.pack(">3f", *point).hex() for point in shots]
     except (ValueError, KeyError, TypeError, OverflowError, RecursionError, struct.error):
         return unavailable
+
+    previous_prefix_matches = None
+    if crossing > 1:
+        try:
+            previous = stock_aim_words(depths[crossing - 2], supply, crossing - 1)
+        except (ValueError, KeyError, TypeError, OverflowError, RecursionError, struct.error):
+            previous = None
+        if previous is not None:
+            previous_prefix_matches = previous == words[:-1]
     return dict(available=True, depth=crossing, removed=selected["removed"],
-                shots_used=used, won=won, aim_words_be_xyz=words)
+                shots_used=selected["shots_used"], won=selected["won"], aim_words_be_xyz=words,
+                previous_depth_aim_prefix_matches=previous_prefix_matches)
 
 
 def stock_profile(folder, fixture_file, record, row):
