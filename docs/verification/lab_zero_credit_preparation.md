@@ -26,3 +26,26 @@ The follow-up replaced the uncounted bottle with a stock long wooden crate, set 
 Both fresh Full worlds matched the one-credit starting state. The blocked rear shot reported p02 first and added no credit, leaving p03 intact. The prep shot separately reported p02 first and scored zero. The crate stayed live and on the table, and p03 and p04 recorded zero movement. The crate reached 199.786 mm horizontal displacement during the shot and settled 77.142 mm from its pre-shot center. The predeclared 150 mm settled movement gate stopped the arm at 1/2. The run ended before the post-prep ray sample and rear suffix. [Exact crate fixture, measured poses and raw events](lab_zero_credit_preparation/9239-full-receipts.tar.gz)
 
 A separate offline reconstruction used the bodies' actual poses at the sampled READY boundary. All five modeled rays intersected the crate before the rear jar throughout the bounded stock camera recoil and shake range. The fixed-pose result applies to that recorded settlement. [Exact raw pose, pinned camera model and reproducible bound](lab_zero_credit_preparation/9239-settled-rays-model.tar.gz)
+
+## Changing only the preparation aim on 9241
+
+The 9241 fixture kept the 9239 geometry, opener and blocked rear aim. The new prep word `bf06b9e33fa8f5c33f5386a9` aimed closer to the center of the crate face. Both fresh worlds matched the one-credit starting state. The blocked rear shot again reported p02 first and added no score. The preparation shot reported p02 first and scored zero, with the crate alive on the table and no observed movement of p03 or p04.
+
+The crate settled 92.369 mm from its pre-shot center, compared with 77.142 mm on 9239. Its final X change was −39.396 mm, compared with +25.284 mm on 9239. The transient horizontal peak was 142.247 mm, compared with 199.786 mm. Both preparation arms stopped at 1/2 before the post-prep rays and rear suffix. [Exact replacement aim, native motion and original comparison](lab_zero_credit_preparation/9241-full-receipts.tar.gz)
+
+The offline camera model applied the same bounded stock recoil and shake to the actual 9241 READY poses. All five fixed rays still intersected the crate first, with at least 18.790 mm of interior margin on the tightest ray. The result is a fixed-pose model of the recorded settlement. [Exact READY pose and reproducible camera bound](lab_zero_credit_preparation/9241-settled-rays-model.tar.gz)
+
+### Offline readback of the 9241 native receipt
+
+From a fresh outer native archive extraction, use a checkout containing the pinned Git objects.
+
+```sh
+sha256sum -c SHA256SUMS
+mkdir -p frozen
+tar -xzf frozen-tape.tar.gz -C frozen
+ss_checkout=/path/to/checkout
+python3 -B frozen/run.py readback --repo "$ss_checkout" \
+  --manifest-sha256 c39f45247df25e7a129e3ef080fd421c155a6cadb58698a0fea65c14001fa979 \
+  --receipts receipts > reproduced.json
+cmp READBACK.json reproduced.json
+```
