@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 150,
+ "level_count": 151,
  "levels": [
   {
    "id": 1,
@@ -2499,6 +2499,21 @@
    "two_star_max_shots": 6,
    "design": "Clear all five bottles. A free-standing bottle sits below the uneven terraces. The chipped ice and tall rear crate create separate angles.",
    "file": "res://data/levels/level_150.json"
+  },
+  {
+   "id": 151,
+   "world": "alpine",
+   "title": "Crates Above and Below",
+   "objects": 4,
+   "goal": {
+    "type": "remove_count",
+    "required": 2
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear any two of the three wooden crates. Try the rear rim crates or aim directly at the crate above the chipped ice.",
+   "file": "res://data/levels/level_151.json"
   }
  ]
 }

@@ -1,6 +1,12 @@
 # Gameplay agent — status
 
-The campaign has 140 levels across seven map chapters and five environments. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 151 levels across eight map chapters and five environments; Alpine Trials (141–151) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 151
+
+Crates Above and Below (151) is lab fixture 9270 with only the `id` changed. Its goal is to clear two of three small wooden crates: two on the rear rim and one on a cracked, uncounted ice cube. It has 5 Normal shots and 3★ ≤ 3 / 2★ ≤ 4. The low opening on p01 and the high opening on p04 each make first contact with their crate and credit only that crate. The shared finish on p03 wins both routes with 3★ in two shots and leaves the opposite crate untouched. Lite, Full without HUD and Full with HUD gave identical contacts, frames and credits, at 9270 and at 151. Every pair of crates wins, and ±30 mm finish offsets all won, so the level is a deliberate breather after 150.
+
+The recorded Lite solution is the low route with the exact plan words (hash `e0375270c1416c98`). Before the hash was stamped, all 151 recorded solutions replayed to 3★ in 738 shots. Do not use `merge_solutions.py --stamp` for single additions: it rewrites the key order of entries 141–143. Set the replayed hash directly instead. The measurement script `measure.gd` (per-shot first contact, credits and body poses in lite/full/fullhud) is in the receipts archive. [Measurements, receipts and reproduction](../verification/alpine_level_151.md)
 
 ## Second Shift 121–125
 
