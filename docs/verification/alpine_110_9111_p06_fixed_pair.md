@@ -53,3 +53,9 @@ The exact Godot 4.6 decimal decoder reproduced a one-bit difference in the loade
 A separate run compared the stock float32 shape dimensions directly and kept the existing guard limits. It reproduced the four-shot prefix at 5, 6, 8 and 8 credits. The READY guard measured zero shape and velocity drift, a 0.247 mm center hit shift and a 1.268 px center shift. All five p24 camera rays agreed with stock. The observer then fired the fixed aim `bf1ba7334033d1f7bed5b8c0`.
 
 The p24 body entry and first contact report both arrived 17 ticks after launch. The observer sampled the ball through the report tick. P24 was the sole new credit, recorded as a fall at +82. Full reached 9/9 and three stars at +98 with seven rounds left. At victory, p04 was the only uncredited counting product. The pre-shot capture showed it already damaged. [Exact inputs, fifth-shot contact, ordered credit and raw verdict](alpine_110_9111_p06_fixed_pair/full-fifth-finish-receipts.tar.gz)
+
+### A different final credit after the same four shots
+
+Another fresh Full world reproduced the four-shot prefix at 5, 6, 8 and 8 credits. Its fixed fifth shot used the archived p04 aim `bf0c6a6b3f88e035bd999700`. All five p04 camera rays agreed with stock. The guard measured zero shape and velocity drift, a 0.099 mm center hit shift and a 0.868 px center shift.
+
+P04 was the first reported contact at +13 ticks. The projectile later entered p24 at +59. Only p04 scored, with a fall credit at +199. Full reached 9/9 and three stars with seven rounds left. This finish left p24 as the sole uncredited counting product, while the other finish left p04. The two measured endings share the exact four-shot prefix. [Exact alternative input, later p24 entry and raw verdict](alpine_110_9111_p06_fixed_pair/full-fifth-p04-receipts.tar.gz)
