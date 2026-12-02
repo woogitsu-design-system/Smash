@@ -19,3 +19,5 @@ The run used exact G SHA-256 `9c84c1cc6129f732bbe20193be315c2f37dd4a9a09522980dd
 To verify offline, extract the evidence archive and run `sha256sum -c RECEIPT_SHA256SUMS` from its root. Extract `G-profile-freeze.tar.gz` into a separate directory and run `sha256sum -c SHA256SUMS` there. From that directory run `python -B profile_only.py readback --repo "$REPO" --receipts "$EVIDENCE"` with the pinned Git object available and `EVIDENCE` set to the absolute path of this archive’s `evidence` directory.
 
 [Sealed stock profile and prior fixed-replay receipts](alpine_123_9105_inboard_cap_profile/receipts.tar.gz)
+
+A fresh controlled G reference reproduced the new third aim and recorded p08 as the first reported contact and the sole new credit. The paired H run matched the first two credit groups and stopped at its center guard. [G and H controlled checkpoint](alpine_123_9105_H_cap_shift.md)
