@@ -10,7 +10,7 @@ The unindexed Alpine fixture has three grounded eligible products and a two-cred
 
 The rear shot on the fresh board displaced p02 by 306.535 mm and left it live, undamaged and uncredited. The dedicated screen shot separately cleared p01's active collider. P02 and p03 remained live, undamaged and uncredited, with zero observed position and angle drift through READY. All five fixed stock camera rays switched from p01 to p02. The center p02 hit lay 4.645 mm from the frozen aim. The final shot credited only p02 and left p03 intact.
 
-This headless Godot 4.6 stable run measured the same literal rear input on either side of the screen state. The blocked control deliberately used the already frozen world aim, while its live stock camera rays still selected p01. Physical-device touch and rendered readability remain unmeasured. [Exact inputs, live rays, raw callbacks and offline readback](lab_screen_and_gap_9234/full-receipts.tar.gz)
+This headless Godot 4.6 stable run measured the same literal rear input on either side of the screen state. The blocked control deliberately used the already frozen world aim, while its live stock camera rays still selected p01. [Exact inputs, live rays, raw callbacks and offline readback](lab_screen_and_gap_9234/full-receipts.tar.gz)
 
 ## The same two arms in Lite
 
