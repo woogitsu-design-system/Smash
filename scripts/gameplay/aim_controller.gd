@@ -7,7 +7,8 @@ extends Node
 ## velocity comes from Ballistics with a fixed speed — no auto-aim, no random spread.
 ## Cancel (no ammo used): release over the cannon zone, second finger, right click,
 ## cancelled touch, pointer leaving the window, app losing focus.
-## Uses `_unhandled_input`, so any HUD control that consumes the event blocks aiming.
+## Aim gestures use `_unhandled_input`, so a HUD control can block them.
+## Touch ownership is tracked before GUI dispatch so a HUD touch can cancel an active aim.
 
 signal aim_started
 signal aim_changed(solution: Dictionary)
@@ -33,7 +34,10 @@ var last_solution: Dictionary = {}
 var _touch_index: int = -1
 var _mouse_active: bool = false
 var _blocked_until_release: bool = false
-var _touches_down: int = 0
+var _pressed_touch_indices: Dictionary[int, bool] = {}
+var _touches_down: int:
+	get:
+		return _pressed_touch_indices.size()
 
 
 func configure(cfg: Dictionary) -> void:
@@ -119,30 +123,36 @@ func _can_aim() -> bool:
 	return input_enabled and flow != null and flow.can_aim()
 
 
+func _input(event: InputEvent) -> void:
+	if not event is InputEventScreenTouch:
+		return
+	var touch := event as InputEventScreenTouch
+	if touch.pressed:
+		_pressed_touch_indices[touch.index] = true
+		if aiming and touch.index != _touch_index:
+			_blocked_until_release = true
+			cancel_aim()
+	else:
+		_pressed_touch_indices.erase(touch.index)
+		if _pressed_touch_indices.is_empty():
+			_blocked_until_release = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var st := event as InputEventScreenTouch
 		if st.pressed:
-			_touches_down += 1
-			if aiming and st.index != _touch_index:
-				# second finger: cancel and wait until every finger is lifted
-				_blocked_until_release = true
-				cancel_aim()
-			elif not aiming and not _blocked_until_release and _touches_down == 1 and _can_aim():
+			if not aiming and not _blocked_until_release and _touches_down == 1 and _can_aim():
 				_touch_index = st.index
 				_begin(st.position)
 				get_viewport().set_input_as_handled()
-		else:
-			_touches_down = maxi(_touches_down - 1, 0)
-			if aiming and st.index == _touch_index:
-				_touch_index = -1
-				if st.canceled:
-					cancel_aim()
-				else:
-					_release(st.position)
-				get_viewport().set_input_as_handled()
-			if _touches_down == 0:
-				_blocked_until_release = false
+		elif aiming and st.index == _touch_index:
+			_touch_index = -1
+			if st.canceled:
+				cancel_aim()
+			else:
+				_release(st.position)
+			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
 		if aiming and sd.index == _touch_index:
@@ -177,7 +187,7 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_MOUSE_EXIT, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
 			if aiming:
 				cancel_aim()
-			_touches_down = 0
+			_pressed_touch_indices.clear()
 			_blocked_until_release = false
 
 

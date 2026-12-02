@@ -2,10 +2,10 @@
  "note": "base cannon, energy 1.0, no bonus shots, no boosters; targets are world-space aim points",
  "hash_note": "hash = content hash of the level file + the physics data of the products it uses + the shared physics part (tests/gameplay/support/level_hash.gd); a solution is valid only for that content",
  "physics": {
-  "hash": "78fe3be32d234165",
+  "hash": "a143328fb2b1068f",
   "parts": {
    "cannon": "pivot 0.0000,0.7350,3.6000 barrel 0.6200 speed 15.0000 gravity 9.8000",
-   "code": "4042b6ee228c0ff6",
+   "code": "9c04008163bf12f7",
    "engine": "4.6.0.stable",
    "platform": "b3a9e6d303c18acf",
    "project": "988b6686de24af18",
@@ -20,7 +20,7 @@
    "removed": 10,
    "required": 9,
    "sims": 140,
-   "hash": "3c9fac67b169471d",
+   "hash": "af25382537966edf",
    "shots": [
     [
      0.44975119829177856,
@@ -41,7 +41,7 @@
    "removed": 12,
    "required": 12,
    "sims": 135,
-   "hash": "18b3430a1f3147a8",
+   "hash": "ad9559e829a39f40",
    "shots": [
     [
      0.35001784563064575,
@@ -62,7 +62,7 @@
    "removed": 12,
    "required": 12,
    "sims": 185,
-   "hash": "8431c8f15fcbec64",
+   "hash": "d2dba5e550bbb3c4",
    "shots": [
     [
      -0.4317520260810852,
@@ -83,7 +83,7 @@
    "removed": 15,
    "required": 15,
    "sims": 298,
-   "hash": "056a5a2022072829",
+   "hash": "620478b6a237132f",
    "shots": [
     [
      0.4316025674343109,
@@ -109,7 +109,7 @@
    "removed": 16,
    "required": 16,
    "sims": 343,
-   "hash": "0dac1be3b5206eea",
+   "hash": "6784d2df05c522ae",
    "shots": [
     [
      -0.159990593791008,
@@ -135,7 +135,7 @@
    "removed": 17,
    "required": 17,
    "sims": 289,
-   "hash": "c400e6860d09692c",
+   "hash": "e378f23e11fb3ab2",
    "shots": [
     [
      0.5701467990875244,
@@ -161,7 +161,7 @@
    "removed": 18,
    "required": 18,
    "sims": 699,
-   "hash": "1e4ccf97aac83c0b",
+   "hash": "c27a12ca9f3d7600",
    "shots": [
     [
      -0.5984424948692322,
@@ -197,7 +197,7 @@
    "removed": 20,
    "required": 20,
    "sims": 539,
-   "hash": "150a312cd468d9e5",
+   "hash": "3ba35312fa208ee2",
    "shots": [
     [
      0.4353262484073639,
@@ -233,7 +233,7 @@
    "removed": 6,
    "required": 6,
    "sims": 646,
-   "hash": "7207820a3e7e0514",
+   "hash": "366ebbce24436b37",
    "shots": [
     [
      0.4319934546947479,
@@ -264,7 +264,7 @@
    "removed": 24,
    "required": 24,
    "sims": 609,
-   "hash": "646dc6ba25812bca",
+   "hash": "d91cf9ddc221f42e",
    "shots": [
     [
      -0.2996916174888611,
@@ -300,7 +300,7 @@
    "removed": 9,
    "required": 9,
    "sims": 468,
-   "hash": "4a9a9d76d074fa40",
+   "hash": "2d93fd24d49eb4e3",
    "shots": [
     [
      -1.8246830222778954e-05,
@@ -326,7 +326,7 @@
    "removed": 18,
    "required": 18,
    "sims": 601,
-   "hash": "4c5de0b70a90ad28",
+   "hash": "bb15d2470bf71637",
    "shots": [
     [
      0.4001195430755615,
@@ -357,7 +357,7 @@
    "removed": 22,
    "required": 22,
    "sims": 451,
-   "hash": "87682e3a6bd961f7",
+   "hash": "fa6a6a7da4bbc280",
    "shots": [
     [
      -0.10636591166257858,
@@ -388,7 +388,7 @@
    "removed": 20,
    "required": 20,
    "sims": 441,
-   "hash": "1c240d6ba7bdee6a",
+   "hash": "7dd7a5dae92c2da8",
    "shots": [
     [
      0.43194207549095154,
@@ -419,7 +419,7 @@
    "removed": 24,
    "required": 24,
    "sims": 576,
-   "hash": "55c654edf5a1ab08",
+   "hash": "70c95cdc59b5625e",
    "shots": [
     [
      3.5645738535095006e-05,
@@ -450,7 +450,7 @@
    "removed": 10,
    "required": 10,
    "sims": 484,
-   "hash": "5e42c33684c5218b",
+   "hash": "0756c09d1fc055eb",
    "shots": [
     [
      -0.43197768926620483,
@@ -486,7 +486,7 @@
    "removed": 25,
    "required": 25,
    "sims": 704,
-   "hash": "61f22f967a3bb604",
+   "hash": "352944817bd8d6a0",
    "shots": [
     [
      0.4320118725299835,
@@ -522,7 +522,7 @@
    "removed": 29,
    "required": 29,
    "sims": 594,
-   "hash": "46f114cf8a655de0",
+   "hash": "f0e4d83104073af7",
    "shots": [
     [
      -0.5499328970909119,
@@ -558,7 +558,7 @@
    "removed": 14,
    "required": 14,
    "sims": 829,
-   "hash": "c1998cacf2502bb3",
+   "hash": "f53f84e0731fae33",
    "shots": [
     [
      0.6400220394134521,
@@ -594,7 +594,7 @@
    "removed": 30,
    "required": 30,
    "sims": 1077,
-   "hash": "ff19a99e6bcfb86f",
+   "hash": "bb2345e6ea59ed28",
    "shots": [
     [
      -0.40051931142807007,
@@ -635,7 +635,7 @@
    "removed": 23,
    "required": 23,
    "sims": 369,
-   "hash": "521cb53e3ad27317",
+   "hash": "4a76d0590727b969",
    "shots": [
     [
      -0.393572598695755,
@@ -671,7 +671,7 @@
    "removed": 27,
    "required": 27,
    "sims": 542,
-   "hash": "1d6854b85e92663a",
+   "hash": "dab1be8fd5a2745e",
    "shots": [
     [
      -0.28833746910095215,
@@ -712,7 +712,7 @@
    "removed": 25,
    "required": 25,
    "sims": 579,
-   "hash": "db24a667665149f0",
+   "hash": "80c488cfce87252e",
    "shots": [
     [
      0.5499277710914612,
@@ -748,7 +748,7 @@
    "removed": 13,
    "required": 13,
    "sims": 734,
-   "hash": "b99c3105e7dd35a3",
+   "hash": "c7b392ad2a76a59e",
    "shots": [
     [
      -0.43202081322669983,
@@ -784,7 +784,7 @@
    "removed": 22,
    "required": 22,
    "sims": 619,
-   "hash": "953106ff13b252a9",
+   "hash": "0477d77a15997d19",
    "shots": [
     [
      0.257961630821228,
@@ -820,7 +820,7 @@
    "removed": 14,
    "required": 14,
    "sims": 574,
-   "hash": "cf719ed11e01f152",
+   "hash": "acf8a70e46f92af9",
    "shots": [
     [
      -0.461345374584198,
@@ -856,7 +856,7 @@
    "removed": 11,
    "required": 11,
    "sims": 691,
-   "hash": "2db8efcb3f94be04",
+   "hash": "3535e075a8a9b202",
    "shots": [
     [
      -0.4161476194858551,
@@ -887,7 +887,7 @@
    "removed": 24,
    "required": 24,
    "sims": 637,
-   "hash": "52eb01970a497dfb",
+   "hash": "e0aa0bac93aad8d6",
    "shots": [
     [
      -0.4307953119277954,
@@ -928,7 +928,7 @@
    "removed": 22,
    "required": 22,
    "sims": 682,
-   "hash": "2dfaebc188c688c7",
+   "hash": "067969d9b75c5f63",
    "shots": [
     [
      0.30001604557037354,
@@ -969,7 +969,7 @@
    "removed": 35,
    "required": 35,
    "sims": 830,
-   "hash": "ce68ebecebe3d846",
+   "hash": "80c30556ab937b80",
    "shots": [
     [
      -0.7198508977890015,
@@ -1015,7 +1015,7 @@
    "removed": 19,
    "required": 19,
    "sims": 756,
-   "hash": "e08e57fcccc67f41",
+   "hash": "86a7114c8dda34e5",
    "shots": [
     [
      -0.46202754974365234,
@@ -1046,7 +1046,7 @@
    "removed": 14,
    "required": 14,
    "sims": 884,
-   "hash": "1225fdf176102263",
+   "hash": "3ec74d98387753b7",
    "shots": [
     [
      -0.8401243686676025,
@@ -1082,7 +1082,7 @@
    "removed": 25,
    "required": 25,
    "sims": 571,
-   "hash": "521f24e630ab9bdf",
+   "hash": "8fddf1660d5bdd02",
    "shots": [
     [
      -0.06799352914094925,
@@ -1113,7 +1113,7 @@
    "removed": 15,
    "required": 15,
    "sims": 884,
-   "hash": "ecde9ede799e75bd",
+   "hash": "980f5b3e46c432cb",
    "shots": [
     [
      -0.4495289921760559,
@@ -1149,7 +1149,7 @@
    "removed": 13,
    "required": 13,
    "sims": 789,
-   "hash": "365fca48ba79ab0a",
+   "hash": "3885553c0cda6ba2",
    "shots": [
     [
      -0.7200680375099182,
@@ -1185,7 +1185,7 @@
    "removed": 27,
    "required": 27,
    "sims": 1660,
-   "hash": "df17be6402a5d132",
+   "hash": "7b00ec6bcf09bc16",
    "shots": [
     [
      0.23981894552707672,
@@ -1231,7 +1231,7 @@
    "removed": 31,
    "required": 31,
    "sims": 1298,
-   "hash": "ac55eb2360149b56",
+   "hash": "4875b0472e045a21",
    "shots": [
     [
      0.41855841875076294,
@@ -1282,7 +1282,7 @@
    "removed": 27,
    "required": 27,
    "sims": 915,
-   "hash": "ca0e844857350a47",
+   "hash": "d4303541439a6250",
    "shots": [
     [
      -0.15573355555534363,
@@ -1328,7 +1328,7 @@
    "removed": 32,
    "required": 32,
    "sims": 808,
-   "hash": "80cb88dc7b834048",
+   "hash": "b98d4cd89fc74efa",
    "shots": [
     [
      0.5997620820999146,
@@ -1379,7 +1379,7 @@
    "removed": 39,
    "required": 39,
    "sims": 1128,
-   "hash": "84d42f2228a74e86",
+   "hash": "3be945bf5fb3b080",
    "shots": [
     [
      0.7200269103050232,
@@ -1430,7 +1430,7 @@
    "removed": 24,
    "required": 24,
    "sims": 643,
-   "hash": "081ccf1e3480c7f2",
+   "hash": "54db2314d170d149",
    "shots": [
     [
      -0.6866532564163208,
@@ -1471,7 +1471,7 @@
    "removed": 25,
    "required": 23,
    "sims": 752,
-   "hash": "8e84451958b47d74",
+   "hash": "7212c3668b8d5393",
    "shots": [
     [
      -0.21005691587924957,
@@ -1512,7 +1512,7 @@
    "removed": 25,
    "required": 25,
    "sims": 930,
-   "hash": "95d7469b9509c7a4",
+   "hash": "4076503d41d20c96",
    "shots": [
     [
      0.6900548338890076,
@@ -1558,7 +1558,7 @@
    "removed": 14,
    "required": 14,
    "sims": 459,
-   "hash": "dd7066bcf1de2168",
+   "hash": "b37d125de4834a80",
    "shots": [
     [
      -0.20006833970546722,
@@ -1594,7 +1594,7 @@
    "removed": 27,
    "required": 27,
    "sims": 825,
-   "hash": "1812150e6632d416",
+   "hash": "3a247df6342a72ed",
    "shots": [
     [
      -0.38992589712142944,
@@ -1640,7 +1640,7 @@
    "removed": 27,
    "required": 27,
    "sims": 737,
-   "hash": "2ec17e972382ed42",
+   "hash": "1c52dbb4c2877512",
    "shots": [
     [
      -0.47451305389404297,
@@ -1681,7 +1681,7 @@
    "removed": 13,
    "required": 13,
    "sims": 883,
-   "hash": "2851491683681b6c",
+   "hash": "bfeb06e3bd23a392",
    "shots": [
     [
      -0.5998337268829346,
@@ -1732,7 +1732,7 @@
    "removed": 25,
    "required": 25,
    "sims": 497,
-   "hash": "3294479993a5b279",
+   "hash": "78cd15547d077a82",
    "shots": [
     [
      8.070734111242928e-06,
@@ -1773,7 +1773,7 @@
    "removed": 13,
    "required": 13,
    "sims": 902,
-   "hash": "5b3796c956c66a7a",
+   "hash": "8e497cf9e28c9f9d",
    "shots": [
     [
      -0.32393303513526917,
@@ -1814,7 +1814,7 @@
    "removed": 33,
    "required": 33,
    "sims": 1336,
-   "hash": "01fba09518c77f52",
+   "hash": "215a79c01d644ed9",
    "shots": [
     [
      0.6198902726173401,
@@ -1870,7 +1870,7 @@
    "removed": 29,
    "required": 29,
    "sims": 910,
-   "hash": "245593d0e200afd8",
+   "hash": "a364ee7e2c788317",
    "shots": [
     [
      0.32998546957969666,
@@ -1916,7 +1916,7 @@
    "removed": 20,
    "required": 20,
    "sims": 890,
-   "hash": "f649af5503d230fe",
+   "hash": "7ce3406621a34c7a",
    "shots": [
     [
      -0.6401442289352417,
@@ -1962,7 +1962,7 @@
    "removed": 36,
    "required": 35,
    "sims": 1624,
-   "hash": "0fea8ad6e8439a69",
+   "hash": "39ff78dc3ccac541",
    "shots": [
     [
      0.6200058460235596,
@@ -2023,7 +2023,7 @@
    "removed": 19,
    "required": 19,
    "sims": 1476,
-   "hash": "e46148940063ee15",
+   "hash": "78bf58f2d37acd2f",
    "shots": [
     [
      0.3598408102989197,
@@ -2079,7 +2079,7 @@
    "removed": 32,
    "required": 32,
    "sims": 952,
-   "hash": "fc280e7e30c8c1ed",
+   "hash": "fbc44dbe61724903",
    "shots": [
     [
      -0.2098948359489441,
@@ -2120,7 +2120,7 @@
    "removed": 35,
    "required": 35,
    "sims": 1031,
-   "hash": "b90122d934716f5d",
+   "hash": "bd783c9e43ea5d4f",
    "shots": [
     [
      0.7001755237579346,
@@ -2176,7 +2176,7 @@
    "removed": 19,
    "required": 19,
    "sims": 852,
-   "hash": "6e66100e65193614",
+   "hash": "ee5b35dfb31c0c81",
    "shots": [
     [
      0.0001285598409594968,
@@ -2217,7 +2217,7 @@
    "removed": 13,
    "required": 13,
    "sims": 964,
-   "hash": "c9fdba2f5996b57c",
+   "hash": "e1847119e984cc1c",
    "shots": [
     [
      -0.6196638941764832,
@@ -2278,7 +2278,7 @@
    "removed": 35,
    "required": 35,
    "sims": 1206,
-   "hash": "f5246e4b651115ae",
+   "hash": "e2f7ec9d5ad788b3",
    "shots": [
     [
      0.0005564899183809757,
@@ -2334,7 +2334,7 @@
    "removed": 38,
    "required": 38,
    "sims": 1502,
-   "hash": "71969c8337fa7e7d",
+   "hash": "2b014d015db4ba29",
    "shots": [
     [
      0.3595871031284332,
@@ -2400,7 +2400,7 @@
    "removed": 16,
    "required": 16,
    "sims": 318,
-   "hash": "92f571b733e4fd5c",
+   "hash": "70b03fe3a407451a",
    "shots": [
     [
      0.2797871232032776,
@@ -2426,7 +2426,7 @@
    "removed": 12,
    "required": 12,
    "sims": 391,
-   "hash": "045662597bc1dab7",
+   "hash": "281bd92d77651f58",
    "shots": [
     [
      0.30001139640808105,
@@ -2457,7 +2457,7 @@
    "removed": 11,
    "required": 11,
    "sims": 531,
-   "hash": "285507a1757dfc4a",
+   "hash": "c0db79336db5ac30",
    "shots": [
     [
      -0.6000002026557922,
@@ -2488,7 +2488,7 @@
    "removed": 17,
    "required": 17,
    "sims": 491,
-   "hash": "5bea5543b3139f1a",
+   "hash": "df831dff19cc29a1",
    "shots": [
     [
      0.25,
@@ -2519,7 +2519,7 @@
    "removed": 5,
    "required": 5,
    "sims": 421,
-   "hash": "b3ef4355bf42fecc",
+   "hash": "6dba6a6cb914b34c",
    "shots": [
     [
      0.30000001192092896,
@@ -2550,7 +2550,7 @@
    "removed": 18,
    "required": 18,
    "sims": 719,
-   "hash": "d9b75142d468df4a",
+   "hash": "1009a01bed177ae7",
    "shots": [
     [
      0.08988247066736221,
@@ -2586,7 +2586,7 @@
    "removed": 3,
    "required": 3,
    "sims": 494,
-   "hash": "6916d9d89a22b33c",
+   "hash": "e5cd6c2ce4545f1b",
    "shots": [
     [
      1.2096305113118433e-07,
@@ -2622,7 +2622,7 @@
    "removed": 22,
    "required": 22,
    "sims": 847,
-   "hash": "2fae4114876c2b41",
+   "hash": "ca8996399321e37e",
    "shots": [
     [
      0.5997234582901001,
@@ -2663,7 +2663,7 @@
    "removed": 21,
    "required": 21,
    "sims": 687,
-   "hash": "651ec3202eb5253d",
+   "hash": "d104cda2e6bdaea7",
    "shots": [
     [
      -0.4436718821525574,
@@ -2704,7 +2704,7 @@
    "removed": 29,
    "required": 29,
    "sims": 1833,
-   "hash": "fd9994217ff175e4",
+   "hash": "d5050895d2a2ae63",
    "shots": [
     [
      0.7995424270629883,
@@ -2755,7 +2755,7 @@
    "removed": 12,
    "required": 12,
    "sims": 478,
-   "hash": "c7a8ecc05ea69df0",
+   "hash": "04105a77bc701878",
    "shots": [
     [
      0.35988619923591614,
@@ -2781,7 +2781,7 @@
    "removed": 6,
    "required": 6,
    "sims": 737,
-   "hash": "7809dcdb353c883a",
+   "hash": "88de24bd4c6eeaab",
    "shots": [
     [
      0.530057430267334,
@@ -2812,7 +2812,7 @@
    "removed": 12,
    "required": 11,
    "sims": 594,
-   "hash": "36e39ec043f043a4",
+   "hash": "26922f19bc30d631",
    "shots": [
     [
      -1.8897801055572927e-05,
@@ -2848,7 +2848,7 @@
    "removed": 10,
    "required": 10,
    "sims": 534,
-   "hash": "d2a073f7a25550ef",
+   "hash": "6d7ea18db5b63bb0",
    "shots": [
     [
      0.39997515082359314,
@@ -2884,7 +2884,7 @@
    "removed": 21,
    "required": 21,
    "sims": 969,
-   "hash": "3a992cf617ba1ef5",
+   "hash": "843798f1bcec87d7",
    "shots": [
     [
      0.3420591652393341,
@@ -2920,7 +2920,7 @@
    "removed": 29,
    "required": 29,
    "sims": 1380,
-   "hash": "f63179255dc85aa6",
+   "hash": "7775b69552ca2356",
    "shots": [
     [
      -1.3762117305304855e-05,
@@ -2966,7 +2966,7 @@
    "removed": 22,
    "required": 21,
    "sims": 997,
-   "hash": "8cf36c9657ec9a23",
+   "hash": "a633f73c050b44b4",
    "shots": [
     [
      0.6781062483787537,
@@ -3007,7 +3007,7 @@
    "removed": 11,
    "required": 11,
    "sims": 709,
-   "hash": "3605295b203313ae",
+   "hash": "49ff921b12186d40",
    "shots": [
     [
      0.13247129321098328,
@@ -3043,7 +3043,7 @@
    "removed": 27,
    "required": 27,
    "sims": 807,
-   "hash": "3079bbf7327708a7",
+   "hash": "a6146a3805bbbd5a",
    "shots": [
     [
      -0.24200116097927094,
@@ -3084,7 +3084,7 @@
    "removed": 25,
    "required": 25,
    "sims": 1324,
-   "hash": "36e3f3087d59ccbc",
+   "hash": "2756cb6c1b663e1d",
    "shots": [
     [
      0.3601778745651245,
@@ -3145,7 +3145,7 @@
    "removed": 15,
    "required": 15,
    "sims": 842,
-   "hash": "57ae06ff550fa3dc",
+   "hash": "f3a9c5ee2edbe7fb",
    "shots": [
     [
      -0.6080145835876465,
@@ -3181,7 +3181,7 @@
    "removed": 16,
    "required": 15,
    "sims": 53,
-   "hash": "7a7e3dc1c97bdf56",
+   "hash": "f33ba999d284c926",
    "shots": [
     [
      -0.279913067817688,
@@ -3217,7 +3217,7 @@
    "removed": 13,
    "required": 13,
    "sims": 62,
-   "hash": "b0e4dcc6f06749ee",
+   "hash": "cd7e0698c0e4f88b",
    "shots": [
     [
      -0.4500579535961151,
@@ -3253,7 +3253,7 @@
    "removed": 13,
    "required": 13,
    "sims": 927,
-   "hash": "68fe66b1912f97be",
+   "hash": "f31c6dd6d183fa48",
    "shots": [
     [
      -0.5001575350761414,
@@ -3289,7 +3289,7 @@
    "removed": 15,
    "required": 15,
    "sims": 184,
-   "hash": "41dc7dc967b1482c",
+   "hash": "ebaa30d43e1e9147",
    "shots": [
     [
      0.5599605441093445,
@@ -3330,7 +3330,7 @@
    "removed": 11,
    "required": 11,
    "sims": 637,
-   "hash": "379853a79237f556",
+   "hash": "89d90cf1f2c1dfad",
    "shots": [
     [
      0.24196597933769223,
@@ -3371,7 +3371,7 @@
    "removed": 19,
    "required": 19,
    "sims": 642,
-   "hash": "5fe29173ef108cfc",
+   "hash": "13628d4bcef48f99",
    "shots": [
     [
      4.9518657760927454e-05,
@@ -3412,7 +3412,7 @@
    "removed": 9,
    "required": 9,
    "sims": 830,
-   "hash": "2ff3f80ddc7bc593",
+   "hash": "861cf8687de2736c",
    "shots": [
     [
      -0.6381201148033142,
@@ -3458,7 +3458,7 @@
    "removed": 18,
    "required": 18,
    "sims": 42,
-   "hash": "db8c29e1d8815500",
+   "hash": "22871dbfca870e1e",
    "shots": [
     [
      0.49939972162246704,
@@ -3504,7 +3504,7 @@
    "removed": 16,
    "required": 16,
    "sims": 1403,
-   "hash": "1df8e5df0cff7ddb",
+   "hash": "53be97056b1502a3",
    "shots": [
     [
      0.00021809937607031,
@@ -3555,7 +3555,7 @@
    "removed": 9,
    "required": 9,
    "sims": 1067,
-   "hash": "04bf90af67e30fd3",
+   "hash": "961e37407f98b76c",
    "shots": [
     [
      -0.09601928293704988,
@@ -3596,7 +3596,7 @@
    "removed": 20,
    "required": 20,
    "sims": 727,
-   "hash": "06c5592970667380",
+   "hash": "8fdac355f5b77fd4",
    "shots": [
     [
      0.549936830997467,
@@ -3637,7 +3637,7 @@
    "removed": 12,
    "required": 12,
    "sims": 23,
-   "hash": "e969e539a8322c89",
+   "hash": "a6b2328d6406c95e",
    "shots": [
     [
      -0.4080325365066528,
@@ -3683,7 +3683,7 @@
    "removed": 19,
    "required": 19,
    "sims": 94,
-   "hash": "d89b004b0e81040e",
+   "hash": "686297af41198b4f",
    "shots": [
     [
      -0.41996273398399353,
@@ -3734,7 +3734,7 @@
    "removed": 17,
    "required": 17,
    "sims": 103,
-   "hash": "6f0899f11242a456",
+   "hash": "2876379070d94c6b",
    "shots": [
     [
      -2.494006730557885e-05,
@@ -3785,7 +3785,7 @@
    "removed": 20,
    "required": 20,
    "sims": 1283,
-   "hash": "86b834697eab9a5d",
+   "hash": "38e005867d203cf3",
    "shots": [
     [
      -0.07804453372955322,
@@ -3836,7 +3836,7 @@
    "removed": 15,
    "required": 15,
    "sims": 113,
-   "hash": "af72b14bde9b39ed",
+   "hash": "bb8231e910bb6d3b",
    "shots": [
     [
      0.00104092655237764,
@@ -3887,7 +3887,7 @@
    "removed": 12,
    "required": 12,
    "sims": 1756,
-   "hash": "335b3094889fb6ed",
+   "hash": "123612a19ef213cc",
    "shots": [
     [
      0.16213643550872803,
@@ -3943,7 +3943,7 @@
    "removed": 22,
    "required": 22,
    "sims": 491,
-   "hash": "b97061ecd8947a48",
+   "hash": "72659fd78597db87",
    "shots": [
     [
      -0.06195618957281113,
@@ -4004,7 +4004,7 @@
    "removed": 26,
    "required": 26,
    "sims": 156,
-   "hash": "0be5ab51ffe12c92",
+   "hash": "70dfc0201575ff06",
    "shots": [
     [
      0.5007274150848389,
@@ -4064,7 +4064,7 @@
    "shots_used": 4,
    "removed": 10,
    "required": 10,
-   "hash": "9f3a9f396f6a31ab",
+   "hash": "1d9574568f8a85aa",
    "shots": [
     [
      7.5773314165417105e-06,
@@ -4094,7 +4094,7 @@
    "shots_used": 2,
    "removed": 10,
    "required": 10,
-   "hash": "6606cea94f045940",
+   "hash": "1285612214537074",
    "shots": [
     [
      0.20024171471595764,
@@ -4115,7 +4115,7 @@
    "removed": 13,
    "required": 13,
    "sims": 41,
-   "hash": "23ccb0182ac28731",
+   "hash": "5befec28750d6045",
    "shots": [
     [
      -0.600002110004425,
@@ -4141,7 +4141,7 @@
    "removed": 12,
    "required": 12,
    "sims": 772,
-   "hash": "0943c136c729cd2f",
+   "hash": "56c94f5899bd24dc",
    "shots": [
     [
      -0.4899888038635254,
@@ -4172,7 +4172,7 @@
    "removed": 9,
    "required": 9,
    "sims": 100,
-   "hash": "f6bf9479625169c5",
+   "hash": "3288cb6ba79648cd",
    "shots": [
     [
      0.19993089139461517,
@@ -4203,7 +4203,7 @@
    "removed": 13,
    "required": 12,
    "sims": 60,
-   "hash": "e8765c2b72b94a29",
+   "hash": "15655eb179f10228",
    "shots": [
     [
      -0.020045563578605652,
@@ -4234,7 +4234,7 @@
    "removed": 7,
    "required": 7,
    "sims": 23,
-   "hash": "6ab6ef3aa7c4de4d",
+   "hash": "9c37f4eb737be97a",
    "shots": [
     [
      0.5999680757522583,
@@ -4260,7 +4260,7 @@
    "removed": 14,
    "required": 14,
    "sims": 50,
-   "hash": "be71b6e728a7fbcc",
+   "hash": "df6c9459cec16bd6",
    "shots": [
     [
      -0.7301337718963623,
@@ -4296,7 +4296,7 @@
    "removed": 18,
    "required": 17,
    "sims": 59,
-   "hash": "6b16b527c852a214",
+   "hash": "7526f960f2717be7",
    "shots": [
     [
      0.3602079451084137,
@@ -4327,7 +4327,7 @@
    "removed": 13,
    "required": 13,
    "sims": 491,
-   "hash": "4b4bc7fbe147a853",
+   "hash": "4f91a5b2b03b5eec",
    "shots": [
     [
      -0.5099425911903381,
@@ -4358,7 +4358,7 @@
    "removed": 8,
    "required": 8,
    "sims": 26,
-   "hash": "f8266b3a0f727deb",
+   "hash": "a26700de31f2d670",
    "shots": [
     [
      -0.49999168515205383,
@@ -4384,7 +4384,7 @@
    "removed": 11,
    "required": 11,
    "sims": 29,
-   "hash": "02f1125c06f8a534",
+   "hash": "d5cfbb4b3bda2a31",
    "shots": [
     [
      -0.1800164133310318,
@@ -4415,7 +4415,7 @@
    "removed": 10,
    "required": 10,
    "sims": 358,
-   "hash": "a50145fcf5554f3e",
+   "hash": "9f72233d4253ad37",
    "shots": [
     [
      0.4499642550945282,
@@ -4441,7 +4441,7 @@
    "removed": 6,
    "required": 6,
    "sims": 52,
-   "hash": "4cde924ef8826573",
+   "hash": "b15299bf5fadf106",
    "shots": [
     [
      0.529999852180481,
@@ -4477,7 +4477,7 @@
    "removed": 19,
    "required": 19,
    "sims": 67,
-   "hash": "a14135932add3fa0",
+   "hash": "ef925d78bc30b34c",
    "shots": [
     [
      -0.4800286889076233,
@@ -4513,7 +4513,7 @@
    "removed": 15,
    "required": 15,
    "sims": 46,
-   "hash": "eb6d1fc792286511",
+   "hash": "e42acab5cc0e2d44",
    "shots": [
     [
      0.040011677891016006,
@@ -4544,7 +4544,7 @@
    "removed": 15,
    "required": 14,
    "sims": 38,
-   "hash": "c5be358867f94ad6",
+   "hash": "012a651b9abbf024",
    "shots": [
     [
      0.45997169613838196,
@@ -4575,7 +4575,7 @@
    "removed": 14,
    "required": 14,
    "sims": 37,
-   "hash": "376094385b12bf06",
+   "hash": "b058258d32c5ccc7",
    "shots": [
     [
      0.26996108889579773,
@@ -4606,7 +4606,7 @@
    "removed": 9,
    "required": 9,
    "sims": 50,
-   "hash": "95fd25632c9af09f",
+   "hash": "4efa47797c4eb769",
    "shots": [
     [
      -0.029943587258458138,
@@ -4642,7 +4642,7 @@
    "removed": 29,
    "required": 29,
    "sims": 1,
-   "hash": "b2bc03eca9c388da",
+   "hash": "c9733ecb26fdcd25",
    "shots": [
     [
      0.3698038160800934,
@@ -4678,7 +4678,7 @@
    "removed": 8,
    "required": 8,
    "sims": 165,
-   "hash": "b2626d9fb84d0867",
+   "hash": "ac2beb2570238b97",
    "shots": [
     [
      -4.7480804710176017e-07,
@@ -4699,7 +4699,7 @@
    "removed": 3,
    "required": 3,
    "sims": 80,
-   "hash": "210690bbf63cf82b",
+   "hash": "daa0415973d59796",
    "shots": [
     [
      -0.39000001549720764,
@@ -4720,7 +4720,7 @@
    "removed": 7,
    "required": 7,
    "sims": 185,
-   "hash": "c7baa7c129a04d48",
+   "hash": "a3182c69ef6e162d",
    "shots": [
     [
      0.4300001561641693,
@@ -4741,7 +4741,7 @@
    "removed": 9,
    "required": 8,
    "sims": 150,
-   "hash": "0840a500d7d39fef",
+   "hash": "ef6b5c8771c8b3ae",
    "shots": [
     [
      0.39800167083740234,
@@ -4762,7 +4762,7 @@
    "removed": 5,
    "required": 4,
    "sims": 203,
-   "hash": "892806b1a039b86a",
+   "hash": "7f69ce66a6fda6db",
    "shots": [
     [
      0.6800357699394226,
@@ -4788,7 +4788,7 @@
    "removed": 8,
    "required": 8,
    "sims": 105,
-   "hash": "1ca12afe730e455d",
+   "hash": "07ca039bc00afd41",
    "shots": [
     [
      0.6520000100135803,
@@ -4809,7 +4809,7 @@
    "removed": 2,
    "required": 2,
    "sims": 42,
-   "hash": "b132cd4b5fbb7466",
+   "hash": "e04575b8d4031771",
    "shots": [
     [
      -0.44600003957748413,
@@ -4825,7 +4825,7 @@
    "removed": 4,
    "required": 3,
    "sims": 120,
-   "hash": "5eecb18c1dd67a99",
+   "hash": "3ebf797432608719",
    "shots": [
     [
      -0.2499878704547882,
@@ -4846,7 +4846,7 @@
    "removed": 4,
    "required": 4,
    "sims": 70,
-   "hash": "eaa284274095bfd5",
+   "hash": "ea432c0338232090",
    "shots": [
     [
      0.4183153510093689,
@@ -4867,7 +4867,7 @@
    "removed": 15,
    "required": 15,
    "sims": 323,
-   "hash": "f437258dea31df15",
+   "hash": "9c7fea3c35c3131a",
    "shots": [
     [
      0.019601399078965187,
@@ -4893,7 +4893,7 @@
    "removed": 3,
    "required": 3,
    "sims": 32,
-   "hash": "a87f2126a83f2e6f",
+   "hash": "474d8bd5b1146574",
    "shots": [
     [
      0.5299999713897705,
@@ -4909,7 +4909,7 @@
    "removed": 4,
    "required": 3,
    "sims": 125,
-   "hash": "f90fc76b8783901c",
+   "hash": "fb668f68ccb7b9bb",
    "shots": [
     [
      -0.11999999731779099,
@@ -4930,7 +4930,7 @@
    "removed": 2,
    "required": 2,
    "sims": 42,
-   "hash": "0ba52dc621c8354e",
+   "hash": "288e397052c0a964",
    "shots": [
     [
      0.3999735713005066,
@@ -4946,7 +4946,7 @@
    "removed": 8,
    "required": 8,
    "sims": 205,
-   "hash": "af93eaeed7f786ca",
+   "hash": "0b2d7b30f682ad15",
    "shots": [
     [
      -0.8319951295852661,
@@ -4967,7 +4967,7 @@
    "removed": 4,
    "required": 4,
    "sims": 90,
-   "hash": "6827a26918433842",
+   "hash": "f1e4a1d892140013",
    "shots": [
     [
      0.28199997544288635,
@@ -4988,7 +4988,7 @@
    "removed": 3,
    "required": 3,
    "sims": 32,
-   "hash": "74e3565b4f7e7697",
+   "hash": "020adaa16366652e",
    "shots": [
     [
      0.510001540184021,
@@ -5004,7 +5004,7 @@
    "removed": 4,
    "required": 4,
    "sims": 138,
-   "hash": "13fad1230119b0a0",
+   "hash": "44af0ec067d6862c",
    "shots": [
     [
      -0.16401085257530212,
@@ -5030,7 +5030,7 @@
    "removed": 3,
    "required": 3,
    "sims": 120,
-   "hash": "186797b48378fbd1",
+   "hash": "1196f41e74bcc082",
    "shots": [
     [
      -0.7560000419616699,
@@ -5051,7 +5051,7 @@
    "removed": 4,
    "required": 4,
    "sims": 43,
-   "hash": "ff89900b730ad9f2",
+   "hash": "0bb0a25aece76aee",
    "shots": [
     [
      0.6779999732971191,
@@ -5067,7 +5067,7 @@
    "removed": 14,
    "required": 14,
    "sims": 544,
-   "hash": "dbb4de41f5f499db",
+   "hash": "a57bee066f57c213",
    "shots": [
     [
      0.03781183809041977,

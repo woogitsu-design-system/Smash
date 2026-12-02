@@ -4,7 +4,7 @@ Fixture 9200 runs on the Alpine table with a 90° positive world-Y step, two sep
 
 The fast regression fires at world position (−0.66, 1.11, 0.18), then (−0.22, 1.11, −0.61). Both the lite simulation and the full Alpine scene win 3★ on shot two with base energy 1.0, zero bonus shots and no booster. The second target is the rotated position of the surviving bottle. A fresh solver branch restored after shot one can replay the same win or miss its last shot and lose.
 
-The 101 checks cover the optional schema, resolution before rotation, touch and scripted input lock, intermediate and final angles, the fixed platform anchor, and rotation of both the position and orientation of the survivor (3 mm position tolerance). Terminal shots produce no new angle updates. Two additional branches within those checks simulate a verdict while a product is airborne beyond the rim. It keeps falling during the turn and resolves directly to victory or protected-item defeat with a shot still available.
+The regression suite covers the optional schema, resolution before rotation, touch and scripted input lock, intermediate and final angles, the fixed platform anchor, and rotation of both the position and orientation of the survivor (3 mm position tolerance). Terminal shots produce no new angle updates. Two additional branches within those checks simulate a verdict while a product is airborne beyond the rim. It keeps falling during the turn and resolves directly to victory or protected-item defeat with a shot still available.
 
 The full-scene regression pauses both the 90° and 45° turns halfway, at 45° and 22.5° respectively. It checks the ring and surviving bottle on every sampled tick after synthetic application notifications, for 60 physics ticks in the background and five after returning to the foreground. Aiming and firing stay locked with the pause panel open. The test emits the HUD Resume button’s pressed signal and sends synthetic touch events through the gameplay viewport. Touch aiming stays locked until the turn finishes. In the 45° case, a touch starts during the resumed turn and stays held until READY. Its normal release sends no fire request, creates no projectile and leaves one shot available. At READY, a press starts aiming and a canceled release returns to READY with the second shot still available and no projectile. The resumed pose approximately matches the uninterrupted route. The resumed 90° scene uses the same scripted second shot.
 
@@ -25,6 +25,16 @@ A full-scene branch uses one bonus shot to exercise consecutive turns. It restor
 A second full-scene branch restores a 45° READY snapshot with two shots available, using the same bonus shot. A deliberate miss at (1.9, 4.4, 0.0) preserves one counted removal and carries the ring and surviving bottle to 90°. The third shot at (0.18, 1.11, 0.66) wins 1★ without another turn.
 
 Both independent beam searches (lite and full scene) found the reverse order in 30 simulated candidates each. Shooting (0.61, 1.11, −0.22) then (0.18, 1.11, 0.66) removed 2/2 for 3★.
+
+## Second touch on the HUD
+
+In the full 9200 scene, the stock control kept aiming when a second finger landed on the Pause button. The button consumed that touch before the aim controller saw it. The fixed controller tracks pressed touch indices before GUI dispatch. Aim start, drag and release stay in the unhandled input path.
+
+The same synthetic touch sequence failed three checks on stock and passed all 115 checks on the fixed controller. Both release orders returned to READY with the starting ammo. A touch already held on the HUD blocked a second finger from aiming. Emulated mouse Pause and Back still worked. A fresh one-finger gesture fired exactly one Normal shot.
+
+The shared solution fingerprint covers the whole aim controller script. With the original solution file in place, all 140 recorded lite routes replayed to three stars and consumed exactly their 709 stored aims. The replay reported the previously observed Jolt job-capacity warning and two shutdown diagnostics. After verifying the replays, the hash update changed only each level hash and the shared code fingerprint. The Linux tests used the full HUD for touch checks and the lite scene for campaign replays.
+
+Verify archive SHA-256 `6e188085791e6968bc15c3d7749797f2905b8475848f2b10e6e5a3559942670c`, then run `sha256sum -c SHA256SUMS` and `python3 -B verify_receipts.py` from a fresh extraction. [Focused test and campaign replay receipts](../verification/hud_second_touch/receipts.tar.gz)
 
 ## Live protection marker
 
