@@ -17,6 +17,12 @@ The clearing shot left the remaining products intact. P02, p03, p05 and p06 move
 
 A single modeled 10 mm lowering of the clearing aim kept all five rays on p25. The unimpeded path still overlapped p02 and p03 at essentially the same times and depths. The modeled change failed the screen for a new clearing shot. [Exact rejected aim and numerical comparison](alpine_seed_135/9109-alternate-screen-rejection.tar.gz)
 
+## The opening cue in the Mobile renderer on Linux
+
+The uncropped 540×960 Forward Mobile frame shows p25's foreground strawberry jar covering part of p02's lower-right outline. The cola bottle's neck, shoulder and left label remain visible. The stock HUD shows 0/10 and fifteen Normal rounds at READY. No shot was fired, and the checked HUD controls stayed within their bounds. The single frame recorded 44 visible draw calls.
+
+Projected collider footprints overlap across 25.65% of p02's area, with p25 about 0.482 m closer to the camera. The two values describe the stock collider projection, separately from the visible outline in the PNG. The capture used software Vulkan under Linux Xvfb. [Uncropped stock PNG, camera and raw renderer receipts](alpine_seed_135/9109-mobile-opening-receipts.tar.gz)
+
 ## Offline readback from a checkout
 
 From a fresh outer lane archive extraction, verify `sha256sum -c SHA256SUMS` and unpack the embedded `frozen-tape.tar.gz` so its runner is available at `frozen/run.py`. The frozen runner records the original machine's checkout path. This verified readback supplies a local checkout containing the pinned Git object without editing the sealed runner.
@@ -40,5 +46,21 @@ reader.__globals__['REPO'] = Path(repo).resolve()
 sys.argv = [entry, *argv]
 raise SystemExit(reader())
 PY
+cmp READBACK.json reproduced.json
+```
+
+### Mobile portrait readback
+
+The portable helper supplies a local Git checkout to both the portrait reader and its nested Full replay reader. It uses the frozen toolchain's recorded paths. Run it from a fresh outer portrait archive extraction. [Portable portrait helper](alpine_seed_135/read_mobile_portrait.py)
+
+```sh
+sha256sum -c SHA256SUMS
+mkdir -p frozen
+tar -xzf frozen-tape.tar.gz -C frozen --strip-components=1
+ss_checkout=/path/to/checkout
+ss_reader=/path/to/read_mobile_portrait.py
+python3 -B "$ss_reader" frozen/run.py "$ss_checkout" \
+  --manifest-sha256 a2ad921677b51e0d5ffdc1c0a3f7fbeb238052cdfaf3c50c52d7fab0ccdea2a0 \
+  --receipts receipts > reproduced.json
 cmp READBACK.json reproduced.json
 ```
