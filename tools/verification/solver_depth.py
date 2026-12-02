@@ -38,10 +38,13 @@ def positive(value):
     return type(value) is int and value > 0
 
 
-def cumulative(values):
+def nonnegative_counts(values):
     return (isinstance(values, list) and bool(values)
-            and all(type(v) is int and v >= 0 for v in values)
-            and all(a <= b for a, b in zip(values, values[1:])))
+            and all(type(v) is int and v >= 0 for v in values))
+
+
+def cumulative(values):
+    return nonnegative_counts(values) and all(a <= b for a, b in zip(values, values[1:]))
 
 
 def first_crossing(values, required):
@@ -161,7 +164,7 @@ def profile_depth(record, row):
     profile = record.get("profile")
     if not positive(required):
         return "missing_calibrated_requirement"
-    if not cumulative(profile):
+    if not nonnegative_counts(profile):
         return "missing_or_invalid_profile"
     row["profile_depth"] = first_crossing(profile, required)
     if row["profile_depth"] is None:
@@ -242,9 +245,14 @@ def report(path, *, include_stock_profile=False):
         target = targets[uid]["target"]
         if not positive(target):
             raise ValueError(f"Invalid target for {uid}")
+        treatments = {
+            key: generation[key]
+            for key in ("ground_target", "relocate_target", "shift_target_x", "cap_shots")
+            if generation.get(key, {}).get("id") == uid
+        }
         arm = grammar
         for treatment in ("ground_target", "relocate_target"):
-            if generation.get(treatment, {}).get("id") == uid:
+            if treatment in treatments:
                 arm = treatment
         raw_fixture = path / f"level_{uid}.json"
         row = dict(id=uid, arm=arm, target=target, window=[target - 1, target + 1],
@@ -252,6 +260,8 @@ def report(path, *, include_stock_profile=False):
                    replay_counts=record.get("removed_on_replay"), profile_depth=None, replay_depth=None,
                    classification=None, raw_sha256=digest(raw_fixture),
                    calibrated_sha256=digest(folder / f"level_{uid}.json"))
+        if treatments:
+            row["treatments"] = treatments
         if "failed_filter" in record:
             row["failed_filter"] = record["failed_filter"]
         if "error" in record:

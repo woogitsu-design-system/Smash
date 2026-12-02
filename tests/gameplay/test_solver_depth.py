@@ -59,6 +59,44 @@ class SolverDepthTest(unittest.TestCase):
         self.assertEqual((row["profile_depth"], row["replay_depth"]), (4, 2))
         self.assertEqual(report["classifications"], {"below": 1, "within": 0, "above": 0})
 
+    def test_nonmonotone_accepted_stock_profile_keeps_verified_replay_separate(self):
+        self.record["profile"] = [2, 4, 3, 7, 8]
+        row, = self.report()["levels"]
+        self.assertEqual(row["profile_depth"], 4)
+        self.assertIsNone(row["profile_unavailable"])
+        self.assertEqual((row["replay_depth"], row["classification"]), (2, "below"))
+
+    def test_treatment_metadata_is_scoped_to_the_measured_level(self):
+        path = self.archive / "generation.json"
+        generation = json.loads(path.read_text(encoding="utf-8"))
+        baseline, = self.report()["levels"]
+        self.assertNotIn("treatments", baseline)
+        generation["cap_shots"] = dict(id=9109, original=12, shots=9)
+        self.write(path, generation)
+        self.assertEqual(self.report()["levels"], [baseline])
+
+        generation["cap_shots"]["id"] = LEVEL
+        for accepted in (True, False):
+            with self.subTest(accepted=accepted):
+                shift = dict(id=LEVEL, item="p10", offset_tenths_mm=1000, accepted=accepted)
+                generation["shift_target_x"] = shift
+                self.write(path, generation)
+                row, = self.report()["levels"]
+                self.assertEqual(row.pop("treatments"), dict(shift_target_x=shift,
+                                                            cap_shots=generation["cap_shots"]))
+                self.assertEqual(row, baseline)
+
+    def test_existing_treatment_arms_keep_their_labels(self):
+        path = self.archive / "generation.json"
+        generation = json.loads(path.read_text(encoding="utf-8"))
+        for arm in ("ground_target", "relocate_target"):
+            with self.subTest(arm=arm):
+                treatment = dict(id=LEVEL, accepted=True)
+                self.write(path, dict(generation, **{arm: treatment}))
+                row, = self.report()["levels"]
+                self.assertEqual(row["arm"], arm)
+                self.assertEqual(row["treatments"], {arm: treatment})
+
     def test_missing_profile_does_not_erase_verified_route(self):
         del self.record["profile"]
         row, = self.report()["levels"]
