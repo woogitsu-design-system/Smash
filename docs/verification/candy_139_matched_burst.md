@@ -22,4 +22,4 @@ sha256sum -c SHA256SUMS
 python3 -B freeze/run.py readback --repo "$REPO" --receipts "$PWD/receipts" | cmp - readback.json
 ```
 
-[Sealed matched-opening evidence](candy_139_matched_burst/receipts.tar.gz)
+[Sealed matched-opening evidence](candy_139_matched_burst/receipts.tar.gz) · [Full chapter replays and map integration](candy_second_shift_136_140.md)
