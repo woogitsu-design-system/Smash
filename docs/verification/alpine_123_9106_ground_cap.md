@@ -27,7 +27,7 @@ The depth-one witness credited three, with p01, p04 and p25 absent from the surv
 | 1 | `be4cca1d3f846a60bee66844` |
 | 2 | `be8a3d703f7fffff3f28f5c3` → `be34c2d23f7ff875bdf4b3af` |
 
-The ground cap stayed on the board through the fixed A route on B. The fresh one-shot maximum on B removed it. A route-specific change therefore coexists with the same stock F6 rejection. No separate replay of the new stock winner or downstream generator stage ran. [Stock profile receipts](alpine_123_9106_ground_cap/stock-profile-receipts.tar.gz)
+The ground cap stayed on the board through the fixed A route on B. The fresh one-shot maximum on B removed it. A route-specific change therefore coexists with the same stock F6 rejection. A separate exact replay of the two-shot witness measured `[2, 6]`. The first shot credited p25 and p01, and the second first reported p02. [Stock profile receipts](alpine_123_9106_ground_cap/stock-profile-receipts.tar.gz) · [Renewed route and timing](alpine_123_9106_ground_cap_renewed_witness.md)
 
 ## Offline verification
 
