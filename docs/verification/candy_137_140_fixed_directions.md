@@ -15,6 +15,29 @@ Quality Hold recorded no loss of protected p03 in the exact run or any translati
 
 The observations describe the sealed aim points and stock outcomes. They leave player accuracy, the wider range of aim offsets, and the causes of the differences unmeasured.
 
+## Closing Bell recovery from the original −30 mm X route
+
+The highest-scoring translated Closing Bell arm had stopped at 12 of 14 credits after five shots. A separate bounded continuation re-fired the same five Normal aims and reproduced every settled credit mask. Closing Bell starts with 12 rounds and allows seven shots for three stars, leaving two shots inside that cap.
+
+| Shot | Stock centre predictions | Fresh exact outcome |
+| --- | --- | --- |
+| 6 | Five candidates, two predicted 13 credits | Aim `3f1caa6a3f6b260f3e9d274b` credited p02 and stopped READY at 13 |
+| 7 | Four candidates, all predicted READY at 13 | Aim `3e5f95d43f7ae122be02fd36` added no credit and stopped READY at 13 |
+
+Beam 1 and one centre per eligible body retained the first eligible exact continuation at each depth. The search replayed one candidate at each depth. The seven-shot line finished with five rounds left, and the bounded search produced no provisional three-star finish. The observed exhaustion applies to this retained branch and its tested centres. The later exact transfer from a different Lite route is a separate full-scene line.
+
+All actual launches, settled masks, prediction scores and private cleanup are in the archive. Offline readback checked all 1,189 pinned paths and the complete receipts. It reproduces terminal SHA-256 `38c70ad55e1b18156d7f72e3bc1577793286bac1cd4a8e7bd58a80e9ab94e548`. [Recovery search and raw receipts](candy_137_140_fixed_directions/closing-bell-minus-x-recovery.tar.gz)
+
+### Runner-up sixth aim
+
+A separate exact replay preserved the five −30 mm X aim words and all five settled masks, then fired the previously untested second-ranked sixth aim `3ed7a69d3f6e0af4bf469382` (big-endian float32 XYZ). The Normal shot launched at frame 581 and credited p02 at frame 627. The board returned to READY at frame 665 with 13 of 14 credits and six rounds left.
+
+The sixth shot produced the same credited IDs as the first-ranked sixth aim. The predeclared gate required a new p09 or p10 credit at this boundary. It closed, so there were zero seventh-shot predictions or exact attempts.
+
+The first branch allowed two depths, with at most five centre predictions and three exact checks per depth. This branch pinned the runner-up sixth aim and allowed at most one further depth, with up to four centre predictions and three exact checks. The experiment compared the settled credit masks for these two measured sixth aims.
+
+Both native stages exited zero. Offline readback checked all 1,189 pinned paths and confirmed private scope release. The terminal SHA-256 is `e2212b932666b6eefc088ce09b8784149e29b13bd177ff0a887f8a4d4032dec2`. [Runner-up replay and raw receipts](candy_137_140_fixed_directions/closing-bell-minus-x-runner-up.tar.gz)
+
 ## Source and receipts
 
 The exact routes are the tracked full-scene proofs below. The control for 137 uses the [integrated wider jar fixture](candy_137_jar_readability.md). The other controls reproduce the published chapter results. [Chapter integration and raw control replays](candy_second_shift_136_140.md)
