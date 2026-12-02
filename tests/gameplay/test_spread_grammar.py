@@ -5,6 +5,7 @@ import runpy
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 GENERATOR = Path(__file__).resolve().parents[2] / "tools/gameplay/gen"
@@ -26,8 +27,23 @@ class SpreadGrammarTest(unittest.TestCase):
 
         self.assertEqual(sum(entry["draw"] for entry in manifest["levels"]), 2282)
         self.assertEqual(sum(m["attempts"] for m in manifest["mutations"]), 284)
+        expected_outcomes = {
+            "gate_1": 77, "gate_2": 110, "target_supply": 20,
+            "not_grounded": 50, "novelty": 19, "accepted": 7,
+        }
+        totals = Counter()
+        for change in manifest["mutations"]:
+            outcomes = change["spread_outcomes"]
+            proposals, spacing = outcomes["proposals"], outcomes["spacing"]
+            self.assertEqual(proposals.keys(), expected_outcomes.keys())
+            self.assertEqual(sum(proposals.values()) + (spacing is not None), change["attempts"])
+            self.assertEqual(proposals["accepted"], int(change["accepted"]))
+            self.assertEqual(spacing is not None, "spacing_proposal" in change)
+            totals.update(proposals)
+        self.assertEqual(totals, expected_outcomes)
         refinements = [m for m in manifest["mutations"] if "spacing_proposal" in m]
         self.assertEqual([m["id"] for m in refinements], [9107])
+        self.assertEqual(refinements[0]["spread_outcomes"]["spacing"], "accepted")
         self.assertEqual(refinements[0]["spacing_proposal"], {
             "from_x": 0.66, "to_x": -0.22, "z": 0.55, "accepted": True,
         })
