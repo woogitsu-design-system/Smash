@@ -8,6 +8,10 @@ Crates Above and Below (151) is lab fixture 9270 with only the `id` changed. Its
 
 The recorded Lite solution is the low route with the exact plan words (hash `e0375270c1416c98`). Before the hash was stamped, all 151 recorded solutions replayed to 3★ in 738 shots. Do not use `merge_solutions.py --stamp` for single additions: it rewrites the key order of entries 141–143. Set the replayed hash directly instead. The measurement script `measure.gd` (per-shot first contact, credits and body poses in lite/full/fullhud) is in the receipts archive. [Measurements, receipts and reproduction](../verification/alpine_level_151.md)
 
+## Alpine Trials 152 attempt (no level added)
+
+Draft 153 "Bottle Over Can" (lab 9271) and held draft 152 "Cola and Carton" (lab 9272; 9273 adds a granted heavy first ball) passed both strict stability windows, but neither became level 152. On 9271 the high aim made first contact with the rear bottle and the low aim with the front can, as modelled. The low aim still credited the bottle five frames later. Every aim from y = 0.92 up credited it, and all three two-shot orders won 3★ in Lite, Full and Full with HUD. So the aim height is not a real decision, and the layout sits at 0.086 from 149 and 0.110 from 141. On 9273 only a heavy shot through the bottle into the carton credits two items (3★ in two shots in all modes), but that route repeats 148, and the silhouette stays at 0.154 from 148. A next candidate needs a new silhouette (distance from 141–151 around 0.3, as for 151) and a choice that changes credits. [Measurements and receipts](../verification/alpine_level_152.md)
+
 ## Second Shift 121–125
 
 Second Shift follows Alpine Return on a separate map page and uses the Candy Works scene. Completing 120 unlocks 121, including on a save made when 120 was the campaign finale. The first batch covered levels 121 through 125.
