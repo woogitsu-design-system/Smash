@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 135,
+ "level_count": 140,
  "levels": [
   {
    "id": 1,
@@ -2254,6 +2254,88 @@
    "ball_sequence": {
     "2": "heavy"
    }
+  },
+  {
+   "id": 136,
+   "world": "candy_works",
+   "title": "Sample Counter",
+   "objects": 6,
+   "goal": {
+    "type": "remove_count",
+    "required": 3
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 5,
+   "design": "Clear any three samples. Pick off the left chocolate and front tray, or try the raised macaron on the right. Two samples can stay.",
+   "file": "res://data/levels/level_136.json"
+  },
+  {
+   "id": 137,
+   "world": "candy_works",
+   "title": "Drop Shutter",
+   "objects": 6,
+   "goal": {
+    "type": "remove_count",
+    "required": 4
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 6,
+   "design": "Clear four packages. Try moving the purple box to drop the macaron above it and open the low line to the red jar, or take the macaron first.",
+   "file": "res://data/levels/level_137.json"
+  },
+  {
+   "id": 138,
+   "world": "candy_works",
+   "title": "Quality Hold",
+   "objects": 7,
+   "goal": {
+    "type": "remove_count",
+    "required": 3
+   },
+   "base_shots": 7,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 6,
+   "design": "Keep the gold sample on the table and clear three of the four other goods. Use the two raised chocolate stacks, or try the low tin with the sample behind it.",
+   "file": "res://data/levels/level_138.json"
+  },
+  {
+   "id": 139,
+   "world": "candy_works",
+   "title": "Split Spread",
+   "objects": 8,
+   "goal": {
+    "type": "remove_tagged",
+    "required": 4,
+    "product_ids": [
+     "macaron_stack",
+     "gummy_tub"
+    ]
+   },
+   "base_shots": 8,
+   "three_star_max_shots": 5,
+   "two_star_max_shots": 6,
+   "design": "Choose a side for the opening Burst. Try the purple package beside the pink macarons or the red tray beside the green tubs, then clear four sweets across the two sides.",
+   "file": "res://data/levels/level_139.json",
+   "ball_sequence": {
+    "1": "burst"
+   }
+  },
+  {
+   "id": 140,
+   "world": "candy_works",
+   "title": "Closing Bell",
+   "objects": 17,
+   "goal": {
+    "type": "remove_count",
+    "required": 14
+   },
+   "base_shots": 12,
+   "three_star_max_shots": 7,
+   "two_star_max_shots": 9,
+   "design": "Clear fourteen sweets around two staggered iron gates. Take the exposed front goods, or work one side at a time through the raised shelves and rear stock.",
+   "file": "res://data/levels/level_140.json"
   }
  ]
 }

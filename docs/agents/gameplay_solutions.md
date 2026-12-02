@@ -149,8 +149,59 @@ real-scene numbers (`SOLVE_REAL=1`) are in `docs/agents/gameplay.md`.
 | 133 | Rear Window | 8 | remove 2 tagged (macaron_stack) | 7 | 4 / 6 | 1 | 2/2 | 42 | `0ba52dc621c8354e` | (0.40, 1.20, -0.65) |
 | 134 | Angle Gauge | 12 | remove 8 (80 %) | 12 | 6 / 8 | 2 | 8/8 | 205 | `af93eaeed7f786ca` | (-0.83, 0.93, 0.35) → (0.38, 0.97, 0.26) |
 | 135 | Parcel Press | 5 | remove 4; balls 2: heavy | 7 | 5 / 6 | 2 | 4/4 | 90 | `6827a26918433842` | (0.28, 0.97, 0.73) → (0.01, 1.14, -0.48) |
+| 136 | Sample Counter | 6 | remove 3 | 6 | 3 / 5 | 1 | 3/3 | 32 | `74e3565b4f7e7697` | (0.51, 0.93, -0.48) |
+| 137 | Drop Shutter | 6 | remove 4 | 8 | 5 / 6 | 2 | 4/4 | 90 | `6fc21b2a62c459f5` | (-0.28, 1.40, 0.20) → (0.64, 1.01, 0.46) |
+| 138 | Quality Hold | 7 | remove 3 | 7 | 4 / 6 | 2 | 3/3 | 120 | `186797b48378fbd1` | (-0.76, 1.27, -0.28) → (0.01, 1.27, 0.16) |
+| 139 | Split Spread | 8 | remove 4 tagged (macaron_stack, gummy_tub); balls 1: burst | 8 | 5 / 6 | 1 | 4/4 | 43 | `ff89900b730ad9f2` | (0.68, 0.97, -0.26) |
+| 140 | Closing Bell | 17 | remove 14 | 12 | 7 / 9 | 5 | 14/14 | 544 | `dbb4de41f5f499db` | (0.04, 1.33, -0.66) → (0.65, 0.93, -0.53) → (-0.43, 1.42, -0.52) → (-0.73, 1.01, -0.03) → (0.23, 1.09, -0.11) |
 
 ## Raw solver output (last run: 5 level(s))
+```
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 136 3★ in 1 shot(s) (limit 3, 3/3 removed, 32 sims, 1.7s): (0.51, 0.93, -0.48)
+solvability: 1 level(s), 0 failure(s)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 137 3★ in 2 shot(s) (limit 5, 4/4 removed, 90 sims, 5.1s): (-0.28, 1.40, 0.20) -> (0.64, 1.01, 0.46)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 138 3★ in 2 shot(s) (limit 4, 3/3 removed, 120 sims, 6.1s): (-0.76, 1.27, -0.28) -> (0.01, 1.27, 0.16)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 139 3★ in 1 shot(s) (limit 5, 4/4 removed, 43 sims, 2.6s): (0.68, 0.97, -0.26)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
+
+WARNING: Jolt Physics job system exceeded the maximum number of jobs. This should not happen. Please report this. Waiting for jobs to become available...
+     at: CreateJob (modules/jolt_physics/spaces/jolt_job_system.cpp:125)
+PASS level 140 3★ in 5 shot(s) (limit 7, 14/14 removed, 544 sims, 28.8s): (0.04, 1.33, -0.66) -> (0.65, 0.93, -0.53) -> (-0.43, 1.42, -0.52) -> (-0.73, 1.01, -0.03) -> (0.23, 1.09, -0.11)
+solvability: 1 level(s), 0 failure(s)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+   at: clear (core/io/resource.cpp:810)
+```
+
+## Second Shift solver output for 131–135
 ```
 Godot Engine v4.6.stable.official.89cea1439 - https://godotengine.org
 

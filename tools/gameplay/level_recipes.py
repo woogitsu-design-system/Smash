@@ -1763,3 +1763,43 @@ level(135, "candy_works", "Parcel Press", count(4), 7, (5, 6), [
 ], design="Move a loose sweet first, then try the Heavy ball directly on the long parcel at the back. "
           "Clear any four pieces, including at least two crates.",
       balls={2: "heavy"})
+
+
+# ============================================================ SECOND SHIFT 136–140 ====
+
+level(136, "candy_works", "Sample Counter", count(3), 6, (3, 5), [
+    "toffee_tin@0.51,-0.48! choco_stack@-0.64,-0.11 cupcake_tray@-0.38,0.56 "
+    "gummy_tub@0.33,0.49 gumball_jar@-0.10,-0.58",
+    "macaron_stack@0.51,-0.48",
+], design="Clear any three samples. Pick off the left chocolate and front tray, or try the raised "
+          "macaron on the right. Two samples can stay.")
+
+level(137, "candy_works", "Drop Shutter", count(4), 8, (5, 6), [
+    "lollipop_box@-0.29,0.20! iron_weight@0.24,-0.09! gumball_jar@-0.46,-0.37 toffee_tin@0.64,0.46",
+    "macaron_stack@-0.28,0.20 cupcake_tray@0.26,-0.09",
+], design="Clear four packages. Try moving the purple box to drop the macaron above it and open "
+          "the low line to the red jar, or take the macaron first.")
+
+level(138, "candy_works", "Quality Hold", count(3), 7, (4, 6), [
+    "iron_weight@-0.60,-0.28! toffee_tin@0.44,-0.15 golden_candy@0.67,-0.59/90!^ "
+    "macaron_stack@-0.82,0.29 iron_weight@0.01,0.16!",
+    "choco_stack@-0.60,-0.28 choco_stack@0.01,0.16",
+], design="Keep the gold sample on the table and clear three of the four other goods. Use the "
+          "two raised chocolate stacks, or try the low tin with the sample behind it.")
+
+level(139, "candy_works", "Split Spread", tagged(4, ["macaron_stack", "gummy_tub"]), 8, (5, 6), [
+    "lollipop_box@-0.35,0.49! candy_apple_tray@0.36,0.47! "
+    "macaron_stack@-0.85,0.03 macaron_stack@-0.57,-0.23 macaron_stack@-0.37,-0.75 "
+    "gummy_tub@0.83,0.02 gummy_tub@0.57,-0.26 gummy_tub@0.35,-0.74",
+], design="Choose a side for the opening Burst. Try the purple package beside the pink macarons "
+          "or the red tray beside the green tubs, then clear four sweets across the two sides.",
+      balls={1: "burst"})
+
+level(140, "candy_works", "Closing Bell", count(14), 12, (7, 9), [
+    "gumball_jar@-0.62,0.50 cupcake_tray@-0.05,0.66 choco_stack@0.58,0.44 "
+    "toffee_tin@-0.73,-0.03 iron_weight@-0.25,0.12/90! iron_weight@0.23,-0.10/90! "
+    "gummy_tub@0.73,-0.08 lollipop_box@-0.57,-0.52 marshmallow_block@-0.07,-0.66 toffee_tin@0.52,-0.53",
+    "macaron_stack@0.58,0.44 lollipop_box@-0.73,-0.03 macaron_stack@-0.25,0.12 "
+    "lollipop_box@0.23,-0.10/90 golden_candy@-0.57,-0.52 gumball_jar@-0.07,-0.66 macaron_stack@0.52,-0.53",
+], design="Clear fourteen sweets around two staggered iron gates. Take the exposed front goods, "
+          "or work one side at a time through the raised shelves and rear stock.")
