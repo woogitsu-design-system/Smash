@@ -16,3 +16,5 @@ The run used exact B SHA-256 `fe5e99e5499624dbba5ad5e6bccf75d9bc3f9c210563d9e05d
 Extract this archive and verify `sha256sum -c RECEIPT_SHA256SUMS`. Extract `9106-renewed-B-freeze.tar.gz` into a separate directory and run `sha256sum -c SHA256SUMS` there. From that directory run `python -B run.py readback --repo "$REPO" --receipts "$EVIDENCE" --manifest-sha256 e5d2ee63e2b0253cb21f5656344f1354c462fb9a7a05d215e09cd93836346517` with the pinned Git object available and `EVIDENCE` set to the absolute path of this archive’s `evidence` directory.
 
 [Sealed two-shot replay and timing receipts](alpine_123_9106_ground_cap_renewed_witness/receipts.tar.gz) · [Grounded-cap comparison and stock profile](alpine_123_9106_ground_cap.md)
+
+A later static sweep tested 1,257 small planar changes to p02 around the measured second-shot lane. The tested placements failed to screen that lane or add an independent support. [Bounded p02 sweep](alpine_123_9106_ground_cap_p02_sweep.md)
