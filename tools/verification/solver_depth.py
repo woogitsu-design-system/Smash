@@ -85,15 +85,20 @@ def stock_crossing_witness(lines, row, counts, supply, crossing):
         if not isinstance(depths, list) or len(depths) != len(counts):
             return unavailable
         for depth, (entry, removed) in enumerate(zip(depths, counts), 1):
+            won = entry["won"]
             if (type(entry["depth"]) is not int or entry["depth"] != depth
-                    or type(entry["removed"]) is not int or entry["removed"] != removed):
+                    or type(entry["removed"]) is not int or entry["removed"] != removed
+                    or type(won) is not bool):
+                return unavailable
+            # Stock search returns as soon as it records a winning route.
+            if won and (depth != len(depths) or removed != supply
+                        or not positive(entry["shots_used"]) or entry["shots_used"] > depth):
                 return unavailable
 
         # A depth maximum may come from a different route at each depth.
         selected = depths[crossing - 1]
         shots, used, won = selected["shots"], selected["shots_used"], selected["won"]
         if (type(selected["required"]) is not int or selected["required"] != supply
-                or type(won) is not bool or (won and selected["removed"] != supply)
                 or not isinstance(shots, list) or len(shots) != crossing
                 or type(used) is not int or not 0 <= used <= len(shots)):
             return unavailable
@@ -150,6 +155,14 @@ def stock_profile(folder, fixture_file, record, row):
     saved = record.get("required", required)
     if gate != record["failed_filter"] or type(saved) is not int or saved != required:
         return unavailable_stock_profile("conflicting_profile_gate")
+    if "profile_calibration" in record:
+        calibration = record["profile_calibration"]
+        expected = dict(counting_total=supply, target_depth=row["target"],
+                        computed_required=required, first_crossing=crossing)
+        if not isinstance(calibration, dict) or any(
+                key not in calibration or type(calibration[key]) is not type(value)
+                or calibration[key] != value for key, value in expected.items()):
+            return unavailable_stock_profile("conflicting_profile_calibration")
     result = dict(available=True, counting_supply=supply, sampled_shot=sampled_shot or None,
                   computed_requirement=required, first_crossing=crossing, window_position=position,
                   filter=gate)
