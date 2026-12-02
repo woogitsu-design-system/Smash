@@ -1854,3 +1854,29 @@ level(145, "alpine", "Alpine lab 14", {"type": "remove_percent", "required": 16,
     "cola_glass@-0.5,-0.45! cola_glass@0,-0.45! jam_orange@0.5,-0.45!",
     "ice_pillar@-0.5,-0.45! jam_red@0,-0.45! jam_red@0.5,-0.45!",
 ], design="M0 seed=104, slot=14, draw=19, base=steps, tiers=5, target=5", turn_step_degrees=45)
+
+level(146, "alpine", "Clear Corner", count(2), 4, (2, 3), [
+    "cookie_box@0.11,0.34 jam_red@0.59,-0.32!^ juice_carton@-0.61,-0.24",
+], design="Clear the two cartons and keep the red jar. Both ends of the front box are open; "
+          "the right end lines up with the jar.")
+
+level(147, "alpine", "Side Lanes", count(5), 5, (4, 5), [
+    "jam_red@-.55,.28 jam_orange@.32,.53 jam_orange@-.66,-.53 jam_red@.48,-.54 "
+    "ice_pillar@-.04,.55! jam_orange@.70,.16",
+    "jam_red@-.55,.28",
+], design="Build four credits across the left stack and staggered right targets, then choose either rim target. The center ice is uncounted.")
+
+level(148, "alpine", "Bottle Before Box", count(4), 7, (3, 5), [
+    "orange_bottle@-0.22,0.58 cereal_box@0.03,0 cola_glass@0.43,-0.47 tin_can_teal@0.62,0.35",
+], design="Clear all four. The bottle lines up with the cereal box, but the box has an open face.")
+
+level(149, "alpine", "Quarter-turn Shield", count(3), 5, (3, 4), [
+    "soda_blue@0.63,0.44 cola_glass@-0.44,0.54 jam_orange@0.55,-0.45 jam_red@-0.54,-0.44!^",
+], design="Reacquire the scoring bottle after a quarter turn and keep the marked jar intact.",
+      turn_step_degrees=90)
+
+level(150, "alpine", "Bottle Terraces", tagged(5, ["cola_glass"]), 8, (5, 6), [
+    "ice_cube@-0.44,0.3!~ wood_crate_small@0.68,0.25! cola_glass@-0.8,-0.35 wood_crate@0.22,-0.51!",
+    "cola_glass@-0.44,0.3 cola_glass@0.68,0.25 cola_glass@0.22,-0.51 cola_glass@0.03,0.56",
+], design="Clear all five bottles. A free-standing bottle sits below the uneven terraces. "
+          "The chipped ice and tall rear crate create separate angles.")

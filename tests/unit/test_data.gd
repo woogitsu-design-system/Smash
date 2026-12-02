@@ -25,7 +25,7 @@ func test_worlds_json_contract() -> void:
 	var worlds: Array = res.data.worlds
 	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60],
 		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, 120],
-		"candy_works_return": [121, 140], "alpine_trials": [141, LevelLoader.max_level_id()]}
+		"candy_works_return": [121, 140], "alpine_trials": [141, 150]}
 	eq(worlds.size(), expected.size(), "eight declared campaign pages")
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:
@@ -39,6 +39,7 @@ func test_worlds_json_contract() -> void:
 	for w: Dictionary in worlds:
 		eq(int(w.levels[0]), next_first, "world %s starts right after the previous one" % w.id)
 		next_first = int(w.levels[1]) + 1
+	eq(next_first - 1, LevelLoader.max_level_id(), "the final chapter ends at the last indexed level")
 	var alpine: Dictionary = worlds[2]
 	var alpine_return: Dictionary = worlds[5]
 	eq(alpine_return.fallback_world, alpine.id, "Alpine Return uses the Alpine fallback art")

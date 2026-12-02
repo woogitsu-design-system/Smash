@@ -445,11 +445,31 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var trial_states := _states(pages[7])
-		_eq(trial_states.size(), 5, "Alpine Trials has the five published nodes")
-		if trial_states.size() == 5:
+		_eq(trial_states.size(), 10, "Alpine Trials shows L141–L150")
+		if trial_states.size() == 10:
 			_eq(trial_states[0], CURRENT, "L141 is current")
 			for state: int in trial_states.slice(1):
 				_eq(state, LOCKED, "Alpine Trials successors are still locked")
+	map.queue_free()
+	await _frames(2)
+	var through_145: Array = []
+	through_145.resize(145)
+	through_145.fill(3)
+	_reset_save({"highest_unlocked_level": 145, "levels": _levels(through_145)})
+	map = await _open_map(false)
+	_eq(int(map.get("page_index")), 7, "completed L145 save stays on Alpine Trials")
+	_eq(int(map.get("selected_level")), 146, "Play selects L146 after L145")
+	_check(bool(map.call("is_selected_playable")), "L146 is playable from the resumed map")
+	pages = map.get("pages")
+	if pages.size() == 8:
+		var resumed_states := _states(pages[7])
+		_eq(resumed_states.size(), 10, "the resumed Alpine Trials page shows ten levels")
+		if resumed_states.size() == 10:
+			for state: int in resumed_states.slice(0, 5):
+				_eq(state, DONE, "each completed Alpine Trials level retains its map state")
+			_eq(resumed_states[5], CURRENT, "L146 is current")
+			for state: int in resumed_states.slice(6):
+				_eq(state, LOCKED, "L147–L150 still require their preceding wins")
 	map.queue_free()
 	await _frames(2)
 	for previous_end: int in [105, 110, 115]:
