@@ -1,4 +1,4 @@
-# Snack Smash — handover (2026-11-30)
+# Snack Smash — handover (2026-12-02)
 
 Status of the project at hand-over to a new machine/session, how it is organised, how to set up a new
 environment, and what to do next. Written by the lead session that coordinated the agents.
@@ -6,9 +6,16 @@ environment, and what to do next. Written by the lead session that coordinated t
 The repository is `https://github.com/woogitsu-design-system/Smash.git`. The default and integration branch is `main`.
 Historical PR links refer to the original repository, where `ccr-a943878f-tivv81` was merged into `main` through PRs #1–#9 and later.
 
-## 0. Przekazanie projektu do nowej sesji Codex — 30.11.2026
+## 0. Przekazanie projektu do nowej sesji Codex — 02.12.2026
 
 **Domyślna gałąź i baza PR-ów to `main`.** Polecenie klonowania znajduje się w §4. Gotowy prompt dla nowej sesji jest w [docs/CODEX_START.md](CODEX_START.md).
+
+### Wznowienie od 2 grudnia
+
+- **Kampania.** PR #87 dodał 146–150 do Alpine Trials. Lokalna powtórka dała 150 zwycięstw na trzy gwiazdki w 736 strzałach. Przeszło 16 zestawów Godota i 197 sprawdzeń menu. Zapis z ukończonym 145 wybiera 146 i zachowuje wcześniejsze wyniki. CI PR potwierdziło 150 poziomów w paczce Android oraz podpisy v2 i v3. [PR #87](https://github.com/woogitsu-design-system/Smash/pull/87) · [CI PR](https://github.com/woogitsu-design-system/Smash/actions/runs/46910863544) · [Surowe wyniki i powtórki](verification/alpine_trials_campaign_146_150.md)
+- **Generator.** Opcjonalny raport dostępu mierzy widoczność i tor zwykłej kuli na gotowych planszach. Dla 252 z 1 654 środków widocznych na pięciu promieniach dwa modele wykazały wcześniejszy kontakt z przeszkodą. W próbie Full 143/9103 strzał, który najpierw trafił przednią butelkę, zaliczył dwa cele, a bezpośredni strzał w drugi słoik jeden. Używaj raportu jako opisu toru, a wynik strzału potwierdzaj w Godocie. [Raport i polecenie](verification/spread_141_149_access.md) · [Próba 143/9103](verification/alpine_seed_143.md)
+- **Następne plansze.** Zacznij od 9270, kandydata na 151. Przeszedł oba okna stabilności i ma dwustrzałową trasę na trzy gwiazdki w obu trybach. Następna próba porównuje otwarcie niskie z wysokim. Szkic 152 wstrzymano ze względu na podobieństwo do 141. Na 153 model porównuje dwa punkty celowania na tej samej tylnej butelce. [Zapis 151–153 i instrukcje](verification/alpine_151_153_drafts.md)
+- **Urządzenia i decyzje.** Właściciel pominął test na fizycznym Androidzie. Wyniki Full i Lite pochodzą z Godota na Linuksie. Android jest pierwszą platformą, a iOS następną. Decyzje o zamrożeniu fizyki i o dodaniu nowej scenerii 3D należą do właściciela. APK dla właściciela powstaje na osobną prośbę.
 
 | Część | Co można uruchomić | Dowód lub instrukcja |
 |---|---|---|

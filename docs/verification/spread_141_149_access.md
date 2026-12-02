@@ -25,3 +25,10 @@ The offline control reproduced the previously measured 140/9104 named firsts for
 The archive contains the pinned stock source subset, exact generated recipes and fixtures, per-seed stock accounting, all target rows, and the analysis. Run `sha256sum -c SHA256SUMS` after extraction. `python3 -B audit.py` regenerates `summary.json` and `targets.jsonl` in place. To regenerate a stock seed with the same source, run `python3 -B source/tools/gameplay/gen/alpine_lab.py --seed 141 --grammar spread --out <new-unused-directory>` and compare its output with `seeds/141`. No native process is used by either command.
 
 The [static evidence archive](spread_141_149_access/static-receipts.tar.gz) has SHA-256 `f8d0c60ba42eab2a82a8cffa54d50b527b3274e382eed5b797e1e7a032651f9c`.
+
+
+## Opt-in report and measured control
+
+Run `python3 tools/gameplay/gen/access_report.py /path/to/generated --level 9103` on an existing generator output directory. The report writes JSON to stdout and records modeled ray names and first finite-ball overlaps. Both the V0 seed 41 and Spread seed 143 produced identical fixtures, recipes and metadata before and after the patch. Running the report left all 44 files byte-identical. [Regression receipts and reproducer](spread_141_149_access/access-report-regression-receipts.tar.gz)
+
+On seed 143/9103, the obstructed aim reported the foreground bottle first and eventually credited two items. The direct aim reported its jar first and credited one. The diagnostic records approach geometry. Those credit outcomes come from the separate Full run. [Measured comparison](alpine_seed_143.md)
