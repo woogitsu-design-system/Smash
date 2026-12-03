@@ -1886,3 +1886,11 @@ level(151, "alpine", "Crates Above and Below", count(2), 5, (3, 4), [
     "wood_crate_small@0,0.18",
 ], design="Clear any two of the three wooden crates. Try the rear rim crates or aim directly at the crate "
           "above the chipped ice.")
+
+level(152, "alpine", "Iron Before the Jars", count(3), 5, (3, 4), [
+    "ice_pillar@-0.75,-0.2! iron_weight@0,-0.6 ice_pillar@0.75,-0.2!",
+    "ice_pillar@-0.75,-0.2! ice_pillar@0.75,-0.2!",
+    "jam_red@-0.75,-0.2 jam_orange@0.75,-0.2",
+], design="Push the iron weight off the table and break both jars on the ice posts. The first ball is a free "
+          "heavy ball: only it shoves the weight off in one shot.",
+    balls={1: "heavy"})

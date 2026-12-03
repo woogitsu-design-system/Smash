@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 151,
+ "level_count": 152,
  "levels": [
   {
    "id": 1,
@@ -2514,6 +2514,24 @@
    "two_star_max_shots": 4,
    "design": "Clear any two of the three wooden crates. Try the rear rim crates or aim directly at the crate above the chipped ice.",
    "file": "res://data/levels/level_151.json"
+  },
+  {
+   "id": 152,
+   "world": "alpine",
+   "title": "Iron Before the Jars",
+   "objects": 7,
+   "goal": {
+    "type": "remove_count",
+    "required": 3
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Push the iron weight off the table and break both jars on the ice posts. The first ball is a free heavy ball: only it shoves the weight off in one shot.",
+   "file": "res://data/levels/level_152.json",
+   "ball_sequence": {
+    "1": "heavy"
+   }
   }
  ]
 }

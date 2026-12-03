@@ -1,4 +1,8 @@
-# Alpine Trials 152 · szkice 153 i 152 bez awansu
+# Alpine Trials 152 · Iron Before the Jars (po szkicach 153 i 152 bez awansu)
+
+Poziomem 152 został kandydat 9286 „Iron Before the Jars”. Jego pomiary są w [sekcji 9286](#152--iron-before-the-jars-lab-9286). Wcześniejsze szkice 153 i 152 opisują sekcje poniżej, bez zmian.
+
+## Szkice 153 i 152 bez awansu
 
 Żaden szkic nie został poziomem 152. Szkic 153 „Bottle Over Can” zmierzono pod numerem laboratoryjnym 9271, a wstrzymany szkic 152 „Cola and Carton” pod numerami 9272 i 9273. Oba przeszły oba okna stabilności. Na 153 przewidziane pierwsze kontakty się potwierdziły, ale nie wpływają na zaliczenia. Oba celowania zaliczają tylną butelkę, a każda kolejność dwóch strzałów daje 3★. Oba układy są też bardzo bliskie poziomom 141–151. Indeks kampanii, plan, strona mapy, rozwiązania i testy pozostały bez zmian.
 
@@ -83,3 +87,79 @@ Archiwum [receipts.tar.gz](alpine_level_152/receipts.tar.gz) zawiera skrypty `me
 ```sh
 tools/sandbox.sh <box> run --fixed-fps 60 -s res://tools/agent152/measure.gd -- 9271 "-0.4,1.04,-0.43;0.55,1.13,0.36" fullhud low_AB
 ```
+
+## 152 · Iron Before the Jars (lab 9286)
+
+Kandydat laboratoryjny 9286 stał się poziomem 152, dwunastym na stronie Alpine Trials. Plik `level_152.json` jest taki sam jak `level_9286.json`, poza polami `id`, `title` i `design`. Na środku stołu, z tyłu (z = −0,6), stoi żelazny odważnik p02, który liczy się do celu. Po bokach (x = ±0,75, z = −0,2) stoją dwa słupki z dwóch lodowych filarów. Filary nie liczą się do celu, a na każdym słupku stoi słoik (p06 i p07). Cel to usunięcie wszystkich trzech przedmiotów. Poziom ma 5 kul i progi 3★ ≤ 3 oraz 2★ ≤ 4. Pierwsza kula to przyznana ciężka kula (`ball_sequence` {1: heavy}). Pozostałe są zwykłe.
+
+Metalowego odważnika nie da się zniszczyć. Zalicza się dopiero wtedy, gdy spadnie ze stołu. Decyzja dotyczy tego, na co wydać ciężką kulę. Ciężka kula zrzuca odważnik jednym strzałem, a zwykła tylko go przesuwa. Słoiki pękają od zwykłej kuli.
+
+Wszystkie pomiary wykonano w Godot 4.6 stable `89cea1439` na Linuksie (headless, `--fixed-fps 60`), na bazie `4f7ad56`. Każdy przebieg startował w świeżym świecie. Żaden pomiar nie pochodzi z telefonu.
+
+### Jak powstał układ
+
+1. Statyczne sito (`screen.py`: ostrzeżenia układu, odległość od 1–151 tą samą sygnaturą co `distance.py`, raport dostępu) zastąpiło wstępne przebiegi w Godocie. Rodzina „słupki ze słoikami” (9301–9308) dała 0,29–0,36 od 141–151.
+2. Pierwsza wersja (9304) miała z przodu długą skrzynię zamiast odważnika. Odrzucono ją, a także jej warianty 9280–9284 ze skrzynią w z od 0,45 do −0,5. Zwykła kula wycelowana w górną krawędź skrzyni (y 1,16–1,24, |x| ≤ 0,3) najpierw ją pęka, a potem trafia drugi raz i niszczy. W siatce 72 celowań stało się tak w 13–21 przypadkach na wariant. Ciężka kula nie była więc potrzebna.
+3. W rodzinie z odważnikiem (9285–9289) ciężka kula zrzucała go w każdym z 5 sprawdzonych celowań przy z = −0,45, −0,6 i −0,7. Przy z = −0,7 jeden zwykły strzał w górną krawędź (y 1,13–1,18, x = 0) przewracał odważnik za stół. Przy z = −0,45 i −0,6 taki strzał nie zrzucał go w żadnym celowaniu. Wybrano z = −0,6, bo ciężka kula ma tam większy zapas.
+
+### Pojedynczy strzał w odważnik (Lite, 9286)
+
+| Próba | Siatka | Wynik |
+| --- | --- | --- |
+| Zwykła kula, po ciężkiej w lewy słoik | x od −0,2 do 0,2 co 0,05, y od 0,90 do 1,26 (14 wysokości), 126 celowań | odważnik nie spadł ani razu |
+| Ciężka kula, pierwszy strzał | ta sama siatka, 126 celowań | zalicza dokładnie p02 w 107 celowaniach. Nie zalicza przy y = 0,90 (kula trafia krawędź stołu) i przy wysokim trafieniu w wierzch (y 1,22–1,26). |
+| Dwie zwykłe kule w górną krawędź | x ∈ {−0,1; 0; 0,1}, y 1,12–1,20 | zrzucają odważnik przy y 1,13–1,18 (x = 0) i 1,16–1,17 (x = ±0,1) |
+| Zwykłe kule w środek ściany (0; 0,98; −0,6) | — | każdy strzał przesuwa odważnik o ok. 135 mm. Po trzech strzałach stoi w z = −1,006, nadal na stole. |
+
+### Trasy w trzech trybach
+
+Celowania to punkty świata. W zapisie binary32 BE są to: odważnik `000000003f7ae148bf19999a` (0; 0,98; −0,6), lewy słoik `bf400000400d70a4be4ccccd` (−0,75; 2,21; −0,2) i prawy słoik `3f400000400d70a4be4ccccd` (0,75; 2,21; −0,2). Dla trasy B górna krawędź odważnika to (0; 1,15; −0,6). Każdą trasę uruchomiono na 9286 i na ID 152 w trybach Lite, Full bez HUD i Full z HUD. Wszystkie 18 przebiegów dało te same kontakty kuli, klatki, zaliczenia i wynik dla danej trasy. Pozycje ocalałych brył różniły się o mniej niż 1 mm, a różnice większe dotyczyły tylko filara leżącego już za stołem.
+
+| Trasa | Kontakty kuli (klatka) | Zaliczenia | Wynik |
+| --- | --- | --- | --- |
+| A: ciężka w odważnik → lewy słoik → prawy słoik | p02 (37), p06 (137), p07 (189) | p02 spada za stół w klatce 83 (bez zniszczenia), p06 i p07 pękają przy kontakcie | Zwycięstwo, 3★, 3 strzały, 2 kule w zapasie |
+| B: ciężka w lewy słoik → prawy słoik → 2 × zwykła w górną krawędź odważnika | p06 (37), p07 (105), p02 (157), p02 (267) | p06, p07, a w klatce 310 p02 | Zwycięstwo, 2★, 4 strzały |
+| C: ciężka w lewy słoik → prawy słoik → 3 × zwykła w środek ściany odważnika | p06, p07, p02 (157, 244, 337) | tylko p06 i p07 | Porażka po 5 strzałach. Odważnik stoi na stole w z = −1,006. |
+
+Wybór ciężkiej kuli zmienia więc liczbę strzałów i gwiazdki. Ciężka kula w odważnik daje 3★ w trzech strzałach. Ciężka kula w słoik daje co najwyżej 2★, i to tylko po dwóch dokładnych trafieniach w górną krawędź. Po trafieniach w środek ściany kończy się porażką. Kolejność słoików w trasie A nie ma znaczenia: solwer wybrał prawy przed lewym. W trybach Full gra po zwycięstwie kończyła się z `Engine.time_scale` = 0,35, czyli ze standardowym spowolnieniem.
+
+### Solwer, stabilność i podobieństwo
+
+- Standardowy solwer (`slow_solvability.gd`, Lite) na 9286: 3★ w 3 strzałach, 203 symulacje, trasa (0; 0,98; −0,6) → (0,75; 2,21; −0,2) → (−0,75; 2,11; −0,2). Z `SOLVE_REAL=1` (pełna scena): 3★ w 3 strzałach, 203 symulacje. Pierwszy strzał był ten sam, a ostatni trafił dolny filar lewego słupka.
+- Oba ścisłe okna stabilności (`LAB_STRICT_SETTLE=1`, 210 i 1200 ticków) przeszły na 9286 i na 152. Maksymalne przesunięcie wyniosło 0,3 mm, przechylenie 0,01°. Nic nie zostało uszkodzone ani usunięte, a stan końcowy to READY.
+- `distance.py` (archiwalny skrypt agent152, porównanie z 151 poziomami z `HEAD`) dla `level_152.json`: brak identycznego lub lustrzanego układu. Najbliższe w kampanii są 73 Ice Cream Parlour (0,300), 103 Switchback Ice (0,304) i 123 Cooling Loop (0,339). Dla 141–151 odległości wynoszą od 0,362 (144 Trestle Break) do 0,570, a 151 jest w odległości 0,366. Żaden z poziomów 141–151 nie przyznaje specjalnej kuli ani nie każe zrzucać odważnika.
+
+### Integracja i powtórki
+
+- Receptura `level(152, …, balls={1: "heavy"})` w `tools/gameplay/level_recipes.py`. `layout_tool.py build` zapisał `data/levels/level_152.json` i dopisał 152 do `level_plan.json` i `index.json` (z `ball_sequence`). Żaden inny plik poziomu się nie zmienił. Narzędzie zgłosiło `ok` dla 152.
+- `data/worlds.json`: Alpine Trials obejmuje 141–152.
+- `tests/gameplay/solutions.json`: nowy wpis 152 to trasa A z dokładnymi wartościami binary32 (`sims` 0). Hash `64a82c2a23261f88` pochodzi z powtórki Godota. Przed jego zapisem odtworzono wszystkie zapisane rozwiązania (`slow_solutions_replay.gd -- all`). Wynik: 152 zwycięstwa na 3★ w 741 strzałach, 0 porażek, jeden brakujący hash (152). Fizyka `a143328fb2b1068f` się nie zmieniła. Hash wpisano bez `merge_solutions.py --stamp`. Wpis 152 jest jedyną zmianą w pliku.
+- Testy: `test_menus.gd` sprawdza 12 węzłów na stronie, zapis z ukończonym 150 (151 bieżący, 152 zablokowany) oraz zapis z ukończonym 151, który wybiera grywalny 152. `test_data.gd` sprawdza zakres [141, 152]. Nowy test `test_progression.test_alpine_trials_continues_after_level_151` sprawdza stary zapis ograniczony do 151: wznowienie na 152, zachowane wyniki, monety i ulepszenie oraz to, że 152 kończy stronę. Test dla 150 sprawdza teraz, że 151 prowadzi do 152.
+
+Wyniki pełnego zestawu (`tools/sandbox.sh agent152b import && tools/ci/run_tests.sh /tmp/ssbox/agent152b`):
+
+| Grupa | Wynik |
+| --- | --- |
+| 16 zestawów Godota | wszystkie PASS |
+| Testy jednostkowe | 77/77, 792 asercje |
+| Menu | 233 sprawdzenia, 0 błędów |
+| Hashe poziomów | 152 poziomy aktualne |
+| Stabilność | 152 poziomy, 0 błędów |
+| Python `tests/gameplay` | 102 testy OK |
+| Python `tests/ci` | 5 testów OK |
+
+### Otwarte kwestie
+
+- Gracz, który wyda ciężką kulę na słoik i potem trafia odważnik w środek, przegrywa. Do 2★ prowadzą tylko dwa trafienia w górną krawędź. Opis poziomu mówi, że tylko ciężka kula zrzuca odważnik jednym strzałem. Czy to wystarczy jako podpowiedź, rozstrzygnie dopiero test na urządzeniu.
+- Żelazny odważnik pierwszy raz liczy się do celu (wcześniej w 123, 134 i 140 był tylko przeszkodą). Nie sprawdzono, czy HUD lub opis wyraźnie to pokazuje.
+- Nie było kadrów renderera Mobile dla 152 ani testu na Androidzie lub iOS.
+
+### Odtworzenie
+
+Archiwum [receipts_152.tar.gz](alpine_level_152/receipts_152.tar.gz) (SHA-256 `946ee641951f33a0d2aca5e71a6bfee77fdf5b04df52995be91c46049da76218`) zawiera skrypty `measure.gd` i `probe.gd`, wrappery, `screen.py`, `distance.py`, receptury c1–c6, fiksy 9280–9289 i 9304, surowe wyniki JSON i siatki, logi stabilności, solwera, powtórki i testów oraz `NOTES.md`. Po rozpakowaniu uruchom `sha256sum -c SHA256SUMS` w katalogu `receipts_152`. Skrypty `measure.gd` i `probe.gd` umieść w prywatnej kopii repozytorium pod `tools/agent152b/`, a fiksy w `tests/gameplay/levels/`. Potem uruchom:
+
+```sh
+tools/sandbox.sh <box> run --fixed-fps 60 -s res://tools/agent152b/measure.gd -- 152 "0,0.98,-0.6;-0.75,2.21,-0.2;0.75,2.21,-0.2" fullhud A
+```
+
+Trzeci argument przyjmuje wartości `lite`, `full` (bez HUD) lub `fullhud`.
