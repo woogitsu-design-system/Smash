@@ -445,8 +445,8 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var trial_states := _states(pages[7])
-		_eq(trial_states.size(), 19, "Alpine Trials shows L141–L159")
-		if trial_states.size() == 19:
+		_eq(trial_states.size(), 20, "Alpine Trials shows L141–L160")
+		if trial_states.size() == 20:
 			_eq(trial_states[0], CURRENT, "L141 is current")
 			for state: int in trial_states.slice(1):
 				_eq(state, LOCKED, "Alpine Trials successors are still locked")
@@ -463,13 +463,13 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var resumed_states := _states(pages[7])
-		_eq(resumed_states.size(), 19, "the resumed Alpine Trials page shows nineteen levels")
-		if resumed_states.size() == 19:
+		_eq(resumed_states.size(), 20, "the resumed Alpine Trials page shows twenty levels")
+		if resumed_states.size() == 20:
 			for state: int in resumed_states.slice(0, 5):
 				_eq(state, DONE, "each completed Alpine Trials level retains its map state")
 			_eq(resumed_states[5], CURRENT, "L146 is current")
 			for state: int in resumed_states.slice(6):
-				_eq(state, LOCKED, "L147–L159 still require their preceding wins")
+				_eq(state, LOCKED, "L147–L160 still require their preceding wins")
 	map.queue_free()
 	await _frames(2)
 	var through_150: Array = []
@@ -483,8 +483,8 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_150_states := _states(pages[7])
-		_eq(after_150_states.size(), 19, "the Alpine Trials page still shows nineteen levels after L150")
-		if after_150_states.size() == 19:
+		_eq(after_150_states.size(), 20, "the Alpine Trials page still shows twenty levels after L150")
+		if after_150_states.size() == 20:
 			for state: int in after_150_states.slice(0, 10):
 				_eq(state, DONE, "L141–L150 keep their completed map state")
 			_eq(after_150_states[10], CURRENT, "L151 is current")
@@ -496,6 +496,7 @@ func _test_map() -> void:
 			_eq(after_150_states[16], LOCKED, "L157 still requires a win on L156")
 			_eq(after_150_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_150_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_150_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_151: Array = []
@@ -509,8 +510,8 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_151_states := _states(pages[7])
-		_eq(after_151_states.size(), 19, "the Alpine Trials page shows nineteen levels after L151")
-		if after_151_states.size() == 19:
+		_eq(after_151_states.size(), 20, "the Alpine Trials page shows twenty levels after L151")
+		if after_151_states.size() == 20:
 			for state: int in after_151_states.slice(0, 11):
 				_eq(state, DONE, "L141–L151 keep their completed map state")
 			_eq(after_151_states[11], CURRENT, "L152 is current")
@@ -521,6 +522,7 @@ func _test_map() -> void:
 			_eq(after_151_states[16], LOCKED, "L157 still requires a win on L156")
 			_eq(after_151_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_151_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_151_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_152: Array = []
@@ -534,8 +536,8 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_152_states := _states(pages[7])
-		_eq(after_152_states.size(), 19, "the Alpine Trials page shows nineteen levels after L152")
-		if after_152_states.size() == 19:
+		_eq(after_152_states.size(), 20, "the Alpine Trials page shows twenty levels after L152")
+		if after_152_states.size() == 20:
 			for state: int in after_152_states.slice(0, 12):
 				_eq(state, DONE, "L141–L152 keep their completed map state")
 			_eq(after_152_states[12], CURRENT, "L153 is current")
@@ -545,6 +547,7 @@ func _test_map() -> void:
 			_eq(after_152_states[16], LOCKED, "L157 still requires a win on L156")
 			_eq(after_152_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_152_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_152_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_153: Array = []
@@ -558,8 +561,8 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_153_states := _states(pages[7])
-		_eq(after_153_states.size(), 19, "the Alpine Trials page shows nineteen levels after L153")
-		if after_153_states.size() == 19:
+		_eq(after_153_states.size(), 20, "the Alpine Trials page shows twenty levels after L153")
+		if after_153_states.size() == 20:
 			for state: int in after_153_states.slice(0, 13):
 				_eq(state, DONE, "L141–L153 keep their completed map state")
 			_eq(after_153_states[13], CURRENT, "L154 is current")
@@ -568,6 +571,7 @@ func _test_map() -> void:
 			_eq(after_153_states[16], LOCKED, "L157 still requires a win on L156")
 			_eq(after_153_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_153_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_153_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_154: Array = []
@@ -581,8 +585,8 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_154_states := _states(pages[7])
-		_eq(after_154_states.size(), 19, "the Alpine Trials page shows nineteen levels after L154")
-		if after_154_states.size() == 19:
+		_eq(after_154_states.size(), 20, "the Alpine Trials page shows twenty levels after L154")
+		if after_154_states.size() == 20:
 			for state: int in after_154_states.slice(0, 14):
 				_eq(state, DONE, "L141–L154 keep their completed map state")
 			_eq(after_154_states[14], CURRENT, "L155 is current")
@@ -590,6 +594,7 @@ func _test_map() -> void:
 			_eq(after_154_states[16], LOCKED, "L157 still requires a win on L156")
 			_eq(after_154_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_154_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_154_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_155: Array = []
@@ -603,14 +608,15 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_155_states := _states(pages[7])
-		_eq(after_155_states.size(), 19, "the Alpine Trials page shows nineteen levels after L155")
-		if after_155_states.size() == 19:
+		_eq(after_155_states.size(), 20, "the Alpine Trials page shows twenty levels after L155")
+		if after_155_states.size() == 20:
 			for state: int in after_155_states.slice(0, 15):
 				_eq(state, DONE, "L141–L155 keep their completed map state")
 			_eq(after_155_states[15], CURRENT, "L156 is current")
 			_eq(after_155_states[16], LOCKED, "L157 still requires a win on L156")
 			_eq(after_155_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_155_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_155_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_156: Array = []
@@ -624,13 +630,14 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_156_states := _states(pages[7])
-		_eq(after_156_states.size(), 19, "the Alpine Trials page shows nineteen levels after L156")
-		if after_156_states.size() == 19:
+		_eq(after_156_states.size(), 20, "the Alpine Trials page shows twenty levels after L156")
+		if after_156_states.size() == 20:
 			for state: int in after_156_states.slice(0, 16):
 				_eq(state, DONE, "L141–L156 keep their completed map state")
 			_eq(after_156_states[16], CURRENT, "L157 is current")
 			_eq(after_156_states[17], LOCKED, "L158 still requires a win on L157")
 			_eq(after_156_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_156_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_157: Array = []
@@ -644,12 +651,13 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_157_states := _states(pages[7])
-		_eq(after_157_states.size(), 19, "the Alpine Trials page shows nineteen levels after L157")
-		if after_157_states.size() == 19:
+		_eq(after_157_states.size(), 20, "the Alpine Trials page shows twenty levels after L157")
+		if after_157_states.size() == 20:
 			for state: int in after_157_states.slice(0, 17):
 				_eq(state, DONE, "L141–L157 keep their completed map state")
 			_eq(after_157_states[17], CURRENT, "L158 is current")
 			_eq(after_157_states[18], LOCKED, "L159 still requires a win on L158")
+			_eq(after_157_states[19], LOCKED, "L160 still requires a win on L159")
 	map.queue_free()
 	await _frames(2)
 	var through_158: Array = []
@@ -663,11 +671,30 @@ func _test_map() -> void:
 	pages = map.get("pages")
 	if pages.size() == 8:
 		var after_158_states := _states(pages[7])
-		_eq(after_158_states.size(), 19, "the Alpine Trials page shows nineteen levels after L158")
-		if after_158_states.size() == 19:
+		_eq(after_158_states.size(), 20, "the Alpine Trials page shows twenty levels after L158")
+		if after_158_states.size() == 20:
 			for state: int in after_158_states.slice(0, 18):
 				_eq(state, DONE, "L141–L158 keep their completed map state")
 			_eq(after_158_states[18], CURRENT, "L159 is current")
+			_eq(after_158_states[19], LOCKED, "L160 still requires a win on L159")
+	map.queue_free()
+	await _frames(2)
+	var through_159: Array = []
+	through_159.resize(159)
+	through_159.fill(3)
+	_reset_save({"highest_unlocked_level": 159, "levels": _levels(through_159)})
+	map = await _open_map(false)
+	_eq(int(map.get("page_index")), 7, "completed L159 save stays on Alpine Trials")
+	_eq(int(map.get("selected_level")), 160, "Play selects L160 after L159")
+	_check(bool(map.call("is_selected_playable")), "L160 is playable from the resumed map")
+	pages = map.get("pages")
+	if pages.size() == 8:
+		var after_159_states := _states(pages[7])
+		_eq(after_159_states.size(), 20, "the Alpine Trials page shows twenty levels after L159")
+		if after_159_states.size() == 20:
+			for state: int in after_159_states.slice(0, 19):
+				_eq(state, DONE, "L141–L159 keep their completed map state")
+			_eq(after_159_states[19], CURRENT, "L160 is current")
 	map.queue_free()
 	await _frames(2)
 	for previous_end: int in [105, 110, 115]:

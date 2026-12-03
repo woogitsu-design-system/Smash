@@ -1969,3 +1969,15 @@ level(159, "alpine", "One Jar at a Time", count(4), 5, (3, 4), [
           "stand at the ends of a plank on two iron posts, and the glass waits right behind the plank. A ball into "
           "the plank shoves it back into the glass and the level is lost. Take the jars one at a time. One ball "
           "through the front tube takes both tubes.")
+
+level(160, "alpine", "Save the Heavy Ball", count(3), 5, (3, 4), [
+    "iron_weight@-0.84,0.26! iron_weight@-0.2,0.26! wood_crate_small@-0.52,-0.16! iron_weight@0.6,-0.3",
+    "sandbag@-0.84,0.26! sandbag@-0.2,0.26! cola_glass@-0.52,-0.16^",
+    "fair_plank@-0.52,0.26!",
+    "gumball_jar@-0.94,0.26 gumball_jar@0.06,0.26",
+], design="Clear all three: two gumball jars and a loose iron weight, and keep the cola glass on the table. Balls "
+          "one and four are heavy. Only a heavy ball pushes the weight off the rim; a normal ball cannot move it "
+          "far enough. The jars stand at the ends of a plank on two iron posts with the glass right behind it: a "
+          "ball into the plank shoves it into the glass and the level is lost. Spend the first heavy ball on the "
+          "weight, then take the jars one at a time. Waste it and the weight waits for ball four.",
+    balls={1: "heavy", 4: "heavy"})
