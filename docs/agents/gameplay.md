@@ -1,6 +1,25 @@
 # Gameplay agent — status
 
-The campaign has 157 levels across eight map chapters and five environments; Alpine Trials (141–157) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 158 levels across eight map chapters and five environments; Alpine Trials (141–158) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 158
+
+Strike the Beam (158) is lab fixture 9997. Its product list is identical; only `id`, `title` and `design` changed. A gate stands on the left along the line of fire. Its front leg is an uncounted ice pillar p01 (−0.35, 0.0). Its back leg is an uncounted iron weight p02 (−0.35, −0.6) topped by a toffee tin p05, so both legs are 0.62 high. An uncounted long crate p08 (−0.35, −0.3) turned 90° lies across them as a beam. Two counted jars stand on the beam in one line with the cannon: `jam_red` p11 (−0.332, −0.1) and `jam_orange` p12 (−0.368, −0.5). At the front right, two counted `gummy_tub` p09 (0.55, 0.6) and p10 (0.633, 0.15) stand in line on columns of a small crate and an ice cube. The goal is `count(4)`, all four counted items. The level has 5 normal balls. The star limits are 3★ ≤ 2 and 2★ ≤ 3.
+
+From the cannon the gate looks like one column: ice pillar, crate face, jar. The choice is where to hit it. Levels 154 and 155 taught the free outer leg. Here a ball into the ice leg only shoves it under the crate and the gate keeps standing: no jar in 42 grid aims or in 600 forced random routes. A ball at a jar takes that jar at most (15/15 single). A ball into the crate face pushes the beam back and both jars drop off the back edge (12/12 grid aims at y 1.51–1.63, 6/6 in Full). Beam plus front tub wins 3★ in two shots. Every other opening costs a shot, so it ends at 2★ at best. This makes 158 gentler than 156 and 157.
+
+Lite, Full without HUD and Full with HUD gave the same first contacts, credits and stars on four routes at 158. The stock solver found 3★ in two shots in Lite, real-scene and beam-6 mode, each opening on the beam (first contact p08). Of 400 unforced random routes, 26 gave 3★. 21 opened on the beam or the tubs and finished with the other. Four aimed at the hidden lower half of the back jar, where the first contact is the crate face. One took the tubs first and then grazed the pillar's right edge. 1440 random routes after 12 forced wrong openings (leg centre/low/high/left/right, iron leg, front jar centre/top, back jar top, tub column, table, miss) gave no 3★. Both strict windows passed (0.3 mm). The closest campaign layouts are 117 (0.310), 109 (0.312) and 152 (0.313). Within 141–157 the range is 0.313 (152) to 0.549 (142). All 158 solutions replayed to 3★ in 754 shots before the hash `0d523e999b423bd6` was set by hand.
+
+These findings are reusable:
+
+- A gate of two ice-pillar legs under a long crate is no trap. A ball into a leg drops the beam, and the crumbling crate throws the jars 5–9 m off the table in 5–12 of 42 leg aims (9960–9965).
+- Making the back leg rigid (iron weight plus toffee tin, same height as the ice pillar) turns it into a reliable trap. A ball into the ice leg shoves the pillar under the crate and the beam stays up (9948, 9997).
+- On that rigid gate, only the crate face takes both jars. A ball at the front jar takes one, because the crate holds the back jar.
+- A ball that only grazes the pillar's inner edge still spins it out and drops the jars (3 pairs in 12 such aims). Keep that in mind when a leg must be a trap.
+- Keep the second pair out of the leg's deflection cone. With tin cans beside and behind the gate (first 9995), a leg shot knocked both cans down, and a second leg shot once took all four items.
+- Jars on this gate credit only by leaving the table, never by breaking. Low gates (9940/9941, small-crate legs) credited nothing at all.
+
+[Measurements, receipts and reproduction](../verification/alpine_level_158.md)
 
 ## Alpine Trials 157
 

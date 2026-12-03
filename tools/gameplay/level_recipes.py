@@ -1948,3 +1948,13 @@ level(157, "alpine", "Bank Before the Cans", count(3), 5, (2, 3), [
           "iron screen: only a bounce ball banked off the angled iron plate reaches it. One normal ball through the "
           "front can takes both cans. Spend the first bounce on the cans and the jar waits for shot three.",
     balls={1: "bounce", 3: "bounce"})
+
+level(158, "alpine", "Strike the Beam", count(4), 5, (2, 3), [
+    "ice_pillar@-0.35,0.0! iron_weight@-0.35,-0.6! wood_crate_small@0.55,0.6! wood_crate_small@0.633,0.15!",
+    "toffee_tin@-0.35,-0.6! ice_cube@0.55,0.6! ice_cube@0.633,0.15!",
+    "wood_crate_long@-0.35,-0.3/90! gummy_tub@0.55,0.6 gummy_tub@0.633,0.15",
+    "jam_red@-0.332,-0.1 jam_orange@-0.368,-0.5",
+], design="Clear all four: two jars and two gummy tubs. The jars stand in line on a long crate laid across an ice "
+          "leg and an iron post. This gate does not topple: a ball into the ice leg only shoves it under the crate, "
+          "and a ball at a jar takes one at most. Hit the face of the crate and both jars fly off the back. One "
+          "ball through the front tub takes both tubs.")
