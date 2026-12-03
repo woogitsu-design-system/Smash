@@ -1,6 +1,24 @@
 # Gameplay agent — status
 
-The campaign has 159 levels across eight map chapters and five environments; Alpine Trials (141–159) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 160 levels across eight map chapters and five environments; Alpine Trials (141–160) is the eighth page and is now complete. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 160
+
+Save the Heavy Ball (160) is lab fixture 9935: series q27 fixture 9931 plus a second heavy ball. Its product list and `ball_sequence` are identical; only `id`, `title` and `design` changed. It is the Alpine Trials finale and combines two ideas: the 159 plank gate with a protected glass, and a loose iron weight that only a heavy ball removes (152, 156). At the front left a gate stands across the line of fire. Its legs are uncounted iron-weight-plus-sandbag columns, p01/p05 (−0.84, 0.26) and p02/p06 (−0.2, 0.26). An uncounted `fair_plank` p08 (−0.52, 0.26) lies across them, and two counted `gumball_jar` stand at its ends, p09 (−0.94, 0.26) and p10 (0.06, 0.26). Right behind the plank a protected `cola_glass` p07 stands on an uncounted small crate p03 (−0.52, −0.16). A counted `iron_weight` p04 stands alone on the table at the back right (0.6, −0.3). The goal is `count(3)` with the glass kept on the table. The level has 5 balls; balls 1 and 4 are heavy. The star limits are 3★ ≤ 3 and 2★ ≤ 4.
+
+The choice is where to spend the first heavy ball. Fired at the weight, it pushes it off the rim (16/20 Lite aims; the 4 misses are the lowest aims, which hit the table first), and two normal balls take the jars one at a time: 3★ in three. A normal ball never removes the weight: 0 of 71 single aims (centre, wide, top, and after both jars) and 0/6 two-hit attempts. A wasted first heavy ball therefore leaves the weight for heavy ball 4, and the best result is 2★. A ball into the plank shoves it into the glass: 10/10 normal aims and 80/80 forced random routes after a heavy plank shot lose the level. This is the only instant-defeat trap. Jar shots take one jar only (heavy 18/18, normal 30/30, inner halves 12/12).
+
+Routes A (heavy at the weight, right jar, left jar), W (heavy at the left jar, right jar, miss, heavy at the weight) and T (heavy into the plank) gave the same first contacts, frames, credits and stars in Lite, Full without HUD and Full with HUD: 3★ in 3, 2★ in 4 and defeat after 1. The stock solver won 3★ in three shots in beam-6 mode (weight first). Lite and real-scene found no 3-shot win (best 2/3), because they greedily open on a jar. Of 200 unforced counted-only random routes, 33 gave 3★, and every one opened with the heavy ball on the weight. Of 560 random routes after seven forced wasted heavy openings (each jar, each leg, miss, low weight aim, table), none gave 3★, and each opening still had 2★ wins (10–40 of 80). Both strict windows passed (0.04 mm). The closest campaign layouts are 113 (0.325), 107 and 119 (0.328), and 159 (0.337). Within 141–159 the range is 0.337 (159) to 0.542. All 160 solutions replayed to 3★ in 760 shots before the hash `7dbd7b5055306291` was set by hand. The map page builds its medallions from the world range with no hard cap; its layout is designed for 20, and the menu tests pass with 20 nodes.
+
+These findings are reusable:
+
+- A heavy-only weight is a fair gate only if a second heavy ball comes later. On 9931 (heavy ball 1 only) every wasted opening ended in defeat: 1200/1200 forced random routes over 10 openings. Adding heavy ball 4 turned all of them into 2★ results without opening a 3★ escape.
+- Weight placement matters. At radius ≈ 0.8 (9913) a normal ball at the top of the weight credited it (2/9). At (0.4, −0.55) (9921) two normal hits removed it (6/6), and a jar shot deflected into it once (1/20, a 3★ escape). At (0.6, −0.3) (9931/9935) neither happened.
+- Two gates on one table couple. With the 158 beam gate at the back right and the 159 plank gate at the front left, the plank gate's right jar sits 0.5–0.6 m from the beam gate. Crate-edge shoves, leg shoves and jar deflections credited items of the other gate in every variant (q1–q24, about 115 fixtures). The worst cases were 12/120 forced 3★ routes on 9752 and 9/120 on 9773.
+- The 158 beam needs ice on top of its front leg. Rigid or rubber tops (sandbag, iron) stop the beam (0/20), and moving the back leg further back also kills it.
+- Iron-plus-sandbag legs keep the plank gate rigid. Iron-plus-toffee-tin legs and a `wood_crate_long` beam gave doubles without glass loss.
+
+[Measurements, receipts and reproduction](../verification/alpine_level_160.md)
 
 ## Alpine Trials 159
 
