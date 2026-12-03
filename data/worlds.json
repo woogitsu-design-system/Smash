@@ -199,7 +199,7 @@
       "name": "Alpine Trials",
       "levels": [
         141,
-        154
+        155
       ],
       "environment_scene": "res://scenes/world/alpine/Alpine.tscn",
       "fallback_world": "alpine",

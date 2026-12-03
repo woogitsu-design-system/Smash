@@ -1,6 +1,22 @@
 # Gameplay agent — status
 
-The campaign has 154 levels across eight map chapters and five environments; Alpine Trials (141–154) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 155 levels across eight map chapters and five environments; Alpine Trials (141–155) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 155
+
+Wait for the Turn (155) is lab fixture 9438 with only `id`, `title` and `design` changed. It puts the level 154 deck on a 90° turntable, turned so that at 0° the deck lies along z, end-on to the cannon. A long wooden crate (x = 0, z = −0.54) rests on two uncounted ice pillars, p01 at the front (z = −0.2) and p02 at the back (z = −0.88), with an uncounted small crate in the gap. Two counted iron weights (p13, p14) ride the crate. An uncounted three-high column of small crates beside the front pillar (0.37, −0.3) becomes the rear brace after the turn. A second such column in front of the deck end (0, 0.25) hides the deck from the cannon at 0°. Two counted jars stand on the table: `jam_orange` p05 (−0.6, 0.3) and `jam_blue` p06 (0.55, 0.5). The goal is `remove_percent` 75, which means three of the four counted items. The level has 5 normal balls, 3★ ≤ 2 / 2★ ≤ 3 and `turn_step_degrees` 90.
+
+At 0° the deck cannot be released. After one turn it lies as on level 154, with the free outer leg p02 at front left (−0.88, 0). A ball there slides both weights off the rim for two credits (15/15 Lite aims, 14/15 Full). A jar at 0° and the outer leg at 90° win 3★ in two shots. At 0°, 124 aims at the deck end, the front column and the deck sides never credited a weight, even with each line followed by a deliberate miss so that late collapse credits would show. Only ricochets into a jar scored (16 aims). After such a wasted opening, the best 90° shot gave two credits (3 × 136 aims), so the route ends on 2★.
+
+Lite, Full without HUD and Full with HUD gave the same first contacts, credits and stars on four routes, at 9438 and at 155. The stock solver won 3★ in two shots in Lite, in real-scene mode and with `SOLVE_BEAM=6`, each time jar p05 then the outer leg. 240 unforced random routes gave no 3★. 2040 random routes after 17 forced wasted openings gave no 3★. Both strict windows passed (1.5 mm). The closest campaign layouts are 114 (0.308) and 151 (0.308). Level 154 is at 0.402. All 155 solutions replayed to 3★ in 748 shots before the hash `c0a6331365569e82` was set by hand.
+
+These findings are reusable:
+
+- On a turntable, a deck end left exposed at 0° is not safe even when every shot at it credits nothing. In 9436 a front hit pushed the pillar–crate–pillar row back and the inner pillar flew out. The deck then collapsed slowly, after the verdict and through the turn, and its weights and a jar were credited to the next shot (13/120 forced routes gave 3★). Shield the end, and probe single shots followed by a miss.
+- A shield column of small crates kept the distance at 0.308. The same column of iron weights fell to 0.288 (116).
+- A jar whose 90° lane passes the loosened deck turns a wasted opening into 3★ (9435, 11/120).
+
+[Measurements, receipts and reproduction](../verification/alpine_level_155.md)
 
 ## Alpine Trials 154
 
