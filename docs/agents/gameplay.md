@@ -1,6 +1,24 @@
 # Gameplay agent — status
 
-The campaign has 161 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has started with level 161. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 162 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–162. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Boardwalk Alleys 162
+
+Only One Lane Points Home (162) is lab fixture 9543. Its product list is identical; only `id`, `title` and `design` changed. It keeps the lane from 161 and adds a second line that does not point at the cannon. On the right, three counted items stand in line with the cannon on the bare table, with no walls: `cotton_candy_tub` p01 (0.6, 0.5), `soda_cup` p02 (0.6, 0.1) and `cotton_candy_tub` p03 (0.6, −0.3). On the left, three counted `cotton_candy_tub` stand in a slanted row: p04 (−0.80, 0.40), p05 (−0.53, 0.05) and p06 (−0.26, −0.30). Seen from the cannon (0, 3.6), each tub in the row sits 0.32–0.35 m to the side of the one in front. The goal is `count(6)` with 5 normal balls. The star limits are 3★ ≤ 2 and 2★ ≤ 3.
+
+The lane goes whole: 19/20 aims at the front tub (x 0.52–0.68, y 0.93–1.29); the one partial aim (0.68, 0.93) hit the table first. The slanted row only goes whole from a cut. A ball at the middle or outer part of the front tub p04 takes only that tub: 24/24 aims at x ≤ −0.77 (y 0.95–1.25). A ball at its inner side, or into the gap between p04 and p05, clips p04, carries on along the row into p05, and the knocked tubs take p06: 6 of 8 aims at x −0.74/−0.71 and 10/10 gap aims (x −0.725 to −0.605, z 0.225) took all three. A ball between p05 and p06 takes those two (6/6). The lane and the cut win 3★ in two shots in either order. A front-centre shot at the row, the natural lane shot from 161, leaves two more tubs and therefore at most 2★.
+
+Routes A (lane, cut), B (cut, lane) and W (front-centre of the row, lane, p05/p06 gap; 2★ in 3) gave identical first contacts, frames, credits and stars in Lite, Full without HUD and Full with HUD. The items leave over the sides of the table, not into the sea behind it, so the water frame shift seen on 161 did not occur. The stock solver won 3★ in two shots in Lite and real-scene (lane back, then the outer side of p05, which is the same cut) and in beam-6 mode (inner side of p04, then the lane). Of 200 unforced counted-only random routes, 19 reached 3★, all through the whole lane and the whole row. Of 640 random continuations after eight forced wrong openings (row front centre, outer, high and low; p05 centre; p05/p06 gap; p06; miss), none reached 3★; 2★ remained reachable after each (11–73 of 80). Lane grids after three wrong openings (88 aims) gave no 3★ either. Both strict stability windows passed (0.01 mm). The closest campaign layouts are 127 (0.347), 139 (0.351) and 148 (0.365); 161 is 0.453 away. All 162 solutions replayed to 3★ in 764 shots before the hash `ff53776ca20634bd` was set by hand.
+
+The first candidate, 9511, had the lane at x 0.46. Aims at the lane's edges also knocked a lane item into the back tub of the row (11 of 24 right-edge aims), and after a wrong opening one low right-edge aim took the lane, p05 and p06, which is a 3★ escape. Moving the lane to x 0.6 and 5 cm forward (9543) cut that to 3 of 32 aims taking p06 alone, with no escape.
+
+These findings are reusable:
+
+- Light cylinders in a slanted row about 0.33 m apart as seen from the cannon go whole when the front item is clipped on its inner side; a centre hit takes only the front item. In a row of four (9531–9534) a cut took two or four and a p05/p06 gap took three, so a single plus one cut still cleared the row in two shots.
+- Without walls a lane of light plastic tubs goes whole from almost every front aim (19/20 here, 20/20 on 9511); with walls, 161 had 13/20.
+- Lane debris travels sideways as well as back. A lane in the middle of the table scattered into rows on both sides (9521–9523: 5–7 credits from one lane shot), and a lane whose back item stood 0.72 m from a row's back item reached it from 11 of 24 right-edge aims. At 0.86 m, 3 of 32 still did.
+
+[Measurements, receipts and reproduction](../verification/boardwalk_level_162.md)
 
 ## Boardwalk Alleys 161
 

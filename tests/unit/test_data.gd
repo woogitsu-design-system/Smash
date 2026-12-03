@@ -25,7 +25,7 @@ func test_worlds_json_contract() -> void:
 	var worlds: Array = res.data.worlds
 	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60],
 		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, 120],
-		"candy_works_return": [121, 140], "alpine_trials": [141, 160], "boardwalk_alleys": [161, 161]}
+		"candy_works_return": [121, 140], "alpine_trials": [141, 160], "boardwalk_alleys": [161, 162]}
 	eq(worlds.size(), expected.size(), "nine declared campaign pages")
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:

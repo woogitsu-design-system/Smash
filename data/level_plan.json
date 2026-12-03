@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 161,
+ "level_count": 162,
  "levels": [
   {
    "id": 1,
@@ -2686,6 +2686,21 @@
    "two_star_max_shots": 3,
    "design": "Clear all five. A chips tube, a milk carton and a bottle stand in one lane between two long crates, in line with the cannon: one ball down the lane takes all three. Two chips tubes stand side by side on ice cubes: a ball between them takes both, a ball at one tube takes only that one. Two good shots win.",
    "file": "res://data/levels/level_161.json"
+  },
+  {
+   "id": 162,
+   "world": "boardwalk",
+   "title": "Only One Lane Points Home",
+   "objects": 6,
+   "goal": {
+    "type": "remove_count",
+    "required": 6
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Clear all six. On the right, two cotton candy tubs and a soda cup stand in one lane in line with the cannon: one ball down the lane takes all three. On the left, three tubs stand in a slanted row that does not point at the cannon. A ball at the middle of the front tub takes only that tub. A ball at its inner side, toward the next tub, knocks it down the row and takes all three. Two good shots win.",
+   "file": "res://data/levels/level_162.json"
   }
  ]
 }

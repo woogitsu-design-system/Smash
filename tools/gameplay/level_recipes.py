@@ -1989,3 +1989,11 @@ level(161, "boardwalk", "One Ball Down the Lane", count(5), 5, (2, 3), [
 ], design="Clear all five. A chips tube, a milk carton and a bottle stand in one lane between two long crates, in "
           "line with the cannon: one ball down the lane takes all three. Two chips tubes stand side by side on ice "
           "cubes: a ball between them takes both, a ball at one tube takes only that one. Two good shots win.")
+
+level(162, "boardwalk", "Only One Lane Points Home", count(6), 5, (2, 3), [
+    "cotton_candy_tub@0.6,0.5 soda_cup@0.6,0.1 cotton_candy_tub@0.6,-0.3 "
+    "cotton_candy_tub@-0.80,0.4 cotton_candy_tub@-0.53,0.05 cotton_candy_tub@-0.26,-0.3",
+], design="Clear all six. On the right, two cotton candy tubs and a soda cup stand in one lane in line with the "
+          "cannon: one ball down the lane takes all three. On the left, three tubs stand in a slanted row that "
+          "does not point at the cannon. A ball at the middle of the front tub takes only that tub. A ball at its "
+          "inner side, toward the next tub, knocks it down the row and takes all three. Two good shots win.")
