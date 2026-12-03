@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 152,
+ "level_count": 153,
  "levels": [
   {
    "id": 1,
@@ -2531,6 +2531,24 @@
    "file": "res://data/levels/level_152.json",
    "ball_sequence": {
     "1": "heavy"
+   }
+  },
+  {
+   "id": 153,
+   "world": "alpine",
+   "title": "Burst Above the Glass",
+   "objects": 14,
+   "goal": {
+    "type": "remove_count",
+    "required": 5
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Break the two front jars first. The third ball is a free burst ball: fired at the top of the iron gate, it clears all three jars there at once. Do not hit the protected glass inside the gate.",
+   "file": "res://data/levels/level_153.json",
+   "ball_sequence": {
+    "3": "burst"
    }
   }
  ]

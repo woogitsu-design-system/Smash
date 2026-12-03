@@ -1,6 +1,12 @@
 # Gameplay agent — status
 
-The campaign has 152 levels across eight map chapters and five environments; Alpine Trials (141–152) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 153 levels across eight map chapters and five environments; Alpine Trials (141–153) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 153
+
+Burst Above the Glass (153) is lab fixture 9204 with only `id`, `title` and `design` changed. At the back (z = −0.35) an uncounted gate of two three-high iron-weight columns (x = ±0.45) carries a long wooden crate with an iron weight clamped on its centre. Two counted jars stand on the crate (p11, p13) and one on the clamp (p14). Two more counted jars stand at the front (p04, p05 at x = ±0.85, z = 0.3). A protected, uncounted cola glass p03 stands inside the gate. The goal is all five jars. The level has 5 balls, and the third is a granted burst ball (`ball_sequence` {3: burst}). The star thresholds are 3★ ≤ 3 and 2★ ≤ 4.
+
+The choice is the order. A normal ball never credited more than one jar on the full gate (274 aims) or at the front (50 aims). The burst on the top of the full gate credited all three gate jars from 40 of 63 aims (47 of 49 near the centre). Front jars first, then the burst, wins 3★ in three shots. Starting on the gate gives 2★ (four shots) or 1★ (five shots). A normal ball into the middle of the gate breaks the glass, which is a defeat. Lite, Full without HUD and Full with HUD gave identical contacts, frames and credits for all four routes, at 9204 and at 153. The stock solver did not find 3★ (best 4/5 with `SOLVE_BEAM=6`), because it takes gate jars first, so the 3★ proof is the recorded route A (hash `6c5adfdff17d35dc`). Both strict windows passed (0.58 mm). The closest campaign layout is 62 (0.316). Within 141–152 the closest is 149 (0.377). All 153 solutions replayed to 3★ in 744 shots before the hash was set by hand. Rejected families: burst-only boards (the burst or one normal cleared every cluster), ice-pillar and crate-column gates (a normal hit on a column or a light ice beam dropped all top items), and staggered jars on weights (the burst got all three from only 18 of 63 aims). [Measurements, receipts and reproduction](../verification/alpine_level_153.md)
 
 ## Alpine Trials 152
 

@@ -462,4 +462,43 @@ func test_alpine_trials_continues_after_level_151() -> void:
 	eq(grown.get_best_shots(151), 2, "the earlier L151 best shot count is retained")
 	var finale: Dictionary = grown.commit_level_result("clear-152", 152, 3, 3)
 	eq(finale.ok, true, "the L152 result is saved")
-	eq(finale.world_completed, "alpine_trials", "L152 completes the Alpine Trials page")
+	eq(finale.next_level, 153, "Next after L152 stays on Alpine Trials")
+	eq(finale.world_completed, "", "L152 no longer completes the expanded Alpine Trials page")
+
+
+func test_alpine_trials_continues_after_level_152() -> void:
+	var p := new_profile()
+	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_trials: Dictionary = older_worlds.back()
+	older_trials["levels"] = [141, 152]
+	var old := ProgressionService.new(older_worlds)
+	var state := SaveRepository.default_data(560)
+	state.upgrades.power = 2
+	for id in range(1, 152):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(153), false, "L153 requires a win on L152")
+	var clear: Dictionary = p.commit_level_result("clear-152", 152, 3, 3)
+	eq(clear.next_level, 153, "Next after L152 stays on Alpine Trials")
+	eq(clear.world_completed, "", "the expanded chapter remains in progress after L152")
+	eq(clear.world_unlocked, "", "clearing L152 unlocks a level on the same page")
+
+	old.apply_win(state, 152, 3, 3)
+	eq(int(state.highest_unlocked_level), 152, "the old campaign capped its stored unlock at L152")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 153, "a completed L152 save resumes at L153")
+	eq(grown.get_world_of_level(153), "alpine_trials", "L153 belongs to the existing Alpine Trials page")
+	eq(grown.get_world_progress("alpine_trials").completed, false, "the resumed chapter still has a level to clear")
+	eq(grown.get_save_snapshot()["levels"], state["levels"], "all existing best results are preserved")
+	eq(grown.get_coins(), 560, "the saved balance is retained")
+	eq(grown.get_power_level(), 2, "the saved upgrade is retained")
+	var replay: Dictionary = grown.commit_level_result("replay-152", 152, 2, 4)
+	eq(replay.next_level, 153, "replaying L152 returns to L153")
+	eq(grown.get_highest_unlocked_level(), 153, "replaying L152 keeps the resumed unlock")
+	eq(grown.get_best_stars(152), 3, "the earlier L152 stars are retained")
+	eq(grown.get_best_shots(152), 3, "the earlier L152 best shot count is retained")
+	var finale: Dictionary = grown.commit_level_result("clear-153", 153, 3, 3)
+	eq(finale.ok, true, "the L153 result is saved")
+	eq(finale.world_completed, "alpine_trials", "L153 completes the Alpine Trials page")
