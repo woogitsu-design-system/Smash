@@ -1981,3 +1981,11 @@ level(160, "alpine", "Save the Heavy Ball", count(3), 5, (3, 4), [
           "ball into the plank shoves it into the glass and the level is lost. Spend the first heavy ball on the "
           "weight, then take the jars one at a time. Waste it and the weight waits for ball four.",
     balls={1: "heavy", 4: "heavy"})
+
+level(161, "boardwalk", "One Ball Down the Lane", count(5), 5, (2, 3), [
+    "chips_tube@0.420,0.55 milk_carton@0.420,0.15 orange_bottle@0.420,-0.25 wood_crate_long@0.050,0.1/90! "
+    "wood_crate_long@0.790,0.1/90! ice_cube@-0.37,0.3! ice_cube@-0.79,0.3!",
+    "chips_tube@-0.37,0.3 chips_tube@-0.79,0.3",
+], design="Clear all five. A chips tube, a milk carton and a bottle stand in one lane between two long crates, in "
+          "line with the cannon: one ball down the lane takes all three. Two chips tubes stand side by side on ice "
+          "cubes: a ball between them takes both, a ball at one tube takes only that one. Two good shots win.")

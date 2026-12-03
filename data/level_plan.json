@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 160,
+ "level_count": 161,
  "levels": [
   {
    "id": 1,
@@ -2671,6 +2671,21 @@
     "1": "heavy",
     "4": "heavy"
    }
+  },
+  {
+   "id": 161,
+   "world": "boardwalk",
+   "title": "One Ball Down the Lane",
+   "objects": 9,
+   "goal": {
+    "type": "remove_count",
+    "required": 5
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Clear all five. A chips tube, a milk carton and a bottle stand in one lane between two long crates, in line with the cannon: one ball down the lane takes all three. Two chips tubes stand side by side on ice cubes: a ball between them takes both, a ball at one tube takes only that one. Two good shots win.",
+   "file": "res://data/levels/level_161.json"
   }
  ]
 }

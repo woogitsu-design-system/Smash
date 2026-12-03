@@ -220,6 +220,34 @@
         "veil_bottom": "#EAF4FA",
         "path_style": "rails"
       }
+    },
+    {
+      "id": "boardwalk_alleys",
+      "name_key": "WORLD_BOARDWALK_ALLEYS",
+      "name": "Boardwalk Alleys",
+      "levels": [
+        161,
+        161
+      ],
+      "environment_scene": "res://scenes/world/boardwalk/Boardwalk.tscn",
+      "fallback_world": "boardwalk",
+      "music": "boardwalk",
+      "platform_skin": "boardwalk",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "alpine_trials"
+      },
+      "mechanic": "Lanes in line with the cannon",
+      "palette": {
+        "primary": "#14A4AF",
+        "accent": "#E76A51",
+        "path": "#FFEBC4",
+        "path_dark": "#B8692B",
+        "veil_top": "#2FA8DC",
+        "veil_bottom": "#F3D5A1",
+        "path_style": "planks"
+      }
     }
   ]
 }
