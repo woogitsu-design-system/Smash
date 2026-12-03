@@ -1,6 +1,24 @@
 # Gameplay agent — status
 
-The campaign has 156 levels across eight map chapters and five environments; Alpine Trials (141–156) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 157 levels across eight map chapters and five environments; Alpine Trials (141–157) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 157
+
+Bank Before the Cans (157) is lab fixture 9875. Its product list is identical; `id`, `title` and `design` changed, and the lab goal `remove_percent` 100 is written as `count(3)`, which needs the same three items. An uncounted iron weight p01 (0, −0.5) turned −27° stands at the centre back. Its front face points forward left and works as a bank. A counted `jam_blue` p02 (−0.62, 0.1) stands behind a one-high uncounted iron screen p03 (−0.6, 0.55), so only its lid shows over the screen. Two counted tin cans, `tin_can_red` p12 (0.48, 0.15) and `tin_can_teal` p13 (0.54, −0.3), stand on two-high iron columns, in one line with the cannon. Two uncounted four-high ice-pillar columns stand at the right (0.92, −0.1) and behind the bank (0, −0.92). The goal is all three counted items. The level has 5 balls, and balls one and three are granted bounce balls (`ball_sequence` {1: bounce, 3: bounce}). The star limits are 3★ ≤ 2 and 2★ ≤ 3.
+
+The choice is what to do with the first bounce ball. The only way to the jar is a bounce ball banked off the iron plate (15/15 Lite aims on the face at y 1.0–1.16, 6/6 in Full). A normal ball off the same face runs back left past the jar. Normal balls never credited the jar: 84 aims on 9875 (bank, screen, lid, cans, ice columns) and 144 on the bare core 9860–9865. The tempting can pair falls to one normal ball through the red can (10/10 can hits). Bank plus cans wins 3★ in two shots. A first bounce ball spent anywhere else leaves the jar for the bounce on shot 3, so the run ends at 2★ at best.
+
+Lite, Full without HUD and Full with HUD gave the same first contacts, credits and stars on four routes at 157. The stock solver found no 3★ in Lite or real-scene mode (best 2/3), because it opens on the cans. With `SOLVE_BEAM=6` it won through the bank (aim behind the plate, first contact p01). The 3★ proof is the recorded route A, as on 153. Of 240 unforced random routes, one gave 3★: it opened with the bounce ball on the jar. 1920 random routes after 16 forced openings that missed the jar (cans, columns, screen, lid, plate edge, table, miss) gave no 3★. Both strict windows passed (0.9 mm). The closest campaign layout is 156 (0.377). Within 141–156 the range is 0.377 (156) to 0.563 (142). All 157 solutions replayed to 3★ in 752 shots before the hash `05059cbe777b6cf0` was set by hand.
+
+These findings are reusable:
+
+- A single iron weight turned about −27° is a reliable bank for the bounce ball: the whole face credited a jar 0.7 m away. A normal ball leaves it about 15° back to the side, roughly 50° from the bounce path. Keep the normal ball's exit path empty: a crate tower there (9840) bounced it into the jar (3/15).
+- A bank wall of two weights stacked on each other loses its top weight to the bounce ball (9801). Use one weight.
+- Light tin cans (0.2 kg) on equal-height iron columns in line make a reliable normal-ball pair. Jars in line do not (9867, 9869), and unequal columns break the pair (9872: 1/15).
+- A bounce ball aimed low at a can on an iron column clips the column top and credits nothing. A normal ball at the same point still takes both cans.
+- Check the jar in a Mobile frame: a two-high screen (9870) hid it completely.
+
+[Measurements, receipts and reproduction](../verification/alpine_level_157.md)
 
 ## Alpine Trials 156
 
