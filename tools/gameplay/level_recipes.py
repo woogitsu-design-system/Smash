@@ -1915,3 +1915,14 @@ level(154, "alpine", "Free the Outer Leg", percent(60), 5, (2, 3), [
 ], design="Clear 60% (three of five): two iron weights and three jars. The weights ride a crate on two ice "
           "legs, and an iron post braces the inner leg. Knock out the free outer leg and both weights slide off "
           "the rim. A shot at the braced leg or at the weights is wasted.")
+
+level(155, "alpine", "Wait for the Turn", percent(75), 5, (2, 3), [
+    "ice_pillar@0,-0.2! ice_pillar@0,-0.88! wood_crate_small@0,-0.54! wood_crate_small@0.37,-0.3! "
+    "jam_orange@-0.6,0.3 jam_blue@0.55,0.5 wood_crate_small@0.0,0.25!",
+    "wood_crate_small@0.37,-0.3! wood_crate_small@0.0,0.25!",
+    "wood_crate_long@0,-0.54/90! wood_crate_small@0.37,-0.3! wood_crate_small@0.0,0.25!",
+    "iron_weight@0,-0.3/90 iron_weight@0,-0.78/90",
+], design="Clear 75% (three of four): two iron weights and two jars. The weights ride a crate on two ice legs, "
+          "end-on behind a crate post, and the table turns 90 degrees after every shot. Break a jar first; after "
+          "the turn the free outer leg faces you, and knocking it out slides both weights off the rim. A first "
+          "shot at the post or the deck is wasted.", turn_step_degrees=90)
