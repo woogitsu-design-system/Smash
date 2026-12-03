@@ -1926,3 +1926,14 @@ level(155, "alpine", "Wait for the Turn", percent(75), 5, (2, 3), [
           "end-on behind a crate post, and the table turns 90 degrees after every shot. Break a jar first; after "
           "the turn the free outer leg faces you, and knocking it out slides both weights off the rim. A first "
           "shot at the post or the deck is wasted.", turn_step_degrees=90)
+
+level(156, "alpine", "Down the Alley", percent(75), 5, (2, 3), [
+    "iron_weight@0,-0.16! jam_orange@0,-0.53 jam_blue@0,-0.88 iron_weight@0.42,-0.64/90! "
+    "iron_weight@-0.42,-0.64/90! iron_weight@0.78,-0.2 ice_pillar@-0.75,0.3!",
+    "wood_crate@-0.75,0.3!",
+    "wood_crate@-0.75,0.3!",
+    "orange_jar@-0.75,0.3",
+], design="Clear 75% (three of four): an iron weight and three jars. Balls one and three are heavy. Two jars "
+          "stand in an iron alley behind an iron block: a heavy ball into the block bowls both off the rim. The "
+          "lone weight also needs a heavy ball, but it is worth only one. A normal ball cannot push iron off the table.",
+    balls={1: "heavy", 3: "heavy"})

@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 155,
+ "level_count": 156,
  "levels": [
   {
    "id": 1,
@@ -2583,6 +2583,26 @@
    "design": "Clear 75% (three of four): two iron weights and two jars. The weights ride a crate on two ice legs, end-on behind a crate post, and the table turns 90 degrees after every shot. Break a jar first; after the turn the free outer leg faces you, and knocking it out slides both weights off the rim. A first shot at the post or the deck is wasted.",
    "file": "res://data/levels/level_155.json",
    "turn_step_degrees": 90
+  },
+  {
+   "id": 156,
+   "world": "alpine",
+   "title": "Down the Alley",
+   "objects": 10,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 75,
+    "required": 3
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Clear 75% (three of four): an iron weight and three jars. Balls one and three are heavy. Two jars stand in an iron alley behind an iron block: a heavy ball into the block bowls both off the rim. The lone weight also needs a heavy ball, but it is worth only one. A normal ball cannot push iron off the table.",
+   "file": "res://data/levels/level_156.json",
+   "ball_sequence": {
+    "1": "heavy",
+    "3": "heavy"
+   }
   }
  ]
 }

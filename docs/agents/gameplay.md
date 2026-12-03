@@ -1,6 +1,23 @@
 # Gameplay agent — status
 
-The campaign has 155 levels across eight map chapters and five environments; Alpine Trials (141–155) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 156 levels across eight map chapters and five environments; Alpine Trials (141–156) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 156
+
+Down the Alley (156) is lab fixture 9662 with `id`, `title` and `design` changed and the 2★ limit lowered from 4 to 3 shots, as on 154 and 155. Star limits do not change the physics, so every route keeps its credits. An uncounted iron block p01 (0, −0.16) stands in front of two counted jars in one line, `jam_orange` p02 (0, −0.53) and `jam_blue` p03 (0, −0.88), at the back rim. Two uncounted iron weights turned 90° (±0.42, −0.64) form the alley walls. A lone counted iron weight p06 stands on the table at the right (0.78, −0.2). A counted `orange_jar` p10 tops a tower of an ice pillar and two large wooden crates at the front left (−0.75, 0.3). The goal is `remove_percent` 75, which means three of the four counted items. The level has 5 balls, and balls one and three are granted heavy balls (`ball_sequence` {1: heavy, 3: heavy}). The star limits are 3★ ≤ 2 and 2★ ≤ 3.
+
+The choice is where to spend the first heavy ball. On level 152 the heavy ball belonged on the weight. Here the weight also leaves only to a heavy ball, but for one credit. A heavy ball into the block drives it down the alley, and the block pushes both jars off the back rim for two credits (54/54 Lite aims, 25/25 Full aims). A normal ball never pushed iron off the table (35 aims at the block, 25 at the weight, 36 at the walls) and never reached both alley jars (21 aims over the block, one credited p03). The block plus the tower wins 3★ in two shots. Every other opening credits at most one item, and the normal second ball adds at most one more, so the run can reach at most 2★. The second heavy ball on shot 3 then opens the alley for 2★.
+
+Lite, Full without HUD and Full with HUD gave the same first contacts, credits and stars on five routes, at 9662 and at 156. The stock solver won 3★ in two shots in Lite, in real-scene mode and with `SOLVE_BEAM=6`, each time with the first heavy ball in the alley. Of 240 unforced random routes, 37 gave 3★, all opening with both alley jars. 2040 random routes after 17 forced wasted openings (weight, tower, walls, high or low misses of the block) gave no 3★. Both strict windows passed (1.9 mm). The closest campaign layout is 113 (0.315). Within 141–155 the closest is 141 (0.335). All 156 solutions replayed to 3★ in 750 shots before the hash `4b3bf302531b85ad` was set by hand.
+
+These findings are reusable:
+
+- A heavy ball shoves a single iron block about 0.5 m, and the block carries in-line jars behind it off the rim. A normal ball moved the same block at most 13 cm (35 aims).
+- A jar in line directly behind the block can stop on the rim when the hit is dead centre (9640: Full 13/15). Moving the block 6 cm back, to 1.5 cm from the first jar, fixed it (9662: Full 25/25).
+- Alley jars need side walls. Without them, a heavy ball off the inner corner of the lone weight (9632) or a second block (9604) deflected into the back jar for a two-credit wrong opening.
+- An iron weight standing on other weights, or near the back rim, falls to one normal ball on its top edge (9604: 7/9, 9632: 6/25). Keep a heavy-only weight on the table and away from the rim.
+
+[Measurements, receipts and reproduction](../verification/alpine_level_156.md)
 
 ## Alpine Trials 155
 
