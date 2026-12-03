@@ -1,6 +1,24 @@
 # Gameplay agent — status
 
-The campaign has 158 levels across eight map chapters and five environments; Alpine Trials (141–158) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 159 levels across eight map chapters and five environments; Alpine Trials (141–159) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 159
+
+One Jar at a Time (159) is lab fixture 9701 (series q5). Its product list is identical; only `id`, `title` and `design` changed. A gate stands at the back left, across the line of fire. Its legs are two uncounted two-high iron-weight columns, p01/p06 (−0.7, −0.42) and p02/p07 (0.1, −0.42). An uncounted `fair_plank` p11 (−0.3, −0.42) lies across them. Two counted `gumball_jar` stand at the plank ends, p14 (−0.8, −0.42) and p15 (0.2, −0.42). Right behind the plank, a protected `cola_glass` p08 stands on an uncounted small crate p03 (−0.3, −0.84). At the front right, two counted `chips_tube` p12 (0.76, 0.45) and p13 (0.869, 0.0) stand in line with the cannon on columns of a small crate and an ice cube. The goal is `count(4)` with the glass kept on the table. The level has 5 normal balls. The star limits are 3★ ≤ 3 and 2★ ≤ 4.
+
+The choice is how to take the jars. Level 158 taught that a ball into the beam takes both jars. Here a ball into the plank also drops both jars, but the plank shoves the glass off its crate, and the level is lost at once: 28/28 Lite aims, 6/6 Full aims and 120/120 forced random routes. A ball at a jar takes only that jar and leaves the glass standing: 30/30 Lite aims, 24/24 aims at the inner halves and 6/6 Full aims. Both jars one at a time plus one ball through the front tube win 3★ in three shots, in any order. A wasted shot (leg, tube column, miss) costs a star.
+
+Lite, Full without HUD and Full with HUD gave the same first contacts, frames, credits and stars on four routes, at 9701 and at 159. The stock solver won 3★ in three shots in Lite, real-scene and beam-6 mode. Each route opened on the back tube column, then took the jars singly, and none touched the plank. Of 400 unforced random routes, 5 gave 3★, all through the jars singly and the tubes. 1320 random routes after 11 forced wasted openings (leg centre/low/high/edges on both legs, tube column, miss) gave no 3★. A ball into the table in front of the cannon bounces into the right jar and credits it, so that opening is a jar shot, not a wasted one. Both strict windows passed (0.1 mm). The closest campaign layouts are 117 (0.321) and 158 (0.324). Within 141–158 the range is 0.324 (158) to 0.521. All 159 solutions replayed to 3★ in 757 shots before the hash `e68cc1f92aa73e12` was set by hand.
+
+These findings are reusable:
+
+- A protected glass on a small crate right behind a beam is a reliable penalty for a beam shot. The beam slides back into it every time (43/43 on 9728, 28/28 on 9701). A glass standing on the table behind a beam survived 1–8 of 28 beam doubles (9711–9727).
+- Two jars side by side on one long crate are not two separate targets. A ball at the inner half of either jar took both (9753: 8/18 and 6/18), and the stock solver found that double. A `fair_plank` puts the jars 1.12 m apart and removes it (9772, 9701: 24/24 inner aims took one jar).
+- Small-crate legs fail under a high leg aim (double without loss, 2/6). Two-high iron legs never gave a double without the penalty.
+- Keep a normal-ball pair away from the gate jars. Next to the gate, a ball through the pair also credited a jar (9772, 9781–9785: 2–5 of 9 aims). At (0.73, 0.38) a wide grid still found pair-plus-jar triples (9787: 6/27). Moving the gate to x = −0.3 removed them (9701: 27/27 exact pairs).
+- In the 158 in-line gate the back jar cannot be sniped: the ball dips onto the crate top first (series q1; its ids 9701–9706 were later reused for q5).
+
+[Measurements, receipts and reproduction](../verification/alpine_level_159.md)
 
 ## Alpine Trials 158
 
