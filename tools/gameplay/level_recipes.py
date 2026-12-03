@@ -1905,3 +1905,13 @@ level(153, "alpine", "Burst Above the Glass", count(5), 5, (3, 4), [
 ], design="Break the two front jars first. The third ball is a free burst ball: fired at the top of the iron "
           "gate, it clears all three jars there at once. Do not hit the protected glass inside the gate.",
     balls={3: "burst"})
+
+level(154, "alpine", "Free the Outer Leg", percent(60), 5, (2, 3), [
+    "ice_pillar@-0.2,0! ice_pillar@-0.88,0! iron_weight@-0.3,-0.38! jam_red@0.37,0.56 iron_weight@0.75,-0.04! "
+    "iron_weight@0.16,-0.56! wood_crate_small@-0.54,0!",
+    "iron_weight@-0.3,-0.38! iron_weight@0.75,-0.04! iron_weight@0.16,-0.56!",
+    "wood_crate_long@-0.54,0! iron_weight@-0.3,-0.38! iron_weight@0.75,-0.04! iron_weight@0.16,-0.56!",
+    "iron_weight@-0.3,0 iron_weight@-0.78,0 jam_orange@0.75,-0.04 jam_blue@0.16,-0.56",
+], design="Clear 60% (three of five): two iron weights and three jars. The weights ride a crate on two ice "
+          "legs, and an iron post braces the inner leg. Knock out the free outer leg and both weights slide off "
+          "the rim. A shot at the braced leg or at the weights is wasted.")
