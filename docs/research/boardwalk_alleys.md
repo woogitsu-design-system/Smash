@@ -18,7 +18,7 @@ Kula waży 0,45 kg i leci z prędkością 15 m/s. Lekkie przedmioty stojące jed
 Kolejność wprowadzania w rozdziale:
 
 1. Jedna alejka w osi działa i para obok (161).
-2. Alejka w osi i linia ustawiona skośnie, której jedna kula nie zbierze.
+2. Alejka w osi i linia ustawiona skośnie, którą zbiera tylko strzał w wewnętrzny bok przedniego przedmiotu (162).
 3. Ciężki przód: słoik przed lekkimi puszkami, czyli wybór wysokości celowania.
 4. Alejka i jedna wcześniejsza mechanika: chroniony przedmiot na końcu linii albo przyznana ciężka kula do linii z żelaza.
 5. Od slotu 10: alejki na obrotnicy (linia wchodzi w oś działa dopiero po obrocie, jak na 154/155).
@@ -28,7 +28,7 @@ Kolejność wprowadzania w rozdziale:
 | Poziom | Roboczy tytuł | Pomysł | Decyzja gracza | Status |
 | --- | --- | --- | --- | --- |
 | 161 | One Ball Down the Lane | Alejka między dwiema długimi skrzyniami: tuba, karton mleka i butelka w osi działa. Obok dwie tuby na kostkach lodu. Cel: wszystkie 5. Gwiazdki 3★ ≤ 2, 2★ ≤ 3, 5 kul. | Kula w przód alejki zabiera trzy przedmioty. Kula między tubami zabiera obie, a w jedną tubę tylko ją. Złe otwarcie kosztuje gwiazdkę. | Zrobiony, zmierzony |
-| 162 | Only One Lane Points Home | Dwie alejki tej samej długości. Jedna leży w osi działa, druga jest obrócona o ok. 30°. | Która linia „zbiera się” jednym strzałem. Skośna wymaga strzałów pojedynczych. | Koncepcja |
+| 162 | Only One Lane Points Home | Z prawej alejka bez ścian w osi działa: dwie waty cukrowe i kubek. Z lewej trzy waty w skośnym rzędzie. Cel: wszystkie 6. Gwiazdki 3★ ≤ 2, 2★ ≤ 3, 5 kul. Obrócone ściany odpadły, bo `layout_tool.py` liczy obrysy jako AABB. | Kula w środek przedniej waty skośnego rzędu zabiera tylko ją. Kula w jej wewnętrzny bok albo w przerwę zabiera cały rząd. Strzał „jak w alejkę” kosztuje gwiazdkę. | Zrobiony, zmierzony ([pomiary](../verification/boardwalk_level_162.md)) |
 | 163 | Heavy at the Gate | Słoik z przodu alejki puszek. | Środek słoika zatrzymuje kulę na słoiku. Strzał wysoko nad słoikiem zabiera puszki, a słoik zostaje na osobny strzał. Do zmierzenia, czy wysoka linia zabiera całość. | Koncepcja |
 | 164 | Mind the Glass | Na końcu alejki stoi chroniona szklanka (A1). | Strzał w całą alejkę zrzuca szklankę i kończy grę porażką. Linię trzeba rozebrać od tyłu albo przez boczną szparę. | Koncepcja |
 | 165 | Iron Lane | Specjalny slot 5: linia żelaznych odważników i przyznana ciężka kula (C1, B1). | Ciężka kula do linii odważników, zwykłe kule do reszty. | Koncepcja |
