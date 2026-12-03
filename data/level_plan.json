@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 156,
+ "level_count": 157,
  "levels": [
   {
    "id": 1,
@@ -2602,6 +2602,25 @@
    "ball_sequence": {
     "1": "heavy",
     "3": "heavy"
+   }
+  },
+  {
+   "id": 157,
+   "world": "alpine",
+   "title": "Bank Before the Cans",
+   "objects": 17,
+   "goal": {
+    "type": "remove_count",
+    "required": 3
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Clear all three: a jar and two tin cans. Balls one and three are bounce balls. The jar hides behind an iron screen: only a bounce ball banked off the angled iron plate reaches it. One normal ball through the front can takes both cans. Spend the first bounce on the cans and the jar waits for shot three.",
+   "file": "res://data/levels/level_157.json",
+   "ball_sequence": {
+    "1": "bounce",
+    "3": "bounce"
    }
   }
  ]

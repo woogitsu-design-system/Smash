@@ -1937,3 +1937,14 @@ level(156, "alpine", "Down the Alley", percent(75), 5, (2, 3), [
           "stand in an iron alley behind an iron block: a heavy ball into the block bowls both off the rim. The "
           "lone weight also needs a heavy ball, but it is worth only one. A normal ball cannot push iron off the table.",
     balls={1: "heavy", 3: "heavy"})
+
+level(157, "alpine", "Bank Before the Cans", count(3), 5, (2, 3), [
+    "iron_weight@0.0,-0.5/-27! jam_blue@-0.62,0.1 iron_weight@-0.6,0.55! iron_weight@0.48,0.15! "
+    "iron_weight@0.54,-0.3! ice_pillar@0.92,-0.1! ice_pillar@0.0,-0.92!",
+    "iron_weight@0.48,0.15! iron_weight@0.54,-0.3! ice_pillar@0.92,-0.1! ice_pillar@0.0,-0.92!",
+    "tin_can_red@0.48,0.15 tin_can_teal@0.54,-0.3 ice_pillar@0.92,-0.1! ice_pillar@0.0,-0.92!",
+    "ice_pillar@0.92,-0.1! ice_pillar@0.0,-0.92!",
+], design="Clear all three: a jar and two tin cans. Balls one and three are bounce balls. The jar hides behind an "
+          "iron screen: only a bounce ball banked off the angled iron plate reaches it. One normal ball through the "
+          "front can takes both cans. Spend the first bounce on the cans and the jar waits for shot three.",
+    balls={1: "bounce", 3: "bounce"})
