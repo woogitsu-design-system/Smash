@@ -1894,3 +1894,14 @@ level(152, "alpine", "Iron Before the Jars", count(3), 5, (3, 4), [
 ], design="Push the iron weight off the table and break both jars on the ice posts. The first ball is a free "
           "heavy ball: only it shoves the weight off in one shot.",
     balls={1: "heavy"})
+
+level(153, "alpine", "Burst Above the Glass", count(5), 5, (3, 4), [
+    "iron_weight@-0.45,-0.35! iron_weight@0.45,-0.35! cola_glass@0,-0.35!^ jam_orange@-0.85,0.3 jam_red@0.85,0.3",
+    "iron_weight@-0.45,-0.35! iron_weight@0.45,-0.35!",
+    "iron_weight@-0.45,-0.35! iron_weight@0.45,-0.35!",
+    "wood_crate_long@0,-0.35!",
+    "jam_red@-0.42,-0.35 iron_weight@0,-0.35! jam_orange@0.42,-0.35",
+    "jam_blue@0,-0.35",
+], design="Break the two front jars first. The third ball is a free burst ball: fired at the top of the iron "
+          "gate, it clears all three jars there at once. Do not hit the protected glass inside the gate.",
+    balls={3: "burst"})
