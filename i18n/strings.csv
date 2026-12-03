@@ -8,6 +8,7 @@ WORLD_ROOFTOP_FAIR,Rooftop Fair,Jarmark na Dachach
 WORLD_ALPINE_RETURN,Alpine Return,Powrót w Alpy
 WORLD_CANDY_WORKS_RETURN,Second Shift,Druga zmiana
 WORLD_ALPINE_TRIALS,Alpine Trials,Alpejskie próby
+WORLD_BOARDWALK_ALLEYS,Boardwalk Alleys,Alejki na molo
 HUD_LEVEL,LEVEL %02d,POZIOM %02d
 HUD_GOAL_REMOVE_COUNT,Knock %d items off the table,Strąć %d produktów ze stołu
 HUD_GOAL_REMOVE_TAGGED,Knock off %d marked jars,Strąć %d oznaczonych słoików

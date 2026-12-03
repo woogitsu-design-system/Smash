@@ -1,6 +1,24 @@
 # Gameplay agent — status
 
-The campaign has 160 levels across eight map chapters and five environments; Alpine Trials (141–160) is the eighth page and is now complete. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 161 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has started with level 161. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Boardwalk Alleys 161
+
+Boardwalk Alleys is the ninth map page (`boardwalk_alleys`, planned range 161–180). It reuses the Boardwalk scene, music, table skin and palette and unlocks when Alpine Trials is complete. The plan in `docs/research/levels_1000.md` lists a Boardwalk festival variant for 101–200. Alpine had already been used for three chapters, which is the plan's limit. The headline mechanic is the lane, which is catalogue item A4. Light items standing one behind another in line with the cannon all go off the table with one ball. The plan's code mechanics for 101–200 (wind, height goal, table surface, explosive snack) would change files covered by the physics hash `a143328fb2b1068f`, so they were not used. Dominoes were measured and rejected. The layout tool's AABB footprints keep 45° boxes at least 0.66 m apart. In staircase chains of yaw-0 cookie boxes, the ball carried the first box away and the next boxes slid 0.1–0.2 m and stayed standing (1 credit in 24 aims). [World design and the next four level concepts](../research/boardwalk_alleys.md)
+
+One Ball Down the Lane (161) is lab fixture 9671. Its product list is identical; only `id`, `title` and `design` changed. On the right, two uncounted `wood_crate_long` walls lie along z at x 0.05 and 0.79 (z 0.1, yaw 90). Between them, in line with the cannon, stand three counted items: `chips_tube` p01 (0.42, 0.55), `milk_carton` p02 (0.42, 0.15) and `orange_bottle` p03 (0.42, −0.25). On the left, two counted `chips_tube` p08/p09 stand on uncounted `ice_cube` pedestals p06 (−0.37, 0.3) and p07 (−0.79, 0.3). The goal is `count(5)` with 5 normal balls. The star limits are 3★ ≤ 2 and 2★ ≤ 3.
+
+A ball into the front of the lane takes the whole line: 13 of 20 aims at the front tube, including all 10 aims at y ≥ 1.17. The 7 partial results all came from aims at y ≤ 1.05. A ball between the two tubes takes both (9/9), and a ball at one tube takes only that tube (29/30). The walls credit nothing (18/18). The lane and the gap win 3★ in two shots in either order. Any other opening leaves two groups and therefore at most 2★. In 560 random continuations after seven forced wrong openings (each tube, lane edge, low lane aim, each wall, miss), no route reached 3★. Of 200 unforced counted-only random routes, 11 reached 3★, all through the lane and the gap.
+
+Routes A (lane, gap), B (gap, lane) and W (one tube, lane, other tube; 2★ in 3) gave the same first contacts, credits, credit order and stars in Lite, Full without HUD and Full with HUD. Full and Full with HUD gave identical frames. On A and B, Full credits the lane items 1–6 frames earlier than Lite. Those items fly off the back of the table over the sea, and their positions differ only after they reach the water. The Boardwalk water, which Lite does not have, is the likely cause; this was not isolated in a separate measurement. The stock solver won 3★ in two shots in Lite, real-scene and beam-6 mode. Both strict stability windows passed (0.03 mm). The closest campaign layouts are 126 (0.311), 135 (0.312) and 139 (0.317). Within 141–160 the range is 0.366 (151) to 0.577 (145). All 161 solutions replayed to 3★ in 762 shots before the hash `468142375c5fecdf` was set by hand. The front tube hides most of the milk carton; the carton's top edge and the bottle's neck are visible.
+
+These findings are reusable:
+
+- A lane clears whole only when its front item is light and the ball hits the upper half. A `jam_red` in front stopped the ball (8/20 aims credited only the jar).
+- Lower front items improve visibility but lose the effect. With a tin can, popcorn bucket or gummy tub in front, 1–6 of 20 aims cleared the whole lane. Raising the back items on pedestals stops the ball at the pedestal (0–9/20).
+- A pair of tubes on ice-cube pedestals 0.42 m apart gives a clean "one ball between them" double (9/9) and clean singles.
+
+[Measurements, receipts and reproduction](../verification/boardwalk_level_161.md)
 
 ## Alpine Trials 160
 

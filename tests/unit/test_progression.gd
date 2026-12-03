@@ -103,8 +103,8 @@ func test_declared_worlds_without_levels_stay_hidden() -> void:
 	var future_world := {"id": "future", "levels": [first_unbuilt, first_unbuilt + 19]}
 	worlds.append(future_world)
 	var playable := ProgressionService.playable_worlds(worlds)
-	eq(playable.size(), 8, "the empty ninth page stays hidden")
-	eq(playable.back().id, "alpine_trials", "Alpine Trials is the last playable page")
+	eq(playable.size(), 9, "the empty tenth page stays hidden")
+	eq(playable.back().id, "boardwalk_alleys", "Boardwalk Alleys is the last playable page")
 	ProgressionService.include_unbuilt_worlds = true
 	var preview := ProgressionService.playable_worlds(worlds)
 	ProgressionService.include_unbuilt_worlds = false
@@ -149,9 +149,12 @@ func test_world_of_level() -> void:
 	for id in range(121, 141):
 		eq(p.get_world_of_level(id), "candy_works_return", "L%d belongs to Second Shift" % id)
 		eq(LevelLoader.world_of(id), "candy_works", "L%d uses the Candy Works game world" % id)
-	for id in range(141, last_level + 1):
+	for id in range(141, 161):
 		eq(p.get_world_of_level(id), "alpine_trials", "L%d belongs to Alpine Trials" % id)
 		eq(LevelLoader.world_of(id), "alpine", "L%d uses the existing Alpine game world" % id)
+	for id in range(161, last_level + 1):
+		eq(p.get_world_of_level(id), "boardwalk_alleys", "L%d belongs to Boardwalk Alleys" % id)
+		eq(LevelLoader.world_of(id), "boardwalk", "L%d uses the existing Boardwalk game world" % id)
 	eq(p.get_world_of_level(last_level + 1), "", "the next unauthored level is outside the campaign")
 
 func test_save_that_finished_candy_works_unlocks_rooftop_fair() -> void:
@@ -354,7 +357,7 @@ func test_second_shift_unlocks_alpine_trials_on_old_and_new_saves() -> void:
 
 func test_alpine_trials_continues_after_level_145() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 145]
 	var old := ProgressionService.new(older_worlds)
@@ -390,7 +393,7 @@ func test_alpine_trials_continues_after_level_145() -> void:
 
 func test_alpine_trials_continues_after_level_150() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 150]
 	var old := ProgressionService.new(older_worlds)
@@ -429,7 +432,7 @@ func test_alpine_trials_continues_after_level_150() -> void:
 
 func test_alpine_trials_continues_after_level_151() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 151]
 	var old := ProgressionService.new(older_worlds)
@@ -468,7 +471,7 @@ func test_alpine_trials_continues_after_level_151() -> void:
 
 func test_alpine_trials_continues_after_level_152() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 152]
 	var old := ProgressionService.new(older_worlds)
@@ -507,7 +510,7 @@ func test_alpine_trials_continues_after_level_152() -> void:
 
 func test_alpine_trials_continues_after_level_153() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 153]
 	var old := ProgressionService.new(older_worlds)
@@ -546,7 +549,7 @@ func test_alpine_trials_continues_after_level_153() -> void:
 
 func test_alpine_trials_continues_after_level_154() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 154]
 	var old := ProgressionService.new(older_worlds)
@@ -585,7 +588,7 @@ func test_alpine_trials_continues_after_level_154() -> void:
 
 func test_alpine_trials_continues_after_level_155() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 155]
 	var old := ProgressionService.new(older_worlds)
@@ -624,7 +627,7 @@ func test_alpine_trials_continues_after_level_155() -> void:
 
 func test_alpine_trials_continues_after_level_156() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 156]
 	var old := ProgressionService.new(older_worlds)
@@ -663,7 +666,7 @@ func test_alpine_trials_continues_after_level_156() -> void:
 
 func test_alpine_trials_continues_after_level_157() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 157]
 	var old := ProgressionService.new(older_worlds)
@@ -702,7 +705,7 @@ func test_alpine_trials_continues_after_level_157() -> void:
 
 func test_alpine_trials_continues_after_level_158() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 158]
 	var old := ProgressionService.new(older_worlds)
@@ -741,7 +744,7 @@ func test_alpine_trials_continues_after_level_158() -> void:
 
 func test_alpine_trials_continues_after_level_159() -> void:
 	var p := new_profile()
-	var older_worlds: Array = p.get_worlds().duplicate(true)
+	var older_worlds: Array = p.get_worlds().slice(0, 8).duplicate(true)
 	var older_trials: Dictionary = older_worlds.back()
 	older_trials["levels"] = [141, 159]
 	var old := ProgressionService.new(older_worlds)
@@ -775,3 +778,40 @@ func test_alpine_trials_continues_after_level_159() -> void:
 	var finale: Dictionary = grown.commit_level_result("clear-160", 160, 3, 3)
 	eq(finale.ok, true, "the L160 result is saved")
 	eq(finale.world_completed, "alpine_trials", "L160 completes the Alpine Trials page")
+	eq(finale.next_level, 161, "Next after L160 starts Boardwalk Alleys")
+	eq(finale.world_unlocked, "boardwalk_alleys", "L160 opens the new chapter")
+
+
+func test_alpine_trials_unlocks_boardwalk_alleys_on_old_and_new_saves() -> void:
+	var p := new_profile()
+	var old := ProgressionService.new(p.get_worlds().slice(0, 8))
+	var state := SaveRepository.default_data(710)
+	state.upgrades.power = 2
+	for id in range(1, 160):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.get_current_level(), 160, "L160 remains current until it is cleared")
+	eq(p.get_world_progress("alpine_trials").completed, false, "Alpine Trials still ends at L160")
+	eq(p.is_level_unlocked(161), false, "L161 requires a win on L160")
+	eq(p.is_world_unlocked("boardwalk_alleys"), false, "Boardwalk Alleys is locked before Alpine Trials is complete")
+	var clear: Dictionary = p.commit_level_result("clear-160", 160, 3, 3)
+	eq(clear.ok, true, "L160 result is saved")
+	eq(clear.next_level, 161, "Next after L160 starts Boardwalk Alleys")
+	eq(clear.world_completed, "alpine_trials", "L160 completes Alpine Trials")
+	eq(clear.world_unlocked, "boardwalk_alleys", "L160 opens the new chapter")
+	eq(p.is_world_unlocked("boardwalk_alleys"), true, "Boardwalk Alleys is unlocked after L160")
+	old.apply_win(state, 160, 3, 3)
+	eq(int(state.highest_unlocked_level), 160, "the old campaign capped its stored unlock at L160")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 161, "a completed L160 save resumes at L161")
+	eq(grown.get_world_of_level(161), "boardwalk_alleys", "L161 belongs to Boardwalk Alleys")
+	eq(grown.get_world_progress("alpine_trials").completed, true, "Alpine Trials stays completed")
+	eq(grown.get_save_snapshot()["levels"], state["levels"], "all existing best results are preserved")
+	eq(grown.get_coins(), 710, "the saved balance is retained")
+	eq(grown.get_power_level(), 2, "the saved upgrade is retained")
+	var next: Dictionary = grown.commit_level_result("clear-161", 161, 3, 2)
+	eq(next.ok, true, "the L161 result is saved")
+	eq(next.world_completed, "boardwalk_alleys", "L161 completes the one-level Boardwalk Alleys page")
+	eq(grown.get_best_stars(161), 3, "the L161 stars are recorded")
