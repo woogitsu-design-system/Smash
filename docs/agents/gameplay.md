@@ -1,6 +1,12 @@
 # Gameplay agent — status
 
-The campaign has 151 levels across eight map chapters and five environments; Alpine Trials (141–151) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 152 levels across eight map chapters and five environments; Alpine Trials (141–152) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 152
+
+Iron Before the Jars (152) is lab fixture 9286 with only `id`, `title` and `design` changed. The goal is to remove all three counted items: an iron weight p02 at the centre back (z = −0.6) and two jars on two-high, uncounted ice posts at x = ±0.75. The level has 5 balls, and the first is a granted heavy ball (`ball_sequence` {1: heavy}). The star thresholds are 3★ ≤ 3 and 2★ ≤ 4. Metal never breaks, so the weight counts only once it leaves the table. In a 126-aim Lite grid, a single normal ball never knocked it off, and the heavy first ball credited exactly p02 from 107 of the aims. Two normal hits on the top edge (y 1.13–1.18) tip it off. A normal hit on the middle of the face moves it about 135 mm.
+
+The choice is where to spend the heavy ball. Heavy on the weight, then both jars, wins 3★ in three shots. Heavy on a jar wins at most 2★ in four shots (two precise top-edge hits). With face hits it ends in defeat with the weight still on the table. Lite, Full without HUD and Full with HUD gave identical contacts, frames and credits for all three routes, at 9286 and at 152. The stock solver found 3★ in three shots in Lite and real-scene mode, both opening on the weight. Both strict windows passed (0.3 mm). The closest campaign layout is 73 (0.300). Within 141–151 the closest is 144 (0.362). The recorded route A uses exact binary32 aims (hash `64a82c2a23261f88`). All 152 solutions replayed to 3★ in 741 shots before the hash was set by hand. The rejected long-crate variant (9304, 9280–9284) failed because a normal ball on the crate's top edge cracks it and then breaks it with a second hit in the same shot. [Measurements, receipts and reproduction](../verification/alpine_level_152.md#152--iron-before-the-jars-lab-9286)
 
 ## Alpine Trials 151
 
@@ -8,7 +14,7 @@ Crates Above and Below (151) is lab fixture 9270 with only the `id` changed. Its
 
 The recorded Lite solution is the low route with the exact plan words (hash `e0375270c1416c98`). Before the hash was stamped, all 151 recorded solutions replayed to 3★ in 738 shots. Do not use `merge_solutions.py --stamp` for single additions: it rewrites the key order of entries 141–143. Set the replayed hash directly instead. The measurement script `measure.gd` (per-shot first contact, credits and body poses in lite/full/fullhud) is in the receipts archive. [Measurements, receipts and reproduction](../verification/alpine_level_151.md)
 
-## Alpine Trials 152 attempt (no level added)
+## Alpine Trials 152 drafts (not promoted)
 
 Draft 153 "Bottle Over Can" (lab 9271) and held draft 152 "Cola and Carton" (lab 9272; 9273 adds a granted heavy first ball) passed both strict stability windows, but neither became level 152. On 9271 the high aim made first contact with the rear bottle and the low aim with the front can, as modelled. The low aim still credited the bottle five frames later. Every aim from y = 0.92 up credited it, and all three two-shot orders won 3★ in Lite, Full and Full with HUD. So the aim height is not a real decision, and the layout sits at 0.086 from 149 and 0.110 from 141. On 9273 only a heavy shot through the bottle into the carton credits two items (3★ in two shots in all modes), but that route repeats 148, and the silhouette stays at 0.154 from 148. A next candidate needs a new silhouette (distance from 141–151 around 0.3, as for 151) and a choice that changes credits. [Measurements and receipts](../verification/alpine_level_152.md)
 
