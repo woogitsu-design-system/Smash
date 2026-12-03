@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 153,
+ "level_count": 154,
  "levels": [
   {
    "id": 1,
@@ -2550,6 +2550,22 @@
    "ball_sequence": {
     "3": "burst"
    }
+  },
+  {
+   "id": 154,
+   "world": "alpine",
+   "title": "Free the Outer Leg",
+   "objects": 18,
+   "goal": {
+    "type": "remove_percent",
+    "percent": 60,
+    "required": 3
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Clear 60% (three of five): two iron weights and three jars. The weights ride a crate on two ice legs, and an iron post braces the inner leg. Knock out the free outer leg and both weights slide off the rim. A shot at the braced leg or at the weights is wasted.",
+   "file": "res://data/levels/level_154.json"
   }
  ]
 }

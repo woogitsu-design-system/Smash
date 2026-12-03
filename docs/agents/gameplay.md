@@ -1,6 +1,24 @@
 # Gameplay agent — status
 
-The campaign has 153 levels across eight map chapters and five environments; Alpine Trials (141–153) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 154 levels across eight map chapters and five environments; Alpine Trials (141–154) is the eighth page. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Alpine Trials 154
+
+Free the Outer Leg (154) is lab fixture 9347 with only `id`, `title` and `design` changed. It was the second attempt at 154, after the rejected turntable drafts below. A long wooden crate on the left (x = −0.54) rests on two uncounted ice pillars, the inner p01 (x = −0.2) and the outer p02 (x = −0.88). Two counted iron weights stand on the crate (p15, p16). An uncounted three-high iron column stands behind the inner pillar (x = −0.3, z = −0.38) and braces it. An uncounted small wooden crate fills the gap between the pillars. Three counted jars stand on the right: p04 on the table, and p17 and p18 on three-high iron columns. The goal is `remove_percent` 60, which means three of the five counted items. The level has 5 normal balls and 3★ ≤ 2 / 2★ ≤ 3.
+
+The choice is which leg to shoot. A ball on the free outer pillar knocks it out, the crate tips outward and both weights slide off the rim for two credits (15/15 aims in Lite and in Full). The braced inner pillar does not move (90/90 Lite aims and 12/12 Full aims gave 0 credits). Shots at the weights, the column and the gap crate also gave 0 credits. A normal ball cannot push a weight off the table. Any zero-credit opening therefore leaves at most two credits for the second shot, which is short of 3★. The outer leg plus any jar wins 3★ in two shots. The wrong leg and then the outer leg gives 2★. The wrong leg and then three jars gives 1★.
+
+Lite, Full without HUD and Full with HUD gave the same first contacts, credits and stars on five routes, at 9347 and at 154. Frame numbers after the release differ between Lite and Full by −6 to +38, because the weights fall beside scenery that Lite does not have. The stock solver won 3★ in two shots in Lite, in real-scene mode and with `SOLVE_BEAM=6`, each time opening on the outer pillar. In 240 unforced random routes there were four 3★ results, all through p02. 840 random routes after seven forced wrong openings gave no 3★. Both strict windows passed (0.66 mm). The closest campaign layout is 120 (0.306). Within 141–153 the closest is 153 (0.378). All 154 solutions replayed to 3★ in 746 shots before the hash `08e5fdb08ce821c1` was set by hand.
+
+These findings are reusable:
+
+- A support that is shattered in one frame is freed without waking the sleeping bodies on it, so they float. Use supports that are knocked out, not broken.
+- Light items on a deck are swept by direct shots. Counted iron weights on a deck are not.
+- A rear iron column stops top shots from shoving the deck and braces one leg.
+- Releasing to the right rim failed in Full in 4 of 15 shots. One weight landed on the other beside the table, its centre stayed at 0.66 m and the threshold is 0.65 m. The mirrored layout released 15 of 15.
+- Without the gap crate, a ball grazing the inner pillar ricocheted into the outer pillar in 3 of 140 aims.
+
+[Measurements, receipts and reproduction](../verification/alpine_level_154.md#154--free-the-outer-leg-lab-9347)
 
 ## Alpine Trials 154 attempt (no level added)
 
