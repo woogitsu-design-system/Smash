@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 158,
+ "level_count": 159,
  "levels": [
   {
    "id": 1,
@@ -2637,6 +2637,21 @@
    "two_star_max_shots": 3,
    "design": "Clear all four: two jars and two gummy tubs. The jars stand in line on a long crate laid across an ice leg and an iron post. This gate does not topple: a ball into the ice leg only shoves it under the crate, and a ball at a jar takes one at most. Hit the face of the crate and both jars fly off the back. One ball through the front tub takes both tubs.",
    "file": "res://data/levels/level_158.json"
+  },
+  {
+   "id": 159,
+   "world": "alpine",
+   "title": "One Jar at a Time",
+   "objects": 15,
+   "goal": {
+    "type": "remove_count",
+    "required": 4
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all four: two gumball jars and two chips tubes, and keep the cola glass on the table. The jars stand at the ends of a plank on two iron posts, and the glass waits right behind the plank. A ball into the plank shoves it back into the glass and the level is lost. Take the jars one at a time. One ball through the front tube takes both tubes.",
+   "file": "res://data/levels/level_159.json"
   }
  ]
 }

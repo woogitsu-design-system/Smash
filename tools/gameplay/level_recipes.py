@@ -1958,3 +1958,14 @@ level(158, "alpine", "Strike the Beam", count(4), 5, (2, 3), [
           "leg and an iron post. This gate does not topple: a ball into the ice leg only shoves it under the crate, "
           "and a ball at a jar takes one at most. Hit the face of the crate and both jars fly off the back. One "
           "ball through the front tub takes both tubs.")
+
+level(159, "alpine", "One Jar at a Time", count(4), 5, (3, 4), [
+    "iron_weight@-0.7,-0.42! iron_weight@0.1,-0.42! wood_crate_small@-0.3,-0.84! wood_crate_small@0.76,0.45! "
+    "wood_crate_small@0.869,0.0!",
+    "iron_weight@-0.7,-0.42! iron_weight@0.1,-0.42! cola_glass@-0.3,-0.84^ ice_cube@0.76,0.45! ice_cube@0.869,0.0!",
+    "fair_plank@-0.3,-0.42! chips_tube@0.76,0.45 chips_tube@0.869,0.0",
+    "gumball_jar@-0.8,-0.42 gumball_jar@0.2,-0.42",
+], design="Clear all four: two gumball jars and two chips tubes, and keep the cola glass on the table. The jars "
+          "stand at the ends of a plank on two iron posts, and the glass waits right behind the plank. A ball into "
+          "the plank shoves it back into the glass and the level is lost. Take the jars one at a time. One ball "
+          "through the front tube takes both tubes.")
