@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 168,
+ "level_count": 169,
  "levels": [
   {
    "id": 1,
@@ -2803,6 +2803,22 @@
    "two_star_max_shots": 4,
    "design": "Clear all six. The table turns a quarter after every shot. On the left, one ball down the lane takes the popcorn bucket, the juice carton and the bottle, and the lane comes back in line after two turns. At the back, two posts of sandbags and iron weights carry a cotton candy tub and a bottle; after one turn they stand in line and one ball takes both. The orange jar in front of the sandbag stack can be hit only now: after two turns it hides behind the stack. Take the jar first, the posts after the turn and the lane last.",
    "file": "res://data/levels/level_168.json",
+   "turn_step_degrees": 90
+  },
+  {
+   "id": 169,
+   "world": "boardwalk",
+   "title": "Turn the Gate",
+   "objects": 15,
+   "goal": {
+    "type": "remove_count",
+    "required": 7
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all seven. The table turns a quarter after every shot. On the right, a jam jar stands in front of two tin cans: the jar stops the ball, so a ball at the jar takes only the jar. The jar is also the end of a row with the popcorn bucket and the cotton candy tub across the front. After one turn the row stands in line with the jar at the back, and one ball takes all three. After two turns the tins stand in line without the jar, and one ball takes both. On top of the tall tower, one ball takes the gummy tub and the orange jar. Take the tower first, the row after the turn and the tins last.",
+   "file": "res://data/levels/level_169.json",
    "turn_step_degrees": 90
   }
  ]
