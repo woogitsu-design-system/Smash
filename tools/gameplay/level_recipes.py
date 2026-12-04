@@ -2058,3 +2058,19 @@ level(167, "boardwalk", "Top Shelf", count(7), 5, (3, 4), [
           "lane takes the cotton candy tub, the soda cup and the bottle, and one ball takes the jam jar on the "
           "left. Spend the first burst ball on the shelf; waste it and the shelf waits for ball four.",
     balls={1: "burst", 4: "burst"})
+
+level(168, "boardwalk", "Before the Turn", count(6), 5, (3, 4), [
+    "sandbag@0.1,-0.3/90! sandbag@0.76,-0.3/90! sandbag@0.4,0.15! popcorn_bucket@-0.7,0.45 "
+    "juice_carton@-0.7,0.05 orange_bottle@-0.7,-0.35 orange_jar@0.4,0.62",
+    "iron_weight@0.1,-0.3/90! iron_weight@0.76,-0.3/90! sandbag@0.4,0.15!",
+    "sandbag@0.1,-0.3/90! sandbag@0.76,-0.3/90! sandbag@0.4,0.15!",
+    "sandbag@0.1,-0.3/90! sandbag@0.76,-0.3/90! sandbag@0.4,0.15!",
+    "iron_weight@0.1,-0.3/90! iron_weight@0.76,-0.3/90!",
+    "cotton_candy_tub@0.1,-0.3 orange_bottle@0.76,-0.3",
+], design="Clear all six. The table turns a quarter after every shot. On the left, one ball down the lane "
+          "takes the popcorn bucket, the juice carton and the bottle, and the lane comes back in line after two "
+          "turns. At the back, two posts of sandbags and iron weights carry a cotton candy tub and a bottle; "
+          "after one turn they stand in line and one ball takes both. The orange jar in front of the sandbag "
+          "stack can be hit only now: after two turns it hides behind the stack. Take the jar first, the posts "
+          "after the turn and the lane last.",
+    turn_step_degrees=90)
