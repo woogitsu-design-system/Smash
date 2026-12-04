@@ -2016,3 +2016,15 @@ level(164, "boardwalk", "Mind the Glass", count(6), 5, (3, 4), [
           "the level is lost; only a ball at the top of the front bottle flies over the glass and takes the whole "
           "lane. On the right, an orange jar stands in front of two marshmallow blocks. The jar stops the ball, so "
           "knock it off first; then one ball takes both blocks. Three good shots win.")
+
+level(165, "boardwalk", "Iron Lane", count(6), 5, (3, 4), [
+    "iron_weight@-0.55,-0.30 soda_cup@-0.55,-0.63 gummy_tub@0.3,0.40 cotton_candy_tub@0.3,0.00 "
+    "orange_bottle@0.3,-0.40 wood_crate_small@0.72,0.4!",
+    "wood_crate_small@0.72,0.4!",
+    "orange_jar@0.72,0.4",
+], design="Clear all six. Balls one and four are heavy. On the left, a counted iron weight stands in front of a "
+          "soda cup: only a heavy ball pushes the weight off the table, and it takes the cup with it. A normal "
+          "ball cannot move the weight far enough. On the right, one ball down the lane takes the gummy tub, the "
+          "cotton candy tub and the bottle, and one ball takes the orange jar off its two crates. Spend the first "
+          "heavy ball on the weight; waste it and the weight waits for ball four.",
+    balls={1: "heavy", 4: "heavy"})
