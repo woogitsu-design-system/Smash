@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 166,
+ "level_count": 167,
  "levels": [
   {
    "id": 1,
@@ -2768,6 +2768,25 @@
    "ball_sequence": {
     "1": "bounce",
     "4": "bounce"
+   }
+  },
+  {
+   "id": 167,
+   "world": "boardwalk",
+   "title": "Top Shelf",
+   "objects": 23,
+   "goal": {
+    "type": "remove_count",
+    "required": 7
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all seven. Balls one and four are burst balls. At the back, three posts of iron weights and sandbags carry a soda can, a jam jar and a soda can high above the table. A burst ball at the top shelf blows all three off; a normal ball takes one or two of them. On the right, one ball down the lane takes the cotton candy tub, the soda cup and the bottle, and one ball takes the jam jar on the left. Spend the first burst ball on the shelf; waste it and the shelf waits for ball four.",
+   "file": "res://data/levels/level_167.json",
+   "ball_sequence": {
+    "1": "burst",
+    "4": "burst"
    }
   }
  ]
