@@ -2042,3 +2042,19 @@ level(166, "boardwalk", "Corner Pocket", count(5), 5, (3, 4), [
           "ball takes the soda can and one the orange jar on its three sandbags. Spend the first bounce ball on "
           "the weight; waste it and the row waits for ball four.",
     balls={1: "bounce", 4: "bounce"})
+
+level(167, "boardwalk", "Top Shelf", count(7), 5, (3, 4), [
+    "iron_weight@-0.66,-0.42! iron_weight@-0.22,-0.42! iron_weight@0.22,-0.42! cotton_candy_tub@0.72,0.4 "
+    "soda_cup@0.72,0.05 orange_bottle@0.72,-0.3 jam_blue@-0.75,0.4",
+    "iron_weight@-0.66,-0.42! iron_weight@-0.22,-0.42! iron_weight@0.22,-0.42!",
+    "sandbag@-0.66,-0.42/90! sandbag@-0.22,-0.42/90! sandbag@0.22,-0.42/90!",
+    "sandbag@-0.66,-0.42/90! sandbag@-0.22,-0.42/90! sandbag@0.22,-0.42/90!",
+    "sandbag@-0.66,-0.42/90! sandbag@-0.22,-0.42/90! sandbag@0.22,-0.42/90!",
+    "soda_blue@-0.66,-0.42 sandbag@-0.22,-0.42/90! soda_blue@0.22,-0.42",
+    "jam_blue@-0.22,-0.42",
+], design="Clear all seven. Balls one and four are burst balls. At the back, three posts of iron weights and "
+          "sandbags carry a soda can, a jam jar and a soda can high above the table. A burst ball at the top "
+          "shelf blows all three off; a normal ball takes one or two of them. On the right, one ball down the "
+          "lane takes the cotton candy tub, the soda cup and the bottle, and one ball takes the jam jar on the "
+          "left. Spend the first burst ball on the shelf; waste it and the shelf waits for ball four.",
+    balls={1: "burst", 4: "burst"})
