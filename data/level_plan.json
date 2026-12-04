@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 162,
+ "level_count": 163,
  "levels": [
   {
    "id": 1,
@@ -2701,6 +2701,21 @@
    "two_star_max_shots": 3,
    "design": "Clear all six. On the right, two cotton candy tubs and a soda cup stand in one lane in line with the cannon: one ball down the lane takes all three. On the left, three tubs stand in a slanted row that does not point at the cannon. A ball at the middle of the front tub takes only that tub. A ball at its inner side, toward the next tub, knocks it down the row and takes all three. Two good shots win.",
    "file": "res://data/levels/level_162.json"
+  },
+  {
+   "id": 163,
+   "world": "boardwalk",
+   "title": "Heavy at the Gate",
+   "objects": 11,
+   "goal": {
+    "type": "remove_count",
+    "required": 8
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all eight. On the left, two sandbags guard a long crate with two bottles and a cotton candy tub on top. A ball at the middle of the front bottle hits the top sandbag; only a ball at the top of the bottles clears the crate in one go. On the right, a jam jar stands in front of four tin cans. The jar stops the ball, and a ball over the jar flies over the cans. Knock the jar off first, then one ball down the lane takes all four cans. Three good shots win.",
+   "file": "res://data/levels/level_163.json"
   }
  ]
 }

@@ -1997,3 +1997,13 @@ level(162, "boardwalk", "Only One Lane Points Home", count(6), 5, (2, 3), [
           "cannon: one ball down the lane takes all three. On the left, three tubs stand in a slanted row that "
           "does not point at the cannon. A ball at the middle of the front tub takes only that tub. A ball at its "
           "inner side, toward the next tub, knocks it down the row and takes all three. Two good shots win.")
+
+level(163, "boardwalk", "Heavy at the Gate", count(8), 5, (3, 4), [
+    "sandbag@-0.7,0.52! wood_crate_long@-0.7,-0.18/90! "
+    "jam_blue@0.25,0.85 tin_can_red@0.25,0.45 tin_can_teal@0.25,0.05 tin_can_red@0.25,-0.35 tin_can_teal@0.25,-0.75",
+    "sandbag:sz@-0.7,0.52! orange_bottle@-0.7,0.17 cotton_candy_tub@-0.7,-0.18 orange_bottle@-0.7,-0.53",
+], design="Clear all eight. On the left, two sandbags guard a long crate with two bottles and a cotton candy tub on "
+          "top. A ball at the middle of the front bottle hits the top sandbag; only a ball at the top of the bottles "
+          "clears the crate in one go. On the right, a jam jar stands in front of four tin cans. The jar stops the "
+          "ball, and a ball over the jar flies over the cans. Knock the jar off first, then one ball down the lane "
+          "takes all four cans. Three good shots win.")
