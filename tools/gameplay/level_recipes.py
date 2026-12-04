@@ -2074,3 +2074,20 @@ level(168, "boardwalk", "Before the Turn", count(6), 5, (3, 4), [
           "stack can be hit only now: after two turns it hides behind the stack. Take the jar first, the posts "
           "after the turn and the lane last.",
     turn_step_degrees=90)
+
+level(169, "boardwalk", "Turn the Gate", count(7), 5, (3, 4), [
+    "jam_blue@0.72,0.55 tin_can_red@0.68,0.15 tin_can_teal@0.68,-0.25 popcorn_bucket@-0.25,0.55 "
+    "cotton_candy_tub@0.2,0.55 iron_weight@-0.75,-0.35! iron_weight@0.34,0.08/90!",
+    "iron_weight@-0.75,-0.35! sandbag@0.34,0.08/90!",
+    "iron_weight@-0.75,-0.35! sandbag@0.34,0.08/90!",
+    "ice_cube@-0.75,-0.35!",
+    "ice_cube@-0.75,-0.35!",
+    "gummy_tub@-0.75,-0.35",
+    "orange_jar@-0.75,-0.35",
+], design="Clear all seven. The table turns a quarter after every shot. On the right, a jam jar stands in front "
+          "of two tin cans: the jar stops the ball, so a ball at the jar takes only the jar. The jar is also the "
+          "end of a row with the popcorn bucket and the cotton candy tub across the front. After one turn the "
+          "row stands in line with the jar at the back, and one ball takes all three. After two turns the tins "
+          "stand in line without the jar, and one ball takes both. On top of the tall tower, one ball takes the "
+          "gummy tub and the orange jar. Take the tower first, the row after the turn and the tins last.",
+    turn_step_degrees=90)
