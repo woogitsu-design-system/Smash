@@ -1,0 +1,384 @@
+{
+ "schema_version": 2,
+ "id": 170,
+ "world": "boardwalk",
+ "title": "Turn and Wait",
+ "design": "Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane takes the soda cup, the juice carton and the cotton candy tub, but only now: after two turns the posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. On the two posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, the posts after the turn and the gate when it has turned.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8,
+  "turn_step_degrees": 90
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 8
+ },
+ "base_shots": 6,
+ "stars": {
+  "three_star_max_shots": 4,
+  "two_star_max_shots": 5
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "jam_blue",
+   "position": [
+    0.72,
+    0.97,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "juice_carton",
+   "position": [
+    0.68,
+    1.1,
+    0.12
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "juice_carton",
+   "position": [
+    0.68,
+    1.1,
+    -0.28
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "soda_cup",
+   "position": [
+    -0.72,
+    1.08,
+    0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p05",
+   "product_id": "juice_carton",
+   "position": [
+    -0.72,
+    1.1,
+    0.12
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p06",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    -0.72,
+    1.06,
+    -0.26
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p07",
+   "product_id": "iron_weight",
+   "position": [
+    -0.43,
+    0.98,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p08",
+   "product_id": "iron_weight",
+   "position": [
+    -0.03,
+    0.98,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "iron_weight",
+   "position": [
+    -0.33,
+    0.98,
+    0.33
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "iron_weight",
+   "position": [
+    -0.33,
+    0.98,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "iron_weight",
+   "position": [
+    0.33,
+    0.98,
+    0.33
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "iron_weight",
+   "position": [
+    0.33,
+    0.98,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "sandbag",
+   "position": [
+    -0.43,
+    1.27,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "sandbag",
+   "position": [
+    -0.03,
+    1.27,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "iron_weight",
+   "position": [
+    -0.33,
+    1.34,
+    0.33
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p16",
+   "product_id": "iron_weight",
+   "position": [
+    -0.33,
+    1.34,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p17",
+   "product_id": "iron_weight",
+   "position": [
+    0.33,
+    1.34,
+    0.33
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "iron_weight",
+   "position": [
+    0.33,
+    1.34,
+    -0.17
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "iron_weight",
+   "position": [
+    -0.43,
+    1.56,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p20",
+   "product_id": "iron_weight",
+   "position": [
+    -0.03,
+    1.56,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p21",
+   "product_id": "sandbag",
+   "position": [
+    -0.43,
+    1.85,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p22",
+   "product_id": "sandbag",
+   "position": [
+    -0.03,
+    1.85,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p23",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    -0.43,
+    2.22,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p24",
+   "product_id": "soda_cup",
+   "position": [
+    -0.03,
+    2.24,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

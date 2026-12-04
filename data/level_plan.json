@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 169,
+ "level_count": 170,
  "levels": [
   {
    "id": 1,
@@ -2819,6 +2819,22 @@
    "two_star_max_shots": 4,
    "design": "Clear all seven. The table turns a quarter after every shot. On the right, a jam jar stands in front of two tin cans: the jar stops the ball, so a ball at the jar takes only the jar. The jar is also the end of a row with the popcorn bucket and the cotton candy tub across the front. After one turn the row stands in line with the jar at the back, and one ball takes all three. After two turns the tins stand in line without the jar, and one ball takes both. On top of the tall tower, one ball takes the gummy tub and the orange jar. Take the tower first, the row after the turn and the tins last.",
    "file": "res://data/levels/level_169.json",
+   "turn_step_degrees": 90
+  },
+  {
+   "id": 170,
+   "world": "boardwalk",
+   "title": "Turn and Wait",
+   "objects": 24,
+   "goal": {
+    "type": "remove_count",
+    "required": 8
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 5,
+   "design": "Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane takes the soda cup, the juice carton and the cotton candy tub, but only now: after two turns the posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. On the two posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, the posts after the turn and the gate when it has turned.",
+   "file": "res://data/levels/level_170.json",
    "turn_step_degrees": 90
   }
  ]
