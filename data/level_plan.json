@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 165,
+ "level_count": 166,
  "levels": [
   {
    "id": 1,
@@ -2749,6 +2749,25 @@
    "ball_sequence": {
     "1": "heavy",
     "4": "heavy"
+   }
+  },
+  {
+   "id": 166,
+   "world": "boardwalk",
+   "title": "Corner Pocket",
+   "objects": 11,
+   "goal": {
+    "type": "remove_count",
+    "required": 5
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all five. Balls one and four are bounce balls. On the left, a tin can, a jam jar and a tin can stand in a row across the table, so no ball from the cannon runs down it: a normal ball takes one or two of them. In the middle, an iron weight stands turned to the cannon with a soda can on two ice cubes on top. A bounce ball off the weight's left face rolls along the row and takes all three. One ball takes the soda can and one the orange jar on its three sandbags. Spend the first bounce ball on the weight; waste it and the row waits for ball four.",
+   "file": "res://data/levels/level_166.json",
+   "ball_sequence": {
+    "1": "bounce",
+    "4": "bounce"
    }
   }
  ]
