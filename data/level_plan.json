@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 163,
+ "level_count": 164,
  "levels": [
   {
    "id": 1,
@@ -2716,6 +2716,21 @@
    "two_star_max_shots": 4,
    "design": "Clear all eight. On the left, two sandbags guard a long crate with two bottles and a cotton candy tub on top. A ball at the middle of the front bottle hits the top sandbag; only a ball at the top of the bottles clears the crate in one go. On the right, a jam jar stands in front of four tin cans. The jar stops the ball, and a ball over the jar flies over the cans. Knock the jar off first, then one ball down the lane takes all four cans. Three good shots win.",
    "file": "res://data/levels/level_163.json"
+  },
+  {
+   "id": 164,
+   "world": "boardwalk",
+   "title": "Mind the Glass",
+   "objects": 7,
+   "goal": {
+    "type": "remove_count",
+    "required": 6
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all six and keep the cola glass on the table. On the left, the glass lies across the front of a lane with two bottles and a cotton candy tub. A ball at the middle of the front bottle hits the glass and the level is lost; only a ball at the top of the front bottle flies over the glass and takes the whole lane. On the right, an orange jar stands in front of two marshmallow blocks. The jar stops the ball, so knock it off first; then one ball takes both blocks. Three good shots win.",
+   "file": "res://data/levels/level_164.json"
   }
  ]
 }

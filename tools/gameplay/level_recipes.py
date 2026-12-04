@@ -2007,3 +2007,12 @@ level(163, "boardwalk", "Heavy at the Gate", count(8), 5, (3, 4), [
           "clears the crate in one go. On the right, a jam jar stands in front of four tin cans. The jar stops the "
           "ball, and a ball over the jar flies over the cans. Knock the jar off first, then one ball down the lane "
           "takes all four cans. Three good shots win.")
+
+level(164, "boardwalk", "Mind the Glass", count(6), 5, (3, 4), [
+    "cola_glass:sx@-0.55,0.65^ orange_bottle@-0.55,0.31 orange_bottle@-0.55,-0.04 cotton_candy_tub@-0.55,-0.39 "
+    "orange_jar@0.55,0.30 marshmallow_block@0.55,-0.10 marshmallow_block@0.55,-0.50",
+], design="Clear all six and keep the cola glass on the table. On the left, the glass lies across the front of a "
+          "lane with two bottles and a cotton candy tub. A ball at the middle of the front bottle hits the glass and "
+          "the level is lost; only a ball at the top of the front bottle flies over the glass and takes the whole "
+          "lane. On the right, an orange jar stands in front of two marshmallow blocks. The jar stops the ball, so "
+          "knock it off first; then one ball takes both blocks. Three good shots win.")
