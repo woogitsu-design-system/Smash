@@ -2028,3 +2028,17 @@ level(165, "boardwalk", "Iron Lane", count(6), 5, (3, 4), [
           "cotton candy tub and the bottle, and one ball takes the orange jar off its two crates. Spend the first "
           "heavy ball on the weight; waste it and the weight waits for ball four.",
     balls={1: "heavy", 4: "heavy"})
+
+level(166, "boardwalk", "Corner Pocket", count(5), 5, (3, 4), [
+    "iron_weight@0.2,-0.55/45! tin_can_red@-0.28,-0.08 jam_blue@-0.62,-0.18 tin_can_teal@-0.94,-0.08 "
+    "sandbag@0.62,0.45!",
+    "ice_cube@0.2,-0.55/45! sandbag@0.62,0.45!",
+    "ice_cube@0.2,-0.55/45! sandbag@0.62,0.45!",
+    "soda_blue@0.2,-0.55 orange_jar@0.62,0.45",
+], design="Clear all five. Balls one and four are bounce balls. On the left, a tin can, a jam jar and a tin can "
+          "stand in a row across the table, so no ball from the cannon runs down it: a normal ball takes one or "
+          "two of them. In the middle, an iron weight stands turned to the cannon with a soda can on two ice "
+          "cubes on top. A bounce ball off the weight's left face rolls along the row and takes all three. One "
+          "ball takes the soda can and one the orange jar on its three sandbags. Spend the first bounce ball on "
+          "the weight; waste it and the row waits for ball four.",
+    balls={1: "bounce", 4: "bounce"})
