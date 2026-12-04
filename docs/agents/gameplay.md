@@ -1,6 +1,20 @@
 # Gameplay agent — status
 
-The campaign has 169 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–169. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 169 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–169 (a measured attempt at 170 added no level). On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Boardwalk Alleys 170 (attempt, no level)
+
+No level 170 was added. The milestone brief asked for a 3★ route of 5–6 stock-solver shots with 7–8 balls, combining ideas from 161–169. Lab fixtures 14001–14652 tried five route units on a 90° turntable: a light lane, a jam-jar gate in front of two juice cartons (two shots at 0°, one shot at 180° with the jar at the back), a front row and a back row that come in line after a turn, and a fifth unit in the middle (a tower, a low jar, a lane on a counter, or a "grandstand" of three lanes and two raised rows). Every unit worked alone: at 180° the cartons take the jar at the back in 15/15 aims, while tins do it in only 10/15. The rows on iron/sandbag posts scored 9/9 at 90° and 270°. No full layout held up. Light Boardwalk items (popcorn 0.2 kg, cotton candy 0.15 kg, cartons 0.3 kg) fly across the 1.08 m table, so the stock solver in Lite always found a shot that cleared two units: 3★ in 2–4 shots on 14221, 14531–14563, 14611–14616, 14632–14644 and 14651–14652. Only grandstand 14631 needed exactly 5 solver shots, and its aim batteries failed (middle lane rarely whole, posts blocking the gate at 180° in 8/9, L and the middle lane falling together at 90°).
+
+Reusable findings:
+- With 90° steps and five shots there are three z slots (0°, 180°, 360°) and two x slots (90°, 270°). If each unit fits only one slot type, the only way to shorten the route is a double that takes two z units. A unit reachable in any slot (a centre tower) breaks this, and so does a two-item pair that can also be cleared across a gap.
+- A jar used as its own route unit is fragile: any shot that also knocks the jar off counts as a double.
+- A centre tower of iron weights and ice takes both top items in only 2–14 of 24 aims. Its top falls onto the back row, and in 1–5 of 24 aims it takes the whole tower and the whole row.
+- With the side lanes at |x| ≈ 0.78, lines of fire to their back items pass close to the table centre, so a front-centre group must stay within |x| ≤ 0.2.
+- Ice cubes and raised lanes raised the layout distance to 0.33–0.37 from 1–169, while flat spread layouts stayed at 0.13–0.28 (nearest 148, 129, 127, 106). Ice posts and ice towers, however, fall onto neighbouring groups.
+- Light-item five-group layouts on this table should be treated as infeasible for a 5–6 shot route. A milestone needs fewer, heavier or walled units (see the 169 wall) or a level with more balls and a turn-limited unit.
+
+[Measurements, receipts and reproduction](../verification/boardwalk_level_170.md)
 
 ## Boardwalk Alleys 169
 
