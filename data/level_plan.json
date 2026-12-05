@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 172,
+ "level_count": 173,
  "levels": [
   {
    "id": 1,
@@ -2873,6 +2873,25 @@
    "ball_sequence": {
     "1": "bounce",
     "4": "bounce"
+   }
+  },
+  {
+   "id": 173,
+   "world": "boardwalk",
+   "title": "Back Row Blast",
+   "objects": 16,
+   "goal": {
+    "type": "remove_count",
+    "required": 6
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all six. Balls one and four are burst balls. At the back, a cotton candy tub, a popcorn bucket and a tin can stand in a row near the edge, with an iron weight in front of the popcorn. A normal ball takes one of them at a time. A burst ball at the row or at the weight in front of it blows all three off the table. At the front, a post of iron weights on the right carries a plush box and a cotton candy tub, and a post on the left carries an orange jar; one ball clears each post. Spend the first burst ball on the back row; waste it and the row waits for ball four.",
+   "file": "res://data/levels/level_173.json",
+   "ball_sequence": {
+    "1": "burst",
+    "4": "burst"
    }
   }
  ]

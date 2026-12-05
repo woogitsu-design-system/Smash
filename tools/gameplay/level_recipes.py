@@ -2148,3 +2148,19 @@ level(172, "boardwalk", "Off the Post", count(6), 5, (3, 4), [
           "one ball at the soda cup takes both. Spend the first bounce ball on the row; waste it and the row "
           "waits for ball four.",
     balls={1: "bounce", 4: "bounce"})
+
+level(173, "boardwalk", "Back Row Blast", count(6), 5, (3, 4), [
+    "cotton_candy_tub@-0.45,-0.5 popcorn_bucket@0.0,-0.88 tin_can_teal@0.45,-0.5 iron_weight@0.0,-0.35/90! "
+    "iron_weight@0.8,0.3! iron_weight@-0.8,0.2!",
+    "iron_weight@0.8,0.3! iron_weight@-0.8,0.2!",
+    "iron_weight@0.8,0.3! iron_weight@-0.8,0.2!",
+    "iron_weight@0.8,0.3! iron_weight@-0.8,0.2!",
+    "plush_box@0.8,0.3 iron_weight@-0.8,0.2!",
+    "cotton_candy_tub@0.8,0.3 orange_jar@-0.8,0.2",
+], design="Clear all six. Balls one and four are burst balls. At the back, a cotton candy tub, a popcorn "
+          "bucket and a tin can stand in a row near the edge, with an iron weight in front of the popcorn. A "
+          "normal ball takes one of them at a time. A burst ball at the row or at the weight in front of it "
+          "blows all three off the table. At the front, a post of iron weights on the right carries a plush box "
+          "and a cotton candy tub, and a post on the left carries an orange jar; one ball clears each post. "
+          "Spend the first burst ball on the back row; waste it and the row waits for ball four.",
+    balls={1: "burst", 4: "burst"})

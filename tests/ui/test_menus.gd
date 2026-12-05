@@ -999,6 +999,36 @@ func _test_map() -> void:
 				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L171")
 	map.queue_free()
 	await _frames(2)
+	var through_172: Array = []
+	through_172.resize(172)
+	through_172.fill(3)
+	_reset_save({"highest_unlocked_level": 172, "levels": _levels(through_172)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 8, "completed L172 save stays on Boardwalk Alleys")
+	_eq(int(map.get("selected_level")), 173, "Play selects L173 after L172")
+	_check(bool(map.call("is_selected_playable")), "L173 is playable from the resumed map")
+	pages = map.get("pages")
+	if pages.size() == 9:
+		var after_172_states := _states(pages[8])
+		_eq(after_172_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L172")
+		if after_172_states.size() >= 13:
+			_eq(after_172_states[0], DONE, "L161 keeps its completed map state after L172")
+			_eq(after_172_states[1], DONE, "L162 keeps its completed map state after L172")
+			_eq(after_172_states[2], DONE, "L163 keeps its completed map state after L172")
+			_eq(after_172_states[3], DONE, "L164 keeps its completed map state after L172")
+			_eq(after_172_states[4], DONE, "L165 keeps its completed map state after L172")
+			_eq(after_172_states[5], DONE, "L166 keeps its completed map state after L172")
+			_eq(after_172_states[6], DONE, "L167 keeps its completed map state after L172")
+			_eq(after_172_states[7], DONE, "L168 keeps its completed map state after L172")
+			_eq(after_172_states[8], DONE, "L169 keeps its completed map state after L172")
+			_eq(after_172_states[9], DONE, "L170 keeps its completed map state after L172")
+			_eq(after_172_states[10], DONE, "L171 keeps its completed map state after L172")
+			_eq(after_172_states[11], DONE, "L172 keeps its completed map state")
+			_eq(after_172_states[12], CURRENT, "L173 is current")
+			for state: int in after_172_states.slice(13):
+				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L172")
+	map.queue_free()
+	await _frames(2)
 	for previous_end: int in [105, 110, 115]:
 		var completed: Array = []
 		completed.resize(previous_end)
