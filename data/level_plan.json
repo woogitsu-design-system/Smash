@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 178,
+ "level_count": 179,
  "levels": [
   {
    "id": 1,
@@ -2987,6 +2987,26 @@
     "2": "burst"
    },
    "turn_step_degrees": 90
+  },
+  {
+   "id": 179,
+   "world": "boardwalk",
+   "title": "Heavy, Then Burst",
+   "objects": 20,
+   "goal": {
+    "type": "remove_count",
+    "required": 6
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all six. Ball one is heavy, ball two is a burst ball and ball four is heavy again. On the right, a counted iron weight stands right in front of an orange jam jar. Only a heavy ball moves the weight: it pushes the weight and the jar off the table together. A normal or burst ball takes the jar at most. On the left, a blue jam jar stands on a post of sandbags and iron weights, and a tin can stands on a lower post beside it. A normal or heavy ball takes one of them; burst ball two at the blue jar also blows the tin off its post. At the back, a tall post of iron weights carries a gummy tub and a red jam jar; any ball at the gummy tub clears it. Give the heavy ball to the weight, the burst ball to the blue jar and a normal ball to the tall post. A special ball spent elsewhere costs a star.",
+   "file": "res://data/levels/level_179.json",
+   "ball_sequence": {
+    "1": "heavy",
+    "2": "burst",
+    "4": "heavy"
+   }
   }
  ]
 }
