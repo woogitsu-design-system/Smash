@@ -2111,3 +2111,21 @@ level(170, "boardwalk", "Turn and Wait", count(8), 6, (4, 5), [
           "in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, "
           "the posts after the turn and the gate when it has turned.",
     turn_step_degrees=90)
+
+level(171, "boardwalk", "Test of Strength", count(6), 5, (3, 4), [
+    "iron_weight@-0.55,-0.3 soda_cup@-0.55,-0.63 popcorn_bucket@0.78,0.4 orange_bottle@0.78,0.0 "
+    "iron_weight@0.0,-0.82/90!",
+    "iron_weight@0.0,-0.82/90!",
+    "iron_weight@0.0,-0.82/90!",
+    "iron_weight@0.0,-0.82/90!",
+    "iron_weight@0.0,-0.82/90!",
+    "iron_weight@0.0,-0.82/90!",
+    "plush_box@0.0,-0.82",
+    "cotton_candy_tub@0.0,-0.82",
+], design="Clear all six. Balls one and four are heavy. On the left, a counted iron weight stands in front of a "
+          "soda cup: only a heavy ball pushes the weight off the table, and it takes the cup with it. A normal "
+          "ball cannot move the weight. At the back, a tall pillar of six iron weights carries a plush box and a "
+          "cotton candy tub; one ball at the plush box takes both. On the right, one ball down the lane takes "
+          "the popcorn bucket and the bottle. The pillar and the lane fall to any ball, so spend the first heavy "
+          "ball on the weight; waste it and the weight waits for ball four.",
+    balls={1: "heavy", 4: "heavy"})

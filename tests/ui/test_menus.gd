@@ -942,6 +942,34 @@ func _test_map() -> void:
 				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L169")
 	map.queue_free()
 	await _frames(2)
+	var through_170: Array = []
+	through_170.resize(170)
+	through_170.fill(3)
+	_reset_save({"highest_unlocked_level": 170, "levels": _levels(through_170)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 8, "completed L170 save stays on Boardwalk Alleys")
+	_eq(int(map.get("selected_level")), 171, "Play selects L171 after L170")
+	_check(bool(map.call("is_selected_playable")), "L171 is playable from the resumed map")
+	pages = map.get("pages")
+	if pages.size() == 9:
+		var after_170_states := _states(pages[8])
+		_eq(after_170_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L170")
+		if after_170_states.size() >= 11:
+			_eq(after_170_states[0], DONE, "L161 keeps its completed map state after L170")
+			_eq(after_170_states[1], DONE, "L162 keeps its completed map state after L170")
+			_eq(after_170_states[2], DONE, "L163 keeps its completed map state after L170")
+			_eq(after_170_states[3], DONE, "L164 keeps its completed map state after L170")
+			_eq(after_170_states[4], DONE, "L165 keeps its completed map state after L170")
+			_eq(after_170_states[5], DONE, "L166 keeps its completed map state after L170")
+			_eq(after_170_states[6], DONE, "L167 keeps its completed map state after L170")
+			_eq(after_170_states[7], DONE, "L168 keeps its completed map state after L170")
+			_eq(after_170_states[8], DONE, "L169 keeps its completed map state after L170")
+			_eq(after_170_states[9], DONE, "L170 keeps its completed map state")
+			_eq(after_170_states[10], CURRENT, "L171 is current")
+			for state: int in after_170_states.slice(11):
+				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L170")
+	map.queue_free()
+	await _frames(2)
 	for previous_end: int in [105, 110, 115]:
 		var completed: Array = []
 		completed.resize(previous_end)

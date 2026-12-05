@@ -1,6 +1,30 @@
 # Gameplay agent — status
 
-The campaign has 170 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–170. Level 170 is a regular level after a measured five-group milestone attempt failed; the milestone moves to a later slot. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 171 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–171. Level 170 is a regular level after a measured five-group milestone attempt failed; the milestone moves to a later slot (172–179). Level 171 brings granted heavy balls back after three turntable levels. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Boardwalk Alleys 171
+
+Test of Strength (171) is lab fixture 18981. Its product list and platform are identical; only `id`, `title` and `design` changed. After three turntable levels with normal balls (168–170), 171 has no turntable and grants heavy balls again: balls 1 and 4 are heavy (`ball_sequence` {1: heavy, 4: heavy}), as on 165. It is a regular level; the five-group milestone stays postponed (172–179).
+
+- **Cart C** (left, the 165 core): a counted `iron_weight` p01 (−0.55, −0.30) in front of a counted `soda_cup` p02 (−0.55, −0.63).
+- **Lane L** (right edge): counted `popcorn_bucket` p03 (0.78, 0.40) and `orange_bottle` p04 (0.78, 0.00), in line with the cannon.
+- **Pillar T** (back centre): six uncounted `iron_weight`s turned 90° at (0, −0.82), carrying a counted `plush_box` p11 (y 3.19) and `cotton_candy_tub` p12 (y 3.68).
+
+The goal is `count(6)` with 5 balls. The star limits are 3★ ≤ 3 and 2★ ≤ 4. There is no protected item and no shot that loses the level at once.
+
+Only a heavy ball moves the weight. A heavy ball at the weight takes the weight and the cup (28/35 aims; the other 7 are the lowest row, which hits the table), and a heavy ball at the cup also takes both (9/9). Normal balls never credited the weight: 0 of 169 dense aims at the cart after a heavy lane opening, 0 of 91 after a heavy pillar opening. A heavy ball at the lane takes the lane (30/30) and never the weight, and a heavy ball at the pillar items takes the pillar (25 of 30, the rest one item) and never the weight; in a dense heavy grid at the pillar, 0 of 91 aims credited the weight. Normal balls: lane 9/9, pillar 9/12 (3 high aims take only the tub). The only 3★ route is the heavy ball into the cart, then the pillar and the lane in either order. Any other first shot leaves the weight for heavy ball 4, so 2★ at best.
+
+Of 1600 random continuations after ten forced heavy wrong openings (lane front, back and gap, pillar bottom, top and middle, the table, a miss, over the cart and beside it), counted-only and all-item aims, none reached 3★; 2★ stayed reachable after each (8–55 of 80 counted-only). Of 200 unforced counted-only random routes, 35 reached 3★, all opening on the cart (17 at the weight, 18 at the cup); with aims at all items it was 2 of 200, both from the cart. The stock solver won 3★ in three shots in Lite with beams 1, 2, 3 and 6 and in real-scene mode (beam 6), each time opening with the heavy ball into the cart; with a 2-shot limit it found no win (best 4/6, beams 6 and 16). Routes A (cart, pillar, lane; 3★), W (heavy lane, pillar, normal ball at the cup, heavy weight; 2★ in 4) and X (heavy pillar, lane, normal ball at the weight that takes only the cup, heavy weight; 2★ in 4) gave the same first contacts, credits per shot and stars in Lite, Full without HUD and Full with HUD. Full and Full with HUD were frame-identical. In Full the plush box falls into the sea and is credited 4 frames earlier; in route X the game is ready for shot 2 37 frames later in Full (the pillar items settle in the water), so every later event moves by 37 frames. Both strict stability windows passed (2.20 mm, 0.05°). All six counted items are visible in the Mobile frame; the cup shows above the weight and the bottle top shows behind the popcorn bucket. The closest campaign layouts are 129 (0.340), 134 (0.349) and 82 (0.353); within the world the closest is 170 (0.355), and 165 is at 0.401. All 171 solutions replayed to 3★ in 791 shots before the hash `edbf6ea8ebdb110b` was set by hand.
+
+These findings are reusable:
+
+- A greedy beam solver does not find a route whose right opening removes fewer items than the alternatives and stays behind for two depths. The first draft ("clear the gate before the heavy ball": an orange jar in front of the counted weight, heavy balls 2 and 5) was clean in every aim battery but failed the Lite solver at beams 3–96 (best 7/8, fixture 19867), because a heavy ball at any other group hauls as much as at the weight.
+- The solver breaks ties by the radial distance of the items left. Moving the lane to x 0.78 and the pillar to z −0.82 made the cart opening win the tie (18934 failed at beams 3 and 6, 18941 passed at beam 1).
+- Items standing on a counted weight often stay on the table when a heavy ball pushes the weight away (popcorn, cups, a plush box, even grippy marshmallow blocks: the weight left without all its top items in 11–24 of 35 heavy aims, fixtures 18911–18936), so the weight's partner stands behind it, as on 165. Two items behind the weight stop it on the table (18901–18903).
+- With a jam jar in front of the weight, heavy shots at the jar's top edge or past its side ram the weight off (2–9 of 221 dense aims). An orange jar and a weight turned 90° stopped that, but hide the weight from the cannon.
+- A pillar of six or seven iron weights raises the layout distance from 0.22–0.27 to 0.32–0.34. A sandbag at the bottom of a seven-high pillar sways 10 mm and fails the strict window; all-iron pillars sway about 2 mm.
+
+[Measurements, receipts and reproduction](../verification/boardwalk_level_171.md)
 
 ## Boardwalk Alleys 170
 
