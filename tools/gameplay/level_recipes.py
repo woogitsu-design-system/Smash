@@ -2091,3 +2091,23 @@ level(169, "boardwalk", "Turn the Gate", count(7), 5, (3, 4), [
           "stand in line without the jar, and one ball takes both. On top of the tall tower, one ball takes the "
           "gummy tub and the orange jar. Take the tower first, the row after the turn and the tins last.",
     turn_step_degrees=90)
+
+level(170, "boardwalk", "Turn and Wait", count(8), 6, (4, 5), [
+    "jam_blue@0.72,0.55 juice_carton@0.68,0.12 juice_carton@0.68,-0.28 soda_cup@-0.72,0.5 "
+    "marshmallow_block@-0.72,0.12 cotton_candy_tub@-0.72,-0.27 iron_weight@-0.43,-0.7/90! iron_weight@-0.03,-0.7/90! "
+    "iron_weight@-0.33,0.33/90! iron_weight@-0.33,-0.17/90! iron_weight@0.33,0.33/90! iron_weight@0.33,-0.17/90!",
+    "sandbag@-0.43,-0.7/90! sandbag@-0.03,-0.7/90! iron_weight@-0.33,0.33/90! iron_weight@-0.33,-0.17/90! "
+    "iron_weight@0.33,0.33/90! iron_weight@0.33,-0.17/90!",
+    "iron_weight@-0.43,-0.7/90! iron_weight@-0.03,-0.7/90!",
+    "sandbag@-0.43,-0.7/90! sandbag@-0.03,-0.7/90!",
+    "sandbag@-0.43,-0.7/90! sandbag@-0.03,-0.7/90!",
+    "cotton_candy_tub@-0.43,-0.7 soda_cup@-0.03,-0.7",
+], design="Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane "
+          "takes the soda cup, the marshmallow block and the cotton candy tub, but only now: after two turns the "
+          "posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a "
+          "jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only "
+          "the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. "
+          "On the two tall posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come "
+          "in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, "
+          "the posts after the turn and the gate when it has turned.",
+    turn_step_degrees=90)

@@ -1133,5 +1133,45 @@ func test_boardwalk_alleys_continues_after_level_168() -> void:
 	eq(grown.get_best_shots(168), 3, "the earlier L168 best shot count is retained")
 	var next: Dictionary = grown.commit_level_result("clear-169", 169, 3, 3)
 	eq(next.ok, true, "the L169 result is saved")
-	eq(next.world_completed, "boardwalk_alleys", "L169 completes the current Boardwalk Alleys page")
+	eq(next.next_level, 170, "Next after L169 stays on Boardwalk Alleys")
+	eq(next.world_completed, "", "Boardwalk Alleys remains in progress after L169")
 	eq(grown.get_best_stars(169), 3, "the L169 stars are recorded")
+
+
+func test_boardwalk_alleys_continues_after_level_169() -> void:
+	var p := new_profile()
+	var older_worlds: Array = p.get_worlds().slice(0, 9).duplicate(true)
+	var older_alleys: Dictionary = older_worlds.back()
+	older_alleys["levels"] = [161, 169]
+	var old := ProgressionService.new(older_worlds)
+	var state := SaveRepository.default_data(720)
+	state.upgrades.power = 2
+	for id in range(1, 169):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(170), false, "L170 requires a win on L169")
+	var clear: Dictionary = p.commit_level_result("clear-169", 169, 3, 3)
+	eq(clear.next_level, 170, "Next after L169 stays on Boardwalk Alleys")
+	eq(clear.world_completed, "", "the expanded chapter remains in progress after L169")
+	eq(clear.world_unlocked, "", "clearing L169 unlocks a level on the same page")
+
+	old.apply_win(state, 169, 3, 3)
+	eq(int(state.highest_unlocked_level), 169, "the old campaign capped its stored unlock at L169")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 170, "a completed L169 save resumes at L170")
+	eq(grown.get_world_of_level(170), "boardwalk_alleys", "L170 belongs to the existing Boardwalk Alleys page")
+	eq(grown.get_world_progress("boardwalk_alleys").completed, false, "the resumed chapter still has a level to clear")
+	eq(grown.get_save_snapshot()["levels"], state["levels"], "all existing best results are preserved")
+	eq(grown.get_coins(), 720, "the saved balance is retained")
+	eq(grown.get_power_level(), 2, "the saved upgrade is retained")
+	var replay: Dictionary = grown.commit_level_result("replay-169", 169, 2, 4)
+	eq(replay.next_level, 170, "replaying L169 returns to L170")
+	eq(grown.get_highest_unlocked_level(), 170, "replaying L169 keeps the resumed unlock")
+	eq(grown.get_best_stars(169), 3, "the earlier L169 stars are retained")
+	eq(grown.get_best_shots(169), 3, "the earlier L169 best shot count is retained")
+	var next: Dictionary = grown.commit_level_result("clear-170", 170, 3, 3)
+	eq(next.ok, true, "the L170 result is saved")
+	eq(next.world_completed, "boardwalk_alleys", "L170 completes the current Boardwalk Alleys page")
+	eq(grown.get_best_stars(170), 3, "the L170 stars are recorded")

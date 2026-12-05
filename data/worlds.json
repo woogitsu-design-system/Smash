@@ -227,7 +227,7 @@
       "name": "Boardwalk Alleys",
       "levels": [
         161,
-        169
+        170
       ],
       "environment_scene": "res://scenes/world/boardwalk/Boardwalk.tscn",
       "fallback_world": "boardwalk",
