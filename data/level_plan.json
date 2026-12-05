@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 173,
+ "level_count": 174,
  "levels": [
   {
    "id": 1,
@@ -2892,6 +2892,25 @@
    "ball_sequence": {
     "1": "burst",
     "4": "burst"
+   }
+  },
+  {
+   "id": 174,
+   "world": "boardwalk",
+   "title": "Four Stalls",
+   "objects": 23,
+   "goal": {
+    "type": "remove_count",
+    "required": 8
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 5,
+   "design": "Clear all eight. Balls one and five are burst balls. At the back, a tin can and two cotton candy tubs stand in a row near the edge, with an iron weight in front of the middle tub. A normal ball takes one of them at a time. A burst ball at the row or at the weight blows all three off the table. Three posts stand out of the burst's reach: sandbags on the left carry a plush box and a soda cup, a short post on the right carries a jam jar, and a tall post of iron weights and sandbags behind it carries a plush box and a cotton candy tub. One ball clears each post. Spend the first burst ball on the back row; waste it and the row waits for ball five.",
+   "file": "res://data/levels/level_174.json",
+   "ball_sequence": {
+    "1": "burst",
+    "5": "burst"
    }
   }
  ]

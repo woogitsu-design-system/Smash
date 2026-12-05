@@ -2164,3 +2164,22 @@ level(173, "boardwalk", "Back Row Blast", count(6), 5, (3, 4), [
           "and a cotton candy tub, and a post on the left carries an orange jar; one ball clears each post. "
           "Spend the first burst ball on the back row; waste it and the row waits for ball four.",
     balls={1: "burst", 4: "burst"})
+
+level(174, "boardwalk", "Four Stalls", count(8), 6, (4, 5), [
+    "tin_can_red@-0.45,-0.5 cotton_candy_tub@0.0,-0.88 cotton_candy_tub@0.45,-0.5 iron_weight@0.0,-0.3/90! "
+    "sandbag@-0.75,0.3/90! sandbag@0.8,0.3/90! iron_weight@0.84,-0.15!",
+    "sandbag@-0.75,0.3/90! iron_weight@0.8,0.3! sandbag@0.84,-0.15/90!",
+    "sandbag@-0.75,0.3/90! sandbag@0.8,0.3/90! iron_weight@0.84,-0.15!",
+    "sandbag@-0.75,0.3/90! jam_blue@0.8,0.3 sandbag@0.84,-0.15/90!",
+    "sandbag@-0.75,0.3/90! iron_weight@0.84,-0.15!",
+    "plush_box@-0.75,0.3 iron_weight@0.84,-0.15!",
+    "soda_cup@-0.75,0.3 plush_box@0.84,-0.15",
+    "cotton_candy_tub@0.84,-0.15",
+], design="Clear all eight. Balls one and five are burst balls. At the back, a tin can and two cotton candy "
+          "tubs stand in a row near the edge, with an iron weight in front of the middle tub. A normal ball "
+          "takes one of them at a time. A burst ball at the row or at the weight blows all three off the "
+          "table. Three posts stand out of the burst's reach: sandbags on the left carry a plush box and a "
+          "soda cup, a short post on the right carries a jam jar, and a tall post of iron weights and sandbags "
+          "behind it carries a plush box and a cotton candy tub. One ball clears each post. Spend the first "
+          "burst ball on the back row; waste it and the row waits for ball five.",
+    balls={1: "burst", 5: "burst"})
