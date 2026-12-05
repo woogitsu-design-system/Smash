@@ -1,0 +1,372 @@
+{
+ "schema_version": 2,
+ "id": 174,
+ "world": "boardwalk",
+ "title": "Four Stalls",
+ "design": "Clear all eight. Balls one and five are burst balls. At the back, a tin can and two cotton candy tubs stand in a row near the edge, with an iron weight in front of the middle tub. A normal ball takes one of them at a time. A burst ball at the row or at the weight blows all three off the table. Three posts stand out of the burst's reach: sandbags on the left carry a plush box and a soda cup, a short post on the right carries a jam jar, and a tall post of iron weights and sandbags behind it carries a plush box and a cotton candy tub. One ball clears each post. Spend the first burst ball on the back row; waste it and the row waits for ball five.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 8
+ },
+ "base_shots": 6,
+ "stars": {
+  "three_star_max_shots": 4,
+  "two_star_max_shots": 5
+ },
+ "ball_sequence": {
+  "1": "burst",
+  "5": "burst"
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "tin_can_red",
+   "position": [
+    -0.45,
+    0.96,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    0.0,
+    1.06,
+    -0.88
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    0.45,
+    1.06,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p04",
+   "product_id": "iron_weight",
+   "position": [
+    0.0,
+    0.98,
+    -0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p05",
+   "product_id": "sandbag",
+   "position": [
+    -0.75,
+    0.91,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p06",
+   "product_id": "sandbag",
+   "position": [
+    0.8,
+    0.91,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p07",
+   "product_id": "iron_weight",
+   "position": [
+    0.84,
+    0.98,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p08",
+   "product_id": "sandbag",
+   "position": [
+    -0.75,
+    1.13,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "iron_weight",
+   "position": [
+    0.8,
+    1.2,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "sandbag",
+   "position": [
+    0.84,
+    1.27,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "sandbag",
+   "position": [
+    -0.75,
+    1.35,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "sandbag",
+   "position": [
+    0.8,
+    1.49,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "iron_weight",
+   "position": [
+    0.84,
+    1.56,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "sandbag",
+   "position": [
+    -0.75,
+    1.57,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "jam_blue",
+   "position": [
+    0.8,
+    1.77,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "sandbag",
+   "position": [
+    0.84,
+    1.85,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p17",
+   "product_id": "sandbag",
+   "position": [
+    -0.75,
+    1.79,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "iron_weight",
+   "position": [
+    0.84,
+    2.14,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "plush_box",
+   "position": [
+    -0.75,
+    2.13,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "iron_weight",
+   "position": [
+    0.84,
+    2.5,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p21",
+   "product_id": "soda_cup",
+   "position": [
+    -0.75,
+    2.64,
+    0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p22",
+   "product_id": "plush_box",
+   "position": [
+    0.84,
+    2.91,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p23",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    0.84,
+    3.4,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}
