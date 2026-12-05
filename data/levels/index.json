@@ -1,4 +1,4 @@
-{"schema_version": 1, "lab_id_min": 9000, "level_count": 177, "levels": [
+{"schema_version": 1, "lab_id_min": 9000, "level_count": 178, "levels": [
  {"id": 1, "file": "level_01.json", "world": "boardwalk"},
  {"id": 2, "file": "level_02.json", "world": "boardwalk"},
  {"id": 3, "file": "level_03.json", "world": "boardwalk"},
@@ -175,5 +175,6 @@
  {"id": 174, "file": "level_174.json", "world": "boardwalk"},
  {"id": 175, "file": "level_175.json", "world": "boardwalk"},
  {"id": 176, "file": "level_176.json", "world": "boardwalk"},
- {"id": 177, "file": "level_177.json", "world": "boardwalk"}
+ {"id": 177, "file": "level_177.json", "world": "boardwalk"},
+ {"id": 178, "file": "level_178.json", "world": "boardwalk"}
 ]}

@@ -2233,3 +2233,24 @@ level(177, "boardwalk", "Turn, Then Bank", count(7), 5, (3, 4), [
           "post of an iron weight and a sandbag at the back left carries a popcorn bucket and a gummy tub; one ball clears each post. "
           "Take a post first, the lane with bounce ball two after the turn and the other post last.",
     balls={1: "bounce", 2: "bounce"}, turn_step_degrees=90)
+
+level(178, "boardwalk", "Burst at the Gate", count(6), 5, (3, 4), [
+    "jam_blue@0.55,0.0 jam_blue@0.9,0.0 iron_weight@0.45,0.62! iron_weight@-0.58,-0.5! iron_weight@0.55,-0.37!",
+    "sandbag@0.45,0.62! iron_weight@-0.58,-0.5!",
+    "iron_weight@0.45,0.62! iron_weight@-0.58,-0.5!",
+    "gummy_tub@0.45,0.62 iron_weight@-0.58,-0.5!",
+    "jam_red@0.45,0.62 iron_weight@-0.58,-0.5!",
+    "iron_weight@-0.58,-0.5!",
+    "iron_weight@-0.58,-0.5!",
+    "gummy_tub@-0.58,-0.5",
+    "jam_orange@-0.58,-0.5",
+], design="Clear all six. The table turns a quarter after every shot, and balls one and two are burst balls. "
+          "On the right, two blue jam jars stand side by side between a short post in front and an iron weight "
+          "behind them. Right now the post hides the inner jar, and only the edge of the outer one shows: a burst "
+          "ball there takes that jar at most. After one turn the jars stand in line at the back, the inner one in "
+          "front, in the gap between the post and the weight, and burst ball two at the front jar blows the jar "
+          "behind it off the table. At the other angles a ball takes one jar at a time. The short post of iron "
+          "weights and a sandbag carries a gummy tub and a red jam jar, and a tall post of seven iron weights at "
+          "the back left carries a gummy tub and an orange jam jar; one ball clears each post. Take a post first, "
+          "both jars with burst ball two after the turn and the other post last.",
+    balls={1: "burst", 2: "burst"}, turn_step_degrees=90)
