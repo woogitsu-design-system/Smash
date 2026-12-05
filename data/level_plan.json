@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 176,
+ "level_count": 177,
  "levels": [
   {
    "id": 1,
@@ -2945,6 +2945,26 @@
    "ball_sequence": {
     "2": "heavy",
     "4": "heavy"
+   },
+   "turn_step_degrees": 90
+  },
+  {
+   "id": 177,
+   "world": "boardwalk",
+   "title": "Turn, Then Bank",
+   "objects": 15,
+   "goal": {
+    "type": "remove_count",
+    "required": 7
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all seven. The table turns a quarter after every shot, and balls one and two are bounce balls. In the middle, two peanut tins and a jam jar stand in a lane in line with the cannon, the jar in front: a ball at the jar takes only the jar. Behind the lane on the right, the bottom iron weight of a tall post stands turned to the cannon. Right now nothing stands beside it: a bounce ball at it takes the jar at most. After one turn the lane lies across the table next to the weight, and the bounce ball two off its right face rolls along the lane and takes all three. The post carries a gummy tub and a cotton candy tub, and a short post of an iron weight and a sandbag at the back left carries a popcorn bucket and a gummy tub; one ball clears each post. Take a post first, the lane with bounce ball two after the turn and the other post last.",
+   "file": "res://data/levels/level_177.json",
+   "ball_sequence": {
+    "1": "bounce",
+    "2": "bounce"
    },
    "turn_step_degrees": 90
   }

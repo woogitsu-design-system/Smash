@@ -2214,3 +2214,22 @@ level(176, "boardwalk", "Heavy After the Turn", count(6), 5, (3, 4), [
           "one ball at the plush box clears each post. Take one post first, the weight and the tin with the "
           "heavy ball after the turn and the other post last.",
     balls={2: "heavy", 4: "heavy"}, turn_step_degrees=90)
+
+level(177, "boardwalk", "Turn, Then Bank", count(7), 5, (3, 4), [
+    "peanut_tin@0.0,0.17 peanut_tin@0.0,0.52 jam_blue@0.0,0.87 iron_weight@0.3,-0.35/45! iron_weight@-0.35,-0.73!",
+    "iron_weight@0.3,-0.35! sandbag@-0.35,-0.73!",
+    "iron_weight@0.3,-0.35! popcorn_bucket@-0.35,-0.73",
+    "iron_weight@0.3,-0.35! gummy_tub@-0.35,-0.73",
+    "iron_weight@0.3,-0.35!",
+    "iron_weight@0.3,-0.35!",
+    "gummy_tub@0.3,-0.35",
+    "cotton_candy_tub@0.3,-0.35",
+], design="Clear all seven. The table turns a quarter after every shot, and balls one and two are bounce balls. "
+          "In the middle, two peanut tins and a jam jar stand in a lane in line with the cannon, the jar in front: "
+          "a ball at the jar takes only the jar. Behind the lane on the right, the bottom iron weight of a tall post "
+          "stands turned to the cannon. Right now nothing stands beside it: a bounce ball at it takes the jar at most. After "
+          "one turn the lane lies across the table next to the weight, and the bounce ball two off its right face "
+          "rolls along the lane and takes all three. The post carries a gummy tub and a cotton candy tub, and a short "
+          "post of an iron weight and a sandbag at the back left carries a popcorn bucket and a gummy tub; one ball clears each post. "
+          "Take a post first, the lane with bounce ball two after the turn and the other post last.",
+    balls={1: "bounce", 2: "bounce"}, turn_step_degrees=90)

@@ -1,6 +1,62 @@
 # Gameplay agent — status
 
-The campaign has 176 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–176. Level 170 is a regular level after a measured five-group milestone attempt failed; level 174 is the scaled-down milestone (four groups, four solver shots). Level 171 brings granted heavy balls back after three turntable levels, level 172 grants bounce balls with two iron posts, and level 173 brings burst balls back (first time since 167) with a back row and two iron posts. Level 174 keeps that burst row and adds a third post, a tall tower behind a short front post, for four groups and a 4-shot 3★ route. Level 175 is a breather after the milestone: three groups, normal balls, and the first protected item since 164, a cola glass on a low post in front of a tower. Level 176 starts the stretch toward the 180 finale and is the chapter's first level that combines the turntable with a granted ball: heavy balls 2 and 4 and a 90° turn after every shot. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 177 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–177. Level 170 is a regular level after a measured five-group milestone attempt failed; level 174 is the scaled-down milestone (four groups, four solver shots). Level 171 brings granted heavy balls back after three turntable levels, level 172 grants bounce balls with two iron posts, and level 173 brings burst balls back (first time since 167) with a back row and two iron posts. Level 174 keeps that burst row and adds a third post, a tall tower behind a short front post, for four groups and a 4-shot 3★ route. Level 175 is a breather after the milestone: three groups, normal balls, and the first protected item since 164, a cola glass on a low post in front of a tower. Level 176 starts the stretch toward the 180 finale and is the chapter's first level that combines the turntable with a granted ball: heavy balls 2 and 4 and a 90° turn after every shot. Level 177 combines the same 90° turntable with granted bounce balls 1 and 2: bounce ball 2 banks off a 45° iron weight along a lane that only lines up next to the weight after one turn. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Boardwalk Alleys 177
+
+Turn, Then Bank (177) is lab fixture 37287. Its product list and platform are identical; only `id`, `title` and `design` changed. It is a regular level: three groups, a solver minimum of three shots, 3★ ≤ 3 and 2★ ≤ 4 over 5 balls, and a 90° turn after every shot. It combines the turntable with granted bounce balls (balls 1 and 2), the second turntable-plus-granted-ball level after 176.
+
+- **Lane W** (counted): `peanut_tin` p01 at (0, 0.17), `peanut_tin` p02 at (0, 0.52) and `jam_blue` p03 at (0, 0.87), in line with the cannon at 0°, the jar in front.
+- **Bank post T** at (0.30, −0.35): an uncounted `iron_weight` turned 45° (p04, the bank) and five more uncounted iron weights, carrying a counted `gummy_tub` p14 (y 3.13) and `cotton_candy_tub` p15 (y 3.56).
+- **Back-left post P** at (−0.35, −0.73): an uncounted iron weight and a sandbag, carrying a counted `popcorn_bucket` p09 (y 1.62) and `gummy_tub` p11 (y 2.03).
+
+The goal is `count(7)`. No item is protected and no single shot loses the level.
+
+The decision is when to spend the bounce balls. At 0° the lane points at the cannon with the jar in front, and the jar stops a ball. A ball at the jar takes only the jar (20/25, 5 nothing). A bounce ball 1 at the bank takes at most the jar: 19 jar, 2 jar and middle tin, 6 nothing of 27. After one turn the lane lies across the table 0.1–0.3 m in front of the bank's right face, and bounce ball 2 off that face rolls along it. Aimed over x −0.27…−0.07, y 0.96–1.08, it took all three in 24/24 after a T opening at the top of the gummy tub and 24/24 after a P opening. A row level with or behind the bank gets nothing from a bounce, so the bank works only at 90°. At 180° the lane hides behind P (0/32 aims). At 270° the lane lies across the table on the far side of the bank, and a normal ball at the right side of the middle tin takes all three (21/25; x −0.37…−0.31: 20/20). One ball clears each post: T at 0° 25/25 (0.18–0.32 m above the gummy tub's centre, x ±0.15), P at 0° 25/25, P at 180° 24/25 (x 0.25–0.45, y 1.70–2.00), T at 270° 25/25.
+
+A T opening at the gummy tub's centre (y 3.13) instead of its top leaves the cotton candy tub on the post, and it falls during the bank shot; then the bank shot took the whole lane in only 12 of 28 aims.
+
+The only 3★ route is: T at 0°, bounce ball 2 off the bank at 90°, P at 180°. Spending bounce ball 2 elsewhere leaves the lane for a normal ball at 270°, which is 2★ in 4. A jar or miss opening leaves bounce ball 2 for the bank; then P at 180° and T at 270° give 2★ in 4. Hand continuations confirmed this after 10 of 12 wrong openings. The exceptions:
+- A bounce ball 1 at the bank's right side (0.42, 1.0, −0.35) clips the jar and pushes the middle tin beside the bank. The bank shot then takes only the near tin (24 of 24 aims), and the best finish found was 1★ in 5. Moving the lane 0.03 m left (fixture 37291) fixed this, but it made bounce-1 lane sweeps at 0° more common (about 14 of 188 aims instead of 2), so it was not used.
+- A bounce ball 1 at P's column (−0.35, 1.3, −0.73) hits the jar's left side. When fired a few frames after the table is ready, it scatters the tins, and the bank shot then took both tins in 1 of 12 aims (2★ narrow).
+
+The previous version (fixture 37272: P of two irons, T with four irons above the bank) had shots that skim P's top into T's top. At 180° after a jar or miss opening and the bank shot, a patch of about 5 × 5 cm took both posts, a second 3★ route. Separating the posts by height removed it. Variants on a 0.05 m grid over the posts at shots 1–3 (`pts.py`, 1092, 897 and 1092 aims):
+
+| Variant | Two-post shots at 0°, 90° and 180° |
+| --- | --- |
+| 37272 (P two irons, T bank + 4) | 0, 9, 2 (+1 lane and T) |
+| 37282 (T bank + 5) | 0, 4, 0 |
+| 37284 / 37285 (P moved left) | 1, 8, 1 / 0, 3, 1 |
+| 37283 (P one iron, T bank + 5) | 0, 0, 0, but P at 180° only 13/30: the popcorn stays on the table |
+| 37286 (T bank + 6) | over the 4.1 m tower limit |
+| **37287** (P iron + sandbag, T bank + 5) | 0, 0, 0 (also 0 when fired 5 frames after ready) |
+
+On 37287, the standard dense scans (391 aims each for shots 1–4) and the half-step offset scans (OX 0.05, OY 0.075) found no shot that took two whole groups.
+
+A bounce ball 1 can still take the whole lane at 0° from a glancing hit on the jar's edge: 2 of 188 aims on the jar face and around P's column. Those aims give 3★ through lane, T at 90° and P at 180°. Fixture 37272 had the same kind of shot (1 of 143 on the jar face).
+
+Of 2560 random continuations after sixteen forced wrong openings (counted-only and all-item aims), none reached 3★. The openings were:
+- bounce ball 1 at the bank's right, centre and left;
+- the jar and its top, and the middle tin;
+- T's and P's columns;
+- the table, a miss, over T and the gap between the posts;
+- four wasted bounce balls 2: T then bounce at P, P then bounce at T, T then a miss, T then bounce at the jar.
+
+2★ came up in 0–9 of 80 counted-only continuations per opening. Of 200 unforced counted-only random routes, 0 reached 3★ (38×1★, 11×2★, 151 defeats); with aims at all items it was 0 of 200 (3×1★, 1×2★).
+
+The stock solver (beam 3) wins 3★ in three shots: (0.19, 3.13, −0.35) → (−0.18, 0.98, −0.30) → (0.35, 1.93, 0.73). Beams 1 and 2 stop at 5/7; beam 6 and real-scene (beam 6) win in three. With a 2-shot limit (fixture 37787) it found no win at beams 1, 2, 3, 6 and 16 (best 5/7). The recorded route is T (0.30, 3.38, −0.35), bank (−0.19, 1.05, −0.30), P (0.35, 1.85, 0.73).
+
+Routes A (T, bank, P; 3★ in 3), W (bounce at the bank's left that takes the jar, bank, P, T at 270°; 2★ in 4) and X (T, bounce ball 2 at P, a normal ball at the hidden lane at 180° that hits P's column, a normal ball along the lane at 270°; 2★ in 4) gave the same first contacts, credits per shot and stars in Lite, Full without HUD and Full with HUD. Full and Full with HUD were frame-identical. On A and X, Lite was ready for shot 2 at frame 259 and Full at 182, so every later event in Lite comes about 75 frames later. W is frame-identical in all three modes.
+
+Both strict stability windows passed (2.7 mm, 0.10°). In the Mobile frame both posts with their four counted items, the jar and the bank's corner are visible; the two tins show partly behind the jar. The closest campaign layouts are 137 (0.356), 94 (0.358), 62 (0.359) and 102 (0.361); in the chapter 172 (0.366). All 177 solutions replayed to 3★ in 810 shots before the hash `e6dea6af75ed4e3d` was set by hand.
+
+These findings are reusable:
+
+- A bounce ball off a 45° iron weight sweeps a lane only when the lane stands 0.1–0.3 m in front of the weight's face. A lane level with or behind the weight gets nothing. Place the lane so only one turn angle puts it there.
+- A jar at the front of a lane stops a normal ball (jam-front alley); a peanut tin in front lets one ball sweep the lane. A glancing bounce ball on the jar's edge can still sweep the lane in a few aims.
+- Keep 0.5 m between the near lane item and the bank's centre. At 0.46 m the first contact of the bank shot (bank or tin) flipped between Lite, Full and Full with HUD.
+- Two back posts couple through shots that skim the shorter post's top into the taller one. A height gap of about 1.1 m between their top items (P iron + sandbag, T bank + 5 irons) removed it. A standard 0.1/0.15 m scan misses these shots; scan the posts' region on a 0.05 m grid.
+- The lab probes and the solver fire on the first frame the table is ready. Firing a few frames later (as `rnd.gd` and a player do) changed chaotic outcomes: a bounce ball at the jar's edge took nothing at 0 frames and the whole lane at 1–30 frames. Measure risky shots both ways (`PROBE_DELAY` in `tools/agent177/probe.gd`).
 
 ## Boardwalk Alleys 176
 
