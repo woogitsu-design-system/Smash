@@ -970,6 +970,35 @@ func _test_map() -> void:
 				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L170")
 	map.queue_free()
 	await _frames(2)
+	var through_171: Array = []
+	through_171.resize(171)
+	through_171.fill(3)
+	_reset_save({"highest_unlocked_level": 171, "levels": _levels(through_171)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 8, "completed L171 save stays on Boardwalk Alleys")
+	_eq(int(map.get("selected_level")), 172, "Play selects L172 after L171")
+	_check(bool(map.call("is_selected_playable")), "L172 is playable from the resumed map")
+	pages = map.get("pages")
+	if pages.size() == 9:
+		var after_171_states := _states(pages[8])
+		_eq(after_171_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L171")
+		if after_171_states.size() >= 12:
+			_eq(after_171_states[0], DONE, "L161 keeps its completed map state after L171")
+			_eq(after_171_states[1], DONE, "L162 keeps its completed map state after L171")
+			_eq(after_171_states[2], DONE, "L163 keeps its completed map state after L171")
+			_eq(after_171_states[3], DONE, "L164 keeps its completed map state after L171")
+			_eq(after_171_states[4], DONE, "L165 keeps its completed map state after L171")
+			_eq(after_171_states[5], DONE, "L166 keeps its completed map state after L171")
+			_eq(after_171_states[6], DONE, "L167 keeps its completed map state after L171")
+			_eq(after_171_states[7], DONE, "L168 keeps its completed map state after L171")
+			_eq(after_171_states[8], DONE, "L169 keeps its completed map state after L171")
+			_eq(after_171_states[9], DONE, "L170 keeps its completed map state after L171")
+			_eq(after_171_states[10], DONE, "L171 keeps its completed map state")
+			_eq(after_171_states[11], CURRENT, "L172 is current")
+			for state: int in after_171_states.slice(12):
+				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L171")
+	map.queue_free()
+	await _frames(2)
 	for previous_end: int in [105, 110, 115]:
 		var completed: Array = []
 		completed.resize(previous_end)
