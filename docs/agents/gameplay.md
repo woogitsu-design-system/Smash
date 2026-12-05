@@ -1,6 +1,54 @@
 # Gameplay agent — status
 
-The campaign has 175 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–175. Level 170 is a regular level after a measured five-group milestone attempt failed; level 174 is the scaled-down milestone (four groups, four solver shots). Level 171 brings granted heavy balls back after three turntable levels, level 172 grants bounce balls with two iron posts, and level 173 brings burst balls back (first time since 167) with a back row and two iron posts. Level 174 keeps that burst row and adds a third post, a tall tower behind a short front post, for four groups and a 4-shot 3★ route. Level 175 is a breather after the milestone: three groups, normal balls, and the first protected item since 164, a cola glass on a low post in front of a tower. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+The campaign has 176 levels across nine map chapters and five environments. Alpine Trials (141–160) is complete; Boardwalk Alleys (161–180, ninth page, existing Boardwalk scene) has levels 161–176. Level 170 is a regular level after a measured five-group milestone attempt failed; level 174 is the scaled-down milestone (four groups, four solver shots). Level 171 brings granted heavy balls back after three turntable levels, level 172 grants bounce balls with two iron posts, and level 173 brings burst balls back (first time since 167) with a back row and two iron posts. Level 174 keeps that burst row and adds a third post, a tall tower behind a short front post, for four groups and a 4-shot 3★ route. Level 175 is a breather after the milestone: three groups, normal balls, and the first protected item since 164, a cola glass on a low post in front of a tower. Level 176 starts the stretch toward the 180 finale and is the chapter's first level that combines the turntable with a granted ball: heavy balls 2 and 4 and a 90° turn after every shot. On 2026-11-30 the owner chose to skip the physical Android playtest for levels 61, 70, 80, 81, 90 and 100. The gameplay measurements below come from Godot simulations.
+
+## Boardwalk Alleys 176
+
+Heavy After the Turn (176) is lab fixture 35860. Its product list and platform are identical; only `id`, `title` and `design` changed. It is a regular level that opens the stretch toward the 180 finale: three groups, a solver minimum of three shots, 3★ ≤ 3 and 2★ ≤ 4 over 5 balls. It delivers the one combination the chapter had not had: the 90° turntable (168–170) together with a granted ball. Balls 2 and 4 are heavy (as on 165 and 171), so shot k is fired after k−1 quarter turns and the heavy ball 2 always meets the table at 90°.
+
+- **Alley W** (counted): an `iron_weight` turned 90° p01 at (0.36, −0.55) and a `peanut_tin` p02 at (0.72, −0.55), side by side across the back. Both stand on the table.
+- **Left post P1**: five uncounted iron weights at (−0.80, 0), carrying a counted `plush_box` p13 (y 2.83) and `popcorn_bucket` p14 (y 3.30).
+- **Right post P2**: three uncounted `sandbag`s turned 90° at (0.14, 0.85), carrying a counted `plush_box` p10 (y 1.69) and `popcorn_bucket` p12 (y 2.16).
+
+The goal is `count(6)`. No item is protected and no single shot loses the level.
+
+The decision is when to spend heavy ball 2. A normal ball never moves the 6 kg weight. At 0° the weight and the tin stand across the line of fire. After one turn they stand in line with the weight in front, and a heavy ball into the weight pushes it into the tin and both go off the back edge. The aims that work cover the left part and middle of the weight's face: 20/20 at x −0.63…−0.47, y 0.98–1.10 after P1, and 20/25 over ±0.16 m (the column at the right edge, x −0.39, takes nothing). After P2 the result was also 20/25. One ball at the plush box clears a post: P1 25/25 as the opening at 0°, 24/25 at 180°. For P2 at 180° the lower part of the box (y 1.57–1.65) gives 15/15 and y 1.69 gives 3/5. Higher aims (y 1.73–1.77) take only the plush box in 4 of 10. P2 as the opening at 0° takes the whole post with 22/25 aims at x −0.01…0.19, y 1.84–2.04. P1 is a tall post at the left edge and P2 is a short post in front and to the right, so no turn puts them in one ball path. Dense lateral scans (391 aims each for shots 1, 2 and 3, `scan.py`) found no shot that took two whole groups. Two kinds of shot did cross groups:
+
+- A ball into P2's top sandbag at 0° (0.14, 1.62, 0.85) took the tin and the popcorn bucket. It is a wasted shot that finishes no group.
+- A heavy ball 2 into P1's column at 90° took P1 and the tin in 2 of 25 aims. The weight stayed.
+
+The only 3★ route is: a post at 0°, heavy ball 2 into the weight at 90°, the other post at 180°. If heavy ball 2 goes to a post, the weight waits for heavy ball 4 at 270°. At that angle the tin stands in front: 9 of 15 aims at the right half of the weight (x ≥ 0.55) take both, and the left half takes only the tin. Every other opening costs a shot.
+
+Of 2560 random continuations after sixteen forced wrong openings, none reached 3★. Both counted-only and all-item aims were run. The openings were:
+- P2's popcorn top and popcorn centre;
+- P2's plush right edge, P2's top sandbag and P2's column;
+- a normal ball at the tin and at the weight;
+- P1's column and P1's popcorn top;
+- the table, the gap between the posts, over P1 and a miss;
+- three heavy-ball-2 wastes (P1 then heavy at P2, P1 then a miss, P1's column then P1).
+
+After each opening, 2★ came up in 1–15 of 80 counted-only continuations. Hand continuations (heavy ball 2 at the weight, then both posts) reached 2★ in 4 shots after every opening that leaves P2 whole. Openings that take only P2's popcorn leave the plush box lying on the table near the middle. Their 2★ routes in the forced runs needed a low aim at the box on the table. An aim at P2's plush middle at (0.2, 1.85, 0.8), first meant as a wrong opening, takes the whole post (24/80 3★) and was dropped from the list.
+
+Of 200 unforced counted-only random routes, 14 reached 3★. Thirteen opened with a whole post. One opened at P2's plush box only (0.00, 1.69, 0.85); its popcorn bucket fell back onto the table into the alley lane, and the heavy ball swept it off with the weight. That is a sloppy P2 opening rather than a wrong one. With aims at all items it was 0 of 200.
+
+The stock solver wins 3★ in three shots in Lite with beams 1, 2, 3 and 6 and in real-scene mode (beam 6). Beam 1 is enough: P1 (−0.66, 2.83, 0), heavy (−0.55, 0.98, −0.36), P2 (−0.14, 2.30, −0.85). Beams 2, 3 and 6 open on P1 at (−0.80, 2.69, 0) and hit the weight lower and further left. With a 2-shot limit (fixture 36860) it found no win at beams 1, 2, 3, 6 and 16 (best 4/6).
+
+Routes A, W and X gave the same first contacts, credits per shot and result in Lite, Full without HUD and Full with HUD:
+- A: P1, heavy weight, P2; 3★ in 3.
+- W: a normal ball at the weight, heavy weight, P2, P1; 2★ in 4.
+- X: P1, heavy ball 2 wasted on P2, a normal ball at the weight, heavy ball 4 at the tin, which takes only the tin; lost after 5.
+
+Full and Full with HUD were frame-identical. Items that fall into the sea move frames in Full. In A and X, P1's plush box is credited 3 frames earlier and its popcorn 16 frames later (143 → 159). The game is therefore ready for shot 2 16 frames later, and every later event moves by about 16 frames. The victory in A comes at 420 instead of 394. In W everything is frame-identical up to shot 4, where P1's plush box comes 4 frames earlier and the victory 17 frames later (456 → 473). A first version of route X aimed shots 3 and 4 into empty space. Those shots touched only scenery, and Lite logged a scenery first contact there that Full did not. That version was replaced.
+
+Both strict stability windows passed (3.4 mm, 0.11°). In the Mobile frame, P1's plush box and popcorn, P2's plush box and popcorn, and the tin are visible. The counted weight shows only partly, as a navy face to the right of P2's sandbag column and under the tin. The closest campaign layouts are 175 (0.318), 166 (0.326) and 173 (0.365). That is below the 0.32 aim but above the ~0.3 bar. The distance comes from the iron and sandbag posts, not ice. All 176 solutions replayed to 3★ in 807 shots before the hash `880f9ce86ae02efe` was set by hand.
+
+These findings are reusable:
+
+- A heavy ball pushes an iron weight off the table only when the weight stands within about 0.6–0.68 m of the edge along the ball's travel. 35033 gave 15/15; weights further in (35030–35032) gave 3–8 of 20. A turntable alley therefore has to put the weight near the edge it will be pushed toward after the turn.
+- The second alley item must not be a light, cheap credit. With a juice carton or a soda cup next to the weight, the greedy solver took the carton together with a post and left the weight with no heavy ball in line; it found no 3★ at any beam (35770, 35800, best 5/6). A 0.55 kg peanut tin (or a jam or orange jar) fixed it (35810–35814).
+- Corridor walls along the heavy lane are clipped by the ball after the turn and block it (c6, 35700–35723). Uncounted walls help on 169 and 170, but not on a lane that a turn brings into line.
+- Keep the second post out of the line to the first post at every angle. A post near the middle front deflected aims into the left post (35188, 35238, 35820, 35822; 35822 won in 2). A post at x ≈ 0.14–0.2 stayed clean.
+- An iron-weight post in front of the alley hides a counted weight from the cannon (35814, otherwise a full pass). A narrow base of sandbags turned 90° lets the weight show beside it.
 
 ## Boardwalk Alleys 175
 
