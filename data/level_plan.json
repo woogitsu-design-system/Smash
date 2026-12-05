@@ -2825,7 +2825,7 @@
    "id": 170,
    "world": "boardwalk",
    "title": "Turn and Wait",
-   "objects": 24,
+   "objects": 26,
    "goal": {
     "type": "remove_count",
     "required": 8
@@ -2833,7 +2833,7 @@
    "base_shots": 6,
    "three_star_max_shots": 4,
    "two_star_max_shots": 5,
-   "design": "Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane takes the soda cup, the juice carton and the cotton candy tub, but only now: after two turns the posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. On the two posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, the posts after the turn and the gate when it has turned.",
+   "design": "Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane takes the soda cup, the marshmallow block and the cotton candy tub, but only now: after two turns the posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. On the two tall posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, the posts after the turn and the gate when it has turned.",
    "file": "res://data/levels/level_170.json",
    "turn_step_degrees": 90
   }

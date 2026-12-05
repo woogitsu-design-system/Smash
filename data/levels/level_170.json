@@ -3,7 +3,7 @@
  "id": 170,
  "world": "boardwalk",
  "title": "Turn and Wait",
- "design": "Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane takes the soda cup, the juice carton and the cotton candy tub, but only now: after two turns the posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. On the two posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, the posts after the turn and the gate when it has turned.",
+ "design": "Clear all eight. The table turns a quarter after every shot. On the left, one ball down the lane takes the soda cup, the marshmallow block and the cotton candy tub, but only now: after two turns the posts at the back stand in front of the lane, and it comes back only after four turns. On the right, a jam jar stands in front of two juice cartons: the jar stops the ball, so a ball at the jar takes only the jar. After two turns the cartons stand in line in front of the jar, and one ball takes all three. On the two tall posts of iron weights and sandbags at the back, a cotton candy tub and a soda cup come in line after one turn, and one ball takes both. Iron walls keep the groups apart. Take the lane now, the posts after the turn and the gate when it has turned.",
  "platform": {
   "radius": 1.08,
   "top_y": 0.8,
@@ -81,10 +81,10 @@
   },
   {
    "id": "p05",
-   "product_id": "juice_carton",
+   "product_id": "marshmallow_block",
    "position": [
     -0.72,
-    1.1,
+    0.95,
     0.12
    ],
    "rotation_degrees": [
@@ -100,7 +100,7 @@
    "position": [
     -0.72,
     1.06,
-    -0.26
+    -0.27
    ],
    "rotation_degrees": [
     0.0,
@@ -351,10 +351,40 @@
   },
   {
    "id": "p23",
+   "product_id": "sandbag",
+   "position": [
+    -0.43,
+    2.07,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p24",
+   "product_id": "sandbag",
+   "position": [
+    -0.03,
+    2.07,
+    -0.7
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p25",
    "product_id": "cotton_candy_tub",
    "position": [
     -0.43,
-    2.22,
+    2.44,
     -0.7
    ],
    "rotation_degrees": [
@@ -365,11 +395,11 @@
    "counts_for_goal": true
   },
   {
-   "id": "p24",
+   "id": "p26",
    "product_id": "soda_cup",
    "position": [
     -0.03,
-    2.24,
+    2.46,
     -0.7
    ],
    "rotation_degrees": [
