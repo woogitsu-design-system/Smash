@@ -1,0 +1,328 @@
+{
+ "schema_version": 2,
+ "id": 179,
+ "world": "boardwalk",
+ "title": "Heavy, Then Burst",
+ "design": "Clear all six. Ball one is heavy, ball two is a burst ball and ball four is heavy again. On the right, a counted iron weight stands right in front of an orange jam jar. Only a heavy ball moves the weight: it pushes the weight and the jar off the table together. A normal or burst ball takes the jar at most. On the left, a blue jam jar stands on a post of sandbags and iron weights, and a tin can stands on a lower post beside it. A normal or heavy ball takes one of them; burst ball two at the blue jar also blows the tin off its post. At the back, a tall post of iron weights carries a gummy tub and a red jam jar; any ball at the gummy tub clears it. Give the heavy ball to the weight, the burst ball to the blue jar and a normal ball to the tall post. A special ball spent elsewhere costs a star.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 6
+ },
+ "base_shots": 5,
+ "stars": {
+  "three_star_max_shots": 3,
+  "two_star_max_shots": 4
+ },
+ "ball_sequence": {
+  "1": "heavy",
+  "2": "burst",
+  "4": "heavy"
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "iron_weight",
+   "position": [
+    0.6,
+    0.98,
+    -0.3
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p02",
+   "product_id": "jam_orange",
+   "position": [
+    0.6,
+    0.97,
+    -0.66
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p03",
+   "product_id": "sandbag",
+   "position": [
+    -0.33,
+    0.91,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p04",
+   "product_id": "sandbag",
+   "position": [
+    -0.8,
+    0.91,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p05",
+   "product_id": "iron_weight",
+   "position": [
+    0.08,
+    0.98,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p06",
+   "product_id": "sandbag",
+   "position": [
+    -0.3,
+    0.91,
+    0.55
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p07",
+   "product_id": "iron_weight",
+   "position": [
+    -0.33,
+    1.2,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p08",
+   "product_id": "iron_weight",
+   "position": [
+    -0.8,
+    1.2,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "iron_weight",
+   "position": [
+    0.08,
+    1.34,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p10",
+   "product_id": "sandbag",
+   "position": [
+    -0.33,
+    1.49,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "sandbag",
+   "position": [
+    -0.8,
+    1.49,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "iron_weight",
+   "position": [
+    0.08,
+    1.7,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "iron_weight",
+   "position": [
+    -0.33,
+    1.78,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "tin_can_teal",
+   "position": [
+    -0.8,
+    1.76,
+    -0.15
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p15",
+   "product_id": "iron_weight",
+   "position": [
+    0.08,
+    2.06,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p16",
+   "product_id": "jam_blue",
+   "position": [
+    -0.33,
+    2.13,
+    -0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "iron_weight",
+   "position": [
+    0.08,
+    2.42,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "iron_weight",
+   "position": [
+    0.08,
+    2.78,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p19",
+   "product_id": "gummy_tub",
+   "position": [
+    0.08,
+    3.13,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "jam_red",
+   "position": [
+    0.08,
+    3.47,
+    -0.82
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}

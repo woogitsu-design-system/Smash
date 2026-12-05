@@ -2254,3 +2254,23 @@ level(178, "boardwalk", "Burst at the Gate", count(6), 5, (3, 4), [
           "the back left carries a gummy tub and an orange jam jar; one ball clears each post. Take a post first, "
           "both jars with burst ball two after the turn and the other post last.",
     balls={1: "burst", 2: "burst"}, turn_step_degrees=90)
+
+level(179, "boardwalk", "Heavy, Then Burst", count(6), 5, (3, 4), [
+    "iron_weight@0.6,-0.3 jam_orange@0.6,-0.66 sandbag@-0.33,-0.5/90! sandbag@-0.8,-0.15/90! "
+    "iron_weight@0.08,-0.82! sandbag@-0.3,0.55!",
+    "iron_weight@-0.33,-0.5/90! iron_weight@-0.8,-0.15/90! iron_weight@0.08,-0.82!",
+    "sandbag@-0.33,-0.5/90! sandbag@-0.8,-0.15/90! iron_weight@0.08,-0.82!",
+    "iron_weight@-0.33,-0.5/90! tin_can_teal@-0.8,-0.15 iron_weight@0.08,-0.82!",
+    "jam_blue@-0.33,-0.5 iron_weight@0.08,-0.82!",
+    "iron_weight@0.08,-0.82!",
+    "gummy_tub@0.08,-0.82",
+    "jam_red@0.08,-0.82",
+], design="Clear all six. Ball one is heavy, ball two is a burst ball and ball four is heavy again. On the right, "
+          "a counted iron weight stands right in front of an orange jam jar. Only a heavy ball moves the weight: it "
+          "pushes the weight and the jar off the table together. A normal or burst ball takes the jar at most. On "
+          "the left, a blue jam jar stands on a post of sandbags and iron weights, and a tin can stands on a lower "
+          "post beside it. A normal or heavy ball takes one of them; burst ball two at the blue jar also blows the "
+          "tin off its post. At the back, a tall post of iron weights carries a gummy tub and a red jam jar; any "
+          "ball at the gummy tub clears it. Give the heavy ball to the weight, the burst ball to the blue jar and "
+          "a normal ball to the tall post. A special ball spent elsewhere costs a star.",
+    balls={1: "heavy", 2: "burst", 4: "heavy"})
