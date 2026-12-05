@@ -2183,3 +2183,17 @@ level(174, "boardwalk", "Four Stalls", count(8), 6, (4, 5), [
           "behind it carries a plush box and a cotton candy tub. One ball clears each post. Spend the first "
           "burst ball on the back row; waste it and the row waits for ball five.",
     balls={1: "burst", 5: "burst"})
+
+level(175, "boardwalk", "Over the Glass", count(6), 5, (3, 4), [
+    "sandbag@0.0,0.5/90! iron_weight@0.0,-0.35! iron_weight@-0.8,-0.35! iron_weight@0.8,-0.35!",
+    "sandbag@0.0,0.5/90! sandbag@0.0,-0.35/90! sandbag@-0.8,-0.35/90! sandbag@0.8,-0.35!",
+    "cola_glass@0.0,0.5^ iron_weight@0.0,-0.35! iron_weight@-0.8,-0.35! iron_weight@0.8,-0.35!",
+    "sandbag@0.0,-0.35/90! sandbag@-0.8,-0.35/90! plush_box@0.8,-0.35",
+    "plush_box@0.0,-0.35 iron_weight@-0.8,-0.35! cotton_candy_tub@0.8,-0.35",
+    "cotton_candy_tub@0.0,-0.35 gummy_tub@-0.8,-0.35",
+    "cotton_candy_tub@-0.8,-0.35",
+], design="Clear all six and keep the cola glass on the table. Three posts stand across the back. The glass "
+          "stands on two sandbags right in front of the middle post, which carries a plush box and a cotton candy "
+          "tub. A ball at the middle of the plush box hits the glass and the level is lost; only a ball at the top "
+          "of the box flies over the glass and takes both. A ball at the top tub takes only the tub. On each side "
+          "post, one ball at the lower item takes both. Three good shots win.")
