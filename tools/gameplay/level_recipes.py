@@ -2197,3 +2197,20 @@ level(175, "boardwalk", "Over the Glass", count(6), 5, (3, 4), [
           "tub. A ball at the middle of the plush box hits the glass and the level is lost; only a ball at the top "
           "of the box flies over the glass and takes both. A ball at the top tub takes only the tub. On each side "
           "post, one ball at the lower item takes both. Three good shots win.")
+
+level(176, "boardwalk", "Heavy After the Turn", count(6), 5, (3, 4), [
+    "iron_weight@0.36,-0.55/90 peanut_tin@0.72,-0.55 iron_weight@-0.8,0.0! sandbag@0.14,0.85/90!",
+    "iron_weight@-0.8,0.0! sandbag@0.14,0.85/90!",
+    "iron_weight@-0.8,0.0! sandbag@0.14,0.85/90!",
+    "iron_weight@-0.8,0.0! plush_box@0.14,0.85",
+    "iron_weight@-0.8,0.0! popcorn_bucket@0.14,0.85",
+    "plush_box@-0.8,0.0",
+    "popcorn_bucket@-0.8,0.0",
+], design="Clear all six. The table turns a quarter after every shot, and balls two and four are heavy balls. "
+          "At the back, an iron weight and a peanut tin stand side by side across the table. A normal ball "
+          "never moves the weight. After one turn the weight and the tin stand in line with the weight in front, "
+          "and the heavy ball two pushes both off the table. A tall post of iron weights on the left carries a "
+          "plush box and a popcorn bucket, and a post of sandbags in front on the right carries the same pair; "
+          "one ball at the plush box clears each post. Take one post first, the weight and the tin with the "
+          "heavy ball after the turn and the other post last.",
+    balls={2: "heavy", 4: "heavy"}, turn_step_degrees=90)
