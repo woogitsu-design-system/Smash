@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 171,
+ "level_count": 172,
  "levels": [
   {
    "id": 1,
@@ -2854,6 +2854,25 @@
    "ball_sequence": {
     "1": "heavy",
     "4": "heavy"
+   }
+  },
+  {
+   "id": 172,
+   "world": "boardwalk",
+   "title": "Off the Post",
+   "objects": 17,
+   "goal": {
+    "type": "remove_count",
+    "required": 6
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 3,
+   "two_star_max_shots": 4,
+   "design": "Clear all six. Balls one and four are bounce balls. On the right, a tin can, a jam jar and a tin can stand in a row across the table, so no ball from the cannon runs down it: a normal ball takes one or two of them. At the back, the bottom iron weight of a post stands turned to the cannon. A bounce ball off its right face rolls along the row and takes all three. The post carries a cotton candy tub, and a tall post of iron weights at the front left carries a soda cup and a cotton candy tub; one ball at the soda cup takes both. Spend the first bounce ball on the row; waste it and the row waits for ball four.",
+   "file": "res://data/levels/level_172.json",
+   "ball_sequence": {
+    "1": "bounce",
+    "4": "bounce"
    }
   }
  ]

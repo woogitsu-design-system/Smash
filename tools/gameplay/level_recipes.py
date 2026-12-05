@@ -2129,3 +2129,22 @@ level(171, "boardwalk", "Test of Strength", count(6), 5, (3, 4), [
           "the popcorn bucket and the bottle. The pillar and the lane fall to any ball, so spend the first heavy "
           "ball on the weight; waste it and the weight waits for ball four.",
     balls={1: "heavy", 4: "heavy"})
+
+level(172, "boardwalk", "Off the Post", count(6), 5, (3, 4), [
+    "iron_weight@-0.25,-0.55/45! tin_can_red@0.28,-0.08 jam_blue@0.62,-0.18 tin_can_teal@0.94,-0.08 "
+    "iron_weight@-0.75,0.2!",
+    "iron_weight@-0.25,-0.55! iron_weight@-0.75,0.2!",
+    "iron_weight@-0.25,-0.55! iron_weight@-0.75,0.2!",
+    "iron_weight@-0.25,-0.55! iron_weight@-0.75,0.2!",
+    "iron_weight@-0.25,-0.55! iron_weight@-0.75,0.2!",
+    "cotton_candy_tub@-0.25,-0.55 iron_weight@-0.75,0.2!",
+    "soda_cup@-0.75,0.2",
+    "cotton_candy_tub@-0.75,0.2",
+], design="Clear all six. Balls one and four are bounce balls. On the right, a tin can, a jam jar and a tin can "
+          "stand in a row across the table, so no ball from the cannon runs down it: a normal ball takes one or "
+          "two of them. At the back, the bottom iron weight of a post stands turned to the cannon. A bounce "
+          "ball off its right face rolls along the row and takes all three. The post carries a cotton candy "
+          "tub, and a tall post of iron weights at the front left carries a soda cup and a cotton candy tub; "
+          "one ball at the soda cup takes both. Spend the first bounce ball on the row; waste it and the row "
+          "waits for ball four.",
+    balls={1: "bounce", 4: "bounce"})
