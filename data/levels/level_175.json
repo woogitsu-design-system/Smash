@@ -1,0 +1,339 @@
+{
+ "schema_version": 2,
+ "id": 175,
+ "world": "boardwalk",
+ "title": "Over the Glass",
+ "design": "Clear all six and keep the cola glass on the table. Three posts stand across the back. The glass stands on two sandbags right in front of the middle post, which carries a plush box and a cotton candy tub. A ball at the middle of the plush box hits the glass and the level is lost; only a ball at the top of the box flies over the glass and takes both. A ball at the top tub takes only the tub. On each side post, one ball at the lower item takes both. Three good shots win.",
+ "platform": {
+  "radius": 1.08,
+  "top_y": 0.8
+ },
+ "goal": {
+  "type": "remove_count",
+  "required": 6
+ },
+ "base_shots": 5,
+ "stars": {
+  "three_star_max_shots": 3,
+  "two_star_max_shots": 4
+ },
+ "products": [
+  {
+   "id": "p01",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    0.91,
+    0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p02",
+   "product_id": "iron_weight",
+   "position": [
+    0.0,
+    0.98,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p03",
+   "product_id": "iron_weight",
+   "position": [
+    -0.8,
+    0.98,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p04",
+   "product_id": "iron_weight",
+   "position": [
+    0.8,
+    0.98,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p05",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    1.13,
+    0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p06",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    1.27,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p07",
+   "product_id": "sandbag",
+   "position": [
+    -0.8,
+    1.27,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p08",
+   "product_id": "sandbag",
+   "position": [
+    0.8,
+    1.27,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p09",
+   "product_id": "cola_glass",
+   "position": [
+    0.0,
+    1.55,
+    0.5
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true,
+   "protected": true
+  },
+  {
+   "id": "p10",
+   "product_id": "iron_weight",
+   "position": [
+    0.0,
+    1.56,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p11",
+   "product_id": "iron_weight",
+   "position": [
+    -0.8,
+    1.56,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p12",
+   "product_id": "iron_weight",
+   "position": [
+    0.8,
+    1.56,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p13",
+   "product_id": "sandbag",
+   "position": [
+    0.0,
+    1.85,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p14",
+   "product_id": "sandbag",
+   "position": [
+    -0.8,
+    1.85,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p15",
+   "product_id": "plush_box",
+   "position": [
+    0.8,
+    1.97,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p16",
+   "product_id": "plush_box",
+   "position": [
+    0.0,
+    2.19,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p17",
+   "product_id": "iron_weight",
+   "position": [
+    -0.8,
+    2.14,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": false
+  },
+  {
+   "id": "p18",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    0.8,
+    2.46,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p19",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    0.0,
+    2.68,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p20",
+   "product_id": "gummy_tub",
+   "position": [
+    -0.8,
+    2.49,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  },
+  {
+   "id": "p21",
+   "product_id": "cotton_candy_tub",
+   "position": [
+    -0.8,
+    2.92,
+    -0.35
+   ],
+   "rotation_degrees": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counts_for_goal": true
+  }
+ ],
+ "layout_status": "generated by tools/gameplay/layout_tool.py from level_recipes.py; verified by tests/gameplay"
+}
