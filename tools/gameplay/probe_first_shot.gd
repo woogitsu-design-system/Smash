@@ -106,7 +106,7 @@ func _measure(level_id: int, aims: Array, solver: Solver) -> Array:
 				printerr("One-shot simulation failed to resolve for aim ", aim)
 				valid = false
 			else:
-				observations.append({"aim": [aim.x, aim.y, aim.z], "removed": g.tracker.removed_count()})
+				observations.append({"aim": [aim.x, aim.y, aim.z], "removed": g.goal_progress()})
 			sample.free_sim()
 		await process_frame
 		if not valid:

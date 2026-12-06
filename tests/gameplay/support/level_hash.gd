@@ -17,6 +17,7 @@ extends RefCounted
 ##                    code        the gameplay scripts that decide a simulation (CODE_FILES)
 ##
 ## Stepped turntable levels also hash gameplay.gd, which carries the surviving products between shots.
+## `lower_height` levels also hash gameplay.gd and height_goal.gd, which judge the rope at each verdict.
 ## Fixed tables exclude gameplay.gd (it changes for UI / flow reasons all the time). Other exclusions are the Jolt build inside the
 ## engine binary beyond its version string, and the CPU family (cross-machine determinism is a separate question).
 ##
@@ -196,6 +197,11 @@ func level_hash(level_id: int) -> String:
 	if d.get("platform", {}).has("turn_step_degrees"):
 		var flow_code := FileAccess.get_file_as_string("res://scripts/gameplay/gameplay.gd")
 		physics_text += "\nturntable=" + short(flow_code.replace("\r", ""))
+	var goal: Variant = d.get("goal", {})
+	if goal is Dictionary and str((goal as Dictionary).get("type", "")) == "lower_height":
+		var goal_code := FileAccess.get_file_as_string("res://scripts/gameplay/gameplay.gd") + "\n" + \
+			FileAccess.get_file_as_string("res://scripts/gameplay/height_goal.gd")
+		physics_text += "\nlower_height=" + short(goal_code.replace("\r", ""))
 	return short("%s\n--\n%s\n--\n%s" % [canonical(d), "\n".join(prod), physics_text])
 
 

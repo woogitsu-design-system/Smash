@@ -81,7 +81,7 @@ func _initialize() -> void:
 			else:
 				print("%s level %02d replay: %s, %d★, %d shot(s) (3★ limit %d), %d/%d removed" % ["PASS" if ok else "FAIL", id,
 					GameFlow.state_name(g.flow.state), g.stars, g.shots_used, g.level.three_star_max_shots,
-					g.tracker.removed_count(), g.level.goal_required])
+					g.goal_progress(), g.level.goal_required])
 			if ok:
 				passed[str(id)] = hashes[id]
 			else:

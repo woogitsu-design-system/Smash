@@ -9,9 +9,11 @@ WORLD_ALPINE_RETURN,Alpine Return,Powrót w Alpy
 WORLD_CANDY_WORKS_RETURN,Second Shift,Druga zmiana
 WORLD_ALPINE_TRIALS,Alpine Trials,Alpejskie próby
 WORLD_BOARDWALK_ALLEYS,Boardwalk Alleys,Alejki na molo
+WORLD_HARBOR_LOAD_LINE,Harbor Load Line,Linia ładunkowa
 HUD_LEVEL,LEVEL %02d,POZIOM %02d
 HUD_GOAL_REMOVE_COUNT,Knock %d items off the table,Strąć %d produktów ze stołu
 HUD_GOAL_REMOVE_TAGGED,Knock off %d marked jars,Strąć %d oznaczonych słoików
+GOAL_LOWER_HEIGHT,Bring the cargo below the rope,Opuść ładunek poniżej liny
 HUD_AIM_HINT,Release to fire,"Puść, aby strzelić"
 HUD_COMBO,Combo ×%d,Kombo ×%d
 MSG_MEGA_SMASH,Mega smash!,Mega rozwałka!

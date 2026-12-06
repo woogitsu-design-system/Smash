@@ -53,6 +53,14 @@ Warianty, w kolejności wprowadzania:
 
 ## Etap 0: kod celu wysokości (przed poziomem 181)
 
+**Status: zrobione (06.12.2026).** Kod, testy i dokumentacja są gotowe. Pomiary i odstępstwa są opisane w [harbor_etap0.md](../verification/harbor_etap0.md).
+
+- Hash fizyki `a143328fb2b1068f` się nie zmienił.
+- Zmieniło się 15 hashy poziomów z obrotnicą. Przestemplowano je po pełnej powtórce: 180 z 180 tras wygrało na 3★ w 820 strzałach.
+- Odstępstwo w testach: fiks dla przypadków 1–7 to skrzynia na worku, a nie `wood_crate_long` na sztorc. Długa skrzynia stojąca na sztorc po strzale przesuwa się do tyłu i rozbija przy upadku.
+- Odstępstwo w teście solwera: solwer wygrywa fiks 9304 jednym strzałem w szczyt. Strzał w podstawę też wygrywa, przez opuszczenie, co sprawdza osobny test.
+- Testy loadera są w `test_flow.gd`, obok testów `ball_sequence`.
+
 Osobny PR przed pierwszym poziomem. Właściciele plików: gameplay (kod, testy, solwer) i ui (HUD, napisy). Szacunek to około jednej sesji agenta gameplay i pół sesji ui. Żaden plik z `CODE_FILES` ani `data/projectile.json` się nie zmienia.
 
 **Zmiany:**

@@ -350,6 +350,7 @@ def validate_spec(spec: dict, placed: list, products: dict) -> list:
     req = resolve_required(spec, placed, products)
     if req > cnt:
         errs.append(f"goal requires {req} but only {cnt} items count")
+    errs += _line_errors(spec, placed)
     three, two = spec["stars"]
     if not (1 <= three <= two <= spec["shots"]):
         errs.append(f"bad star thresholds {three}/{two} for {spec['shots']} shots")
@@ -364,6 +365,22 @@ def validate_spec(spec: dict, placed: list, products: dict) -> list:
         for w in it.warnings:
             errs.append(f"{it.item_id} {it.product_id} (layer {it.layer}): {w}")
     return errs
+
+
+def _line_errors(spec: dict, placed: list) -> list:
+    """lower_height (recipe token `lower(n, y)`): the same rope checks as LevelLoader."""
+    goal = spec["goal"]
+    if goal["type"] != "lower_height":
+        return ["goal.line_y is only used by lower_height"] if "line_y" in goal else []
+    y = goal.get("line_y")
+    if not isinstance(y, (int, float)):
+        return ["goal.line_y (a number) is required for lower_height"]
+    top = max([PLATFORM_TOP_Y] + [p.top for p in placed])
+    if not PLATFORM_TOP_Y + 0.05 < y < top:
+        return [f"goal.line_y {y:.3f} must be above the table top + 0.05 ({PLATFORM_TOP_Y + 0.05:.3f}) "
+                f"and below the top of the layout ({top:.3f})"]
+    low = [p.item_id for p in placed if p.counts and not p.protected and p.top <= y]
+    return [f"lower_height: counting item(s) {', '.join(low)} already start below goal.line_y {y:.3f}"] if low else []
 
 
 # --------------------------------------------------------------------- preview ----
@@ -391,6 +408,9 @@ def preview(spec: dict, placed: list, products: dict, out_dir: str) -> str:
         outline = (200, 30, 30) if it.warnings else (30, 40, 60)
         d.rectangle(box, fill=col, outline=outline, width=3 if it.warnings else 1)
         d.text((box[0] + 3, box[1] + 2), it.item_id[1:], fill=(255, 255, 255))
+    if spec["goal"]["type"] == "lower_height":    # the rope of a lower_height goal
+        ly = fy(spec["goal"]["line_y"])
+        d.line([fx(-PLATFORM_RADIUS - 0.04), ly, fx(PLATFORM_RADIUS + 0.04), ly], fill=(122, 69, 38), width=3)
     d.text((10, 10), f"L{spec['id']:02d} {spec['title']}  n={len(placed)}  top={max(p.top for p in placed):.2f}", fill=(20, 30, 50))
     # top view
     ox = W + W / 2

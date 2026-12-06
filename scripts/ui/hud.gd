@@ -16,7 +16,8 @@ signal map_pressed
 signal resume_pressed
 signal booster_selected(id: String)       ## "" = normal ball
 
-const GOAL_ICONS := {"remove_count": "crate", "remove_percent": "crate", "remove_tagged": "goal_jar", "break_ice": "goal_ice"}
+const GOAL_ICONS := {"remove_count": "crate", "remove_percent": "crate", "remove_tagged": "goal_jar", "break_ice": "goal_ice",
+	"lower_height": "crate"}
 const PRODUCTS_PATH := "res://data/products.json"
 const HINT_GLASS := Color("8fdcf0")
 const HINT_METAL := Color("cfd9e2")
@@ -54,6 +55,7 @@ var _markers: Control                     ## ProtectedMarker badges (under the p
 var _protect_chip: ShieldIcon             ## shield in the goal pill while the level has protected items
 var _protect_hint: PanelContainer         ## "keep it on the table" banner, shown until the first shot
 var _protect_hint_icon: ShieldIcon
+var _goal_hint: PanelContainer            ## lower_height: "bring the cargo below the rope" banner until the first shot
 var _protected_lost: bool = false
 var _overlay: ColorRect
 var _card_holder: CenterContainer
@@ -127,6 +129,16 @@ func _build() -> void:
 	protect_row.add_child(UIKit.label("HUD_PROTECT_HINT", 38))
 	_protect_hint.add_child(protect_row)
 	column.add_child(_protect_hint)
+	_goal_hint = UIKit.panel("navy", 40, 6, 26, 8)
+	_goal_hint.name = "GoalHint"
+	_goal_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_goal_hint.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_goal_hint.visible = false
+	var goal_hint_row := UIKit.hbox(14)
+	goal_hint_row.add_child(UIKit.icon_rect("crate", 56))
+	goal_hint_row.add_child(UIKit.label("GOAL_LOWER_HEIGHT", 38))
+	_goal_hint.add_child(goal_hint_row)
+	column.add_child(_goal_hint)
 
 	column.add_child(UIKit.spacer())
 
@@ -233,6 +245,10 @@ func setup(level_id: int, goal_type: String, goal_required: int, shots: int) -> 
 	_close_card()
 	_clear_protected()
 	_set_goal_icon(str(GOAL_ICONS.get(goal_type, "crate")), Color("e8b04a") if goal_type == "remove_tagged" else Color.WHITE)
+	_goal_hint.visible = goal_type == "lower_height"
+	if _goal_hint.visible:
+		_goal_hint.modulate.a = 1.0
+		UIKit.pop.call_deferred(_goal_hint, 0.7, 0.3, 0.25)
 	_refresh_texts()
 	set_goal_progress(0, goal_required)
 	_shots = shots
@@ -250,6 +266,8 @@ func set_shots(remaining: int) -> void:
 	var value := maxi(0, remaining)
 	if value < _shots and _protect_hint.visible:
 		UIKit.fade_out(_protect_hint, 0.35)        # the hint has done its job once the first ball flies
+	if value < _shots and _goal_hint.visible:
+		UIKit.fade_out(_goal_hint, 0.35)
 	if value != _shots:
 		_shots = value
 		_ammo_label.text = str(value)
@@ -495,6 +513,7 @@ func show_defeat(level_id: int, goal_current: int, goal_required: int) -> void:
 	set_aiming(false)
 	_close_booster_tray()
 	_protect_hint.visible = false
+	_goal_hint.visible = false
 	var card := _open_card("DEFEAT_PROTECTED_TITLE" if _protected_lost else "DEFEAT_TITLE")
 	(card.get_child(0) as Control).name = "DefeatTitle"
 	if _protected_lost:

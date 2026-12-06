@@ -17,6 +17,8 @@ extends Node3D
 ##   profile:Object          stand-in for the Profile autoload (tests)
 ##   hud:bool                false = no HUD at all
 ## Levels may grant special balls for fixed shots (`ball_sequence`, see LevelLoader._read_ball_sequence).
+## `lower_height` levels also score items lowered below a rope (HeightGoal, judged at each verdict): progress and
+## victory go through goal_progress() / goal_reached(), which equal the GoalTracker's count for every other goal type.
 
 signal level_started(level_id: int)
 signal shot_fired(shots_left: int)
@@ -38,6 +40,8 @@ const MOTION_LINEAR := 0.12       ## m/s   — above this a body is "still movin
 const MOTION_ANGULAR := 0.35      ## rad/s
 const SLOWMO_SCALE := 0.35
 const SLOWMO_SECONDS := 0.8
+const ROPE_THICKNESS := 0.015     ## lower_height rope: cross-section (m)
+const ROPE_GAP := 0.04            ## ... ring radius = platform radius + this
 
 var turntable_steps: int = 0
 var _turn_bodies: Dictionary = {}  ## item_id -> pose and motion before the step
@@ -49,6 +53,7 @@ var catalog: ProductCatalog
 var level: LevelDefinition
 var flow: GameFlow
 var tracker: GoalTracker
+var height_goal: HeightGoal              ## lower_height levels only (null otherwise)
 var combo: ComboTracker
 var destruction: DestructionService
 var water: WaterService                  ## null when the world has no water (alpine, lite sims)
@@ -368,6 +373,11 @@ func _build_products() -> void:
 	products_root.name = "Products"
 	add_child(products_root)
 	tracker.configure(level)
+	if level.goal_type == "lower_height":
+		height_goal = HeightGoal.new()
+		height_goal.configure(level, MOTION_LINEAR, MOTION_ANGULAR)
+		if not lite:
+			_build_rope()
 	bodies = TowerBuilder.build(level, catalog, products_root, not lite)
 	for b in bodies:
 		bodies_by_id[b.item_id] = b
@@ -377,6 +387,28 @@ func _build_products() -> void:
 		b.dent_requested.connect(_on_dent_requested)
 		if not lite:
 			b.impact_reported.connect(_on_impact)
+
+
+## lower_height: a thin ring of rope round the table at `line_y`. Drawn only: no collision, and not a child of
+## the Platform, so it neither turns with the table nor enters the table shapes the physics hash measures.
+func _build_rope() -> void:
+	var r := level.platform_radius + ROPE_GAP
+	var mesh := TorusMesh.new()
+	mesh.inner_radius = r - ROPE_THICKNESS * 0.5
+	mesh.outer_radius = r + ROPE_THICKNESS * 0.5
+	mesh.rings = 96
+	mesh.ring_segments = 8
+	var pal: Dictionary = world_info.get("palette", world_fallback.get("palette", {}))
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(str(pal.get("path_dark", "#7A4526")))
+	mat.roughness = 0.85
+	mesh.material = mat
+	var rope := MeshInstance3D.new()
+	rope.name = "LoadLine"
+	rope.mesh = mesh
+	rope.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(rope)
+	rope.global_position = Vector3(Arena.PLATFORM_CENTER.x, level.goal_line_y, Arena.PLATFORM_CENTER.z)
 
 
 func _configure() -> void:
@@ -561,7 +593,7 @@ func _on_state_changed(_previous: int, current: int) -> void:
 					b.damage_enabled = true
 			guide.hide_guide()
 			_hud_call("set_aiming", [false])
-			if shots_left == 1 and not _last_shot_warned and level.goal_required > tracker.removed_count():
+			if shots_left == 1 and not _last_shot_warned and level.goal_required > goal_progress():
 				_last_shot_warned = true
 				_hud_call("show_message", ["LAST_SHOT"])
 		GameFlow.State.AIMING:
@@ -688,9 +720,10 @@ func _apply_burst(centre: Vector3, radius: float, impulse: float, lift: float) -
 func _verdict() -> void:
 	tracker.final_update()
 	_clear_projectile()
+	_evaluate_height()
 	if tracker.protect_failed:
 		_enter_defeat()
-	elif tracker.is_goal_reached():
+	elif goal_reached():
 		_enter_victory()
 	elif shots_left <= 0:
 		_enter_defeat()
@@ -747,9 +780,10 @@ func _tick_turn() -> void:
 		_turn_bodies.clear()
 		# A product beyond the rim may have fallen while the table was turning.
 		tracker.final_update()
+		_evaluate_height()
 		if tracker.protect_failed:
 			_enter_defeat()
-		elif tracker.is_goal_reached():
+		elif goal_reached():
 			_enter_victory()
 		else:
 			flow.transition(GameFlow.State.READY)
@@ -809,7 +843,7 @@ func _enter_defeat() -> void:
 	level_resolved.emit(false, result)
 	_play_sfx("defeat")
 	_end_slowmo()
-	_hud_call("show_defeat", [level.id, tracker.removed_count(), level.goal_required])
+	_hud_call("show_defeat", [level.id, goal_progress(), level.goal_required])
 
 
 func _clear_projectile() -> void:
@@ -820,7 +854,31 @@ func _clear_projectile() -> void:
 
 # ------------------------------------------------------- goals, combo, juice ----
 
-func _on_progress_changed(current: int, required: int) -> void:
+## Goal progress shown to the player: the GoalTracker's count, plus (lower_height) the items lowered below the rope.
+func goal_progress() -> int:
+	if height_goal != null:
+		return height_goal.progress(tracker)
+	return tracker.removed_count()
+
+
+func goal_reached() -> bool:
+	if height_goal != null:
+		return goal_progress() >= level.goal_required
+	return tracker.is_goal_reached()
+
+
+## lower_height: judge the rope once everything has settled (verdict, end of a table turn).
+func _evaluate_height() -> void:
+	if height_goal == null:
+		return
+	var before := goal_progress()
+	height_goal.evaluate(bodies, tracker)
+	if goal_progress() != before:
+		_on_progress_changed(goal_progress(), level.goal_required)
+
+
+func _on_progress_changed(_current: int, required: int) -> void:
+	var current := goal_progress()
 	_hud_call("set_goal_progress", [current, required])
 	goal_progress_changed.emit(current, required)
 
@@ -1166,6 +1224,7 @@ func get_snapshot() -> Dictionary:
 		"removed": tracker.removed_ids().duplicate(),
 		"gone": tracker._gone.keys(),
 		"protect_failed": tracker.protect_failed,
+		"lowered": height_goal.lowered.keys() if height_goal != null else [],
 		"shots_left": shots_left,
 		"shots_used": shots_used,
 	}
@@ -1195,6 +1254,9 @@ func apply_snapshot(snap: Dictionary) -> void:
 	for id: String in snap["removed"]:
 		tracker._removed[id] = true
 	tracker.protect_failed = bool(snap.get("protect_failed", false))
+	if height_goal != null:
+		for id: String in snap.get("lowered", []):
+			height_goal.lowered[id] = true
 	tracker.completed = tracker.is_goal_reached()
 	shots_left = int(snap["shots_left"])
 	shots_used = int(snap["shots_used"])
@@ -1206,5 +1268,5 @@ func apply_snapshot(snap: Dictionary) -> void:
 		if flow.state == GameFlow.State.LOADING:
 			flow.transition(GameFlow.State.READY)
 	_hud_call("set_shots", [shots_left])
-	_hud_call("set_goal_progress", [tracker.removed_count(), tracker.required])
+	_hud_call("set_goal_progress", [goal_progress(), tracker.required])
 	_refresh_next_ball()

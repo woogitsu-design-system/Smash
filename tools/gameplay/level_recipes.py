@@ -42,6 +42,12 @@ def percent(p):
     return {"type": "remove_percent", "percent": p, "required": 0}
 
 
+def lower(n, y):
+    # lower_height: n counting items scored when they leave the table or rest with their top below the rope at y
+    # (world metres; the table top is at 0.80). Supports that must not count carry the `!` flag.
+    return {"type": "lower_height", "required": n, "line_y": y}
+
+
 # ---- reusable base / tier blocks (see docs/agents/gameplay.md "Level design findings") ----
 # Two-deep wooden plinths standing on the table are practically immovable for the base cannon
 # (~3 shots per crate): they are the "heavy base" that survives every collapse.

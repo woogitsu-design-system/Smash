@@ -96,7 +96,7 @@ func play(sim: LevelSim, run: LevelSim.Sim, seed: int, expected: LevelDefinition
 			or level.two_star_max_shots != expected.two_star_max_shots or level.has_protected()
 			or level.turn_step_degrees != 0 or not level.ball_sequence.is_empty()
 			or not game.lite or game.hud != null or game.energy_multiplier != 1.0 or not game.selected_booster.is_empty()
-			or game.shots_used != 0 or game.shots_left != ammo or game.tracker.removed_count() != 0 or game.stars != 0):
+			or game.shots_used != 0 or game.shots_left != ammo or game.goal_progress() != 0 or game.stars != 0):
 		return {"error": "Unexpected starting controls"}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
@@ -127,7 +127,7 @@ func play(sim: LevelSim, run: LevelSim.Sim, seed: int, expected: LevelDefinition
 			"basis_columns": [xyz(pose.basis.x), xyz(pose.basis.y), xyz(pose.basis.z)],
 			"dimensions": xyz(dims), "aim": xyz(point),
 		})
-		var before := game.tracker.removed_count()
+		var before := game.goal_progress()
 		var fired := game.fire_at(point)
 		var has_projectile := is_instance_valid(game.projectile)
 		emit_row("F9_LAUNCH", {
@@ -143,7 +143,7 @@ func play(sim: LevelSim, run: LevelSim.Sim, seed: int, expected: LevelDefinition
 			return {"error": "Shot failed to settle within the stock watchdog"}
 		if not game.is_finished() and not game.is_ready_to_shoot():
 			return {"error": "Shot stopped outside READY or a terminal state"}
-		var removed := game.tracker.removed_count()
+		var removed := game.goal_progress()
 		if game.shots_used != ordinal or game.shots_left != ammo - ordinal or removed < before or removed > supply:
 			return {"error": "Actual shot or goal accounting differs"}
 		var state := GameFlow.state_name(game.flow.state)
