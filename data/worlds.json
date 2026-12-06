@@ -248,6 +248,34 @@
         "veil_bottom": "#F3D5A1",
         "path_style": "planks"
       }
+    },
+    {
+      "id": "harbor_load_line",
+      "name_key": "WORLD_HARBOR_LOAD_LINE",
+      "name": "Harbor Load Line",
+      "levels": [
+        181,
+        181
+      ],
+      "environment_scene": "res://scenes/world/harbor/Harbor.tscn",
+      "fallback_world": "harbor",
+      "music": "harbor",
+      "platform_skin": "harbor",
+      "cannon_default_skin": "default",
+      "unlock": {
+        "type": "world_completed",
+        "world": "boardwalk_alleys"
+      },
+      "mechanic": "Bring the cargo below the rope",
+      "palette": {
+        "primary": "#2F6FB5",
+        "accent": "#E54E42",
+        "path": "#F3DDB0",
+        "path_dark": "#7A4526",
+        "veil_top": "#1F7FC2",
+        "veil_bottom": "#F7C34F",
+        "path_style": "rope"
+      }
     }
   ]
 }

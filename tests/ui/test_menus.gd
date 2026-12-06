@@ -349,8 +349,8 @@ func _test_map() -> void:
 	_reset_save({"highest_unlocked_level": 61, "levels": _levels(sixty)})
 	map = await _open_map(false)
 	pages = map.get("pages")
-	_eq(pages.size(), 9, "nine campaign chapters give nine map pages")
-	if pages.size() == 9:
+	_eq(pages.size(), 10, "ten campaign chapters give ten map pages")
+	if pages.size() == 10:
 		_eq(str(pages[3].get("world_id")), "candy_works", "page 4 is Candy Works")
 		_eq(str(pages[4].get("world_id")), "rooftop_fair", "page 5 is Rooftop Fair")
 		_eq((pages[3].get("nodes") as Array).size(), 20, "Candy Works page has 20 level nodes")
@@ -390,16 +390,26 @@ func _test_map() -> void:
 			_eq(int(trial_nodes[0].get("level_id")), 141, "Alpine Trials starts at L141")
 			_eq(int(trial_nodes.back().get("level_id")), 160, "Alpine Trials ends at L160")
 		_check(bool(pages[7].get("locked")), "Alpine Trials requires Second Shift")
-		map.call("go_to_page", 12, false)
-		_eq(int(map.get("page_index")), 8, "paging clamps to Boardwalk Alleys")
+		map.call("go_to_page", 8, false)
+		_eq(int(map.get("page_index")), 8, "can page to Boardwalk Alleys")
 		_eq(str(pages[8].get("world_id")), "boardwalk_alleys", "page 9 is Boardwalk Alleys")
 		_eq(str(pages[8].get("backdrop").get("world_id")), "boardwalk", "Boardwalk Alleys reuses the drawn Boardwalk art")
 		var alley_nodes: Array = pages[8].get("nodes")
-		_eq(alley_nodes.size(), campaign_end - 160, "Boardwalk Alleys shows every published level")
+		_eq(alley_nodes.size(), 20, "Boardwalk Alleys shows L161–L180")
 		if not alley_nodes.is_empty():
 			_eq(int(alley_nodes[0].get("level_id")), 161, "Boardwalk Alleys starts at L161")
-			_eq(int(alley_nodes.back().get("level_id")), campaign_end, "the current finale is on Boardwalk Alleys")
+			_eq(int(alley_nodes.back().get("level_id")), 180, "Boardwalk Alleys ends at L180")
 		_check(bool(pages[8].get("locked")), "Boardwalk Alleys requires Alpine Trials")
+		map.call("go_to_page", 12, false)
+		_eq(int(map.get("page_index")), 9, "paging clamps to Harbor Load Line")
+		_eq(str(pages[9].get("world_id")), "harbor_load_line", "page 10 is Harbor Load Line")
+		_eq(str(pages[9].get("backdrop").get("world_id")), "harbor", "Harbor Load Line reuses the drawn Harbor art")
+		var load_line_nodes: Array = pages[9].get("nodes")
+		_eq(load_line_nodes.size(), campaign_end - 180, "Harbor Load Line shows every published level")
+		if not load_line_nodes.is_empty():
+			_eq(int(load_line_nodes[0].get("level_id")), 181, "Harbor Load Line starts at L181")
+			_eq(int(load_line_nodes.back().get("level_id")), campaign_end, "the current finale is on Harbor Load Line")
+		_check(bool(pages[9].get("locked")), "Harbor Load Line requires Boardwalk Alleys")
 	map.queue_free()
 	await _frames(2)
 	var hundred: Array = []
@@ -431,7 +441,7 @@ func _test_map() -> void:
 	if is_instance_valid(world_node):
 		_eq(world_node.scene_file_path, "res://scenes/world/candy_works/CandyWorks.tscn", "Second Shift uses the existing Candy Works scene")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var second_shift_states := _states(pages[6])
 		_check(second_shift_states.size() >= 2, "Second Shift has its opening levels")
 		if second_shift_states.size() >= 2:
@@ -453,7 +463,7 @@ func _test_map() -> void:
 	if is_instance_valid(alpine_scene):
 		_eq(alpine_scene.scene_file_path, "res://scenes/world/alpine/Alpine.tscn", "Alpine Trials uses the existing Alpine scene")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var trial_states := _states(pages[7])
 		_eq(trial_states.size(), 20, "Alpine Trials shows L141–L160")
 		if trial_states.size() == 20:
@@ -471,7 +481,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 146, "Play selects L146 after L145")
 	_check(bool(map.call("is_selected_playable")), "L146 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var resumed_states := _states(pages[7])
 		_eq(resumed_states.size(), 20, "the resumed Alpine Trials page shows twenty levels")
 		if resumed_states.size() == 20:
@@ -491,7 +501,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 151, "Play selects L151 after L150")
 	_check(bool(map.call("is_selected_playable")), "L151 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_150_states := _states(pages[7])
 		_eq(after_150_states.size(), 20, "the Alpine Trials page still shows twenty levels after L150")
 		if after_150_states.size() == 20:
@@ -518,7 +528,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 152, "Play selects L152 after L151")
 	_check(bool(map.call("is_selected_playable")), "L152 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_151_states := _states(pages[7])
 		_eq(after_151_states.size(), 20, "the Alpine Trials page shows twenty levels after L151")
 		if after_151_states.size() == 20:
@@ -544,7 +554,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 153, "Play selects L153 after L152")
 	_check(bool(map.call("is_selected_playable")), "L153 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_152_states := _states(pages[7])
 		_eq(after_152_states.size(), 20, "the Alpine Trials page shows twenty levels after L152")
 		if after_152_states.size() == 20:
@@ -569,7 +579,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 154, "Play selects L154 after L153")
 	_check(bool(map.call("is_selected_playable")), "L154 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_153_states := _states(pages[7])
 		_eq(after_153_states.size(), 20, "the Alpine Trials page shows twenty levels after L153")
 		if after_153_states.size() == 20:
@@ -593,7 +603,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 155, "Play selects L155 after L154")
 	_check(bool(map.call("is_selected_playable")), "L155 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_154_states := _states(pages[7])
 		_eq(after_154_states.size(), 20, "the Alpine Trials page shows twenty levels after L154")
 		if after_154_states.size() == 20:
@@ -616,7 +626,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 156, "Play selects L156 after L155")
 	_check(bool(map.call("is_selected_playable")), "L156 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_155_states := _states(pages[7])
 		_eq(after_155_states.size(), 20, "the Alpine Trials page shows twenty levels after L155")
 		if after_155_states.size() == 20:
@@ -638,7 +648,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 157, "Play selects L157 after L156")
 	_check(bool(map.call("is_selected_playable")), "L157 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_156_states := _states(pages[7])
 		_eq(after_156_states.size(), 20, "the Alpine Trials page shows twenty levels after L156")
 		if after_156_states.size() == 20:
@@ -659,7 +669,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 158, "Play selects L158 after L157")
 	_check(bool(map.call("is_selected_playable")), "L158 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_157_states := _states(pages[7])
 		_eq(after_157_states.size(), 20, "the Alpine Trials page shows twenty levels after L157")
 		if after_157_states.size() == 20:
@@ -679,7 +689,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 159, "Play selects L159 after L158")
 	_check(bool(map.call("is_selected_playable")), "L159 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_158_states := _states(pages[7])
 		_eq(after_158_states.size(), 20, "the Alpine Trials page shows twenty levels after L158")
 		if after_158_states.size() == 20:
@@ -698,7 +708,7 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 160, "Play selects L160 after L159")
 	_check(bool(map.call("is_selected_playable")), "L160 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_159_states := _states(pages[7])
 		_eq(after_159_states.size(), 20, "the Alpine Trials page shows twenty levels after L159")
 		if after_159_states.size() == 20:
@@ -721,14 +731,14 @@ func _test_map() -> void:
 	if is_instance_valid(boardwalk_scene):
 		_eq(boardwalk_scene.scene_file_path, "res://scenes/world/boardwalk/Boardwalk.tscn", "Boardwalk Alleys uses the existing Boardwalk scene")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var trials_done := _states(pages[7])
 		_eq(trials_done.size(), 20, "Alpine Trials still shows twenty levels after L160")
 		if trials_done.size() == 20:
 			for state: int in trials_done:
 				_eq(state, DONE, "every Alpine Trials level keeps its completed map state")
 		var alley_states := _states(pages[8])
-		_eq(alley_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes")
+		_eq(alley_states.size(), 20, "Boardwalk Alleys shows its published nodes")
 		if not alley_states.is_empty():
 			_eq(alley_states[0], CURRENT, "L161 is current")
 			for state: int in alley_states.slice(1):
@@ -744,9 +754,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 162, "Play selects L162 after L161")
 	_check(bool(map.call("is_selected_playable")), "L162 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_161_states := _states(pages[8])
-		_eq(after_161_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L161")
+		_eq(after_161_states.size(), 20, "Boardwalk Alleys shows its published nodes after L161")
 		if after_161_states.size() >= 2:
 			_eq(after_161_states[0], DONE, "L161 keeps its completed map state")
 			_eq(after_161_states[1], CURRENT, "L162 is current")
@@ -763,9 +773,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 163, "Play selects L163 after L162")
 	_check(bool(map.call("is_selected_playable")), "L163 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_162_states := _states(pages[8])
-		_eq(after_162_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L162")
+		_eq(after_162_states.size(), 20, "Boardwalk Alleys shows its published nodes after L162")
 		if after_162_states.size() >= 3:
 			_eq(after_162_states[0], DONE, "L161 keeps its completed map state after L162")
 			_eq(after_162_states[1], DONE, "L162 keeps its completed map state")
@@ -783,9 +793,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 164, "Play selects L164 after L163")
 	_check(bool(map.call("is_selected_playable")), "L164 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_163_states := _states(pages[8])
-		_eq(after_163_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L163")
+		_eq(after_163_states.size(), 20, "Boardwalk Alleys shows its published nodes after L163")
 		if after_163_states.size() >= 4:
 			_eq(after_163_states[0], DONE, "L161 keeps its completed map state after L163")
 			_eq(after_163_states[1], DONE, "L162 keeps its completed map state after L163")
@@ -804,9 +814,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 165, "Play selects L165 after L164")
 	_check(bool(map.call("is_selected_playable")), "L165 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_164_states := _states(pages[8])
-		_eq(after_164_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L164")
+		_eq(after_164_states.size(), 20, "Boardwalk Alleys shows its published nodes after L164")
 		if after_164_states.size() >= 5:
 			_eq(after_164_states[0], DONE, "L161 keeps its completed map state after L164")
 			_eq(after_164_states[1], DONE, "L162 keeps its completed map state after L164")
@@ -826,9 +836,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 166, "Play selects L166 after L165")
 	_check(bool(map.call("is_selected_playable")), "L166 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_165_states := _states(pages[8])
-		_eq(after_165_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L165")
+		_eq(after_165_states.size(), 20, "Boardwalk Alleys shows its published nodes after L165")
 		if after_165_states.size() >= 6:
 			_eq(after_165_states[0], DONE, "L161 keeps its completed map state after L165")
 			_eq(after_165_states[1], DONE, "L162 keeps its completed map state after L165")
@@ -849,9 +859,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 167, "Play selects L167 after L166")
 	_check(bool(map.call("is_selected_playable")), "L167 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_166_states := _states(pages[8])
-		_eq(after_166_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L166")
+		_eq(after_166_states.size(), 20, "Boardwalk Alleys shows its published nodes after L166")
 		if after_166_states.size() >= 7:
 			_eq(after_166_states[0], DONE, "L161 keeps its completed map state after L166")
 			_eq(after_166_states[1], DONE, "L162 keeps its completed map state after L166")
@@ -873,9 +883,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 168, "Play selects L168 after L167")
 	_check(bool(map.call("is_selected_playable")), "L168 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_167_states := _states(pages[8])
-		_eq(after_167_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L167")
+		_eq(after_167_states.size(), 20, "Boardwalk Alleys shows its published nodes after L167")
 		if after_167_states.size() >= 8:
 			_eq(after_167_states[0], DONE, "L161 keeps its completed map state after L167")
 			_eq(after_167_states[1], DONE, "L162 keeps its completed map state after L167")
@@ -898,9 +908,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 169, "Play selects L169 after L168")
 	_check(bool(map.call("is_selected_playable")), "L169 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_168_states := _states(pages[8])
-		_eq(after_168_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L168")
+		_eq(after_168_states.size(), 20, "Boardwalk Alleys shows its published nodes after L168")
 		if after_168_states.size() >= 9:
 			_eq(after_168_states[0], DONE, "L161 keeps its completed map state after L168")
 			_eq(after_168_states[1], DONE, "L162 keeps its completed map state after L168")
@@ -924,9 +934,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 170, "Play selects L170 after L169")
 	_check(bool(map.call("is_selected_playable")), "L170 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_169_states := _states(pages[8])
-		_eq(after_169_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L169")
+		_eq(after_169_states.size(), 20, "Boardwalk Alleys shows its published nodes after L169")
 		if after_169_states.size() >= 10:
 			_eq(after_169_states[0], DONE, "L161 keeps its completed map state after L169")
 			_eq(after_169_states[1], DONE, "L162 keeps its completed map state after L169")
@@ -951,9 +961,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 171, "Play selects L171 after L170")
 	_check(bool(map.call("is_selected_playable")), "L171 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_170_states := _states(pages[8])
-		_eq(after_170_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L170")
+		_eq(after_170_states.size(), 20, "Boardwalk Alleys shows its published nodes after L170")
 		if after_170_states.size() >= 11:
 			_eq(after_170_states[0], DONE, "L161 keeps its completed map state after L170")
 			_eq(after_170_states[1], DONE, "L162 keeps its completed map state after L170")
@@ -979,9 +989,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 172, "Play selects L172 after L171")
 	_check(bool(map.call("is_selected_playable")), "L172 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_171_states := _states(pages[8])
-		_eq(after_171_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L171")
+		_eq(after_171_states.size(), 20, "Boardwalk Alleys shows its published nodes after L171")
 		if after_171_states.size() >= 12:
 			_eq(after_171_states[0], DONE, "L161 keeps its completed map state after L171")
 			_eq(after_171_states[1], DONE, "L162 keeps its completed map state after L171")
@@ -1008,9 +1018,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 173, "Play selects L173 after L172")
 	_check(bool(map.call("is_selected_playable")), "L173 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_172_states := _states(pages[8])
-		_eq(after_172_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L172")
+		_eq(after_172_states.size(), 20, "Boardwalk Alleys shows its published nodes after L172")
 		if after_172_states.size() >= 13:
 			_eq(after_172_states[0], DONE, "L161 keeps its completed map state after L172")
 			_eq(after_172_states[1], DONE, "L162 keeps its completed map state after L172")
@@ -1038,9 +1048,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 174, "Play selects L174 after L173")
 	_check(bool(map.call("is_selected_playable")), "L174 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_173_states := _states(pages[8])
-		_eq(after_173_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L173")
+		_eq(after_173_states.size(), 20, "Boardwalk Alleys shows its published nodes after L173")
 		if after_173_states.size() >= 14:
 			_eq(after_173_states[0], DONE, "L161 keeps its completed map state after L173")
 			_eq(after_173_states[1], DONE, "L162 keeps its completed map state after L173")
@@ -1069,9 +1079,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 175, "Play selects L175 after L174")
 	_check(bool(map.call("is_selected_playable")), "L175 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_174_states := _states(pages[8])
-		_eq(after_174_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L174")
+		_eq(after_174_states.size(), 20, "Boardwalk Alleys shows its published nodes after L174")
 		if after_174_states.size() >= 15:
 			_eq(after_174_states[0], DONE, "L161 keeps its completed map state after L174")
 			_eq(after_174_states[1], DONE, "L162 keeps its completed map state after L174")
@@ -1101,9 +1111,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 176, "Play selects L176 after L175")
 	_check(bool(map.call("is_selected_playable")), "L176 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_175_states := _states(pages[8])
-		_eq(after_175_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L175")
+		_eq(after_175_states.size(), 20, "Boardwalk Alleys shows its published nodes after L175")
 		if after_175_states.size() >= 16:
 			_eq(after_175_states[0], DONE, "L161 keeps its completed map state after L175")
 			_eq(after_175_states[1], DONE, "L162 keeps its completed map state after L175")
@@ -1134,9 +1144,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 177, "Play selects L177 after L176")
 	_check(bool(map.call("is_selected_playable")), "L177 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_176_states := _states(pages[8])
-		_eq(after_176_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L176")
+		_eq(after_176_states.size(), 20, "Boardwalk Alleys shows its published nodes after L176")
 		if after_176_states.size() >= 17:
 			_eq(after_176_states[0], DONE, "L161 keeps its completed map state after L176")
 			_eq(after_176_states[1], DONE, "L162 keeps its completed map state after L176")
@@ -1168,9 +1178,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 178, "Play selects L178 after L177")
 	_check(bool(map.call("is_selected_playable")), "L178 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_177_states := _states(pages[8])
-		_eq(after_177_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L177")
+		_eq(after_177_states.size(), 20, "Boardwalk Alleys shows its published nodes after L177")
 		if after_177_states.size() >= 18:
 			_eq(after_177_states[0], DONE, "L161 keeps its completed map state after L177")
 			_eq(after_177_states[1], DONE, "L162 keeps its completed map state after L177")
@@ -1203,9 +1213,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 179, "Play selects L179 after L178")
 	_check(bool(map.call("is_selected_playable")), "L179 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_178_states := _states(pages[8])
-		_eq(after_178_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L178")
+		_eq(after_178_states.size(), 20, "Boardwalk Alleys shows its published nodes after L178")
 		if after_178_states.size() >= 19:
 			_eq(after_178_states[0], DONE, "L161 keeps its completed map state after L178")
 			_eq(after_178_states[1], DONE, "L162 keeps its completed map state after L178")
@@ -1239,9 +1249,9 @@ func _test_map() -> void:
 	_eq(int(map.get("selected_level")), 180, "Play selects L180 after L179")
 	_check(bool(map.call("is_selected_playable")), "L180 is playable from the resumed map")
 	pages = map.get("pages")
-	if pages.size() == 9:
+	if pages.size() == 10:
 		var after_179_states := _states(pages[8])
-		_eq(after_179_states.size(), campaign_end - 160, "Boardwalk Alleys shows its published nodes after L179")
+		_eq(after_179_states.size(), 20, "Boardwalk Alleys shows its published nodes after L179")
 		if after_179_states.size() >= 20:
 			_eq(after_179_states[0], DONE, "L161 keeps its completed map state after L179")
 			_eq(after_179_states[1], DONE, "L162 keeps its completed map state after L179")
@@ -1265,6 +1275,34 @@ func _test_map() -> void:
 			_eq(after_179_states[19], CURRENT, "L180 is current")
 			for state: int in after_179_states.slice(20):
 				_eq(state, LOCKED, "later Boardwalk Alleys levels are still locked after L179")
+	map.queue_free()
+	await _frames(2)
+	var through_180: Array = []
+	through_180.resize(180)
+	through_180.fill(3)
+	_reset_save({"highest_unlocked_level": 180, "levels": _levels(through_180)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 9, "completed L180 save opens Harbor Load Line")
+	_eq(int(map.get("selected_level")), 181, "Play selects L181 after L180")
+	_check(bool(map.call("is_selected_playable")), "L181 is playable from the map")
+	_eq((map.find_child("WorldTitle", true, false) as Label).text, "Harbor Load Line", "Harbor Load Line title is translated (en)")
+	var harbor_scene := map.get("_world_node") as Node3D
+	_check(is_instance_valid(harbor_scene), "Harbor Load Line loads a real backdrop")
+	if is_instance_valid(harbor_scene):
+		_eq(harbor_scene.scene_file_path, "res://scenes/world/harbor/Harbor.tscn", "Harbor Load Line uses the existing Harbor scene")
+	pages = map.get("pages")
+	if pages.size() == 10:
+		var alleys_done := _states(pages[8])
+		_eq(alleys_done.size(), 20, "Boardwalk Alleys still shows twenty levels after L180")
+		if alleys_done.size() == 20:
+			for state: int in alleys_done:
+				_eq(state, DONE, "every Boardwalk Alleys level keeps its completed map state")
+		var load_line_states := _states(pages[9])
+		_eq(load_line_states.size(), campaign_end - 180, "Harbor Load Line shows its published nodes")
+		if not load_line_states.is_empty():
+			_eq(load_line_states[0], CURRENT, "L181 is current")
+			for state: int in load_line_states.slice(1):
+				_eq(state, LOCKED, "Harbor Load Line successors are still locked")
 	map.queue_free()
 	await _frames(2)
 	for previous_end: int in [105, 110, 115]:

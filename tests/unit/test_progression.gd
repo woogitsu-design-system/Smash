@@ -103,8 +103,8 @@ func test_declared_worlds_without_levels_stay_hidden() -> void:
 	var future_world := {"id": "future", "levels": [first_unbuilt, first_unbuilt + 19]}
 	worlds.append(future_world)
 	var playable := ProgressionService.playable_worlds(worlds)
-	eq(playable.size(), 9, "the empty tenth page stays hidden")
-	eq(playable.back().id, "boardwalk_alleys", "Boardwalk Alleys is the last playable page")
+	eq(playable.size(), 10, "the empty eleventh page stays hidden")
+	eq(playable.back().id, "harbor_load_line", "Harbor Load Line is the last playable page")
 	ProgressionService.include_unbuilt_worlds = true
 	var preview := ProgressionService.playable_worlds(worlds)
 	ProgressionService.include_unbuilt_worlds = false
@@ -152,9 +152,12 @@ func test_world_of_level() -> void:
 	for id in range(141, 161):
 		eq(p.get_world_of_level(id), "alpine_trials", "L%d belongs to Alpine Trials" % id)
 		eq(LevelLoader.world_of(id), "alpine", "L%d uses the existing Alpine game world" % id)
-	for id in range(161, last_level + 1):
+	for id in range(161, 181):
 		eq(p.get_world_of_level(id), "boardwalk_alleys", "L%d belongs to Boardwalk Alleys" % id)
 		eq(LevelLoader.world_of(id), "boardwalk", "L%d uses the existing Boardwalk game world" % id)
+	for id in range(181, last_level + 1):
+		eq(p.get_world_of_level(id), "harbor_load_line", "L%d belongs to Harbor Load Line" % id)
+		eq(LevelLoader.world_of(id), "harbor", "L%d uses the existing Harbor game world" % id)
 	eq(p.get_world_of_level(last_level + 1), "", "the next unauthored level is outside the campaign")
 
 func test_save_that_finished_candy_works_unlocks_rooftop_fair() -> void:
@@ -1574,5 +1577,42 @@ func test_boardwalk_alleys_continues_after_level_179() -> void:
 	var finale: Dictionary = grown.commit_level_result("clear-180", 180, 3, 4)
 	eq(finale.ok, true, "the L180 result is saved")
 	eq(finale.world_completed, "boardwalk_alleys", "L180 completes the Boardwalk Alleys page")
-	eq(finale.next_level, 0, "L180 is the last campaign level, so there is no Next")
+	eq(finale.next_level, 181, "Next after L180 starts Harbor Load Line")
+	eq(finale.world_unlocked, "harbor_load_line", "L180 opens the new chapter")
 	eq(grown.get_best_stars(180), 3, "the L180 stars are recorded")
+
+
+func test_boardwalk_alleys_unlocks_harbor_load_line_on_old_and_new_saves() -> void:
+	var p := new_profile()
+	var old := ProgressionService.new(p.get_worlds().slice(0, 9))
+	var state := SaveRepository.default_data(780)
+	state.upgrades.power = 2
+	for id in range(1, 180):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.get_current_level(), 180, "L180 remains current until it is cleared")
+	eq(p.get_world_progress("boardwalk_alleys").completed, false, "Boardwalk Alleys still ends at L180")
+	eq(p.is_level_unlocked(181), false, "L181 requires a win on L180")
+	eq(p.is_world_unlocked("harbor_load_line"), false, "Harbor Load Line is locked before Boardwalk Alleys is complete")
+	var clear: Dictionary = p.commit_level_result("clear-180", 180, 3, 4)
+	eq(clear.ok, true, "L180 result is saved")
+	eq(clear.next_level, 181, "Next after L180 starts Harbor Load Line")
+	eq(clear.world_completed, "boardwalk_alleys", "L180 completes Boardwalk Alleys")
+	eq(clear.world_unlocked, "harbor_load_line", "L180 opens the new chapter")
+	eq(p.is_world_unlocked("harbor_load_line"), true, "Harbor Load Line is unlocked after L180")
+	old.apply_win(state, 180, 3, 4)
+	eq(int(state.highest_unlocked_level), 180, "the old campaign capped its stored unlock at L180")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 181, "a completed L180 save resumes at L181")
+	eq(grown.get_world_of_level(181), "harbor_load_line", "L181 belongs to Harbor Load Line")
+	eq(grown.get_world_progress("boardwalk_alleys").completed, true, "Boardwalk Alleys stays completed")
+	eq(grown.get_save_snapshot()["levels"], state["levels"], "all existing best results are preserved")
+	eq(grown.get_coins(), 780, "the saved balance is retained")
+	eq(grown.get_power_level(), 2, "the saved upgrade is retained")
+	var next: Dictionary = grown.commit_level_result("clear-181", 181, 3, 2)
+	eq(next.ok, true, "the L181 result is saved")
+	eq(next.world_completed, "harbor_load_line", "L181 completes the current one-level Harbor Load Line page")
+	eq(next.next_level, 0, "L181 is the last campaign level for now, so there is no Next")
+	eq(grown.get_best_stars(181), 3, "the L181 stars are recorded")
