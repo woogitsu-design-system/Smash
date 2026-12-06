@@ -1613,6 +1613,46 @@ func test_boardwalk_alleys_unlocks_harbor_load_line_on_old_and_new_saves() -> vo
 	eq(grown.get_power_level(), 2, "the saved upgrade is retained")
 	var next: Dictionary = grown.commit_level_result("clear-181", 181, 3, 2)
 	eq(next.ok, true, "the L181 result is saved")
-	eq(next.world_completed, "harbor_load_line", "L181 completes the current one-level Harbor Load Line page")
-	eq(next.next_level, 0, "L181 is the last campaign level for now, so there is no Next")
+	eq(next.next_level, 182, "Next after L181 stays on Harbor Load Line")
+	eq(next.world_completed, "", "Harbor Load Line remains in progress after L181")
 	eq(grown.get_best_stars(181), 3, "the L181 stars are recorded")
+
+
+func test_harbor_load_line_continues_after_level_181() -> void:
+	var p := new_profile()
+	var older_worlds: Array = p.get_worlds().slice(0, 10).duplicate(true)
+	var older_load_line: Dictionary = older_worlds.back()
+	older_load_line["levels"] = [181, 181]
+	var old := ProgressionService.new(older_worlds)
+	var state := SaveRepository.default_data(800)
+	state.upgrades.power = 2
+	for id in range(1, 181):
+		old.apply_win(state, id, 1, 8)
+	p.debug_set_state(state.duplicate(true))
+	eq(p.is_level_unlocked(182), false, "L182 requires a win on L181")
+	var clear: Dictionary = p.commit_level_result("clear-181", 181, 3, 2)
+	eq(clear.next_level, 182, "Next after L181 stays on Harbor Load Line")
+	eq(clear.world_completed, "", "the expanded chapter remains in progress after L181")
+	eq(clear.world_unlocked, "", "clearing L181 unlocks a level on the same page")
+
+	old.apply_win(state, 181, 3, 2)
+	eq(int(state.highest_unlocked_level), 181, "the old campaign capped its stored unlock at L181")
+	var path := tmp_dir() + "/save.json"
+	write_text(path, JSON.stringify(state))
+	var grown := new_profile(path)
+	eq(grown.get_current_level(), 182, "a completed L181 save resumes at L182")
+	eq(grown.get_world_of_level(182), "harbor_load_line", "L182 belongs to the existing Harbor Load Line page")
+	eq(grown.get_world_progress("harbor_load_line").completed, false, "the resumed chapter still has a level to clear")
+	eq(grown.get_save_snapshot()["levels"], state["levels"], "all existing best results are preserved")
+	eq(grown.get_coins(), 800, "the saved balance is retained")
+	eq(grown.get_power_level(), 2, "the saved upgrade is retained")
+	var replay: Dictionary = grown.commit_level_result("replay-181", 181, 2, 3)
+	eq(replay.next_level, 182, "replaying L181 returns to L182")
+	eq(grown.get_highest_unlocked_level(), 182, "replaying L181 keeps the resumed unlock")
+	eq(grown.get_best_stars(181), 3, "the earlier L181 stars are retained")
+	eq(grown.get_best_shots(181), 2, "the earlier L181 best shot count is retained")
+	var next: Dictionary = grown.commit_level_result("clear-182", 182, 3, 2)
+	eq(next.ok, true, "the L182 result is saved")
+	eq(next.world_completed, "harbor_load_line", "L182 completes the current two-level Harbor Load Line page")
+	eq(next.next_level, 0, "L182 is the last campaign level for now, so there is no Next")
+	eq(grown.get_best_stars(182), 3, "the L182 stars are recorded")

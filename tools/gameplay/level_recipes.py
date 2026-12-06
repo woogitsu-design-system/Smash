@@ -2318,3 +2318,16 @@ level(181, "harbor", "Below the Line", lower(4, 1.7), 5, (2, 3), [
           "the crate and its top item come down together: whatever lands on the table under the rope counts, as "
           "does whatever falls off. A ball at the top item takes only that item and leaves the crate above the "
           "rope. Two low shots win.")
+
+level(182, "harbor", "Lay Them Down", lower(3, 1.2), 5, (2, 3), [
+    "sandbag:sx@0.0,0.3 orange_bottle@0.0,-0.265 marshmallow_block@-0.65,0.25! ice_pillar@-0.33,-0.1!",
+    "sandbag:sx@-0.65,0.25 ice_pillar@-0.33,-0.1!",
+    "ice_cube@-0.33,-0.1!",
+], design="Bring all three below the rope, which hangs low here. Two sandbags stand on end as cargo. In the "
+          "middle, one stands on the table with an orange bottle behind it: hit the sandbag in its upper half "
+          "and it lies down where it stood and takes the bottle with it. A ball at its middle only shoves it "
+          "back, still standing above the rope. On the left, the other sandbag stands on a marshmallow block: "
+          "hit the sandbag itself and it drops off the block and lies on the table. A ball low at the "
+          "marshmallow often leaves the sandbag standing up there, and it can knock the ice tower behind them "
+          "into the bottle; the bottle then stands off to the right, so aim the middle sandbag a little right. "
+          "The ice tower counts for nothing. Two shots at the cargo win.")

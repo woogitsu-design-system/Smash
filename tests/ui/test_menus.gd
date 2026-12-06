@@ -1305,6 +1305,25 @@ func _test_map() -> void:
 				_eq(state, LOCKED, "Harbor Load Line successors are still locked")
 	map.queue_free()
 	await _frames(2)
+	var through_181: Array = []
+	through_181.resize(181)
+	through_181.fill(3)
+	_reset_save({"highest_unlocked_level": 181, "levels": _levels(through_181)})
+	map = await _open_map(true)
+	_eq(int(map.get("page_index")), 9, "completed L181 save stays on Harbor Load Line")
+	_eq(int(map.get("selected_level")), 182, "Play selects L182 after L181")
+	_check(bool(map.call("is_selected_playable")), "L182 is playable from the resumed map")
+	pages = map.get("pages")
+	if pages.size() == 10:
+		var after_181_states := _states(pages[9])
+		_eq(after_181_states.size(), campaign_end - 180, "Harbor Load Line shows its published nodes after L181")
+		if after_181_states.size() >= 2:
+			_eq(after_181_states[0], DONE, "L181 keeps its completed map state")
+			_eq(after_181_states[1], CURRENT, "L182 is current")
+			for state: int in after_181_states.slice(2):
+				_eq(state, LOCKED, "later Harbor Load Line levels are still locked after L181")
+	map.queue_free()
+	await _frames(2)
 	for previous_end: int in [105, 110, 115]:
 		var completed: Array = []
 		completed.resize(previous_end)
