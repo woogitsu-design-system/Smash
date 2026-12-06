@@ -25,8 +25,9 @@ func test_worlds_json_contract() -> void:
 	var worlds: Array = res.data.worlds
 	var expected := {"boardwalk": [1, 20], "harbor": [21, 40], "alpine": [41, 60],
 		"candy_works": [61, 80], "rooftop_fair": [81, 100], "alpine_return": [101, 120],
-		"candy_works_return": [121, 140], "alpine_trials": [141, 160], "boardwalk_alleys": [161, 180]}
-	eq(worlds.size(), expected.size(), "nine declared campaign pages")
+		"candy_works_return": [121, 140], "alpine_trials": [141, 160], "boardwalk_alleys": [161, 180],
+		"harbor_load_line": [181, 181]}
+	eq(worlds.size(), expected.size(), "ten declared campaign pages")
 	for w: Dictionary in worlds:
 		for field: String in ["id", "name_key", "levels", "environment_scene", "music", "platform_skin", "cannon_default_skin"]:
 			check(w.has(field), "world %s has field %s" % [w.get("id", "?"), field])
@@ -61,6 +62,13 @@ func test_worlds_json_contract() -> void:
 	eq(alleys.unlock, {"type": "world_completed", "world": "alpine_trials"}, "Boardwalk Alleys follows Alpine Trials")
 	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
 		eq(alleys[field], boardwalk[field], "Boardwalk Alleys reuses Boardwalk %s" % field)
+	var harbor: Dictionary = worlds[1]
+	var load_line: Dictionary = worlds[9]
+	eq(load_line.id, "harbor_load_line", "the tenth page is Harbor Load Line")
+	eq(load_line.fallback_world, harbor.id, "Harbor Load Line uses Harbor fallback art")
+	eq(load_line.unlock, {"type": "world_completed", "world": "boardwalk_alleys"}, "Harbor Load Line follows Boardwalk Alleys")
+	for field: String in ["environment_scene", "music", "platform_skin", "palette"]:
+		eq(load_line[field], harbor[field], "Harbor Load Line reuses Harbor %s" % field)
 
 func test_translations_complete_for_pl_and_en() -> void:
 	var translations := Localization.parse_csv("res://i18n/strings.csv")

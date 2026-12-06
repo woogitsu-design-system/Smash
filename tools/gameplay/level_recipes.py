@@ -2301,3 +2301,20 @@ level(180, "boardwalk", "The Last Turn", count(8), 6, (4, 5), [
           "normal ball clears either one. Open on a back post, give the heavy ball to the weight, the burst ball "
           "to the shelf and finish the other back post. A special ball spent elsewhere costs a star.",
     balls={2: "heavy", 3: "burst", 6: "heavy"}, turn_step_degrees=90)
+
+
+# =========================================================== HARBOR LOAD LINE 181-200 ====
+# Chapter 10 (docs/research/harbor_load_line.md): the lower_height goal. A rope hangs round the table at
+# goal.line_y; a counted item scores when it leaves the table or rests with its top below the rope.
+
+level(181, "harbor", "Below the Line", lower(4, 1.7), 5, (2, 3), [
+    "iron_weight@0.6,0.1! iron_weight@-0.6,0.1! iron_weight@0.0,0.1/90!",
+    "marshmallow_block@0.6,0.1! marshmallow_block@-0.6,0.1! iron_weight@0.0,0.1/90!",
+    "iron_weight@0.0,0.1/90! ring_toss_crate@0.6,0.1/90 ring_toss_crate@-0.6,0.1",
+    "plush_box@0.6,0.32 cotton_candy_tub@-0.82,0.1",
+], design="Bring all four below the rope. Two posts of an iron weight and a marshmallow block each carry a ring "
+          "toss crate with a light item on top: a plush box on the right, a cotton candy tub on the left. An iron "
+          "post in the middle keeps them apart. Hit a post low, at the crate or at the marshmallow under it, and "
+          "the crate and its top item come down together: whatever lands on the table under the rope counts, as "
+          "does whatever falls off. A ball at the top item takes only that item and leaves the crate above the "
+          "rope. Two low shots win.")

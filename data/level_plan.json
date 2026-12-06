@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 180,
+ "level_count": 181,
  "levels": [
   {
    "id": 1,
@@ -3028,6 +3028,22 @@
     "6": "heavy"
    },
    "turn_step_degrees": 90
+  },
+  {
+   "id": 181,
+   "world": "harbor",
+   "title": "Below the Line",
+   "objects": 11,
+   "goal": {
+    "type": "lower_height",
+    "required": 4,
+    "line_y": 1.7
+   },
+   "base_shots": 5,
+   "three_star_max_shots": 2,
+   "two_star_max_shots": 3,
+   "design": "Bring all four below the rope. Two posts of an iron weight and a marshmallow block each carry a ring toss crate with a light item on top: a plush box on the right, a cotton candy tub on the left. An iron post in the middle keeps them apart. Hit a post low, at the crate or at the marshmallow under it, and the crate and its top item come down together: whatever lands on the table under the rope counts, as does whatever falls off. A ball at the top item takes only that item and leaves the crate above the rope. Two low shots win.",
+   "file": "res://data/levels/level_181.json"
   }
  ]
 }
