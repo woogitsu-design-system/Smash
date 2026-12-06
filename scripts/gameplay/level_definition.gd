@@ -3,7 +3,7 @@ extends RefCounted
 ## Validated, read-only description of one level. Built by LevelLoader from JSON and
 ## never mutated afterwards, so every attempt (retry) starts from the identical layout.
 
-const GOAL_TYPES: Array[String] = ["remove_count", "remove_tagged", "break_ice", "remove_percent"]
+const GOAL_TYPES: Array[String] = ["remove_count", "remove_tagged", "break_ice", "remove_percent", "lower_height"]
 
 var id: int = 1
 var world: String = "boardwalk"
@@ -15,6 +15,7 @@ var goal_type: String = "remove_count"
 var goal_required: int = 1
 var goal_tags: Array[String] = []          ## remove_tagged: all tags must be present on the product
 var goal_product_ids: Array[String] = []   ## remove_tagged / break_ice: explicit product ids
+var goal_line_y: float = 0.0               ## lower_height: world height of the rope (see HeightGoal)
 var base_shots: int = 6
 var three_star_max_shots: int = 2
 var two_star_max_shots: int = 4

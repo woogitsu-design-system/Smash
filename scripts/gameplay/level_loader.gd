@@ -185,6 +185,14 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 		lv.goal_tags.append(str(g["tag"]))
 	for t: Variant in _as_array(g.get("product_ids", [])):
 		lv.goal_product_ids.append(str(t))
+	if lv.goal_type == "lower_height":
+		var ly: Variant = g.get("line_y", null)
+		if ly is float or ly is int:
+			lv.goal_line_y = float(ly)
+		else:
+			errors.append("goal.line_y (a number) is required for lower_height")
+	elif g.has("line_y"):
+		errors.append("goal.line_y is only used by lower_height")
 
 	# --- shots / stars ---
 	lv.base_shots = int(d.get("base_shots", 0))
@@ -214,6 +222,7 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 		list = []
 	var seen := {}
 	var top := lv.platform_top_y
+	var low_items := PackedStringArray()   ## lower_height: counting items that start with their top at or below the rope
 	for raw: Variant in list:
 		if not (raw is Dictionary):
 			errors.append("product entry is not an object")
@@ -250,18 +259,29 @@ static func from_dict(d: Dictionary, catalog: ProductCatalog) -> Dictionary:
 			errors.append("%s: placed below the platform top" % it.id)
 		var profile := catalog.get_profile(it.product_id)
 		var dims: Vector3 = profile["dimensions"]
-		top = maxf(top, it.position.y + _half_height(dims, it.rotation_degrees))
+		var item_top := it.position.y + _half_height(dims, it.rotation_degrees)
+		top = maxf(top, item_top)
 		# goal filtering
 		if it.protected:
 			it.counts_for_goal = false
 		elif it.counts_for_goal:
 			it.counts_for_goal = _matches_goal(lv, profile)
+		if lv.goal_type == "lower_height" and it.counts_for_goal and item_top <= lv.goal_line_y:
+			low_items.append(it.id)
 		lv.items.append(it)
 	lv.tower_top_y = top
+	if lv.goal_type == "lower_height" and g.has("line_y"):
+		if not (lv.goal_line_y > lv.platform_top_y + 0.05 and lv.goal_line_y < lv.tower_top_y):
+			errors.append("goal.line_y %.3f must be above the table top + 0.05 (%.3f) and below the top of the layout (%.3f)" % [
+				lv.goal_line_y, lv.platform_top_y + 0.05, lv.tower_top_y])
+		elif not low_items.is_empty():
+			errors.append("lower_height: counting item(s) %s already start below goal.line_y %.3f" % [", ".join(low_items), lv.goal_line_y])
 
 	var counting := lv.counting_item_count()
 	if g.has("percent") and lv.goal_type == "remove_percent":
 		lv.goal_required = int(ceil(counting * clampf(float(g["percent"]), 0.0, 100.0) / 100.0))
+	elif lv.goal_type == "lower_height" and not g.has("required"):
+		lv.goal_required = counting   # default: every counting item below the rope
 	else:
 		lv.goal_required = int(g.get("required", 0))
 	if lv.goal_required <= 0:
@@ -321,6 +341,8 @@ static func _matches_goal(lv: LevelDefinition, profile: Dictionary) -> bool:
 			if not lv.goal_product_ids.is_empty():
 				return lv.goal_product_ids.has(str(profile["id"]))
 			return str(profile["material"]) == "ice"
+		"lower_height":
+			return true   # every unprotected item (`counts_for_goal: false` marks supports)
 	return true
 
 

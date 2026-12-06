@@ -11,7 +11,10 @@ extends SceneTree
 ##  * level-granted special balls (`ball_sequence`): right ball on the right shot, free, kept across snapshots,
 ##    shown to the HUD, and the solver wins the fixture level with them,
 ##  * a protected item (campaign level 71, the cupcake tray) that leaves the table loses the level at once -
-##    with shots to spare and even when the goal count is reached - and the HUD is told which item it was.
+##    with shots to spare and even when the goal count is reached - and the HUD is told which item it was,
+##  * the `lower_height` goal (rope at `goal.line_y`, fixtures 9301-9304): loader errors, an item knocked onto the
+##    table below the rope scores (but not for remove_count), only at rest, for good, across snapshots and table
+##    turns, a protected loss still loses, the rope is drawn without collision, and the solver wins 9304.
 ##   godot --headless -s res://tests/gameplay/test_flow.gd
 
 const GAMEPLAY_SCENE := "res://scenes/gameplay/Gameplay.tscn"
@@ -22,6 +25,12 @@ const LevelSim := preload("res://tests/gameplay/support/level_sim.gd")
 const FIXTURE_BALLS := 9001      ## candy_works, ball_sequence {2: heavy, 4: burst}
 const FIXTURE_WORLD := 9002      ## rooftop_fair (no scene yet)
 const PROTECT_LEVEL := 71        ## first campaign level with a `"protected": true` item
+const HEIGHT_LEVEL := 9301     ## lower_height, rope 1.35: crate p04 on a sandbag, parcels p06 / p07 on a column
+const HEIGHT_REMOVAL := 9302   ## the same layout with remove_count
+const HEIGHT_TURN := 9303      ## the same layout on a 90-degree turntable
+const HEIGHT_SOLVER := 9304    ## lower_height, rope 1.7: two parcels on two non-counting crates
+const SHOT_CRATE := Vector3(-0.4, 1.22, 0.3)    ## low into crate p04: it drops whole onto the table
+const SHOT_COLUMN := Vector3(0.45, 1.0, -0.35)  ## into the bottom crate of the column
 const MISS := Vector3(1.9, 4.4, 0.0)   ## aim point far beside the tower: the ball flies past everything
 
 var _failures: int = 0
@@ -148,6 +157,12 @@ func _initialize() -> void:
 	await _test_granted_balls()
 	await _test_solver_uses_granted_balls()
 	await _test_protected_item_lost()
+	_test_lower_height_schema()
+	await _test_lower_height_flow()
+	await _test_lower_height_rest_and_permanence()
+	await _test_lower_height_snapshot_turn_protect()
+	await _test_lower_height_rope()
+	await _test_lower_height_solver()
 	PhysicsServer3D.set_active(true)
 	print("flow: %d failure(s)" % _failures)
 	quit(1 if _failures > 0 else 0)
@@ -608,3 +623,229 @@ func _test_protected_item_lost() -> void:
 	await _dispose(g)
 	profile.free()
 	fake_hud.free()
+
+
+# ------------------------------------------------------------ lower_height ----
+
+func _height_dict(goal: Dictionary) -> Dictionary:
+	# two cans on the table (tops 1.269) and a non-counting crate (top 1.22)
+	return {
+		"schema_version": 2, "id": 9100, "world": "harbor", "goal": goal,
+		"base_shots": 4, "stars": {"three_star_max_shots": 2, "two_star_max_shots": 3},
+		"products": [
+			{"id": "p01", "product_id": "soda_blue", "position": [-0.4, 1.0345, 0], "rotation_degrees": [0, 0, 0]},
+			{"id": "p02", "product_id": "soda_lime", "position": [0.4, 1.0345, 0], "rotation_degrees": [0, 0, 0]},
+			{"id": "p03", "product_id": "wood_crate", "position": [0, 1.01, -0.5], "rotation_degrees": [0, 0, 0], "counts_for_goal": false},
+		],
+	}
+
+
+func _test_lower_height_schema() -> void:
+	var catalog := ProductCatalog.load_default()
+	var res := LevelLoader.from_dict(_height_dict({"type": "lower_height", "required": 2, "line_y": 1.2}), catalog)
+	var lv: LevelDefinition = res["level"]
+	_check(res["ok"] and lv.goal_type == "lower_height" and is_equal_approx(lv.goal_line_y, 1.2) and lv.goal_required == 2,
+		"lower_height with line_y 1.2 loads (%s)" % str(res["errors"]))
+	_check(res["ok"] and lv.counting_item_count() == 2, "the `counts_for_goal: false` support does not count")
+	res = LevelLoader.from_dict(_height_dict({"type": "lower_height", "line_y": 1.2}), catalog)
+	_check(res["ok"] and (res["level"] as LevelDefinition).goal_required == 2, "lower_height without `required` needs every counting item")
+	var cases := {
+		"missing line_y": {"type": "lower_height", "required": 2},
+		"line_y not a number": {"type": "lower_height", "required": 2, "line_y": "high"},
+		"line_y on the table (0.84 <= top + 0.05)": {"type": "lower_height", "required": 2, "line_y": 0.84},
+		"line_y above the layout (1.3 >= 1.269)": {"type": "lower_height", "required": 2, "line_y": 1.3},
+		"a counting item starts below the rope (crate top 1.22 <= 1.25)": {"type": "lower_height", "required": 1, "line_y": 1.25},
+		"line_y on another goal type": {"type": "remove_count", "required": 2, "line_y": 1.2},
+	}
+	for what: String in cases:
+		var d := _height_dict(cases[what])
+		if what.begins_with("a counting item"):
+			(d["products"][2] as Dictionary)["counts_for_goal"] = true
+		res = LevelLoader.from_dict(d, catalog)
+		_check(not res["ok"], "load error: %s (%s)" % [what, str(res["errors"])])
+
+
+func _lowered(g: Gameplay) -> Array:
+	var ids: Array = g.height_goal.lowered.keys() if g.height_goal != null else []
+	ids.sort()
+	return ids
+
+
+func _test_lower_height_flow() -> void:
+	for level_id: int in [HEIGHT_LEVEL, HEIGHT_REMOVAL, HEIGHT_TURN, HEIGHT_SOLVER]:
+		_check(LevelLoader.level_exists(level_id), "fixture level %d exists" % level_id)
+	if not LevelLoader.level_exists(HEIGHT_LEVEL) or not LevelLoader.level_exists(HEIGHT_REMOVAL):
+		return
+	var profile := FakeProfile.new()
+	# 1. the crate knocked onto the table wins a lower_height goal of one item without leaving the table
+	var g := _spawn({"level_id": HEIGHT_LEVEL, "goal_required": 1}, profile)
+	_check(await _wait_ready(g) and g.height_goal != null and is_equal_approx(g.height_goal.line_y, 1.35), "fixture %d is READY with the rope at 1.35" % HEIGHT_LEVEL)
+	var crate: ProductBody = g.bodies_by_id["p04"]
+	_check(HeightGoal.top_of(crate) > 1.35 and g.goal_progress() == 0, "the crate starts above the rope (top %.3f)" % HeightGoal.top_of(crate))
+	_check(g.fire_at(SHOT_CRATE), "shot low into the crate")
+	await _wait_rest(g)
+	_check(g.flow.state == GameFlow.State.VICTORY and g.stars == 3, "lower_height: crate below the rope = %s" % GameFlow.state_name(g.flow.state))
+	_check(is_instance_valid(crate) and not g.tracker.is_gone("p04") and g.tracker.removed_count() == 0 and _lowered(g) == ["p04"],
+		"the crate is still on the table (top %.3f), scored by the rope, not by the tracker" % (HeightGoal.top_of(crate) if is_instance_valid(crate) else -1.0))
+	_check(profile.commits.is_empty(), "a lab level (id >= 9000) commits no reward")
+	await _dispose(g)
+	# 2. the same shot on the same layout with remove_count: nothing counts
+	g = _spawn({"level_id": HEIGHT_REMOVAL, "goal_required": 1}, profile)
+	_check(await _wait_ready(g) and g.height_goal == null, "fixture %d (remove_count) has no rope goal" % HEIGHT_REMOVAL)
+	g.fire_at(SHOT_CRATE)
+	await _wait_rest(g)
+	crate = g.bodies_by_id["p04"]
+	_check(g.flow.state == GameFlow.State.READY and g.goal_progress() == 0 and is_instance_valid(crate) and HeightGoal.top_of(crate) < 1.33,
+		"remove_count: the same crate on the table counts nothing (%s, %d removed, top %.3f)" % [
+			GameFlow.state_name(g.flow.state), g.goal_progress(), HeightGoal.top_of(crate) if is_instance_valid(crate) else -1.0])
+	await _dispose(g)
+	profile.free()
+
+
+## 3. an item still moving at the verdict does not score; 4. a scored item stays scored.
+func _test_lower_height_rest_and_permanence() -> void:
+	if not LevelLoader.level_exists(HEIGHT_LEVEL):
+		return
+	var profile := FakeProfile.new()
+	var g := _spawn({"level_id": HEIGHT_LEVEL}, profile)
+	if not await _wait_ready(g):
+		_check(false, "fixture %d is READY" % HEIGHT_LEVEL)
+		await _dispose(g)
+		profile.free()
+		return
+	var seen: Array = []
+	g.goal_progress_changed.connect(func(current: int, _required: int) -> void: seen.append(current))
+	var parcel: ProductBody = g.bodies_by_id["p06"]
+	var up := parcel.global_transform
+	# the parcel lies on the table in front (top 1.22), but still slides
+	parcel.global_transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 1.01, 0.55))
+	parcel.linear_velocity = Vector3(0.5, 0.0, 0.0)
+	parcel.angular_velocity = Vector3.ZERO
+	g._evaluate_height()
+	_check(_lowered(g).is_empty() and g.goal_progress() == 0, "a parcel below the rope that still moves (0.5 m/s) does not score")
+	parcel.linear_velocity = Vector3.ZERO
+	parcel.angular_velocity = Vector3(0.0, 0.6, 0.0)
+	g._evaluate_height()
+	_check(_lowered(g).is_empty(), "... nor while it still spins (0.6 rad/s)")
+	parcel.angular_velocity = Vector3.ZERO
+	g._evaluate_height()
+	_check(_lowered(g) == ["p06"] and g.goal_progress() == 1 and seen == [1], "at rest below the rope it scores (progress %d, signals %s)" % [g.goal_progress(), str(seen)])
+	# lifted back above the rope: still scored, the counter never goes down
+	parcel.global_transform = up
+	g._evaluate_height()
+	_check(HeightGoal.top_of(parcel) > 1.35 and _lowered(g) == ["p06"] and g.goal_progress() == 1 and seen == [1],
+		"lifted back above the rope (top %.3f) it stays scored" % HeightGoal.top_of(parcel))
+	# a scored item that later leaves the table is counted once
+	g.tracker.notify_removed(parcel)
+	_check(g.tracker.removed_count() == 1 and g.goal_progress() == 1, "lowered, then removed: still one item (%d)" % g.goal_progress())
+	await _dispose(g)
+	profile.free()
+
+
+## 5. snapshots keep `lowered`; 6. a protected loss still loses; 7. scores survive a table turn.
+func _test_lower_height_snapshot_turn_protect() -> void:
+	if not LevelLoader.level_exists(HEIGHT_LEVEL) or not LevelLoader.level_exists(HEIGHT_TURN):
+		return
+	var profile := FakeProfile.new()
+	var g := _spawn({"level_id": HEIGHT_LEVEL}, profile)
+	if not await _wait_ready(g):
+		_check(false, "fixture %d is READY" % HEIGHT_LEVEL)
+		await _dispose(g)
+		profile.free()
+		return
+	g.fire_at(SHOT_CRATE)
+	await _wait_rest(g)
+	_check(g.is_ready_to_shoot() and _lowered(g) == ["p04"] and g.goal_progress() == 1, "shot 1 lowers the crate: 1/3, the level goes on")
+	var snap := g.get_snapshot()
+	_check(snap.get("lowered", []) == ["p04"], "the snapshot carries lowered = %s" % str(snap.get("lowered", [])))
+	var ls := LevelSim.new(self)
+	var s := ls.create(HEIGHT_LEVEL, snap)
+	await _wait_ready(s.game)
+	_check(_lowered(s.game) == ["p04"] and s.game.goal_progress() == 1, "a restored snapshot starts at 1/3 with the crate scored")
+	s.shots = [SHOT_COLUMN]
+	await ls.run_all([s])
+	var branch_won: bool = s.game.flow.state == GameFlow.State.VICTORY
+	s.free_sim()
+	var solver := Solver.new(self)
+	var full: Dictionary = await solver.replay(HEIGHT_LEVEL, [SHOT_CRATE, SHOT_COLUMN])
+	_check(branch_won and bool(full["won"]) and int(full["removed"]) == 3,
+		"the branch from the snapshot and the full replay both win with shot 2 into the column (%s / %s, %d/3)" % [branch_won, full["won"], full["removed"]])
+	await _dispose(g)
+
+	# 6. protected glass lost while the rope goal is reached
+	g = _spawn({"level_id": HEIGHT_LEVEL, "goal_required": 1}, profile)
+	if await _wait_ready(g):
+		var glass: ProductBody = g.protected_bodies()[0]
+		g.tracker.notify_removed(glass)
+		g.fire_at(SHOT_CRATE)
+		await _wait_rest(g)
+		_check(g.goal_reached() and g.flow.state == GameFlow.State.DEFEAT,
+			"lower_height reached (%d/1) but the protected glass is gone = %s" % [g.goal_progress(), GameFlow.state_name(g.flow.state)])
+	await _dispose(g)
+
+	# 7. turntable: the score survives the turn (and the verdict after it)
+	g = _spawn({"level_id": HEIGHT_TURN}, profile)
+	if await _wait_ready(g):
+		g.fire_at(SHOT_CRATE)
+		await _wait_rest(g, 2400)
+		var crate: ProductBody = g.bodies_by_id["p04"]
+		_check(g.is_ready_to_shoot() and g.turntable_steps == 1 and _lowered(g) == ["p04"] and g.goal_progress() == 1,
+			"turntable: after the 90-degree turn the crate is still scored (%s, steps %d, %d/3)" % [
+				GameFlow.state_name(g.flow.state), g.turntable_steps, g.goal_progress()])
+		_check(is_instance_valid(crate) and HeightGoal.top_of(crate) < 1.33, "... and still lies below the rope (top %.3f)" % (HeightGoal.top_of(crate) if is_instance_valid(crate) else -1.0))
+		var snap2 := g.get_snapshot()
+		var s2 := ls.create(HEIGHT_TURN, snap2)
+		await _wait_ready(s2.game)
+		_check(s2.game.turntable_steps == 1 and _lowered(s2.game) == ["p04"], "a turntable snapshot keeps the turn and the score")
+		s2.free_sim()
+	else:
+		_check(false, "fixture %d is READY" % HEIGHT_TURN)
+	await _dispose(g)
+	profile.free()
+
+
+## The rope: drawn only outside lite mode, a ring round the table, no collision, not on the turning Platform.
+func _test_lower_height_rope() -> void:
+	if not LevelLoader.level_exists(HEIGHT_TURN):
+		return
+	var profile := FakeProfile.new()
+	var g := _spawn({"level_id": HEIGHT_TURN}, profile)
+	_check(g.get_node_or_null("LoadLine") == null, "lite mode draws no rope")
+	await _dispose(g)
+	g = _packed.instantiate()
+	g.options = {"level_id": HEIGHT_TURN, "energy_multiplier": 1.0, "bonus_shots": 0, "profile": profile, "hud": false}
+	root.add_child(g)
+	var rope := g.get_node_or_null("LoadLine") as MeshInstance3D
+	_check(rope != null and rope.mesh is TorusMesh, "the real scene draws the rope (LoadLine, TorusMesh)")
+	if rope != null and rope.mesh is TorusMesh:
+		var torus := rope.mesh as TorusMesh
+		var radius := 0.5 * (torus.inner_radius + torus.outer_radius)
+		_check(is_equal_approx(rope.global_position.y, 1.35) and absf(radius - (g.level.platform_radius + 0.04)) < 0.001
+			and torus.outer_radius - torus.inner_radius < 0.02, "rope ring at y %.2f, radius %.3f, %.1f cm thick" % [
+				rope.global_position.y, radius, (torus.outer_radius - torus.inner_radius) * 100.0])
+		_check(rope.get_parent() == g and not g.platform.is_ancestor_of(rope) and rope.find_children("*", "CollisionObject3D").is_empty(),
+			"the rope has no collision and does not turn with the Platform")
+	await _wait_ready(g)
+	_check(g.is_ready_to_shoot(), "fixture %d reaches READY in the real scene" % HEIGHT_TURN)
+	await _dispose(g)
+	profile.free()
+
+
+## Solver smoke test: "base instead of the top" in one shot; the base shot lowers both parcels without removing them.
+func _test_lower_height_solver() -> void:
+	if not LevelLoader.level_exists(HEIGHT_SOLVER):
+		return
+	var solver := Solver.new(self)
+	solver.beam_width = 2
+	solver.offsets_per_body = 5
+	var res: Dictionary = await solver.solve(HEIGHT_SOLVER, 1)
+	_check(bool(res.get("solved", false)) and int(res.get("stars", 0)) == 3 and int(res.get("shots_used", 0)) == 1,
+		"solver wins fixture %d (lower_height) in 1 shot (%s, %s sims)" % [HEIGHT_SOLVER, str(res.get("shots", [])), res.get("sims", "?")])
+	var base: Dictionary = await solver.replay(HEIGHT_SOLVER, [Vector3(0.0, 1.0, -0.3)])
+	_check(bool(base["won"]) and int(base["removed"]) == 2, "a ball into the bottom crate wins (%d/2)" % int(base["removed"]))
+	var ls := LevelSim.new(self)
+	var s := ls.create(HEIGHT_SOLVER)
+	s.shots = [Vector3(0.0, 1.0, -0.3)]
+	await ls.run_all([s])
+	_check(s.game.tracker.removed_count() == 0 and _lowered(s.game) == ["p03", "p04"], "... with both parcels lowered onto the table, none removed (%s)" % str(_lowered(s.game)))
+	s.free_sim()

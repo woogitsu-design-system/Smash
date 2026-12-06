@@ -57,7 +57,7 @@ func _state_of(s: LevelSim.Sim, shots: Array) -> Dictionary:
 	var lost: bool = g.flow.state == GameFlow.State.DEFEAT
 	var st := {
 		"ok": true, "shots": shots.duplicate(), "won": won, "lost": lost,
-		"removed": g.tracker.removed_count(), "required": g.level.goal_required,
+		"removed": g.goal_progress(), "required": g.level.goal_required,
 		"shots_used": g.shots_used, "stars": g.stars, "score": 0.0, "snapshot": {},
 		"all_fired": s.fired >= shots.size(),
 	}
@@ -95,7 +95,23 @@ func _score(g: Node) -> float:
 			continue
 		var p := b.global_position
 		sc += Vector2(p.x, p.z).length() / g.level.platform_radius
+		if g.height_goal != null and not g.height_goal.lowered.has(b.item_id):
+			sc += _lowering(g, b)
 	return sc
+
+
+## lower_height: how far a counting item that is not scored yet has come down towards the rope, 0..1
+## ((top at the start - top now) / (top at the start - line_y)).
+func _lowering(g: Node, b: ProductBody) -> float:
+	for it in g.level.items:
+		if it.id != b.item_id:
+			continue
+		var start_top: float = it.position.y + LevelLoader._half_height(b.profile["dimensions"], it.rotation_degrees)
+		var span: float = start_top - g.level.goal_line_y
+		if span <= 0.0:
+			return 0.0
+		return clampf((start_top - HeightGoal.top_of(b)) / span, 0.0, 1.0)
+	return 0.0
 
 
 func _candidates(g_level: LevelDefinition, catalog: ProductCatalog, snapshot: Dictionary) -> Array:

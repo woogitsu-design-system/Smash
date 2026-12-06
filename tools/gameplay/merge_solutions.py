@@ -90,7 +90,9 @@ def main(argv):
         lv = plan[i]
         g = lv["goal"]
         goal = {"remove_count": "remove %d", "remove_tagged": "remove %d tagged", "break_ice": "clear %d ice",
-                "remove_percent": "remove %d"}[g["type"]] % g["required"]
+                "remove_percent": "remove %d", "lower_height": "lower %d"}[g["type"]] % g["required"]
+        if g["type"] == "lower_height":
+            goal += " below y %.2f" % g["line_y"]
         if g["type"] == "remove_percent":
             goal += " (%d %%)" % g.get("percent", 0)
         if g["type"] == "remove_tagged":
