@@ -7,7 +7,7 @@
   "candy_works",
   "rooftop_fair"
  ],
- "level_count": 179,
+ "level_count": 180,
  "levels": [
   {
    "id": 1,
@@ -3007,6 +3007,27 @@
     "2": "burst",
     "4": "heavy"
    }
+  },
+  {
+   "id": 180,
+   "world": "boardwalk",
+   "title": "The Last Turn",
+   "objects": 22,
+   "goal": {
+    "type": "remove_count",
+    "required": 8
+   },
+   "base_shots": 6,
+   "three_star_max_shots": 4,
+   "two_star_max_shots": 5,
+   "design": "Clear all eight. The table turns a quarter after every shot. Ball two is heavy, ball three is a burst ball and ball six is heavy again. A counted iron weight lies across the table with a peanut tin touching it on the outside. Only a heavy ball moves the weight, and only after one turn, when the tin is behind it on the way to the edge: heavy ball two arrives exactly then. At the front right, a blue jam jar stands on a tall post and a tin can on a lower post beside it; burst ball three, fired after two turns, blows both off together, while a normal ball takes one. At the back, two crates carry a gummy tub and an orange jar, and a tall post of iron weights carries a plush box and a red jar; a normal ball clears either one. Open on a back post, give the heavy ball to the weight, the burst ball to the shelf and finish the other back post. A special ball spent elsewhere costs a star.",
+   "file": "res://data/levels/level_180.json",
+   "ball_sequence": {
+    "2": "heavy",
+    "3": "burst",
+    "6": "heavy"
+   },
+   "turn_step_degrees": 90
   }
  ]
 }

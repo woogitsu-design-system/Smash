@@ -2274,3 +2274,24 @@ level(179, "boardwalk", "Heavy, Then Burst", count(6), 5, (3, 4), [
           "ball at the gummy tub clears it. Give the heavy ball to the weight, the burst ball to the blue jar and "
           "a normal ball to the tall post. A special ball spent elsewhere costs a star.",
     balls={1: "heavy", 2: "burst", 4: "heavy"})
+
+level(180, "boardwalk", "The Last Turn", count(8), 6, (4, 5), [
+    "iron_weight@0.52,-0.05/90 peanut_tin@0.88,-0.05 sandbag@0.3,0.5/90! sandbag@0.66,0.58/90! "
+    "ring_toss_crate@-0.25,-0.78! iron_weight@-0.75,-0.42!",
+    "iron_weight@0.3,0.5/90! iron_weight@0.66,0.58/90! ring_toss_crate@-0.25,-0.78! sandbag@-0.75,-0.42!",
+    "sandbag@0.3,0.5/90! tin_can_teal@0.66,0.58 gummy_tub@-0.25,-0.78 iron_weight@-0.75,-0.42!",
+    "iron_weight@0.3,0.5/90! jam_orange@-0.25,-0.78 sandbag@-0.75,-0.42!",
+    "jam_blue@0.3,0.5 iron_weight@-0.75,-0.42!",
+    "iron_weight@-0.75,-0.42!",
+    "plush_box@-0.75,-0.42",
+    "jam_red@-0.75,-0.42",
+], design="Clear all eight. The table turns a quarter after every shot. Ball two is heavy, ball three is a burst "
+          "ball and ball six is heavy again. A counted iron weight lies across the table with a peanut tin "
+          "touching it on the outside. Only a heavy ball moves the weight, and only after one turn, when the tin "
+          "is behind it on the way to the edge: heavy ball two arrives exactly then. At the front right, a blue "
+          "jam jar stands on a tall post and a tin can on a lower post beside it; burst ball three, fired after "
+          "two turns, blows both off together, while a normal ball takes one. At the back, two crates carry a "
+          "gummy tub and an orange jar, and a tall post of iron weights carries a plush box and a red jar; a "
+          "normal ball clears either one. Open on a back post, give the heavy ball to the weight, the burst ball "
+          "to the shelf and finish the other back post. A special ball spent elsewhere costs a star.",
+    balls={2: "heavy", 3: "burst", 6: "heavy"}, turn_step_degrees=90)
